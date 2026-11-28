@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/add_product/add_product_draft.dart';
+import '../features/add_product/add_product_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shared/placeholder_screen.dart';
+import '../features/webview_picker/webview_picker_screen.dart';
 import 'providers.dart';
 
 /// Canonical GoRouter path constants covering all 15 application routes.
@@ -75,13 +78,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.addProduct,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Add Product',
-          subtitle:
-              'Paste a product URL or open the interactive page selector.',
-          icon: Icons.add_link_rounded,
-          phaseLabel: 'Phase 2',
-        ),
+        builder: (context, state) =>
+            AddProductScreen(initialUrl: state.uri.queryParameters['url']),
       ),
       GoRoute(
         path: AppRoutes.editProduct,
@@ -98,13 +96,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.webview,
-        builder: (context, state) => RoutePlaceholderScreen(
-          title: 'Page Price Picker',
-          subtitle:
-              'Interactive WebView selector for URL: ${state.uri.queryParameters['url'] ?? 'unspecified'}',
-          icon: Icons.web_asset_rounded,
-          phaseLabel: 'Phase 2',
-        ),
+        builder: (context, state) {
+          final extraDraft = state.extra is AddProductDraft
+              ? state.extra as AddProductDraft
+              : null;
+          final rawUrl =
+              state.uri.queryParameters['url'] ??
+              extraDraft?.url ??
+              'https://example.com';
+          final rawId = state.uri.queryParameters['productId'];
+          return WebViewPickerScreen(
+            initialUrl: rawUrl,
+            productId: rawId == null ? null : int.tryParse(rawId),
+            draft: extraDraft,
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.productDetails,

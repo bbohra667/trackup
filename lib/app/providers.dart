@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/tracking/js_bundle_loader.dart';
 import '../data/database/app_database.dart';
 import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
@@ -10,6 +11,10 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
   ref.onDispose(db.close);
   return db;
 });
+
+final jsBundleLoaderProvider = Provider<JsBundleLoader>(
+  (ref) => JsBundleLoader(),
+);
 
 final userPreferencesRepositoryProvider = Provider<UserPreferencesRepository>((
   ref,

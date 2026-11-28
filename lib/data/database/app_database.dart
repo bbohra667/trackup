@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../core/tracking/price_tracking_config.dart';
+
 part 'app_database.g.dart';
 
 @TableIndex(name: 'idx_products_active', columns: {#isActive})
@@ -196,5 +198,69 @@ class AppDatabase extends _$AppDatabase {
       innerJoin(productTags, productTags.tagId.equalsExp(tags.id)),
     ])..where(productTags.productId.equals(productId));
     return query.map((row) => row.readTable(tags)).get();
+  }
+
+  Future<int> createProductWithInitialHistory({
+    required ProductsCompanion product,
+    double? initialPrice,
+    String note = 'Initial capture',
+  }) {
+    return transaction(() async {
+      final productId = await into(products).insert(product);
+      if (initialPrice != null && initialPrice > 0) {
+        final ts = product.createdAt.present
+            ? product.createdAt.value
+            : DateTime.now().millisecondsSinceEpoch;
+        await into(priceHistoryEntries).insert(
+          PriceHistoryEntriesCompanion.insert(
+            productId: productId,
+            price: initialPrice,
+            timestamp: ts,
+            note: Value(note),
+          ),
+        );
+      }
+      return productId;
+    });
+  }
+
+  Future<void> updateProductExtractionConfig({
+    required int productId,
+    required PriceTrackingConfig config,
+    double? updatedPrice,
+    String? currency,
+    String? imageUrl,
+  }) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return transaction(() async {
+      await (update(products)..where((p) => p.id.equals(productId))).write(
+        ProductsCompanion(
+          priceExtractionConfigJson: Value(config.toJsonString()),
+          lastChecked: Value(now),
+          currentPrice: updatedPrice != null && updatedPrice > 0
+              ? Value(updatedPrice)
+              : const Value.absent(),
+          currency: currency != null && currency.isNotEmpty
+              ? Value(currency)
+              : const Value.absent(),
+          imageUrl: imageUrl != null && imageUrl.isNotEmpty
+              ? Value(imageUrl)
+              : const Value.absent(),
+          pendingPrice: const Value(null),
+          pendingPriceTimestamp: const Value(null),
+          failureReason: const Value(null),
+        ),
+      );
+      if (updatedPrice != null && updatedPrice > 0) {
+        await into(priceHistoryEntries).insert(
+          PriceHistoryEntriesCompanion.insert(
+            productId: productId,
+            price: updatedPrice,
+            timestamp: now,
+            note: const Value('Recaptured selector'),
+          ),
+        );
+      }
+    });
   }
 }

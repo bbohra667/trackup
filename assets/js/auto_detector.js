@@ -1,0 +1,57 @@
+// Auto-detects ranked candidate price configs across the active page.
+// Also used during structural re-anchoring with an optional saved /*CONFIG_JSON*/.
+var savedConfig = /*CONFIG_JSON*/;
+var candidates = [];
+var seenNodes = [];
+
+var nodes = document.querySelectorAll('span, div, p, b, strong, ins, bdi, data, td');
+for (var i = 0; i < nodes.length && candidates.length < 40; i++) {
+  var el = nodes[i];
+  if (!tuIsVisible(el)) continue;
+  if (tuInOtherProductBlock(el) || tuInForeignProductLink(el) || tuInUnselectedOption(el)) continue;
+  if (tuIsStruck(el)) continue;
+
+  var directText = tuSiblingCents(el, tuSaleText(el));
+  if (!directText || directText.length > 80) continue;
+
+  var tokens = tuPriceTokens(directText).filter(function (t) { return t.marked && !t.unit; });
+  if (tokens.length === 0) continue;
+  if (tuUnitBeside(el, tokens[0].raw)) continue;
+
+  var owner = tuDeepestOwner(el, tokens[0].raw);
+  if (seenNodes.indexOf(owner) !== -1) continue;
+  seenNodes.push(owner);
+
+  var parsed = tuParsePrice(tokens[0].raw);
+  if (!isFinite(parsed) || parsed <= 0) continue;
+
+  var rect = owner.getBoundingClientRect();
+  var fontSize = 14;
+  try {
+    fontSize = parseFloat(window.getComputedStyle(owner).fontSize) || 14;
+  } catch (_) {}
+
+  var rank = 0;
+  if (rect.top >= 0 && rect.top < 750) rank += 30;
+  if (fontSize >= 18) rank += 25;
+  if (/price/i.test(tuClass(owner)) || /price/i.test(owner.id || '')) rank += 20;
+  if (savedConfig && savedConfig.price) {
+    var oldVal = tuParsePrice(savedConfig.price);
+    if (isFinite(oldVal) && oldVal > 0) {
+      var diff = Math.abs(parsed - oldVal) / oldVal;
+      if (diff <= 0.30) rank += 30;
+    }
+  }
+
+  var cfg = tuBuildPriceConfig(owner);
+  cfg._rank = rank;
+  candidates.push(cfg);
+}
+
+candidates.sort(function (a, b) { return (b._rank || 0) - (a._rank || 0); });
+for (var k = 0; k < candidates.length; k++) {
+  delete candidates[k]._rank;
+}
+
+window.__trackupDetectedConfigs__ = candidates.slice(0, 8);
+return JSON.stringify(window.__trackupDetectedConfigs__);
