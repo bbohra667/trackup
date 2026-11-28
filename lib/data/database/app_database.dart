@@ -364,4 +364,110 @@ class AppDatabase extends _$AppDatabase {
 
   Future<int> deleteTag(int id) =>
       (delete(tags)..where((t) => t.id.equals(id))).go();
+
+  Stream<List<NotificationHistoryEntry>> watchAllNotifications() {
+    return (select(
+      notificationHistoryEntries,
+    )..orderBy([(n) => OrderingTerm.desc(n.timestamp)])).watch();
+  }
+
+  Stream<int> watchUnreadNotificationCount() {
+    return (select(
+      notificationHistoryEntries,
+    )..where((n) => n.isRead.equals(false))).watch().map((rows) => rows.length);
+  }
+
+  Future<int> markNotificationRead(int id) {
+    return (update(notificationHistoryEntries)..where((n) => n.id.equals(id)))
+        .write(const NotificationHistoryEntriesCompanion(isRead: Value(true)));
+  }
+
+  Future<int> markAllNotificationsRead() {
+    return (update(notificationHistoryEntries)
+          ..where((n) => n.isRead.equals(false)))
+        .write(const NotificationHistoryEntriesCompanion(isRead: Value(true)));
+  }
+
+  Future<int> storePendingPrice({
+    required int productId,
+    required double pendingPrice,
+    required int timestampMs,
+  }) {
+    return (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(
+        pendingPrice: Value(pendingPrice),
+        pendingPriceTimestamp: Value(timestampMs),
+        lastChecked: Value(timestampMs),
+        failureReason: const Value(null),
+      ),
+    );
+  }
+
+  Future<int> recordCheckFailure({
+    required int productId,
+    required String reason,
+  }) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(lastChecked: Value(now), failureReason: Value(reason)),
+    );
+  }
+
+  Future<int> stampReanchorAttempt(
+    int productId, {
+    required bool succeeded,
+  }) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final current = await getProductById(productId);
+    final nextCount = succeeded
+        ? 0
+        : ((current?.reanchorFailureCount ?? 0) + 1);
+    return (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(
+        lastReanchorTimestamp: Value(now),
+        reanchorFailureCount: Value(nextCount),
+      ),
+    );
+  }
+
+  Future<void> commitEvaluatedPrice({
+    required int productId,
+    required double newPrice,
+    String? newCurrency,
+    required bool isOutOfStock,
+    required bool recordHistory,
+    required int timestampMs,
+  }) {
+    return transaction(() async {
+      final current = await getProductById(productId);
+      final nextOutOfStockSince = isOutOfStock
+          ? (current?.outOfStockSince ?? timestampMs)
+          : null;
+      await (update(products)..where((p) => p.id.equals(productId))).write(
+        ProductsCompanion(
+          currentPrice: Value(newPrice),
+          currency: newCurrency != null
+              ? Value(newCurrency)
+              : const Value.absent(),
+          lastChecked: Value(timestampMs),
+          isOutOfStock: Value(isOutOfStock),
+          outOfStockSince: Value(nextOutOfStockSince),
+          pendingPrice: const Value(null),
+          pendingPriceTimestamp: const Value(null),
+          failureReason: const Value(null),
+          reanchorFailureCount: const Value(0),
+        ),
+      );
+      if (recordHistory) {
+        await into(priceHistoryEntries).insert(
+          PriceHistoryEntriesCompanion.insert(
+            productId: productId,
+            price: newPrice,
+            timestamp: timestampMs,
+            note: const Value('Auto check'),
+          ),
+        );
+      }
+    });
+  }
 }

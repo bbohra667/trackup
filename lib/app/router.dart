@@ -6,6 +6,7 @@ import '../features/add_product/add_product_draft.dart';
 import '../features/add_product/add_product_screen.dart';
 import '../features/edit_product/edit_product_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/notifications/notification_history_screen.dart';
 import '../features/product_details/product_details_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -120,12 +121,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.notificationHistory,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Notification History',
-          subtitle: 'Chronological log of price drops, rises, and target hits.',
-          icon: Icons.notifications_active_outlined,
-          phaseLabel: 'Phase 4',
-        ),
+        builder: (context, state) => const NotificationHistoryScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,

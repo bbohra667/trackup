@@ -165,7 +165,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               IconButton(
                 tooltip: 'Notifications',
                 onPressed: () => context.push(AppRoutes.notificationHistory),
-                icon: const Icon(Icons.notifications_none_rounded),
+                icon: Badge(
+                  isLabelVisible:
+                      (ref.watch(unreadNotificationCountProvider).value ?? 0) >
+                      0,
+                  label: Text(
+                    '${ref.watch(unreadNotificationCountProvider).value ?? 0}',
+                  ),
+                  child: const Icon(Icons.notifications_none_rounded),
+                ),
               ),
               IconButton(
                 tooltip: 'Settings',

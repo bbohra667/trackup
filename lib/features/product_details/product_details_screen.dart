@@ -10,6 +10,7 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/tracking/headless_price_checker.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
 
@@ -264,6 +265,53 @@ class _ProductDetailsBody extends ConsumerWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
+            FilledButton.icon(
+              onPressed: () async {
+                final prefs =
+                    ref.read(userPreferencesProvider).value ??
+                    const UserPreferences();
+                final outcome = await ref
+                    .read(headlessPriceCheckerProvider)
+                    .checkProduct(product.id, prefs: prefs);
+                if (!context.mounted) return;
+                final message = switch (outcome) {
+                  CheckOutcome.updated => 'Price check completed — updated.',
+                  CheckOutcome.quarantined =>
+                    'Unusual drop quarantined for 10m confirmation.',
+                  CheckOutcome.unchanged => 'Price unchanged.',
+                  CheckOutcome.failed =>
+                    'Check failed — tap Recapture if the page changed.',
+                  CheckOutcome.skipped => 'Product is paused.',
+                };
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(message)));
+              },
+              icon: const Icon(Icons.sync_rounded),
+              label: const Text('Check Now'),
+            ),
+            FilledButton.tonalIcon(
+              onPressed: () async {
+                double? previousPrice;
+                for (var i = history.length - 1; i >= 0; i--) {
+                  if ((history[i].price - product.currentPrice).abs() > 0.009) {
+                    previousPrice = history[i].price;
+                    break;
+                  }
+                }
+                await ref
+                    .read(dealCardRendererProvider)
+                    .shareDealCard(
+                      productName: product.name,
+                      url: product.url,
+                      currentPrice: product.currentPrice,
+                      currencyCode: product.currency,
+                      previousPrice: previousPrice,
+                      accent: accent,
+                    );
+              },
+              icon: const Icon(Icons.share_outlined),
+              label: const Text('Share Deal'),
+            ),
             FilledButton.tonalIcon(
               onPressed: () {
                 final uri = Uri(

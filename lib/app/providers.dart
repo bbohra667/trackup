@@ -1,10 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/tracking/domain_health_tracker.dart';
+import '../core/tracking/headless_price_checker.dart';
 import '../core/tracking/js_bundle_loader.dart';
 import '../data/database/app_database.dart';
 import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
 import '../data/preferences/user_preferences_repository.dart';
+import '../services/background/background_scheduler.dart';
+import '../services/notifications/notification_service.dart';
+import '../services/share/deal_card_renderer.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
@@ -72,6 +77,34 @@ class UserPreferencesNotifier extends AsyncNotifier<UserPreferences> {
     await ref.read(userPreferencesRepositoryProvider).setSortOption(option);
     state = AsyncData(_current.copyWith(sortOption: option));
   }
+
+  Future<void> setCheckIntervalMinutes(int minutes) async {
+    await ref
+        .read(userPreferencesRepositoryProvider)
+        .setCheckIntervalMinutes(minutes);
+    state = AsyncData(_current.copyWith(checkIntervalMinutes: minutes));
+  }
+
+  Future<void> setQuietHours({
+    required bool enabled,
+    required int startHour,
+    required int endHour,
+  }) async {
+    await ref
+        .read(userPreferencesRepositoryProvider)
+        .setQuietHours(
+          enabled: enabled,
+          startHour: startHour,
+          endHour: endHour,
+        );
+    state = AsyncData(
+      _current.copyWith(
+        quietHoursEnabled: enabled,
+        quietHoursStart: startHour,
+        quietHoursEnd: endHour,
+      ),
+    );
+  }
 }
 
 final userPreferencesProvider =
@@ -116,4 +149,43 @@ final productTagsProvider = StreamProvider.family<List<Tag>, int>((
 final productTagIdsMapProvider = StreamProvider<Map<int, Set<int>>>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.watchProductTagIdsMap();
+});
+
+final allNotificationsProvider = StreamProvider<List<NotificationHistoryEntry>>(
+  (ref) {
+    final db = ref.watch(appDatabaseProvider);
+    return db.watchAllNotifications();
+  },
+);
+
+final unreadNotificationCountProvider = StreamProvider<int>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchUnreadNotificationCount();
+});
+
+final domainHealthTrackerProvider = Provider<DomainHealthTracker>(
+  (ref) => DomainHealthTracker(),
+);
+
+final notificationServiceProvider = Provider<NotificationService>(
+  (ref) => NotificationService(),
+);
+
+final backgroundSchedulerProvider = Provider<BackgroundScheduler>(
+  (ref) => BackgroundScheduler(),
+);
+
+final dealCardRendererProvider = Provider<DealCardRenderer>(
+  (ref) => const DealCardRenderer(),
+);
+
+final headlessPriceCheckerProvider = Provider<HeadlessPriceChecker>((ref) {
+  return HeadlessPriceChecker(
+    database: ref.watch(appDatabaseProvider),
+    jsBundleLoader: ref.watch(jsBundleLoaderProvider),
+    timeoutStore: ref.watch(timeoutStoreProvider),
+    domainHealthTracker: ref.watch(domainHealthTrackerProvider),
+    notificationService: ref.watch(notificationServiceProvider),
+    backgroundScheduler: ref.watch(backgroundSchedulerProvider),
+  );
 });

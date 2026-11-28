@@ -82,6 +82,66 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
           Text(
+            'Tracking & Notifications',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.schedule_rounded),
+                  title: const Text('Check Interval'),
+                  subtitle: Text('Every ${prefs.checkIntervalMinutes} minutes'),
+                  trailing: DropdownButton<int>(
+                    value:
+                        {
+                          60,
+                          180,
+                          360,
+                          720,
+                          1440,
+                        }.contains(prefs.checkIntervalMinutes)
+                        ? prefs.checkIntervalMinutes
+                        : 60,
+                    underline: const SizedBox.shrink(),
+                    items: const [
+                      DropdownMenuItem(value: 60, child: Text('1h')),
+                      DropdownMenuItem(value: 180, child: Text('3h')),
+                      DropdownMenuItem(value: 360, child: Text('6h')),
+                      DropdownMenuItem(value: 720, child: Text('12h')),
+                      DropdownMenuItem(value: 1440, child: Text('24h')),
+                    ],
+                    onChanged: (val) {
+                      if (val != null) notifier.setCheckIntervalMinutes(val);
+                    },
+                  ),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: const Text('Desktop WebView Default'),
+                  subtitle: const Text('Use desktop Chrome user-agent'),
+                  value: prefs.useDesktopMode,
+                  onChanged: notifier.setUseDesktopMode,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: const Text('Quiet Hours'),
+                  subtitle: Text(
+                    'Silence alerts from ${prefs.quietHoursStart.toString().padLeft(2, '0')}:00 to ${prefs.quietHoursEnd.toString().padLeft(2, '0')}:00',
+                  ),
+                  value: prefs.quietHoursEnabled,
+                  onChanged: (enabled) => notifier.setQuietHours(
+                    enabled: enabled,
+                    startHour: prefs.quietHoursStart,
+                    endHour: prefs.quietHoursEnd,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
             'Organization & App',
             style: Theme.of(context).textTheme.titleMedium,
           ),
