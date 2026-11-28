@@ -1,0 +1,200 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+
+part 'app_database.g.dart';
+
+@TableIndex(name: 'idx_products_active', columns: {#isActive})
+@TableIndex(name: 'idx_products_deleted', columns: {#isDeleted})
+class Products extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get url => text()();
+  TextColumn get currency => text().withDefault(const Constant('USD'))();
+  RealColumn get currentPrice => real().named('currentPrice')();
+  RealColumn get targetPrice => real().named('targetPrice').nullable()();
+  IntColumn get lastChecked => integer().named('lastChecked').nullable()();
+  BoolColumn get isActive =>
+      boolean().named('isActive').withDefault(const Constant(true))();
+  BoolColumn get notifyOnDecrease =>
+      boolean().named('notifyOnDecrease').withDefault(const Constant(true))();
+  BoolColumn get notifyOnIncrease =>
+      boolean().named('notifyOnIncrease').withDefault(const Constant(false))();
+  BoolColumn get notifyOnSignificantChange => boolean()
+      .named('notifyOnSignificantChange')
+      .withDefault(const Constant(false))();
+  IntColumn get significantChangePercent => integer()
+      .named('significantChangePercent')
+      .withDefault(const Constant(5))();
+  IntColumn get createdAt => integer().named('createdAt')();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+  BoolColumn get notifyOnTargetHit =>
+      boolean().named('notifyOnTargetHit').withDefault(const Constant(true))();
+  IntColumn get sortOrder =>
+      integer().named('sortOrder').withDefault(const Constant(0))();
+  TextColumn get priceExtractionConfigJson =>
+      text().named('priceExtractionConfig').nullable()();
+  TextColumn get imageUrl => text().named('imageUrl').nullable()();
+  BoolColumn get isDeleted =>
+      boolean().named('isDeleted').withDefault(const Constant(false))();
+  IntColumn get deletedAt => integer().named('deletedAt').nullable()();
+  BoolColumn get isOutOfStock =>
+      boolean().named('isOutOfStock').withDefault(const Constant(false))();
+  IntColumn get outOfStockSince =>
+      integer().named('outOfStockSince').nullable()();
+  RealColumn get pendingPrice => real().named('pendingPrice').nullable()();
+  IntColumn get pendingPriceTimestamp =>
+      integer().named('pendingPriceTimestamp').nullable()();
+  IntColumn get reanchorFailureCount =>
+      integer().named('reanchorFailureCount').withDefault(const Constant(0))();
+  IntColumn get lastReanchorTimestamp =>
+      integer().named('lastReanchorTimestamp').nullable()();
+  TextColumn get failureReason => text().named('failureReason').nullable()();
+  TextColumn get pauseReason => text().named('pauseReason').nullable()();
+}
+
+@TableIndex(
+  name: 'idx_price_history_product_ts',
+  columns: {#productId, #timestamp},
+)
+class PriceHistoryEntries extends Table {
+  @override
+  String get tableName => 'price_history';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get productId => integer()
+      .named('productId')
+      .references(Products, #id, onDelete: KeyAction.cascade)();
+  RealColumn get price => real()();
+  IntColumn get timestamp => integer()();
+  TextColumn get note => text().nullable()();
+}
+
+@TableIndex(name: 'idx_notif_product', columns: {#productId})
+class NotificationHistoryEntries extends Table {
+  @override
+  String get tableName => 'notification_history';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get productId => integer()
+      .named('productId')
+      .references(Products, #id, onDelete: KeyAction.cascade)();
+  TextColumn get productName => text().named('productName')();
+  TextColumn get productUrl => text().named('productUrl')();
+  RealColumn get oldPrice => real().named('oldPrice')();
+  RealColumn get newPrice => real().named('newPrice')();
+  TextColumn get currency => text()();
+  IntColumn get timestamp => integer()();
+  TextColumn get changeType => text().named('changeType')();
+  BoolColumn get isRead =>
+      boolean().named('isRead').withDefault(const Constant(false))();
+}
+
+@TableIndex(name: 'idx_tags_name', columns: {#name}, unique: true)
+class Tags extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get colorArgb => integer().named('colorArgb')();
+  IntColumn get createdAt => integer().named('createdAt')();
+}
+
+@TableIndex(name: 'idx_product_tags_tag', columns: {#tagId})
+class ProductTags extends Table {
+  @override
+  String get tableName => 'product_tags';
+
+  IntColumn get productId => integer()
+      .named('productId')
+      .references(Products, #id, onDelete: KeyAction.cascade)();
+  IntColumn get tagId => integer()
+      .named('tagId')
+      .references(Tags, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column> get primaryKey => {productId, tagId};
+}
+
+@DriftDatabase(
+  tables: [
+    Products,
+    PriceHistoryEntries,
+    NotificationHistoryEntries,
+    Tags,
+    ProductTags,
+  ],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor])
+    : super(executor ?? _openDefaultConnection());
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  static QueryExecutor _openDefaultConnection() {
+    return driftDatabase(name: 'trackup');
+  }
+
+  Future<int> insertProduct(ProductsCompanion entry) =>
+      into(products).insert(entry);
+
+  Stream<List<Product>> watchActiveProducts() {
+    return (select(products)
+          ..where((p) => p.isDeleted.equals(false))
+          ..orderBy([(p) => OrderingTerm.desc(p.createdAt)]))
+        .watch();
+  }
+
+  Future<Product?> getProductById(int id) =>
+      (select(products)..where((p) => p.id.equals(id))).getSingleOrNull();
+
+  Future<int> hardDeleteProduct(int id) =>
+      (delete(products)..where((p) => p.id.equals(id))).go();
+
+  Future<int> insertPriceHistory(PriceHistoryEntriesCompanion entry) =>
+      into(priceHistoryEntries).insert(entry);
+
+  Future<List<PriceHistoryEntry>> getPriceHistoryForProduct(int productId) {
+    return (select(priceHistoryEntries)
+          ..where((e) => e.productId.equals(productId))
+          ..orderBy([(e) => OrderingTerm.asc(e.timestamp)]))
+        .get();
+  }
+
+  Future<int> insertNotificationHistory(
+    NotificationHistoryEntriesCompanion entry,
+  ) => into(notificationHistoryEntries).insert(entry);
+
+  Future<List<NotificationHistoryEntry>> getNotificationsForProduct(
+    int productId,
+  ) {
+    return (select(notificationHistoryEntries)
+          ..where((n) => n.productId.equals(productId))
+          ..orderBy([(n) => OrderingTerm.desc(n.timestamp)]))
+        .get();
+  }
+
+  Future<int> insertTag(TagsCompanion entry) => into(tags).insert(entry);
+
+  Future<void> attachTag({required int productId, required int tagId}) {
+    return into(productTags).insert(
+      ProductTagsCompanion.insert(productId: productId, tagId: tagId),
+      mode: InsertMode.insertOrIgnore,
+    );
+  }
+
+  Future<List<Tag>> getTagsForProduct(int productId) {
+    final query = select(tags).join([
+      innerJoin(productTags, productTags.tagId.equalsExp(tags.id)),
+    ])..where(productTags.productId.equals(productId));
+    return query.map((row) => row.readTable(tags)).get();
+  }
+}
