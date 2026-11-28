@@ -108,27 +108,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               style: Theme.of(context).textTheme.headlineLarge,
             ),
             actions: [
-              if (!prefs.isPremium)
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: ActionChip(
-                    avatar: Icon(
-                      Icons.workspace_premium_rounded,
-                      size: 16,
-                      color: accent.foregroundFor(brightness),
-                    ),
-                    backgroundColor: accent.softContainerFor(brightness),
-                    side: BorderSide.none,
-                    label: Text(
-                      'PRO',
-                      style: context.expressiveText.labelMedium.copyWith(
-                        color: accent.foregroundFor(brightness),
-                      ),
-                    ),
-                    onPressed: () =>
-                        context.push('${AppRoutes.premium}?source=home'),
-                  ),
-                ),
               IconButton(
                 tooltip: 'Search',
                 onPressed: () => context.push(AppRoutes.search),

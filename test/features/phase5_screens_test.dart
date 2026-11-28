@@ -1,0 +1,145 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:trackup/app/app.dart';
+import 'package:trackup/app/providers.dart';
+import 'package:trackup/app/router.dart';
+import 'package:trackup/app/theme/trackup_theme.dart';
+import 'package:trackup/app/theme/trackup_typography.dart';
+import 'package:trackup/data/database/app_database.dart';
+import 'package:trackup/features/about/about_screen.dart';
+import 'package:trackup/features/onboarding/onboarding_screen.dart';
+import 'package:trackup/features/permissions/permissions_screen.dart';
+import 'package:trackup/features/settings/settings_screen.dart';
+
+void main() {
+  setUpAll(() {
+    TrackUpTypography.useGoogleFonts = false;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  });
+
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  testWidgets('OnboardingScreen advances through all 5 slides to Get Started', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: TrackUpTheme.build(
+            brightness: Brightness.light,
+            accentKey: 'red',
+          ),
+          home: const OnboardingScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Private by Design'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('100% Open Source & Unlimited'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+  });
+
+  testWidgets(
+    'AboutScreen 5-tap version gesture opens DebugScreen and logs test alert',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWith((ref) {
+              ref.onDispose(db.close);
+              return db;
+            }),
+          ],
+          child: const TrackUpApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Complete onboarding -> navigate Settings -> About -> 5 taps -> Debug.
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+
+      // Confirm no PRO paywall chip is rendered in open-source build.
+      expect(find.text('PRO'), findsNothing);
+
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+
+      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('About TrackUp'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AboutScreen), findsOneWidget);
+      for (var i = 0; i < 5; i++) {
+        await tester.tap(find.text('Version'));
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('Debug Tools'), findsOneWidget);
+      await tester.tap(find.text('Send Test Alert'));
+      await tester.pumpAndSettle();
+
+      final alerts = await db.select(db.notificationHistoryEntries).get();
+      expect(alerts.length, 1);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(Duration.zero);
+    },
+  );
+
+  testWidgets(
+    'PermissionsScreen and open-source 15m interval settings render',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: TrackUpTheme.build(
+              brightness: Brightness.light,
+              accentKey: 'teal',
+            ),
+            home: const PermissionsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Price Drop Notifications'), findsOneWidget);
+      expect(find.text('Unrestricted Background Checks'), findsOneWidget);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: TrackUpTheme.build(
+              brightness: Brightness.light,
+              accentKey: 'teal',
+            ),
+            home: const SettingsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('1h'));
+      await tester.pumpAndSettle();
+      expect(find.text('15m'), findsOneWidget);
+      expect(find.text('30m'), findsOneWidget);
+      expect(AppRoutes.home, '/home');
+    },
+  );
+}

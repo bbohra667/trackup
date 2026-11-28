@@ -68,10 +68,10 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      // Starts in OnboardingShellScreen when hasCompletedOnboarding is false.
-      expect(find.text('Get Started'), findsOneWidget);
+      // Starts in OnboardingScreen when hasCompletedOnboarding is false.
+      expect(find.text('Skip'), findsOneWidget);
 
-      await tester.tap(find.text('Get Started'));
+      await tester.tap(find.text('Skip'));
       await tester.pumpAndSettle();
 
       // Lands on HomeScreen with empty watchlist card.

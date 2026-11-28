@@ -96,6 +96,8 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: DropdownButton<int>(
                     value:
                         {
+                          15,
+                          30,
                           60,
                           180,
                           360,
@@ -106,6 +108,8 @@ class SettingsScreen extends ConsumerWidget {
                         : 60,
                     underline: const SizedBox.shrink(),
                     items: const [
+                      DropdownMenuItem(value: 15, child: Text('15m')),
+                      DropdownMenuItem(value: 30, child: Text('30m')),
                       DropdownMenuItem(value: 60, child: Text('1h')),
                       DropdownMenuItem(value: 180, child: Text('3h')),
                       DropdownMenuItem(value: 360, child: Text('6h')),

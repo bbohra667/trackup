@@ -2,21 +2,24 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/about/about_screen.dart';
 import '../features/add_product/add_product_draft.dart';
 import '../features/add_product/add_product_screen.dart';
+import '../features/debug/debug_screen.dart';
 import '../features/edit_product/edit_product_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/notifications/notification_history_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/permissions/permissions_screen.dart';
 import '../features/product_details/product_details_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/settings/settings_screen.dart';
-import '../features/shared/placeholder_screen.dart';
 import '../features/tags/manage_tags_screen.dart';
 import '../features/trash/recently_deleted_screen.dart';
 import '../features/webview_picker/webview_picker_screen.dart';
 import 'providers.dart';
 
-/// Canonical GoRouter path constants covering all 15 application routes.
+/// Canonical GoRouter path constants for TrackUp's 14 open-source routes.
 abstract final class AppRoutes {
   static const onboarding = '/onboarding';
   static const home = '/home';
@@ -31,7 +34,6 @@ abstract final class AppRoutes {
   static const permissions = '/permissions';
   static const search = '/search';
   static const about = '/about';
-  static const premium = '/premium';
   static const debug = '/debug';
 
   static String editProductPath(int productId) => '/edit_product/$productId';
@@ -76,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
-        builder: (context, state) => const OnboardingShellScreen(),
+        builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
         path: AppRoutes.home,
@@ -137,13 +139,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.permissions,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Permissions & Background Health',
-          subtitle:
-              'Review notification access and battery optimization exemptions.',
-          icon: Icons.verified_user_outlined,
-          phaseLabel: 'Phase 5',
-        ),
+        builder: (context, state) => const PermissionsScreen(),
       ),
       GoRoute(
         path: AppRoutes.search,
@@ -151,36 +147,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.about,
-        builder: (context, state) => RoutePlaceholderScreen(
-          title: 'About TrackUp',
-          subtitle: 'Local-first price monitoring built with Flutter.',
-          icon: Icons.info_outline_rounded,
-          phaseLabel: 'Phase 5',
-          secondaryActionLabel: 'Open Debug Tools',
-          onSecondaryAction: () => context.push(AppRoutes.debug),
-        ),
-      ),
-      GoRoute(
-        path: AppRoutes.premium,
-        builder: (context, state) {
-          final source = state.uri.queryParameters['source'] ?? 'general';
-          return RoutePlaceholderScreen(
-            title: 'TrackUp Pro',
-            subtitle:
-                'Unlock unlimited tracked items, 15m checks, and 365d history (source: $source).',
-            icon: Icons.workspace_premium_outlined,
-            phaseLabel: 'Phase 6',
-          );
-        },
+        builder: (context, state) => const AboutScreen(),
       ),
       GoRoute(
         path: AppRoutes.debug,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Debug Tools',
-          subtitle: 'Inspect background task queue status and trigger test notifications.',
-          icon: Icons.bug_report_outlined,
-          phaseLabel: 'Phase 6',
-        ),
+        builder: (context, state) => const DebugScreen(),
       ),
     ],
   );

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
@@ -29,8 +30,6 @@ class ProductDetailsScreen extends ConsumerWidget {
         const <PriceHistoryEntry>[];
     final tags =
         ref.watch(productTagsProvider(productId)).value ?? const <Tag>[];
-    final prefs =
-        ref.watch(userPreferencesProvider).value ?? const UserPreferences();
 
     return Scaffold(
       appBar: AppBar(
@@ -61,7 +60,7 @@ class ProductDetailsScreen extends ConsumerWidget {
             product: product,
             history: history,
             tags: tags,
-            retentionDays: prefs.isPremium ? 365 : 30,
+            retentionDays: 365,
           );
         },
       ),
@@ -325,6 +324,16 @@ class _ProductDetailsBody extends ConsumerWidget {
               },
               icon: const Icon(Icons.my_location_rounded),
               label: const Text('Recapture'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () {
+                final uri = Uri.tryParse(product.url);
+                if (uri != null) {
+                  launchUrl(uri, mode: LaunchMode.externalApplication);
+                }
+              },
+              icon: const Icon(Icons.open_in_new_rounded),
+              label: const Text('Open Store'),
             ),
             OutlinedButton.icon(
               onPressed: () =>
