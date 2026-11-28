@@ -54,6 +54,7 @@ dependencies:
   permission_handler: ^13.0.2
   package_info_plus: ^10.2.2
   url_launcher: ^6.3.3
+  home_widget: ^0.10.0
 
 dev_dependencies:
   flutter_test:
@@ -82,6 +83,7 @@ flutter:
 
   assets:
     - assets/js/
+    - assets/images/
     - assets/images/onboarding/
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -29,6 +29,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
 
   bool _hydrated = false;
   bool _hydratedTags = false;
+  bool _hydratedInterval = false;
   String _currencyCode = 'USD';
   bool _isActive = true;
   bool _notifyOnDecrease = true;
@@ -36,8 +37,20 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   bool _notifyOnSignificantChange = false;
   bool _notifyOnIncrease = false;
   int _significantChangePercent = 5;
+  int? _customIntervalMinutes;
   Set<int> _selectedTagIds = <int>{};
   bool _saving = false;
+
+  static const List<int?> _cadenceChoices = <int?>[
+    null,
+    15,
+    30,
+    60,
+    180,
+    360,
+    720,
+    1440,
+  ];
 
   @override
   void dispose() {
@@ -70,6 +83,18 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     if (_hydratedTags) return;
     _hydratedTags = true;
     _selectedTagIds = assignedTags.map((t) => t.id).toSet();
+  }
+
+  void _hydrateInterval(int? customIntervalMinutes) {
+    if (_hydratedInterval) return;
+    _hydratedInterval = true;
+    _customIntervalMinutes = customIntervalMinutes;
+  }
+
+  static String _formatCadenceLabel(int? minutes) {
+    if (minutes == null) return 'Global';
+    if (minutes < 60) return '${minutes}m';
+    return '${minutes ~/ 60}h';
   }
 
   Future<void> _save() async {
@@ -110,6 +135,27 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
       productId: widget.productId,
       tagIds: _selectedTagIds,
     );
+    await ref
+        .read(userPreferencesProvider.notifier)
+        .setPerProductCustomInterval(
+          productId: widget.productId,
+          minutes: _customIntervalMinutes,
+        );
+    if (_isActive) {
+      final effectiveMinutes =
+          ref
+              .read(userPreferencesProvider)
+              .value
+              ?.effectiveIntervalMinutesFor(widget.productId) ??
+          _customIntervalMinutes ??
+          360;
+      await ref
+          .read(backgroundSchedulerProvider)
+          .scheduleProductCheck(
+            widget.productId,
+            intervalMinutes: effectiveMinutes,
+          );
+    }
 
     if (mounted) {
       await Navigator.of(context).maybePop();
@@ -120,11 +166,30 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   Widget build(BuildContext context) {
     final productAsync = ref.watch(productByIdProvider(widget.productId));
     final assignedTagsAsync = ref.watch(productTagsProvider(widget.productId));
+    final prefsAsync = ref.watch(userPreferencesProvider);
+    final globalIntervalMinutes = prefsAsync.value?.checkIntervalMinutes ?? 360;
     final allTags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final density = context.densityTokens;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Edit Product')),
+      bottomNavigationBar: productAsync.value == null
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  density.cardPadding,
+                  8,
+                  density.cardPadding,
+                  density.cardPadding,
+                ),
+                child: FilledButton.icon(
+                  onPressed: _saving ? null : _save,
+                  icon: const Icon(Icons.save_outlined),
+                  label: Text(_saving ? 'Saving...' : 'Save Changes'),
+                ),
+              ),
+            ),
       body: productAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) => Center(child: Text('Error: $err')),
@@ -135,6 +200,11 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
           _hydrateFromProduct(product);
           if (assignedTagsAsync.hasValue) {
             _hydrateTags(assignedTagsAsync.value!);
+          }
+          if (prefsAsync.hasValue) {
+            _hydrateInterval(
+              prefsAsync.value!.customIntervalFor(widget.productId),
+            );
           }
           final currency = SupportedCurrencies.byCode(_currencyCode);
 
@@ -293,6 +363,48 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                     ],
                   ),
                 ),
+                SizedBox(height: density.listGap),
+                Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(density.cardPadding),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Check Cadence',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _customIntervalMinutes == null
+                              ? 'Using global interval (${_formatCadenceLabel(globalIntervalMinutes)})'
+                              : 'Custom interval: every ${_formatCadenceLabel(_customIntervalMinutes)}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: _cadenceChoices
+                              .map((minutes) {
+                                final selected =
+                                    _customIntervalMinutes == minutes;
+                                return ChoiceChip(
+                                  label: Text(_formatCadenceLabel(minutes)),
+                                  selected: selected,
+                                  onSelected: (_) {
+                                    setState(
+                                      () => _customIntervalMinutes = minutes,
+                                    );
+                                  },
+                                );
+                              })
+                              .toList(growable: false),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 if (allTags.isNotEmpty) ...[
                   SizedBox(height: density.listGap),
                   Text('Tags', style: Theme.of(context).textTheme.titleMedium),
@@ -322,12 +434,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: _saving ? null : _save,
-                  icon: const Icon(Icons.save_outlined),
-                  label: Text(_saving ? 'Saving...' : 'Save Changes'),
-                ),
+                const SizedBox(height: 16),
               ],
             ),
           );

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'user_preferences.dart';
@@ -127,6 +129,33 @@ class UserPreferencesRepository {
 
   Future<void> setSortOption(String option) =>
       _prefs.setString(PreferenceKeys.sortOption, option);
+
+  Future<String> setPerProductCustomInterval({
+    required int productId,
+    int? minutes,
+  }) async {
+    final raw =
+        await _prefs.getString(PreferenceKeys.perProductFasterIntervals) ??
+        '{}';
+    final map = <String, dynamic>{};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        decoded.forEach((k, v) => map[k.toString()] = v);
+      }
+    } catch (_) {}
+
+    final key = productId.toString();
+    if (minutes == null || minutes <= 0) {
+      map.remove(key);
+    } else {
+      map[key] = minutes < 15 ? 15 : minutes;
+    }
+
+    final encoded = jsonEncode(map);
+    await _prefs.setString(PreferenceKeys.perProductFasterIntervals, encoded);
+    return encoded;
+  }
 
   Future<void> setQuietHours({
     required bool enabled,

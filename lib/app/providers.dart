@@ -10,6 +10,8 @@ import '../data/preferences/user_preferences_repository.dart';
 import '../services/background/background_scheduler.dart';
 import '../services/notifications/notification_service.dart';
 import '../services/share/deal_card_renderer.dart';
+import '../services/share/share_intent_service.dart';
+import '../services/widget/watchlist_widget_sync.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase();
@@ -105,7 +107,25 @@ class UserPreferencesNotifier extends AsyncNotifier<UserPreferences> {
       ),
     );
   }
+
+  Future<void> setPerProductCustomInterval({
+    required int productId,
+    int? minutes,
+  }) async {
+    final encoded = await ref
+        .read(userPreferencesRepositoryProvider)
+        .setPerProductCustomInterval(productId: productId, minutes: minutes);
+    state = AsyncData(_current.copyWith(perProductFasterIntervals: encoded));
+  }
 }
+
+final shareIntentServiceProvider = Provider<ShareIntentService>((ref) {
+  return ShareIntentService();
+});
+
+final watchlistWidgetSyncProvider = Provider<WatchlistWidgetSync>((ref) {
+  return const WatchlistWidgetSync();
+});
 
 final userPreferencesProvider =
     AsyncNotifierProvider<UserPreferencesNotifier, UserPreferences>(

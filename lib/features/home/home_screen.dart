@@ -44,6 +44,42 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   WatchlistFilter _selectedFilter = WatchlistFilter.all;
   int? _selectedTagId;
+  final Set<int> _selectedIds = <int>{};
+
+  bool get _inSelectionMode => _selectedIds.isNotEmpty;
+
+  void _toggleSelection(int productId) {
+    setState(() {
+      if (!_selectedIds.remove(productId)) {
+        _selectedIds.add(productId);
+      }
+    });
+  }
+
+  Future<void> _applyBulkActive(bool active) async {
+    final ids = _selectedIds.toList(growable: false);
+    final db = ref.read(appDatabaseProvider);
+    for (final id in ids) {
+      await db.toggleProductActive(id, active);
+    }
+    if (mounted) {
+      setState(_selectedIds.clear);
+    }
+  }
+
+  Future<void> _deleteSelected() async {
+    final ids = _selectedIds.toList(growable: false);
+    final db = ref.read(appDatabaseProvider);
+    for (final id in ids) {
+      await db.softDeleteProduct(id);
+    }
+    if (mounted) {
+      setState(_selectedIds.clear);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${ids.length} item(s) moved to trash.')),
+      );
+    }
+  }
 
   List<Product> _filterAndSort(
     List<Product> items,
@@ -88,6 +124,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(activeProductsProvider, (_, next) {
+      final list = next.value;
+      if (list != null) {
+        ref.read(watchlistWidgetSyncProvider).sync(list);
+      }
+    });
+
     final productsAsync = ref.watch(activeProductsProvider);
     final tags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
@@ -103,63 +146,109 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
+            leading: _inSelectionMode
+                ? IconButton(
+                    tooltip: 'Clear Selection',
+                    onPressed: () => setState(_selectedIds.clear),
+                    icon: const Icon(Icons.close_rounded),
+                  )
+                : null,
             title: Text(
-              'TrackUp',
+              _inSelectionMode ? '${_selectedIds.length} selected' : 'TrackUp',
               style: Theme.of(context).textTheme.headlineLarge,
             ),
-            actions: [
-              IconButton(
-                tooltip: 'Search',
-                onPressed: () => context.push(AppRoutes.search),
-                icon: const Icon(Icons.search_rounded),
-              ),
-              PopupMenuButton<WatchlistSortOption>(
-                tooltip: 'Sort Watchlist',
-                icon: const Icon(Icons.sort_rounded),
-                initialValue: sortOption,
-                onSelected: (opt) => ref
-                    .read(userPreferencesProvider.notifier)
-                    .setSortOption(opt.key),
-                itemBuilder: (context) => [
-                  for (final option in WatchlistSortOption.values)
-                    PopupMenuItem(
-                      value: option,
-                      child: Row(
-                        children: [
-                          if (option == sortOption)
-                            Icon(
-                              Icons.check_rounded,
-                              size: 18,
-                              color: colorScheme.primary,
-                            )
-                          else
-                            const SizedBox(width: 18),
-                          const SizedBox(width: 8),
-                          Text(option.label),
-                        ],
+            actions: _inSelectionMode
+                ? [
+                    IconButton(
+                      tooltip: 'Select All',
+                      onPressed: () {
+                        final visible = _filterAndSort(
+                          productsAsync.value ?? const [],
+                          tagMap,
+                          sortOption,
+                        );
+                        setState(() {
+                          _selectedIds
+                            ..clear()
+                            ..addAll(visible.map((p) => p.id));
+                        });
+                      },
+                      icon: const Icon(Icons.select_all_rounded),
+                    ),
+                    IconButton(
+                      tooltip: 'Pause Selected',
+                      onPressed: () => _applyBulkActive(false),
+                      icon: const Icon(Icons.pause_circle_outline_rounded),
+                    ),
+                    IconButton(
+                      tooltip: 'Resume Selected',
+                      onPressed: () => _applyBulkActive(true),
+                      icon: const Icon(Icons.play_circle_outline_rounded),
+                    ),
+                    IconButton(
+                      tooltip: 'Delete Selected',
+                      onPressed: _deleteSelected,
+                      icon: Icon(
+                        Icons.delete_outline_rounded,
+                        color: colorScheme.error,
                       ),
                     ),
-                ],
-              ),
-              IconButton(
-                tooltip: 'Notifications',
-                onPressed: () => context.push(AppRoutes.notificationHistory),
-                icon: Badge(
-                  isLabelVisible:
-                      (ref.watch(unreadNotificationCountProvider).value ?? 0) >
-                      0,
-                  label: Text(
-                    '${ref.watch(unreadNotificationCountProvider).value ?? 0}',
-                  ),
-                  child: const Icon(Icons.notifications_none_rounded),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Settings',
-                onPressed: () => context.push(AppRoutes.settings),
-                icon: const Icon(Icons.settings_outlined),
-              ),
-            ],
+                  ]
+                : [
+                    IconButton(
+                      tooltip: 'Search',
+                      onPressed: () => context.push(AppRoutes.search),
+                      icon: const Icon(Icons.search_rounded),
+                    ),
+                    PopupMenuButton<WatchlistSortOption>(
+                      tooltip: 'Sort Watchlist',
+                      icon: const Icon(Icons.sort_rounded),
+                      initialValue: sortOption,
+                      onSelected: (opt) => ref
+                          .read(userPreferencesProvider.notifier)
+                          .setSortOption(opt.key),
+                      itemBuilder: (context) => [
+                        for (final option in WatchlistSortOption.values)
+                          PopupMenuItem(
+                            value: option,
+                            child: Row(
+                              children: [
+                                if (option == sortOption)
+                                  Icon(
+                                    Icons.check_rounded,
+                                    size: 18,
+                                    color: colorScheme.primary,
+                                  )
+                                else
+                                  const SizedBox(width: 18),
+                                const SizedBox(width: 8),
+                                Text(option.label),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                    IconButton(
+                      tooltip: 'Notifications',
+                      onPressed: () =>
+                          context.push(AppRoutes.notificationHistory),
+                      icon: Badge(
+                        isLabelVisible:
+                            (ref.watch(unreadNotificationCountProvider).value ??
+                                0) >
+                            0,
+                        label: Text(
+                          '${ref.watch(unreadNotificationCountProvider).value ?? 0}',
+                        ),
+                        child: const Icon(Icons.notifications_none_rounded),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Settings',
+                      onPressed: () => context.push(AppRoutes.settings),
+                      icon: const Icon(Icons.settings_outlined),
+                    ),
+                  ],
           ),
           SliverToBoxAdapter(
             child: SingleChildScrollView(
@@ -315,21 +404,45 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     );
                     final host = Uri.tryParse(product.url)?.host ?? product.url;
                     final statusBadge = _statusBadgeFor(product);
+                    final isSelected = _selectedIds.contains(product.id);
                     return Card(
+                      color: isSelected
+                          ? accent.softContainerFor(brightness)
+                          : null,
                       shape: TrackUpMotion.heroCardShape(
-                        borderColor: colorScheme.outline,
+                        borderColor: isSelected
+                            ? accent.foregroundFor(brightness)
+                            : colorScheme.outline,
                       ),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(
                           TrackUpMotion.heroCardRadius,
                         ),
-                        onTap: () => context.push(
-                          AppRoutes.productDetailsPath(product.id),
-                        ),
+                        onLongPress: () => _toggleSelection(product.id),
+                        onTap: () {
+                          if (_inSelectionMode) {
+                            _toggleSelection(product.id);
+                          } else {
+                            context.push(
+                              AppRoutes.productDetailsPath(product.id),
+                            );
+                          }
+                        },
                         child: Padding(
                           padding: EdgeInsets.all(density.cardPadding),
                           child: Row(
                             children: [
+                              if (_inSelectionMode) ...[
+                                Icon(
+                                  isSelected
+                                      ? Icons.check_circle_rounded
+                                      : Icons.radio_button_unchecked_rounded,
+                                  color: isSelected
+                                      ? accent.foregroundFor(brightness)
+                                      : colorScheme.onSurfaceVariant,
+                                ),
+                                const SizedBox(width: 12),
+                              ],
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,

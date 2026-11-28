@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 
 /// All 42 persistent preference keys aligned with the core app schema.
@@ -190,6 +192,22 @@ class UserPreferences {
     'DARK' => ThemeMode.dark,
     _ => ThemeMode.system,
   };
+
+  int? customIntervalFor(int productId) {
+    try {
+      final decoded = jsonDecode(perProductFasterIntervals);
+      if (decoded is Map) {
+        final raw = decoded[productId.toString()];
+        if (raw is num && raw.toInt() >= 15) {
+          return raw.toInt();
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  int effectiveIntervalMinutesFor(int productId) =>
+      customIntervalFor(productId) ?? checkIntervalMinutes;
 
   UserPreferences copyWith({
     int? checkIntervalMinutes,
