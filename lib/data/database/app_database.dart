@@ -263,4 +263,105 @@ class AppDatabase extends _$AppDatabase {
       }
     });
   }
+
+  Stream<Product?> watchProductById(int id) =>
+      (select(products)..where((p) => p.id.equals(id))).watchSingleOrNull();
+
+  Stream<List<PriceHistoryEntry>> watchPriceHistoryForProduct(int productId) {
+    return (select(priceHistoryEntries)
+          ..where((e) => e.productId.equals(productId))
+          ..orderBy([(e) => OrderingTerm.asc(e.timestamp)]))
+        .watch();
+  }
+
+  Stream<List<Product>> watchDeletedProducts() {
+    return (select(products)
+          ..where((p) => p.isDeleted.equals(true))
+          ..orderBy([(p) => OrderingTerm.desc(p.deletedAt)]))
+        .watch();
+  }
+
+  Stream<List<Tag>> watchAllTags() {
+    return (select(tags)..orderBy([(t) => OrderingTerm.asc(t.name)])).watch();
+  }
+
+  Stream<List<Tag>> watchTagsForProduct(int productId) {
+    final query = select(tags).join([
+      innerJoin(productTags, productTags.tagId.equalsExp(tags.id)),
+    ])..where(productTags.productId.equals(productId));
+    return query.map((row) => row.readTable(tags)).watch();
+  }
+
+  Stream<Map<int, Set<int>>> watchProductTagIdsMap() {
+    return select(productTags).watch().map((rows) {
+      final map = <int, Set<int>>{};
+      for (final row in rows) {
+        map.putIfAbsent(row.productId, () => <int>{}).add(row.tagId);
+      }
+      return map;
+    });
+  }
+
+  Future<int> updateProduct(int id, ProductsCompanion entry) =>
+      (update(products)..where((p) => p.id.equals(id))).write(entry);
+
+  Future<void> setProductTags({
+    required int productId,
+    required Set<int> tagIds,
+  }) {
+    return transaction(() async {
+      await (delete(
+        productTags,
+      )..where((pt) => pt.productId.equals(productId))).go();
+      for (final tagId in tagIds) {
+        await into(productTags).insert(
+          ProductTagsCompanion.insert(productId: productId, tagId: tagId),
+          mode: InsertMode.insertOrIgnore,
+        );
+      }
+    });
+  }
+
+  Future<int> softDeleteProduct(int id) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return (update(products)..where((p) => p.id.equals(id))).write(
+      ProductsCompanion(
+        isDeleted: const Value(true),
+        deletedAt: Value(now),
+        isActive: const Value(false),
+      ),
+    );
+  }
+
+  Future<int> restoreProduct(int id) {
+    return (update(products)..where((p) => p.id.equals(id))).write(
+      const ProductsCompanion(
+        isDeleted: Value(false),
+        deletedAt: Value(null),
+        isActive: Value(true),
+      ),
+    );
+  }
+
+  Future<int> toggleProductActive(int id, bool isActive) {
+    return (update(products)..where((p) => p.id.equals(id))).write(
+      ProductsCompanion(
+        isActive: Value(isActive),
+        pauseReason: isActive ? const Value(null) : const Value('USER_PAUSED'),
+      ),
+    );
+  }
+
+  Future<int> updateTag({
+    required int id,
+    required String name,
+    required int colorArgb,
+  }) {
+    return (update(tags)..where((t) => t.id.equals(id))).write(
+      TagsCompanion(name: Value(name), colorArgb: Value(colorArgb)),
+    );
+  }
+
+  Future<int> deleteTag(int id) =>
+      (delete(tags)..where((t) => t.id.equals(id))).go();
 }

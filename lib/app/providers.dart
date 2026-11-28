@@ -67,6 +67,11 @@ class UserPreferencesNotifier extends AsyncNotifier<UserPreferences> {
         .setUseDesktopMode(enabled);
     state = AsyncData(_current.copyWith(useDesktopMode: enabled));
   }
+
+  Future<void> setSortOption(String option) async {
+    await ref.read(userPreferencesRepositoryProvider).setSortOption(option);
+    state = AsyncData(_current.copyWith(sortOption: option));
+  }
 }
 
 final userPreferencesProvider =
@@ -77,4 +82,38 @@ final userPreferencesProvider =
 final activeProductsProvider = StreamProvider<List<Product>>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.watchActiveProducts();
+});
+
+final productByIdProvider = StreamProvider.family<Product?, int>((ref, id) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchProductById(id);
+});
+
+final priceHistoryProvider =
+    StreamProvider.family<List<PriceHistoryEntry>, int>((ref, productId) {
+      final db = ref.watch(appDatabaseProvider);
+      return db.watchPriceHistoryForProduct(productId);
+    });
+
+final deletedProductsProvider = StreamProvider<List<Product>>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchDeletedProducts();
+});
+
+final allTagsProvider = StreamProvider<List<Tag>>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchAllTags();
+});
+
+final productTagsProvider = StreamProvider.family<List<Tag>, int>((
+  ref,
+  productId,
+) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchTagsForProduct(productId);
+});
+
+final productTagIdsMapProvider = StreamProvider<Map<int, Set<int>>>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchProductTagIdsMap();
 });

@@ -4,9 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../features/add_product/add_product_draft.dart';
 import '../features/add_product/add_product_screen.dart';
+import '../features/edit_product/edit_product_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/product_details/product_details_screen.dart';
+import '../features/search/search_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shared/placeholder_screen.dart';
+import '../features/tags/manage_tags_screen.dart';
+import '../features/trash/recently_deleted_screen.dart';
 import '../features/webview_picker/webview_picker_screen.dart';
 import 'providers.dart';
 
@@ -84,14 +89,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.editProduct,
         builder: (context, state) {
-          final id = state.pathParameters['productId'] ?? '';
-          return RoutePlaceholderScreen(
-            title: 'Edit Product #$id',
-            subtitle:
-                'Configure target price, alerts, tags, and custom intervals.',
-            icon: Icons.tune_rounded,
-            phaseLabel: 'Phase 3',
-          );
+          final id = int.tryParse(state.pathParameters['productId'] ?? '') ?? 0;
+          return EditProductScreen(productId: id);
         },
       ),
       GoRoute(
@@ -115,14 +114,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.productDetails,
         builder: (context, state) {
-          final id = state.pathParameters['productId'] ?? '';
-          return RoutePlaceholderScreen(
-            title: 'Product Details #$id',
-            subtitle:
-                'Price trend chart, quarantine badges, and deal card export.',
-            icon: Icons.show_chart_rounded,
-            phaseLabel: 'Phase 3',
-          );
+          final id = int.tryParse(state.pathParameters['productId'] ?? '') ?? 0;
+          return ProductDetailsScreen(productId: id);
         },
       ),
       GoRoute(
@@ -140,21 +133,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.manageTags,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Manage Tags',
-          subtitle: 'Create and organize color-coded watchlist tags.',
-          icon: Icons.sell_outlined,
-          phaseLabel: 'Phase 3',
-        ),
+        builder: (context, state) => const ManageTagsScreen(),
       ),
       GoRoute(
         path: AppRoutes.recentlyDeleted,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Recently Deleted',
-          subtitle: 'Restore tracked items or permanently remove them.',
-          icon: Icons.delete_outline_rounded,
-          phaseLabel: 'Phase 3',
-        ),
+        builder: (context, state) => const RecentlyDeletedScreen(),
       ),
       GoRoute(
         path: AppRoutes.permissions,
@@ -168,13 +151,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.search,
-        builder: (context, state) => const RoutePlaceholderScreen(
-          title: 'Search Watchlist',
-          subtitle:
-              'Instant search across product titles, notes, URLs, and tags.',
-          icon: Icons.search_rounded,
-          phaseLabel: 'Phase 3',
-        ),
+        builder: (context, state) => const SearchScreen(),
       ),
       GoRoute(
         path: AppRoutes.about,

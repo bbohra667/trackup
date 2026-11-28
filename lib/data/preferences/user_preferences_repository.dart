@@ -125,6 +125,9 @@ class UserPreferencesRepository {
   Future<void> setUseDesktopMode(bool enabled) =>
       _prefs.setBool(PreferenceKeys.useDesktopMode, enabled);
 
+  Future<void> setSortOption(String option) =>
+      _prefs.setString(PreferenceKeys.sortOption, option);
+
   Future<void> setQuietHours({
     required bool enabled,
     required int startHour,
