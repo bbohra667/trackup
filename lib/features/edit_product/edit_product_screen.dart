@@ -68,11 +68,12 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _notifyOnSignificantChange = product.notifyOnSignificantChange;
     _notifyOnIncrease = product.notifyOnIncrease;
     _significantChangePercent = product.significantChangePercent.clamp(1, 50);
-    _preferredFetchMode = const {
-      'auto',
-      'http_only',
-      'webview_foreground',
-    }.contains(product.preferredFetchMode)
+    _preferredFetchMode =
+        const {
+          'auto',
+          'http_only',
+          'webview_foreground',
+        }.contains(product.preferredFetchMode)
         ? product.preferredFetchMode
         : 'auto';
   }
@@ -379,7 +380,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                             setState(() {
                               _customIntervalMinutes = enabled
                                   ? (_customIntervalMinutes ??
-                                      globalIntervalMinutes)
+                                        globalIntervalMinutes)
                                   : null;
                             });
                           },
@@ -389,8 +390,9 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                           CadenceSlider(
                             title: 'Product Interval',
                             minutes: _customIntervalMinutes!,
-                            onChanged: (minutes) =>
-                                setState(() => _customIntervalMinutes = minutes),
+                            onChanged: (minutes) => setState(
+                              () => _customIntervalMinutes = minutes,
+                            ),
                           ),
                         ],
                         const Divider(height: 24),
@@ -414,9 +416,8 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                               ),
                             ],
                             selected: {_preferredFetchMode},
-                            onSelectionChanged: (sel) => setState(
-                              () => _preferredFetchMode = sel.first,
-                            ),
+                            onSelectionChanged: (sel) =>
+                                setState(() => _preferredFetchMode = sel.first),
                           ),
                         ),
                       ],

@@ -10,6 +10,7 @@ import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
 import '../data/preferences/user_preferences_repository.dart';
 import '../services/background/background_scheduler.dart';
+import '../services/backup/backup_restore_service.dart';
 import '../services/notifications/notification_service.dart';
 import '../services/share/deal_card_renderer.dart';
 import '../services/share/share_intent_service.dart';
@@ -224,6 +225,10 @@ final headsUpPriceRisesProvider = FutureProvider<bool>((ref) {
 
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),
+);
+
+final backupRestoreServiceProvider = Provider<BackupRestoreService>(
+  (ref) => const BackupRestoreService(),
 );
 
 final headlessPriceCheckerProvider = Provider<HeadlessPriceChecker>((ref) {

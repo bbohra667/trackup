@@ -25,6 +25,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
   PermissionStatus _notificationStatus = PermissionStatus.denied;
   bool _batteryUnrestricted = false;
   bool _loading = true;
+  AppLifecycleListener? _lifecycleListener;
 
   bool get _isMobilePlatform {
     if (kIsWeb) return false;
@@ -35,7 +36,14 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
   @override
   void initState() {
     super.initState();
+    _lifecycleListener = AppLifecycleListener(onResume: _refreshStatuses);
     _refreshStatuses();
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener?.dispose();
+    super.dispose();
   }
 
   Future<void> _refreshStatuses() async {
@@ -81,14 +89,25 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
   Future<void> _openBatterySettings() async {
     if (!_isMobilePlatform) return;
     try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        await _platformChannel.invokeMethod<bool>(
+          'openBatteryOptimizationSettings',
+        );
+        return;
+      }
       await openAppSettings();
-    } catch (_) {}
+    } catch (_) {
+      try {
+        await openAppSettings();
+      } catch (_) {}
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
+    final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
     final sweepSummary = lastSweep?.timestampMs == null
         ? 'Waiting for first background sweep'
@@ -124,18 +143,20 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
                 ? null
                 : _requestNotification,
           ),
-          const SizedBox(height: 12),
-          _PermissionCard(
-            icon: Icons.battery_saver_rounded,
-            title: 'Unrestricted Background Checks',
-            description: 'Open App Info -> Battery -> Unrestricted to prevent OEM standby delays.',
-            isGranted: _batteryUnrestricted,
-            isLoading: _loading,
-            actionLabel: _batteryUnrestricted
-                ? 'Unrestricted'
-                : 'Open Battery Settings',
-            onAction: _batteryUnrestricted ? null : _openBatterySettings,
-          ),
+          if (!isIOS) ...[
+            const SizedBox(height: 12),
+            _PermissionCard(
+              icon: Icons.battery_saver_rounded,
+              title: 'Unrestricted Background Checks',
+              description: 'Opens Android Battery Optimization settings so you can set TrackUp to Unrestricted.',
+              isGranted: _batteryUnrestricted,
+              isLoading: _loading,
+              actionLabel: _batteryUnrestricted
+                  ? 'Unrestricted'
+                  : 'Open Battery Settings',
+              onAction: _batteryUnrestricted ? null : _openBatterySettings,
+            ),
+          ],
           const SizedBox(height: 12),
           Card(
             child: ListTile(
@@ -150,7 +171,9 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'Android runs scheduled checks via WorkManager even after swiping from Recents, unless manually Force Stopped. iOS schedules refreshes opportunistically and pauses background checks if swiped out of the App Switcher.',
+                isIOS
+                    ? 'iOS runs background refreshes opportunistically and catches up whenever you open TrackUp. Avoid swiping TrackUp out of the App Switcher to keep background checks active.'
+                    : 'Scheduled checks continue in the background even after swiping TrackUp from Recents, unless the app is manually Force Stopped in Android Settings.',
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: accent.foregroundFor(brightness)),
               ),

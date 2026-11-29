@@ -8,6 +8,7 @@ import '../../app/router.dart';
 import '../../app/theme/trackup_colors.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../shared/cadence_slider.dart';
+import 'backup_restore_sheet.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
 /// the 10-swatch AccentTones selector, and core organization sub-routes.
@@ -165,6 +166,17 @@ class SettingsScreen extends ConsumerWidget {
                   title: const Text('Manage Tags'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.manageTags),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.backup_outlined),
+                  title: const Text('Backup & Restore'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) => const BackupRestoreSheet(),
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(

@@ -157,6 +157,9 @@ class UserPreferencesRepository {
     return encoded;
   }
 
+  Future<void> clearPerProductCustomIntervals() =>
+      _prefs.setString(PreferenceKeys.perProductFasterIntervals, '{}');
+
   Future<void> setQuietHours({
     required bool enabled,
     required int startHour,

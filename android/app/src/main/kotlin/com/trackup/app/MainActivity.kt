@@ -2,8 +2,10 @@ package com.trackup.app
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -33,12 +35,26 @@ class MainActivity : FlutterActivity() {
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, platformChannelName)
             .setMethodCallHandler { call, result ->
-                if (call.method == "isIgnoringBatteryOptimizations") {
-                    val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
-                    val ignoring = pm?.isIgnoringBatteryOptimizations(packageName) ?: false
-                    result.success(ignoring)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "isIgnoringBatteryOptimizations" -> {
+                        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                        val ignoring = pm?.isIgnoringBatteryOptimizations(packageName) ?: false
+                        result.success(ignoring)
+                    }
+                    "openBatteryOptimizationSettings" -> {
+                        val batteryIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                        if (batteryIntent.resolveActivity(packageManager) != null) {
+                            startActivity(batteryIntent)
+                        } else {
+                            val appDetails = Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts("package", packageName, null),
+                            )
+                            startActivity(appDetails)
+                        }
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
                 }
             }
     }
