@@ -1,22 +1,29 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../app/theme/trackup_motion.dart';
+import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
 
-/// Diagnostic checklist screen guiding users through notification access and
-/// background reliability settings.
-class PermissionsScreen extends StatefulWidget {
+/// Diagnostic checklist guiding users through notification access, Play-safe
+/// battery optimization deep-links, and background sweep health.
+class PermissionsScreen extends ConsumerStatefulWidget {
   const PermissionsScreen({super.key});
 
   @override
-  State<PermissionsScreen> createState() => _PermissionsScreenState();
+  ConsumerState<PermissionsScreen> createState() => _PermissionsScreenState();
 }
 
-class _PermissionsScreenState extends State<PermissionsScreen> {
+class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
+  static const MethodChannel _platformChannel = MethodChannel(
+    'com.trackup.app/platform_settings',
+  );
+
   PermissionStatus _notificationStatus = PermissionStatus.denied;
-  PermissionStatus _batteryStatus = PermissionStatus.denied;
+  bool _batteryUnrestricted = false;
   bool _loading = true;
 
   bool get _isMobilePlatform {
@@ -38,13 +45,22 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
     }
     try {
       final notif = await Permission.notification.status;
-      final battery = defaultTargetPlatform == TargetPlatform.android
-          ? await Permission.ignoreBatteryOptimizations.status
-          : PermissionStatus.granted;
+      var battery = true;
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        try {
+          battery =
+              await _platformChannel.invokeMethod<bool>(
+                'isIgnoringBatteryOptimizations',
+              ) ??
+              false;
+        } catch (_) {
+          battery = false;
+        }
+      }
       if (mounted) {
         setState(() {
           _notificationStatus = notif;
-          _batteryStatus = battery;
+          _batteryUnrestricted = battery;
           _loading = false;
         });
       }
@@ -56,18 +72,16 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   Future<void> _requestNotification() async {
     if (!_isMobilePlatform) return;
     try {
+      await ref.read(notificationServiceProvider).requestPermissions();
       final next = await Permission.notification.request();
       if (mounted) setState(() => _notificationStatus = next);
     } catch (_) {}
   }
 
-  Future<void> _requestBatteryExemption() async {
-    if (!_isMobilePlatform || defaultTargetPlatform != TargetPlatform.android) {
-      return;
-    }
+  Future<void> _openBatterySettings() async {
+    if (!_isMobilePlatform) return;
     try {
-      final next = await Permission.ignoreBatteryOptimizations.request();
-      if (mounted) setState(() => _batteryStatus = next);
+      await openAppSettings();
     } catch (_) {}
   }
 
@@ -75,6 +89,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
+    final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
+    final sweepSummary = lastSweep?.timestampMs == null
+        ? 'Waiting for first background sweep'
+        : '${DateFormat('MMM d, HH:mm').format(DateTime.fromMillisecondsSinceEpoch(lastSweep!.timestampMs!))} — ${lastSweep.outcome ?? 'Done'}';
 
     return Scaffold(
       appBar: AppBar(
@@ -82,7 +100,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         actions: [
           IconButton(
             tooltip: 'Refresh Status',
-            onPressed: _refreshStatuses,
+            onPressed: () {
+              ref.invalidate(lastBackgroundSweepProvider);
+              _refreshStatuses();
+            },
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
@@ -93,7 +114,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
           _PermissionCard(
             icon: Icons.notifications_active_outlined,
             title: 'Price Drop Notifications',
-            description: 'Allows TrackUp to notify you when prices drop or reach your target.',
+            description: 'Allows TrackUp to pop heads-up banners when prices drop or reach your target.',
             isGranted: _notificationStatus.isGranted,
             isLoading: _loading,
             actionLabel: _notificationStatus.isGranted
@@ -107,15 +128,21 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
           _PermissionCard(
             icon: Icons.battery_saver_rounded,
             title: 'Unrestricted Background Checks',
-            description: 'Prevents strict OS battery optimization from delaying scheduled price checks.',
-            isGranted: _batteryStatus.isGranted,
+            description: 'Open App Info -> Battery -> Unrestricted to prevent OEM standby delays.',
+            isGranted: _batteryUnrestricted,
             isLoading: _loading,
-            actionLabel: _batteryStatus.isGranted
-                ? 'Granted'
-                : 'Allow Background Sync',
-            onAction: _batteryStatus.isGranted
-                ? null
-                : _requestBatteryExemption,
+            actionLabel: _batteryUnrestricted
+                ? 'Unrestricted'
+                : 'Open Battery Settings',
+            onAction: _batteryUnrestricted ? null : _openBatterySettings,
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.sync_rounded),
+              title: const Text('Last Background Sweep'),
+              subtitle: Text(sweepSummary),
+            ),
           ),
           const SizedBox(height: 16),
           Card(
@@ -123,7 +150,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'iOS runs background refreshes on OS-managed schedules and catches up automatically whenever you open TrackUp. Android runs checks via WorkManager.',
+                'Android runs scheduled checks via WorkManager even after swiping from Recents, unless manually Force Stopped. iOS schedules refreshes opportunistically and pauses background checks if swiped out of the App Switcher.',
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: accent.foregroundFor(brightness)),
               ),
@@ -162,10 +189,7 @@ class _PermissionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
-
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -175,41 +199,30 @@ class _PermissionCard extends StatelessWidget {
             Row(
               children: [
                 Icon(icon, color: colorScheme.primary),
-                const SizedBox(width: 10),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     title,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isGranted
-                        ? accent.softContainerFor(brightness)
-                        : colorScheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(
-                      TrackUpMotion.pillRadius,
-                    ),
-                  ),
-                  child: Text(
-                    isLoading ? '...' : (isGranted ? 'Active' : 'Needed'),
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: isGranted
-                          ? accent.foregroundFor(brightness)
-                          : colorScheme.onSurfaceVariant,
-                    ),
-                  ),
+                Icon(
+                  isGranted
+                      ? Icons.check_circle_rounded
+                      : Icons.pending_outlined,
+                  color: isGranted
+                      ? colorScheme.primary
+                      : colorScheme.onSurfaceVariant,
                 ),
               ],
             ),
             const SizedBox(height: 8),
             Text(description, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 12),
-            FilledButton.tonal(onPressed: onAction, child: Text(actionLabel)),
+            FilledButton.tonal(
+              onPressed: isLoading ? null : onAction,
+              child: Text(actionLabel),
+            ),
           ],
         ),
       ),

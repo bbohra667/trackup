@@ -1,11 +1,13 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_colors.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../shared/cadence_slider.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
 /// the 10-swatch AccentTones selector, and core organization sub-routes.
@@ -17,6 +19,12 @@ class SettingsScreen extends ConsumerWidget {
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
     final notifier = ref.read(userPreferencesProvider.notifier);
+    final headsUpPriceRises =
+        ref.watch(headsUpPriceRisesProvider).value ?? false;
+    final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
+    final lastSweepLabel = lastSweep?.timestampMs == null
+        ? 'No background sweep recorded yet'
+        : '${DateFormat('MMM d, HH:mm').format(DateTime.fromMillisecondsSinceEpoch(lastSweep!.timestampMs!))} — ${lastSweep.outcome ?? 'Completed'}';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -89,40 +97,36 @@ class SettingsScreen extends ConsumerWidget {
           Card(
             child: Column(
               children: [
-                ListTile(
-                  leading: const Icon(Icons.schedule_rounded),
-                  title: const Text('Check Interval'),
-                  subtitle: Text('Every ${prefs.checkIntervalMinutes} minutes'),
-                  trailing: DropdownButton<int>(
-                    value:
-                        {
-                          15,
-                          30,
-                          60,
-                          180,
-                          360,
-                          720,
-                          1440,
-                        }.contains(prefs.checkIntervalMinutes)
-                        ? prefs.checkIntervalMinutes
-                        : 60,
-                    underline: const SizedBox.shrink(),
-                    items: const [
-                      DropdownMenuItem(value: 15, child: Text('15m')),
-                      DropdownMenuItem(value: 30, child: Text('30m')),
-                      DropdownMenuItem(value: 60, child: Text('1h')),
-                      DropdownMenuItem(value: 180, child: Text('3h')),
-                      DropdownMenuItem(value: 360, child: Text('6h')),
-                      DropdownMenuItem(value: 720, child: Text('12h')),
-                      DropdownMenuItem(value: 1440, child: Text('24h')),
-                    ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                  child: CadenceSlider(
+                    title: 'Check Interval',
+                    minutes: prefs.checkIntervalMinutes,
                     onChanged: (val) async {
-                      if (val != null) {
-                        await notifier.setCheckIntervalMinutes(val);
-                        await ref.read(reconcileBackgroundScheduleProvider)();
-                      }
+                      await notifier.setCheckIntervalMinutes(val);
+                      await ref.read(reconcileBackgroundScheduleProvider)();
                     },
                   ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.sync_rounded),
+                  title: const Text('Last Background Sweep'),
+                  subtitle: Text(lastSweepLabel),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: const Text('Heads-Up for Price Rises'),
+                  subtitle: const Text(
+                    'Show priority pop-up banners when prices increase',
+                  ),
+                  value: headsUpPriceRises,
+                  onChanged: (enabled) async {
+                    await ref
+                        .read(backgroundStatusStoreProvider)
+                        .setHeadsUpForPriceRises(enabled);
+                    ref.invalidate(headsUpPriceRisesProvider);
+                  },
                 ),
                 const Divider(height: 1),
                 SwitchListTile(

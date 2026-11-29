@@ -1,13 +1,16 @@
 package com.trackup.app
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.PowerManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val shareChannelName = "com.trackup.app/share_intent"
+    private val platformChannelName = "com.trackup.app/platform_settings"
     private var shareChannel: MethodChannel? = null
     private var initialSharedText: String? = null
 
@@ -27,6 +30,17 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, platformChannelName)
+            .setMethodCallHandler { call, result ->
+                if (call.method == "isIgnoringBatteryOptimizations") {
+                    val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                    val ignoring = pm?.isIgnoringBatteryOptimizations(packageName) ?: false
+                    result.success(ignoring)
+                } else {
+                    result.notImplemented()
+                }
+            }
     }
 
     override fun onNewIntent(intent: Intent) {

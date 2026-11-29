@@ -7,6 +7,7 @@ import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../data/database/app_database.dart';
 import '../add_product/add_product_draft.dart';
+import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
 
 /// Edits product metadata, target threshold, alert rules, notes, active status,
@@ -38,19 +39,9 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   bool _notifyOnIncrease = false;
   int _significantChangePercent = 5;
   int? _customIntervalMinutes;
+  String _preferredFetchMode = 'auto';
   Set<int> _selectedTagIds = <int>{};
   bool _saving = false;
-
-  static const List<int?> _cadenceChoices = <int?>[
-    null,
-    15,
-    30,
-    60,
-    180,
-    360,
-    720,
-    1440,
-  ];
 
   @override
   void dispose() {
@@ -77,6 +68,13 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _notifyOnSignificantChange = product.notifyOnSignificantChange;
     _notifyOnIncrease = product.notifyOnIncrease;
     _significantChangePercent = product.significantChangePercent.clamp(1, 50);
+    _preferredFetchMode = const {
+      'auto',
+      'http_only',
+      'webview_foreground',
+    }.contains(product.preferredFetchMode)
+        ? product.preferredFetchMode
+        : 'auto';
   }
 
   void _hydrateTags(List<Tag> assignedTags) {
@@ -89,12 +87,6 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     if (_hydratedInterval) return;
     _hydratedInterval = true;
     _customIntervalMinutes = customIntervalMinutes;
-  }
-
-  static String _formatCadenceLabel(int? minutes) {
-    if (minutes == null) return 'Global';
-    if (minutes < 60) return '${minutes}m';
-    return '${minutes ~/ 60}h';
   }
 
   Future<void> _save() async {
@@ -129,6 +121,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
         notifyOnSignificantChange: Value(_notifyOnSignificantChange),
         significantChangePercent: Value(_significantChangePercent),
         notifyOnIncrease: Value(_notifyOnIncrease),
+        preferredFetchMode: Value(_preferredFetchMode),
       ),
     );
     await db.setProductTags(
@@ -370,35 +363,61 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Check Cadence',
+                          'Check Cadence & Engine',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _customIntervalMinutes == null
-                              ? 'Using global interval (${_formatCadenceLabel(globalIntervalMinutes)})'
-                              : 'Custom interval: every ${_formatCadenceLabel(_customIntervalMinutes)}',
-                          style: Theme.of(context).textTheme.bodySmall,
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text('Custom check cadence'),
+                          subtitle: Text(
+                            _customIntervalMinutes == null
+                                ? 'Using global schedule (${CadenceStops.formatMinutes(globalIntervalMinutes)})'
+                                : 'Custom: every ${CadenceStops.formatMinutes(_customIntervalMinutes!)}',
+                          ),
+                          value: _customIntervalMinutes != null,
+                          onChanged: (enabled) {
+                            setState(() {
+                              _customIntervalMinutes = enabled
+                                  ? (_customIntervalMinutes ??
+                                      globalIntervalMinutes)
+                                  : null;
+                            });
+                          },
                         ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: _cadenceChoices
-                              .map((minutes) {
-                                final selected =
-                                    _customIntervalMinutes == minutes;
-                                return ChoiceChip(
-                                  label: Text(_formatCadenceLabel(minutes)),
-                                  selected: selected,
-                                  onSelected: (_) {
-                                    setState(
-                                      () => _customIntervalMinutes = minutes,
-                                    );
-                                  },
-                                );
-                              })
-                              .toList(growable: false),
+                        if (_customIntervalMinutes != null) ...[
+                          const SizedBox(height: 8),
+                          CadenceSlider(
+                            title: 'Product Interval',
+                            minutes: _customIntervalMinutes!,
+                            onChanged: (minutes) =>
+                                setState(() => _customIntervalMinutes = minutes),
+                          ),
+                        ],
+                        const Divider(height: 24),
+                        Text(
+                          'Fetch Engine',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<String>(
+                            segments: const [
+                              ButtonSegment(value: 'auto', label: Text('Auto')),
+                              ButtonSegment(
+                                value: 'http_only',
+                                label: Text('Fast HTTP'),
+                              ),
+                              ButtonSegment(
+                                value: 'webview_foreground',
+                                label: Text('Browser'),
+                              ),
+                            ],
+                            selected: {_preferredFetchMode},
+                            onSelectionChanged: (sel) => setState(
+                              () => _preferredFetchMode = sel.first,
+                            ),
+                          ),
                         ),
                       ],
                     ),

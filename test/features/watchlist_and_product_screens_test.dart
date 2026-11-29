@@ -169,6 +169,8 @@ void main() {
     expect(find.text('Noise Cancelling Headphones'), findsOneWidget);
     expect(find.text('Current'), findsOneWidget);
     expect(find.text('Target'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -200));
+    await tester.pumpAndSettle();
     expect(find.byType(LineChart), findsOneWidget);
     await drainDriftTimers(tester, db);
   });

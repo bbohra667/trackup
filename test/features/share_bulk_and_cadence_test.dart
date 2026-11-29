@@ -193,9 +193,19 @@ void main() {
 
       await tester.drag(find.byType(ListView), const Offset(0, -500));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.widgetWithText(ChoiceChip, '15m'));
+      await tester.ensureVisible(find.text('Custom check cadence'));
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(ChoiceChip, '15m'));
+      await tester.tap(find.text('Custom check cadence'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.byType(Slider).last);
+      await tester.pumpAndSettle();
+      final sliderRect = tester.getRect(find.byType(Slider).last);
+      await tester.tapAt(Offset(sliderRect.left + 8, sliderRect.center.dy));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Fast HTTP'));
+      await tester.tap(find.text('Fast HTTP'));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Save Changes'));
@@ -204,6 +214,8 @@ void main() {
       final loaded = await UserPreferencesRepository().load();
       expect(loaded.customIntervalFor(id), 15);
       expect(loaded.effectiveIntervalMinutesFor(id), 15);
+      final updatedProduct = await db.getProductById(id);
+      expect(updatedProduct!.preferredFetchMode, 'http_only');
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(Duration.zero);

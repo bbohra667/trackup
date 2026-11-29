@@ -68,7 +68,7 @@ class ProductDetailsScreen extends ConsumerWidget {
   }
 }
 
-class _ProductDetailsBody extends ConsumerWidget {
+class _ProductDetailsBody extends ConsumerStatefulWidget {
   const _ProductDetailsBody({
     required this.product,
     required this.history,
@@ -82,7 +82,23 @@ class _ProductDetailsBody extends ConsumerWidget {
   final int retentionDays;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_ProductDetailsBody> createState() =>
+      _ProductDetailsBodyState();
+}
+
+class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
+  String _activeTab = 'history';
+  String _logFilter = 'all';
+
+  @override
+  Widget build(BuildContext context) {
+    final product = widget.product;
+    final history = widget.history;
+    final tags = widget.tags;
+    final retentionDays = widget.retentionDays;
+    final watchLogs =
+        ref.watch(watchLogsProvider(product.id)).value ??
+        const <WatchLogEntry>[];
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final density = context.densityTokens;
@@ -220,45 +236,73 @@ class _ProductDetailsBody extends ConsumerWidget {
           ],
         ),
         SizedBox(height: density.listGap),
-        Card(
-          child: Padding(
-            padding: EdgeInsets.all(density.cardPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Price History (${retentionDays}d)',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  height: 200,
-                  child: windowedHistory.length < 2
-                      ? Center(
-                          child: Text(
-                            windowedHistory.isEmpty
-                                ? 'History points appear after checks run.'
-                                : '1 reading logged — next check plots the trend curve.',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                        )
-                      : _PriceLineChart(
-                          entries: windowedHistory,
-                          currencyCode: product.currency,
-                          targetPrice: product.targetPrice,
-                          lineColor: accent.foregroundFor(brightness),
-                          fillColor: accent
-                              .softContainerFor(brightness)
-                              .withValues(alpha: 0.45),
-                          gridColor: colorScheme.outline,
-                          textColor: colorScheme.onSurfaceVariant,
-                        ),
-                ),
-              ],
-            ),
+        SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(
+                value: 'history',
+                icon: Icon(Icons.show_chart_rounded),
+                label: Text('Price History'),
+              ),
+              ButtonSegment(
+                value: 'logs',
+                icon: Icon(Icons.receipt_long_rounded),
+                label: Text('Watch Log'),
+              ),
+            ],
+            selected: {_activeTab},
+            onSelectionChanged: (sel) => setState(() => _activeTab = sel.first),
           ),
         ),
+        SizedBox(height: density.listGap),
+        if (_activeTab == 'history')
+          Card(
+            child: Padding(
+              padding: EdgeInsets.all(density.cardPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Price History (${retentionDays}d)',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    height: 200,
+                    child: windowedHistory.length < 2
+                        ? Center(
+                            child: Text(
+                              windowedHistory.isEmpty
+                                  ? 'History points appear after checks run.'
+                                  : '1 reading logged — next check plots the trend curve.',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                              textAlign: TextAlign.center,
+                            ),
+                          )
+                        : _PriceLineChart(
+                            entries: windowedHistory,
+                            currencyCode: product.currency,
+                            targetPrice: product.targetPrice,
+                            lineColor: accent.foregroundFor(brightness),
+                            fillColor: accent
+                                .softContainerFor(brightness)
+                                .withValues(alpha: 0.45),
+                            gridColor: colorScheme.outline,
+                            textColor: colorScheme.onSurfaceVariant,
+                          ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          _WatchLogSection(
+            logs: watchLogs,
+            currencyCode: product.currency,
+            filter: _logFilter,
+            onFilterChanged: (next) => setState(() => _logFilter = next),
+          ),
         SizedBox(height: density.listGap),
         Wrap(
           spacing: 10,
@@ -409,6 +453,233 @@ class _MetricCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _WatchLogSection extends StatelessWidget {
+  const _WatchLogSection({
+    required this.logs,
+    required this.currencyCode,
+    required this.filter,
+    required this.onFilterChanged,
+  });
+
+  final List<WatchLogEntry> logs;
+  final String currencyCode;
+  final String filter;
+  final ValueChanged<String> onFilterChanged;
+
+  static const Set<String> _changeStatuses = {'dropped', 'rose', 'target_hit'};
+  static const Set<String> _errorStatuses = {
+    'failed',
+    'offline_skipped',
+    'quarantined',
+    'out_of_stock',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final filtered = logs.where((entry) {
+      return switch (filter) {
+        'changes' => _changeStatuses.contains(entry.status),
+        'errors' => _errorStatuses.contains(entry.status),
+        _ => true,
+      };
+    }).toList();
+
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.all(context.densityTokens.cardPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Watch Log (${logs.length})',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final item in const [
+                  ('all', 'All'),
+                  ('changes', 'Changes'),
+                  ('errors', 'Errors'),
+                ])
+                  ChoiceChip(
+                    label: Text(item.$2),
+                    selected: filter == item.$1,
+                    onSelected: (_) => onFilterChanged(item.$1),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (filtered.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Center(
+                  child: Text(
+                    logs.isEmpty
+                        ? 'No checks recorded yet.'
+                        : 'No log entries match this filter.',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              )
+            else
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: filtered.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) => _WatchLogTile(
+                  entry: filtered[index],
+                  currencyCode: currencyCode,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WatchLogTile extends StatelessWidget {
+  const _WatchLogTile({required this.entry, required this.currencyCode});
+
+  final WatchLogEntry entry;
+  final String currencyCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final effectiveCurrency = entry.currency ?? currencyCode;
+    final runAt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp);
+    final timeStr = DateFormat('MMM d, HH:mm').format(runAt);
+    final triggerLabel = switch (entry.trigger) {
+      'background_sweep' => 'Background',
+      'foreground_catchup' => 'Catch-up',
+      'confirm_pass' => 'Confirm',
+      'retry' => 'Retry',
+      _ => 'Manual',
+    };
+    final methodLabel = entry.fetchMethod == null
+        ? ''
+        : ' • ${entry.fetchMethod!.toUpperCase()}';
+    final durationLabel = entry.durationMs == null
+        ? ''
+        : ' • ${entry.durationMs}ms';
+
+    var delayLine = '';
+    if (entry.scheduledFor != null) {
+      final diffMin = ((entry.timestamp - entry.scheduledFor!) / 60000).round();
+      if (diffMin >= 1) {
+        final schedStr = DateFormat('HH:mm')
+            .format(DateTime.fromMillisecondsSinceEpoch(entry.scheduledFor!));
+        delayLine = '\nScheduled $schedStr (+${diffMin}m OS delay)';
+      }
+    }
+
+    final (icon, iconColor, title) = _describeEntry(
+      entry,
+      effectiveCurrency,
+      colorScheme,
+    );
+
+    final detailMessage = entry.message != null && entry.message!.isNotEmpty
+        ? '\n${entry.message}'
+        : '';
+
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        backgroundColor: iconColor.withValues(alpha: 0.14),
+        child: Icon(icon, color: iconColor, size: 20),
+      ),
+      title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
+      subtitle: Text(
+        '$timeStr • $triggerLabel$methodLabel$durationLabel$delayLine$detailMessage',
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: colorScheme.onSurfaceVariant),
+      ),
+      isThreeLine: delayLine.isNotEmpty || detailMessage.isNotEmpty,
+    );
+  }
+
+  (IconData, Color, String) _describeEntry(
+    WatchLogEntry e,
+    String code,
+    ColorScheme scheme,
+  ) {
+    String fmtDelta(double delta, double? pct) {
+      final sign = delta >= 0 ? '+' : '-';
+      final absFmt = SupportedCurrencies.formatPrice(delta.abs(), code);
+      final pctStr = pct == null
+          ? ''
+          : ' (${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(1)}%)';
+      return '$sign$absFmt$pctStr';
+    }
+
+    switch (e.status) {
+      case 'dropped':
+        final deltaStr = e.deltaAmount != null
+            ? ' ${fmtDelta(e.deltaAmount!, e.deltaPercent)}'
+            : '';
+        return (
+          Icons.trending_down_rounded,
+          Colors.green.shade700,
+          'Dropped$deltaStr',
+        );
+      case 'rose':
+        final deltaStr = e.deltaAmount != null
+            ? ' ${fmtDelta(e.deltaAmount!, e.deltaPercent)}'
+            : '';
+        return (Icons.trending_up_rounded, scheme.error, 'Rose$deltaStr');
+      case 'target_hit':
+        final priceStr = e.observedPrice != null
+            ? ' at ${SupportedCurrencies.formatPrice(e.observedPrice!, code)}'
+            : '';
+        return (Icons.star_rounded, scheme.primary, 'Target Hit$priceStr');
+      case 'quarantined':
+        final obsStr = e.observedPrice != null
+            ? ' (${SupportedCurrencies.formatPrice(e.observedPrice!, code)})'
+            : '';
+        return (
+          Icons.hourglass_top_rounded,
+          Colors.orange.shade700,
+          'Quarantined$obsStr',
+        );
+      case 'offline_skipped':
+        return (
+          Icons.cloud_off_rounded,
+          scheme.onSurfaceVariant,
+          'Offline — Deferred',
+        );
+      case 'out_of_stock':
+        return (
+          Icons.inventory_2_outlined,
+          Colors.orange.shade800,
+          'Out of Stock',
+        );
+      case 'failed':
+        return (Icons.error_outline_rounded, scheme.error, 'Check Failed');
+      default:
+        final obsStr = e.observedPrice != null
+            ? ' at ${SupportedCurrencies.formatPrice(e.observedPrice!, code)}'
+            : '';
+        return (
+          Icons.check_circle_outline_rounded,
+          scheme.primary,
+          'Unchanged$obsStr',
+        );
+    }
   }
 }
 

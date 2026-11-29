@@ -80,7 +80,9 @@ void main() {
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
 
-      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.drag(find.byType(ListView), const Offset(0, -700));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('About TrackUp'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('About TrackUp'));
       await tester.pumpAndSettle();
@@ -135,10 +137,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('1h'));
-      await tester.pumpAndSettle();
+      expect(find.text('Check Interval'), findsOneWidget);
       expect(find.text('15m'), findsOneWidget);
-      expect(find.text('30m'), findsOneWidget);
+      expect(find.text('24h'), findsOneWidget);
+      expect(find.text('Heads-Up for Price Rises'), findsOneWidget);
+      expect(find.text('Last Background Sweep'), findsOneWidget);
       expect(AppRoutes.home, '/home');
     },
   );

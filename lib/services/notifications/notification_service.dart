@@ -4,28 +4,40 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../core/tracking/price_evaluation_service.dart';
 import '../../data/database/app_database.dart';
+import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
 
-/// Canonical Android notification channel group and 5 channels.
+/// Canonical Android notification channel group and `_v3` heads-up channels.
 abstract final class NotificationChannels {
   static const String alertGroupId = 'com.trackup.app.PRICE_ALERTS';
-  static const String priceDrops = 'price_drops_v2';
-  static const String targetReached = 'target_reached_v2';
-  static const String priceRises = 'price_rises_v2';
+  static const String priceDrops = 'price_drops_v3';
+  static const String targetReached = 'target_reached_v3';
+  static const String priceRises = 'price_rises_v3';
+  static const String priceRisesHeadsUp = 'price_rises_heads_up_v3';
   static const String trackingStatus = 'tracking_status';
   static const String dealsReminders = 'deals_reminders';
+
+  static const List<String> deprecatedChannelIds = [
+    'price_drops_v2',
+    'target_reached_v2',
+    'price_rises_v2',
+  ];
 
   static const int inboxSummaryId = 77777;
   static const int summaryThreshold = 6;
 }
 
-/// Manages local notification initialization, 5 Android channels, quiet hours,
-/// and >= 6 active alert InboxStyle grouping.
+/// Manages local notification initialization, Android `_v3` heads-up channels,
+/// iOS banner/`timeSensitive` presentation, quiet hours, and `InboxStyle` grouping.
 class NotificationService {
-  NotificationService({FlutterLocalNotificationsPlugin? plugin})
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  NotificationService({
+    FlutterLocalNotificationsPlugin? plugin,
+    BackgroundStatusStore? statusStore,
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
+       _statusStore = statusStore ?? BackgroundStatusStore();
 
   final FlutterLocalNotificationsPlugin _plugin;
+  final BackgroundStatusStore _statusStore;
   final List<String> _recentAlertLines = <String>[];
   bool _initialized = false;
 
@@ -33,7 +45,7 @@ class NotificationService {
     if (_initialized || kIsWeb) return;
     try {
       const settings = InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('ic_stat_trackup'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
@@ -50,6 +62,10 @@ class NotificationService {
             AndroidFlutterLocalNotificationsPlugin
           >();
       if (androidPlugin != null) {
+        for (final oldId in NotificationChannels.deprecatedChannelIds) {
+          await androidPlugin.deleteNotificationChannel(channelId: oldId);
+        }
+
         await androidPlugin.createNotificationChannelGroup(
           const AndroidNotificationChannelGroup(
             NotificationChannels.alertGroupId,
@@ -60,22 +76,36 @@ class NotificationService {
           AndroidNotificationChannel(
             NotificationChannels.priceDrops,
             'Price Drops',
-            description: 'Notifications when tracked prices drop',
+            description: 'Heads-up alerts when tracked prices drop',
             importance: Importance.high,
+            playSound: true,
+            enableVibration: true,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
             NotificationChannels.targetReached,
             'Target Reached',
-            description: 'Notifications when products reach your target price',
+            description:
+                'Priority alerts when products reach your target price',
             importance: Importance.high,
+            playSound: true,
+            enableVibration: true,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
             NotificationChannels.priceRises,
             'Price Increases',
-            description: 'Optional alerts when tracked prices rise',
+            description: 'Quiet alerts when tracked prices rise',
             importance: Importance.defaultImportance,
+            groupId: NotificationChannels.alertGroupId,
+          ),
+          AndroidNotificationChannel(
+            NotificationChannels.priceRisesHeadsUp,
+            'Price Increases (Heads-Up)',
+            description: 'Heads-up banners when tracked prices rise',
+            importance: Importance.high,
+            playSound: true,
+            enableVibration: true,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
@@ -98,6 +128,34 @@ class NotificationService {
     } catch (_) {
       // Safe fallback in headless unit test environments.
     }
+  }
+
+  /// Requests OS notification permissions on Android 13+ and iOS.
+  Future<bool> requestPermissions() async {
+    if (kIsWeb) return false;
+    await initialize();
+    try {
+      final androidPlugin = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (androidPlugin != null) {
+        return (await androidPlugin.requestNotificationsPermission()) ?? false;
+      }
+      final iosPlugin = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      if (iosPlugin != null) {
+        return (await iosPlugin.requestPermissions(
+              alert: true,
+              badge: true,
+              sound: true,
+            )) ??
+            false;
+      }
+    } catch (_) {}
+    return false;
   }
 
   Future<void> showPriceAlert({
@@ -129,27 +187,41 @@ class NotificationService {
       newPrice,
       product.currency,
     );
+    final deltaPct = oldPrice > 0
+        ? (((newPrice - oldPrice) / oldPrice) * 100.0)
+        : 0.0;
+    final pctLabel =
+        ' (${deltaPct >= 0 ? '+' : ''}${deltaPct.toStringAsFixed(1)}%)';
 
-    final (channelId, channelName, headline) = switch (changeType) {
+    final riseHeadsUp = changeType == 'RISE'
+        ? await _statusStore.getHeadsUpForPriceRises()
+        : false;
+
+    final (channelId, channelName, headline, isHeadsUp) = switch (changeType) {
       'TARGET' => (
         NotificationChannels.targetReached,
         'Target Reached',
         'Target hit: ${product.name}',
+        true,
       ),
       'RISE' => (
-        NotificationChannels.priceRises,
-        'Price Increases',
+        riseHeadsUp
+            ? NotificationChannels.priceRisesHeadsUp
+            : NotificationChannels.priceRises,
+        riseHeadsUp ? 'Price Increases (Heads-Up)' : 'Price Increases',
         'Price rose: ${product.name}',
+        riseHeadsUp,
       ),
       _ => (
         NotificationChannels.priceDrops,
         'Price Drops',
         'Price dropped: ${product.name}',
+        true,
       ),
     };
 
-    final body = '$oldFormatted -> $newFormatted';
-    _recentAlertLines.add('${product.name}: $body');
+    final body = '$oldFormatted -> $newFormatted$pctLabel';
+    _recentAlertLines.add('${product.name}: $oldFormatted -> $newFormatted');
     if (_recentAlertLines.length > 10) {
       _recentAlertLines.removeAt(0);
     }
@@ -158,15 +230,30 @@ class NotificationService {
       android: AndroidNotificationDetails(
         channelId,
         channelName,
-        importance: changeType == 'RISE'
-            ? Importance.defaultImportance
-            : Importance.high,
-        priority: changeType == 'RISE'
-            ? Priority.defaultPriority
-            : Priority.high,
+        icon: 'ic_stat_trackup',
+        importance: isHeadsUp ? Importance.high : Importance.defaultImportance,
+        priority: isHeadsUp ? Priority.high : Priority.defaultPriority,
+        playSound: isHeadsUp,
+        enableVibration: isHeadsUp,
+        visibility: NotificationVisibility.public,
+        category: AndroidNotificationCategory.status,
+        styleInformation: BigTextStyleInformation(
+          body,
+          contentTitle: headline,
+          summaryText: channelName,
+        ),
         groupKey: NotificationChannels.alertGroupId,
       ),
-      iOS: const DarwinNotificationDetails(),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBanner: true,
+        presentList: true,
+        presentSound: isHeadsUp,
+        presentBadge: true,
+        interruptionLevel: changeType == 'TARGET'
+            ? InterruptionLevel.timeSensitive
+            : InterruptionLevel.active,
+      ),
     );
 
     await _plugin.show(
@@ -182,6 +269,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           NotificationChannels.priceDrops,
           'Price Drops',
+          icon: 'ic_stat_trackup',
           groupKey: NotificationChannels.alertGroupId,
           setAsGroupSummary: true,
           styleInformation: InboxStyleInformation(

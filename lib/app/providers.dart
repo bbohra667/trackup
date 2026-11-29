@@ -218,6 +218,10 @@ final lastBackgroundSweepProvider =
       return ref.watch(backgroundStatusStoreProvider).loadLastSweep();
     });
 
+final headsUpPriceRisesProvider = FutureProvider<bool>((ref) {
+  return ref.watch(backgroundStatusStoreProvider).getHeadsUpForPriceRises();
+});
+
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),
 );
