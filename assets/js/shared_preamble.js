@@ -556,6 +556,86 @@ function tuDetectCurrencyCode(rawText, pageUrl) {
   return '';
 }
 
+function tuCleanProductTitle(raw) {
+  var s = String(raw || '').replace(/\s+/g, ' ').trim();
+  s = s.replace(/\s*[:|\-–—]\s*(?:Buy\s+Online.*|Amazon(?:\.[a-z.]+)?|Flipkart(?:\.com)?|Walmart(?:\.com)?|Best\s*Buy|Target|eBay|Myntra|Croma)\s*$/i, '').trim();
+  return s;
+}
+
+function tuIsInsideChrome(el) {
+  var cur = el;
+  while (cur && cur !== document.body && cur !== document.documentElement) {
+    var tag = (cur.tagName || '').toUpperCase();
+    if (tag === 'HEADER' || tag === 'NAV' || tag === 'FOOTER' || tag === 'ASIDE') {
+      return true;
+    }
+    var role = cur.getAttribute ? (cur.getAttribute('role') || '').toLowerCase() : '';
+    if (role === 'banner' || role === 'navigation' || role === 'contentinfo') {
+      return true;
+    }
+    var cls = typeof tuClass === 'function' ? tuClass(cur) : (cur.className || '');
+    if (/(?:breadcrumb|navbar|site-header|site-footer|header-logo)/i.test(String(cls))) {
+      return true;
+    }
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
+function tuIsValidTitleText(text) {
+  var s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length < 2 || s.length > 220) return false;
+  if (/^[\s₹$€£¥₩.,0-9%+\-–—★☆()\/]+$/.test(s)) return false;
+  if (/^(?:[₹$€£¥₩]|rs\.?|inr|usd|eur|gbp)\s*[\d,.\s]+$/i.test(s)) return false;
+  if (/^(?:buy now|add to cart|out of stock|in stock|free delivery|sold out|reviews?|\d+%?\s*off)$/i.test(s)) {
+    return false;
+  }
+  return true;
+}
+
+function tuIsVisibleTitleEl(el) {
+  if (!el || tuIsInsideChrome(el)) return false;
+  try {
+    var style = window.getComputedStyle ? window.getComputedStyle(el) : null;
+    if (style && (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0')) {
+      return false;
+    }
+    if (el.getBoundingClientRect) {
+      var rect = el.getBoundingClientRect();
+      if (!(rect.width > 0 && rect.height > 0)) return false;
+    }
+  } catch (_) {}
+  return true;
+}
+
+function tuExtractProductTitleNear(el) {
+  if (!el) return '';
+  var primarySel = '#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], h1, [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i], [class*="item-title" i]';
+  var secondarySel = 'h2, h3, .nm, [class*="prod-name" i], [class*="product-name" i], [class*="item-name" i], [class*="card-title" i]';
+  var cur = el;
+  for (var depth = 0; depth < 7 && cur && cur !== document.body && cur !== document.documentElement; depth++, cur = cur.parentElement) {
+    try {
+      var primaryList = cur.querySelectorAll(primarySel);
+      for (var i = 0; i < primaryList.length; i++) {
+        var cand = primaryList[i];
+        if ((cand.tagName || '').toUpperCase() === 'META') continue;
+        if (tuIsVisibleTitleEl(cand) && tuIsValidTitleText(cand.textContent)) {
+          return tuCleanProductTitle(cand.textContent);
+        }
+      }
+      var secondaryList = cur.querySelectorAll(secondarySel);
+      for (var j = 0; j < secondaryList.length; j++) {
+        var sec = secondaryList[j];
+        if ((sec.tagName || '').toUpperCase() === 'META') continue;
+        if (tuIsVisibleTitleEl(sec) && tuIsValidTitleText(sec.textContent)) {
+          return tuCleanProductTitle(sec.textContent);
+        }
+      }
+    } catch (_) {}
+  }
+  return '';
+}
+
 function tuExtractPageMetadata() {
   var title = '';
   var imageUrl = '';
@@ -576,7 +656,8 @@ function tuExtractPageMetadata() {
         var item = list[k];
         if (!item) continue;
         if (!title && item.name && /product/i.test(String(item['@type'] || ''))) {
-          title = String(item.name).trim();
+          var ldName = String(item.name).trim();
+          if (tuIsValidTitleText(ldName)) title = ldName;
         }
         if (!imageUrl && item.image) {
           var img = Array.isArray(item.image) ? item.image[0] : item.image;
@@ -588,17 +669,40 @@ function tuExtractPageMetadata() {
   }
 
   if (!title) {
+    try {
+      var explicitEls = document.querySelectorAll('#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i]');
+      for (var e = 0; e < explicitEls.length; e++) {
+        var el = explicitEls[e];
+        if ((el.tagName || '').toUpperCase() === 'META') continue;
+        if (tuIsVisibleTitleEl(el) && tuIsValidTitleText(el.textContent)) {
+          title = el.textContent;
+          break;
+        }
+      }
+    } catch (_) {}
+  }
+  if (!title) {
+    var h1List = document.querySelectorAll('h1');
+    for (var h = 0; h < h1List.length; h++) {
+      var h1 = h1List[h];
+      if (!tuIsInsideChrome(h1) && tuIsVisibleTitleEl(h1) && tuIsValidTitleText(h1.textContent)) {
+        title = h1.textContent;
+        break;
+      }
+    }
+  }
+  if (!title) {
     var ogT = document.querySelector('meta[property="og:title"]');
     if (ogT) title = (ogT.getAttribute('content') || '').trim();
   }
   if (!title) {
-    var h1 = document.querySelector('h1');
-    if (h1) title = (h1.textContent || '').replace(/\s+/g, ' ').trim();
+    var twT = document.querySelector('meta[name="twitter:title"]');
+    if (twT) title = (twT.getAttribute('content') || '').trim();
   }
   if (!title) {
     title = (document.title || '').replace(/\s+/g, ' ').trim();
   }
-  title = title.replace(/\s*[:|\-–—]\s*(?:Buy\s+Online.*|Amazon(?:\.[a-z.]+)?|Flipkart(?:\.com)?|Walmart(?:\.com)?|Best\s*Buy|Target|eBay|Myntra|Croma)\s*$/i, '').trim();
+  title = tuCleanProductTitle(title);
 
   if (!imageUrl) {
     var metaImg = document.querySelector('meta[property="og:image:secure_url"], meta[property="og:image"], meta[name="twitter:image"]');
@@ -659,6 +763,10 @@ function tuBuildPriceConfig(el, confidenceScore) {
   try {
     nearbyText = tuStoredText((el.parentElement && el.parentElement.textContent) || '').slice(0, 80);
   } catch (_) {}
+  var nearbyProductTitle = '';
+  try {
+    nearbyProductTitle = tuExtractProductTitleNear(el);
+  } catch (_) {}
 
   var vh = Math.max(window.innerHeight || 915, 1);
   return {
@@ -676,7 +784,8 @@ function tuBuildPriceConfig(el, confidenceScore) {
       confidence: String(typeof confidenceScore === 'number' ? confidenceScore : 75),
       isStrikethrough: String(tuIsStruck(el)),
       relativeTop: (rect.top / vh).toFixed(3),
-      elementTag: el.tagName
+      elementTag: el.tagName,
+      productTitle: nearbyProductTitle
     },
     originalPriceText: cleanOriginal,
     positionTop: Math.round(rect.top),

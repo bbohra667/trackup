@@ -255,7 +255,7 @@ void main() {
       );
 
       expect(data.brandName, 'Flipkart');
-      expect(data.title, 'Apple iPhone 16 Pro Max (256 GB)');
+      expect(data.title, 'Apple iPhone 16 Pro Max (Desert Titanium, 256 GB)');
       expect(data.bestCandidate?.price, 134900.0);
       expect(data.bestCandidate?.currencyCode, 'INR');
       expect(data.candidates.any((c) => c.price == 79900.0), isFalse);
@@ -514,6 +514,76 @@ void main() {
         expect(data.title, 'Dynamic React Shop');
       },
     );
+
+    test('prefers visible product H1 over generic site-wide og:title', () {
+      const html = '''
+      <html>
+      <head>
+        <title>FlipDemo – Random Price Shop</title>
+        <meta property="og:title" content="FlipDemo – Random Price Shop">
+      </head>
+      <body>
+        <main>
+          <div class="dr">
+            <h1>Nova X5 5G</h1>
+            <div class="big-pr">₹19,999</div>
+          </div>
+        </main>
+      </body>
+      </html>
+      ''';
+
+      final data = fetcher.extractPageData(
+        html,
+        url: 'https://chocolate-cassondra-14.tiiny.site/#p-1',
+      );
+      expect(data.title, 'Nova X5 5G');
+    });
+
+    test('skips header H1 logo and extracts main product H1', () {
+      const html = '''
+      <html>
+      <head><title>FlipDemo – Random Price Shop</title></head>
+      <body>
+        <header><h1>FlipDemo</h1></header>
+        <main>
+          <div class="dr">
+            <h1>Zenith Pro Max</h1>
+            <div class="big-pr">₹45,999</div>
+          </div>
+        </main>
+      </body>
+      </html>
+      ''';
+
+      final data = fetcher.extractPageData(
+        html,
+        url: 'https://chocolate-cassondra-14.tiiny.site/#p-2',
+      );
+      expect(data.title, 'Zenith Pro Max');
+    });
+
+    test('#productTitle overrides generic og:title and document title', () {
+      const html = '''
+      <html>
+      <head>
+        <title>Generic Storefront</title>
+        <meta property="og:title" content="Generic Storefront">
+      </head>
+      <body>
+        <h1>Promotional Banner Heading</h1>
+        <span id="productTitle">Sony WH-1000XM5 Wireless Headphones</span>
+        <span class="price">\$349.99</span>
+      </body>
+      </html>
+      ''';
+
+      final data = fetcher.extractPageData(
+        html,
+        url: 'https://shop.example.com/headphones',
+      );
+      expect(data.title, 'Sony WH-1000XM5 Wireless Headphones');
+    });
   });
 
   group('JsBundleLoader updated scripts composition', () {
@@ -524,9 +594,13 @@ void main() {
       final tapScript = await loader.buildTapPickerScript();
 
       expect(metaScript, contains('tuExtractPageMetadata'));
+      expect(metaScript, contains('tuExtractProductTitleNear'));
+      expect(metaScript, contains('tuCleanProductTitle'));
       expect(metaScript, contains('TU_SAVINGS_BEFORE_RX'));
       expect(detectorScript, contains('tuDetectCurrencyCode'));
+      expect(detectorScript, contains('productTitle'));
       expect(tapScript, contains('tuSaleText'));
+      expect(tapScript, contains('productTitle'));
     });
   });
 }

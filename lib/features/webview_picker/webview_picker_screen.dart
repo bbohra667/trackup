@@ -44,6 +44,7 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   InAppWebViewController? _controller;
   double _progress = 0.0;
   late String _currentUrl;
+  String _lastInjectedUrl = '';
   String _pageTitle = '';
   String _extractedTitle = '';
   String _detectedPageCurrency = '';
@@ -60,6 +61,7 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   Future<void> _injectInteractiveScripts() async {
     final controller = _controller;
     if (controller == null) return;
+    _lastInjectedUrl = _currentUrl;
     final loader = ref.read(jsBundleLoaderProvider);
 
     final dismisser = await loader.loadPopupDismisserScript();
@@ -310,16 +312,37 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
     if (_sheetOpen || !mounted) return;
     _sheetOpen = true;
 
+    final elementTitle = (config.contextElements['productTitle'] ?? '')
+        .toString()
+        .trim();
+    if (elementTitle.isEmpty && _controller != null) {
+      try {
+        final loader = ref.read(jsBundleLoaderProvider);
+        final metaScript = await loader.buildMetadataExtractorScript();
+        final metaRaw = await _controller!.evaluateJavascript(
+          source: metaScript,
+        );
+        _parsePageMetadata(metaRaw);
+      } catch (_) {}
+      if (!mounted) {
+        _sheetOpen = false;
+        return;
+      }
+    }
+
     final draft = widget.draft;
     final prefs =
         ref.read(userPreferencesProvider).value ?? const UserPreferences();
     final defaultTitle = (draft?.name.isNotEmpty ?? false)
         ? draft!.name
-        : (_extractedTitle.isNotEmpty
-              ? _extractedTitle
-              : (_pageTitle.isNotEmpty
-                    ? _pageTitle
-                    : (Uri.tryParse(_currentUrl)?.host ?? 'Tracked Item')));
+        : (elementTitle.isNotEmpty
+              ? elementTitle
+              : (_extractedTitle.isNotEmpty
+                    ? _extractedTitle
+                    : (_pageTitle.isNotEmpty
+                          ? _pageTitle
+                          : (Uri.tryParse(_currentUrl)?.host ??
+                                'Tracked Item'))));
     final currencyCode = _resolveCurrencyForConfig(
       config,
       draft?.currencyCode ?? prefs.currencyCode,
@@ -424,12 +447,42 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
               if (mounted) setState(() => _progress = progress / 100.0);
             },
             onLoadStop: (controller, url) async {
+              final nextUrl = url?.toString() ?? _currentUrl;
               final title = await controller.getTitle();
               if (mounted) {
                 setState(() {
-                  _currentUrl = url?.toString() ?? _currentUrl;
+                  if (nextUrl != _currentUrl) {
+                    _extractedTitle = '';
+                  }
+                  _currentUrl = nextUrl;
                   _pageTitle = title?.trim() ?? '';
                 });
+              }
+              await _injectInteractiveScripts();
+            },
+            onUpdateVisitedHistory: (controller, url, isReload) async {
+              final nextUrl = url?.toString();
+              if (!mounted ||
+                  _sheetOpen ||
+                  nextUrl == null ||
+                  nextUrl.isEmpty ||
+                  nextUrl == _lastInjectedUrl) {
+                return;
+              }
+              setState(() {
+                _currentUrl = nextUrl;
+                _extractedTitle = '';
+              });
+              await Future<void>.delayed(const Duration(milliseconds: 250));
+              if (!mounted ||
+                  _sheetOpen ||
+                  _currentUrl != nextUrl ||
+                  _lastInjectedUrl == nextUrl) {
+                return;
+              }
+              final title = await controller.getTitle();
+              if (mounted && title != null) {
+                setState(() => _pageTitle = title.trim());
               }
               await _injectInteractiveScripts();
             },

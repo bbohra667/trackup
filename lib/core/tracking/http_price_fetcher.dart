@@ -392,8 +392,31 @@ class HttpPriceFetcher {
     for (final b in jsonLdBlocks) {
       scanName(b);
     }
-    if (jsonLdName != null && jsonLdName!.isNotEmpty) {
+    if (jsonLdName != null && _isValidProductTitle(jsonLdName!)) {
       return _cleanTitle(jsonLdName!, brandName);
+    }
+
+    const explicitTitleSelectors =
+        '#productTitle, [data-testid*="product-title"], '
+        '[data-testid*="productTitle"], [itemprop="name"], '
+        '[class*="product-title"], [class*="product_title"], '
+        '[class*="productTitle"], [class*="pdp-title"]';
+    for (final el in document.querySelectorAll(explicitTitleSelectors)) {
+      if (el.localName?.toLowerCase() == 'meta' || _isInsideChrome(el)) {
+        continue;
+      }
+      final t = el.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (_isValidProductTitle(t)) {
+        return _cleanTitle(t, brandName);
+      }
+    }
+
+    for (final el in document.querySelectorAll('h1')) {
+      if (_isInsideChrome(el)) continue;
+      final t = el.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (_isValidProductTitle(t)) {
+        return _cleanTitle(t, brandName);
+      }
     }
 
     final ogTitle =
@@ -409,22 +432,6 @@ class HttpPriceFetcher {
       return _cleanTitle(ogTitle, brandName);
     }
 
-    for (final el in document.querySelectorAll('h1')) {
-      final t = el.text.replaceAll(RegExp(r'\s+'), ' ').trim();
-      if (t.length >= 3 && t.length <= 200) {
-        return _cleanTitle(t, brandName);
-      }
-    }
-
-    final microName = document
-        .querySelector('[itemprop="name"]')
-        ?.text
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
-    if (microName != null && microName.isNotEmpty) {
-      return _cleanTitle(microName, brandName);
-    }
-
     final docTitle = document
         .querySelector('title')
         ?.text
@@ -434,6 +441,51 @@ class HttpPriceFetcher {
       return _cleanTitle(docTitle, brandName);
     }
     return '';
+  }
+
+  static bool _isInsideChrome(dom.Element el) {
+    dom.Element? cur = el;
+    while (cur != null) {
+      final tag = cur.localName?.toLowerCase() ?? '';
+      if (tag == 'header' ||
+          tag == 'nav' ||
+          tag == 'footer' ||
+          tag == 'aside') {
+        return true;
+      }
+      final role = cur.attributes['role']?.toLowerCase() ?? '';
+      if (role == 'banner' || role == 'navigation' || role == 'contentinfo') {
+        return true;
+      }
+      final cls = cur.className;
+      if (RegExp(
+        r'(?:breadcrumb|navbar|site-header|site-footer|header-logo)',
+        caseSensitive: false,
+      ).hasMatch(cls)) {
+        return true;
+      }
+      cur = cur.parent;
+    }
+    return false;
+  }
+
+  static bool _isValidProductTitle(String raw) {
+    final s = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (s.length < 2 || s.length > 200) return false;
+    if (RegExp(r'^[\s₹$€£¥₩.,0-9%+\-–—★☆()\/]+$').hasMatch(s)) return false;
+    if (RegExp(
+      r'^(?:[₹$€£¥₩]|rs\.?|inr|usd|eur|gbp)\s*[\d,.\s]+$',
+      caseSensitive: false,
+    ).hasMatch(s)) {
+      return false;
+    }
+    if (RegExp(
+      r'^(?:buy now|add to cart|out of stock|in stock|free delivery|sold out|reviews?|\d+%?\s*off)$',
+      caseSensitive: false,
+    ).hasMatch(s)) {
+      return false;
+    }
+    return true;
   }
 
   static String _cleanTitle(String raw, String brandName) {
