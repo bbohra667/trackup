@@ -429,6 +429,9 @@ class AppDatabase extends _$AppDatabase {
         .write(const NotificationHistoryEntriesCompanion(isRead: Value(true)));
   }
 
+  Future<int> clearAllNotifications() =>
+      delete(notificationHistoryEntries).go();
+
   Future<int> storePendingPrice({
     required int productId,
     required double pendingPrice,

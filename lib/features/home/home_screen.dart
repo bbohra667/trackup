@@ -181,6 +181,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final productsAsync = ref.watch(activeProductsProvider);
     final initialPrices =
         ref.watch(initialPricesMapProvider).value ?? const <int, double>{};
+    final checkingIds =
+        ref.watch(checkingProductIdsProvider).value ?? const <int>{};
     final tags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
     final prefs =
@@ -330,6 +332,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   initialPrices: initialPrices,
                   fallbackCurrency: prefs.currencyCode,
                   checkingAll: _checkingAll,
+                  activeCheckingCount: checkingIds.length,
                   checkAllCompleted: _checkAllCompleted,
                   checkAllTotal: _checkAllTotal,
                   onCheckAll: () => _runCheckAll(productsAsync.value!),
@@ -552,6 +555,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             _buildProductCard(
                               context,
                               product: groupItems[i],
+                              isChecking: checkingIds.contains(
+                                groupItems[i].id,
+                              ),
                               brightness: brightness,
                               accent: accent,
                               density: density,
@@ -580,6 +586,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   itemBuilder: (context, index) => _buildProductCard(
                     context,
                     product: filtered[index],
+                    isChecking: checkingIds.contains(filtered[index].id),
                     brightness: brightness,
                     accent: accent,
                     density: density,
@@ -602,6 +609,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _buildProductCard(
     BuildContext context, {
     required Product product,
+    required bool isChecking,
     required Brightness brightness,
     required TrackUpAccentTones accent,
     required TrackUpDensity density,
@@ -620,6 +628,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final hasImage = product.imageUrl != null && product.imageUrl!.isNotEmpty;
 
     return Card(
+      clipBehavior: Clip.antiAlias,
       color: isSelected ? accent.softContainerFor(brightness) : null,
       shape: TrackUpMotion.heroCardShape(
         borderColor: isSelected
@@ -636,111 +645,165 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             context.push(AppRoutes.productDetailsPath(product.id));
           }
         },
-        child: Padding(
-          padding: EdgeInsets.all(density.cardPadding),
-          child: Row(
-            children: [
-              if (_inSelectionMode) ...[
-                Icon(
-                  isSelected
-                      ? Icons.check_circle_rounded
-                      : Icons.radio_button_unchecked_rounded,
-                  color: isSelected
-                      ? accent.foregroundFor(brightness)
-                      : colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 12),
-              ] else if (hasImage) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
-                    product.imageUrl!,
-                    width: 44,
-                    height: 44,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => Container(
-                      width: 44,
-                      height: 44,
-                      color: colorScheme.surfaceContainerHigh,
-                      child: const Icon(Icons.shopping_bag_outlined, size: 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(density.cardPadding),
+              child: Row(
+                children: [
+                  if (_inSelectionMode) ...[
+                    Icon(
+                      isSelected
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      color: isSelected
+                          ? accent.foregroundFor(brightness)
+                          : colorScheme.onSurfaceVariant,
                     ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      storeLabel,
-                      style: Theme.of(context).textTheme.labelMedium,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      product.name,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (product.targetPrice != null || statusBadge != null) ...[
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (statusBadge != null)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colorScheme.surfaceContainerHigh,
-                                borderRadius: BorderRadius.circular(
-                                  TrackUpMotion.pillRadius,
-                                ),
-                              ),
-                              child: Text(
-                                statusBadge,
-                                style: Theme.of(context).textTheme.labelSmall,
-                              ),
-                            ),
-                          if (product.targetPrice != null)
-                            Text(
-                              'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',
-                              style: context.expressiveText.priceSmall.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                        ],
+                    const SizedBox(width: 12),
+                  ] else if (hasImage) ...[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.network(
+                        product.imageUrl!,
+                        width: 44,
+                        height: 44,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Container(
+                          width: 44,
+                          height: 44,
+                          color: colorScheme.surfaceContainerHigh,
+                          child: const Icon(
+                            Icons.shopping_bag_outlined,
+                            size: 20,
+                          ),
+                        ),
                       ),
-                    ],
+                    ),
+                    const SizedBox(width: 12),
                   ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: accent.softContainerFor(brightness),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Text(
-                  formatted,
-                  style: context.expressiveText.priceMedium.copyWith(
-                    color: accent.foregroundFor(brightness),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          storeLabel,
+                          style: Theme.of(context).textTheme.labelMedium,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          product.name,
+                          style: Theme.of(context).textTheme.titleMedium,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (isChecking ||
+                            product.targetPrice != null ||
+                            statusBadge != null) ...[
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              if (isChecking)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: accent.softContainerFor(brightness),
+                                    borderRadius: BorderRadius.circular(
+                                      TrackUpMotion.pillRadius,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SizedBox(
+                                        width: 12,
+                                        height: 12,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: accent.foregroundFor(
+                                            brightness,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        'Checking...',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: accent.foregroundFor(
+                                                brightness,
+                                              ),
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              else if (statusBadge != null)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.surfaceContainerHigh,
+                                    borderRadius: BorderRadius.circular(
+                                      TrackUpMotion.pillRadius,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    statusBadge,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall,
+                                  ),
+                                ),
+                              if (product.targetPrice != null)
+                                Text(
+                                  'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',
+                                  style: context.expressiveText.priceSmall
+                                      .copyWith(
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: accent.softContainerFor(brightness),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      formatted,
+                      style: context.expressiveText.priceMedium.copyWith(
+                        color: accent.foregroundFor(brightness),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            if (isChecking) const LinearProgressIndicator(minHeight: 2.5),
+          ],
         ),
       ),
     );
@@ -764,6 +827,7 @@ class _DashboardSummaryCard extends StatelessWidget {
     required this.initialPrices,
     required this.fallbackCurrency,
     required this.checkingAll,
+    required this.activeCheckingCount,
     required this.checkAllCompleted,
     required this.checkAllTotal,
     required this.onCheckAll,
@@ -773,6 +837,7 @@ class _DashboardSummaryCard extends StatelessWidget {
   final Map<int, double> initialPrices;
   final String fallbackCurrency;
   final bool checkingAll;
+  final int activeCheckingCount;
   final int checkAllCompleted;
   final int checkAllTotal;
   final VoidCallback onCheckAll;
@@ -825,6 +890,7 @@ class _DashboardSummaryCard extends StatelessWidget {
     final activeCount = products
         .where((p) => p.isActive && !p.isDeleted)
         .length;
+    final isBusy = checkingAll || activeCheckingCount > 0;
     final progressValue = checkingAll && checkAllTotal > 0
         ? (checkAllCompleted / checkAllTotal).clamp(0.0, 1.0)
         : null;
@@ -864,14 +930,12 @@ class _DashboardSummaryCard extends StatelessWidget {
                   ),
                 ),
                 FilledButton.tonalIcon(
-                  onPressed: (checkingAll || activeCount == 0)
-                      ? null
-                      : onCheckAll,
+                  onPressed: (isBusy || activeCount == 0) ? null : onCheckAll,
                   style: FilledButton.styleFrom(
                     backgroundColor: accent.softContainerFor(brightness),
                     foregroundColor: accent.foregroundFor(brightness),
                   ),
-                  icon: checkingAll
+                  icon: isBusy
                       ? const SizedBox(
                           width: 16,
                           height: 16,
@@ -881,12 +945,14 @@ class _DashboardSummaryCard extends StatelessWidget {
                   label: Text(
                     checkingAll
                         ? '$checkAllCompleted/$checkAllTotal'
+                        : activeCheckingCount > 0
+                        ? 'Checking...'
                         : 'Check All',
                   ),
                 ),
               ],
             ),
-            if (checkingAll) ...[
+            if (isBusy) ...[
               const SizedBox(height: 10),
               ClipRRect(
                 borderRadius: BorderRadius.circular(TrackUpMotion.pillRadius),

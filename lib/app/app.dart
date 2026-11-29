@@ -36,6 +36,7 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
       _initShareListener();
       _initConnectivityCatchUp();
       unawaited(ref.read(reconcileBackgroundScheduleProvider)());
+      unawaited(_runForegroundCatchUp(trigger: 'foreground_catchup'));
     });
   }
 

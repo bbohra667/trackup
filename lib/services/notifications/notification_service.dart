@@ -7,13 +7,13 @@ import '../../data/database/app_database.dart';
 import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
 
-/// Canonical Android notification channel group and `_v3` heads-up channels.
+/// Canonical Android notification channel group and `_v4` heads-up channels.
 abstract final class NotificationChannels {
   static const String alertGroupId = 'com.trackup.app.PRICE_ALERTS';
-  static const String priceDrops = 'price_drops_v3';
-  static const String targetReached = 'target_reached_v3';
-  static const String priceRises = 'price_rises_v3';
-  static const String priceRisesHeadsUp = 'price_rises_heads_up_v3';
+  static const String priceDrops = 'price_drops_v4';
+  static const String targetReached = 'target_reached_v4';
+  static const String priceRises = 'price_rises_v4';
+  static const String priceRisesHeadsUp = 'price_rises_heads_up_v4';
   static const String trackingStatus = 'tracking_status';
   static const String dealsReminders = 'deals_reminders';
 
@@ -21,6 +21,10 @@ abstract final class NotificationChannels {
     'price_drops_v2',
     'target_reached_v2',
     'price_rises_v2',
+    'price_drops_v3',
+    'target_reached_v3',
+    'price_rises_v3',
+    'price_rises_heads_up_v3',
   ];
 
   static const int inboxSummaryId = 77777;
@@ -77,9 +81,12 @@ class NotificationService {
             NotificationChannels.priceDrops,
             'Price Drops',
             description: 'Heads-up alerts when tracked prices drop',
-            importance: Importance.high,
+            importance: Importance.max,
             playSound: true,
             enableVibration: true,
+            enableLights: true,
+            showBadge: true,
+            audioAttributesUsage: AudioAttributesUsage.notification,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
@@ -87,9 +94,12 @@ class NotificationService {
             'Target Reached',
             description:
                 'Priority alerts when products reach your target price',
-            importance: Importance.high,
+            importance: Importance.max,
             playSound: true,
             enableVibration: true,
+            enableLights: true,
+            showBadge: true,
+            audioAttributesUsage: AudioAttributesUsage.notification,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
@@ -103,9 +113,12 @@ class NotificationService {
             NotificationChannels.priceRisesHeadsUp,
             'Price Increases (Heads-Up)',
             description: 'Heads-up banners when tracked prices rise',
-            importance: Importance.high,
+            importance: Importance.max,
             playSound: true,
             enableVibration: true,
+            enableLights: true,
+            showBadge: true,
+            audioAttributesUsage: AudioAttributesUsage.notification,
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
@@ -231,12 +244,20 @@ class NotificationService {
         channelId,
         channelName,
         icon: 'ic_stat_trackup',
-        importance: isHeadsUp ? Importance.high : Importance.defaultImportance,
-        priority: isHeadsUp ? Priority.high : Priority.defaultPriority,
+        importance: isHeadsUp ? Importance.max : Importance.defaultImportance,
+        priority: isHeadsUp ? Priority.max : Priority.defaultPriority,
         playSound: isHeadsUp,
         enableVibration: isHeadsUp,
+        enableLights: isHeadsUp,
+        onlyAlertOnce: false,
+        autoCancel: true,
+        ticker: isHeadsUp ? headline : null,
+        channelAction: AndroidNotificationChannelAction.createIfNotExists,
         visibility: NotificationVisibility.public,
-        category: AndroidNotificationCategory.status,
+        category: AndroidNotificationCategory.reminder,
+        groupAlertBehavior: isHeadsUp
+            ? GroupAlertBehavior.all
+            : GroupAlertBehavior.children,
         styleInformation: BigTextStyleInformation(
           body,
           contentTitle: headline,
@@ -256,8 +277,15 @@ class NotificationService {
       ),
     );
 
+    var notificationId =
+        ((product.id * 100003) ^ (timestamp.millisecondsSinceEpoch ~/ 1000)) &
+        0x7fffffff;
+    if (notificationId == NotificationChannels.inboxSummaryId) {
+      notificationId += 1;
+    }
+
     await _plugin.show(
-      id: product.id,
+      id: notificationId,
       title: headline,
       body: body,
       notificationDetails: details,
@@ -272,6 +300,8 @@ class NotificationService {
           icon: 'ic_stat_trackup',
           groupKey: NotificationChannels.alertGroupId,
           setAsGroupSummary: true,
+          groupAlertBehavior: GroupAlertBehavior.children,
+          channelAction: AndroidNotificationChannelAction.createIfNotExists,
           styleInformation: InboxStyleInformation(
             _recentAlertLines,
             contentTitle: '${_recentAlertLines.length} price alerts',
@@ -286,5 +316,62 @@ class NotificationService {
         notificationDetails: summaryDetails,
       );
     }
+  }
+
+  /// Sends an immediate heads-up sample notification bypassing quiet hours so
+  /// users can verify floating banner presentation on their device.
+  Future<void> showTestHeadsUpAlert({required UserPreferences prefs}) async {
+    await initialize();
+    if (!_initialized) return;
+
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    var notificationId = (nowMs ~/ 100) & 0x7fffffff;
+    if (notificationId == NotificationChannels.inboxSummaryId) {
+      notificationId += 1;
+    }
+
+    final oldFmt = SupportedCurrencies.formatPrice(19999, prefs.currencyCode);
+    final newFmt = SupportedCurrencies.formatPrice(14999, prefs.currencyCode);
+    const headline = 'Price dropped: Sample Deal';
+    final body = '$oldFmt -> $newFmt (-25.0%)';
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        NotificationChannels.priceDrops,
+        'Price Drops',
+        icon: 'ic_stat_trackup',
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+        enableLights: true,
+        onlyAlertOnce: false,
+        autoCancel: true,
+        ticker: headline,
+        channelAction: AndroidNotificationChannelAction.createIfNotExists,
+        visibility: NotificationVisibility.public,
+        category: AndroidNotificationCategory.reminder,
+        styleInformation: BigTextStyleInformation(
+          body,
+          contentTitle: headline,
+          summaryText: 'Price Drops',
+        ),
+      ),
+      iOS: const DarwinNotificationDetails(
+        presentAlert: true,
+        presentBanner: true,
+        presentList: true,
+        presentSound: true,
+        presentBadge: true,
+        interruptionLevel: InterruptionLevel.active,
+      ),
+    );
+
+    await _plugin.show(
+      id: notificationId,
+      title: headline,
+      body: body,
+      notificationDetails: details,
+    );
   }
 }

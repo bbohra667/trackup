@@ -15,18 +15,54 @@ import '../../data/database/app_database.dart';
 class NotificationHistoryScreen extends ConsumerWidget {
   const NotificationHistoryScreen({super.key});
 
+  Future<void> _confirmClearAll(BuildContext context, AppDatabase db) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear notification history?'),
+        content: const Text(
+          'This removes all saved price alert entries from your history.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Clear All'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) {
+      await db.clearAllNotifications();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Notification history cleared.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notificationsAsync = ref.watch(allNotificationsProvider);
     final db = ref.read(appDatabaseProvider);
+    final hasEntries = notificationsAsync.value?.isNotEmpty ?? false;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notification History'),
         actions: [
           TextButton(
-            onPressed: db.markAllNotificationsRead,
+            onPressed: hasEntries ? db.markAllNotificationsRead : null,
             child: const Text('Mark all read'),
+          ),
+          IconButton(
+            tooltip: 'Clear all',
+            icon: const Icon(Icons.delete_sweep_outlined),
+            onPressed: hasEntries ? () => _confirmClearAll(context, db) : null,
           ),
         ],
       ),

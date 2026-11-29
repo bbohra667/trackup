@@ -19,6 +19,7 @@ import 'background_scheduler.dart';
 void trackUpCallbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     WidgetsFlutterBinding.ensureInitialized();
+    BackgroundScheduler.markInitializedInBackground();
 
     final db = AppDatabase();
     try {
@@ -39,7 +40,8 @@ void trackUpCallbackDispatcher() {
         httpFetcher: HttpPriceFetcher(),
       );
 
-      if (task == BackgroundTasks.periodicSweepTask) {
+      if (task == BackgroundTasks.periodicSweepTask ||
+          task == BackgroundTasks.nextDueCheckTask) {
         final budget = defaultTargetPlatform == TargetPlatform.iOS
             ? const Duration(seconds: 22)
             : null;

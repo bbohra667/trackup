@@ -28,7 +28,7 @@ class BackgroundStatusStore {
   }
 
   Future<bool> getHeadsUpForPriceRises() async {
-    return (await _prefs.getBool(headsUpPriceRisesKey)) ?? false;
+    return (await _prefs.getBool(headsUpPriceRisesKey)) ?? true;
   }
 
   Future<void> setHeadsUpForPriceRises(bool enabled) async {

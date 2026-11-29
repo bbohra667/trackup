@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/tracking/domain_health_tracker.dart';
@@ -230,6 +232,24 @@ final groupByStoreProvider = FutureProvider<bool>((ref) {
 final initialPricesMapProvider = StreamProvider<Map<int, double>>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.watchInitialPricesMap();
+});
+
+final checkingProductIdsProvider = StreamProvider<Set<int>>((ref) {
+  final checker = ref.watch(headlessPriceCheckerProvider);
+  final controller = StreamController<Set<int>>();
+  controller.add(checker.activeCheckIds.value);
+  void listener() {
+    if (!controller.isClosed) {
+      controller.add(checker.activeCheckIds.value);
+    }
+  }
+
+  checker.activeCheckIds.addListener(listener);
+  ref.onDispose(() {
+    checker.activeCheckIds.removeListener(listener);
+    controller.close();
+  });
+  return controller.stream;
 });
 
 final dealCardRendererProvider = Provider<DealCardRenderer>(

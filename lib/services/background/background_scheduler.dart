@@ -8,10 +8,12 @@ import '../../data/preferences/user_preferences.dart';
 /// Task names and unique work identifiers for coordinated background sweeps.
 abstract final class BackgroundTasks {
   static const String periodicSweepTask = 'trackup.periodicSweep';
+  static const String nextDueCheckTask = 'trackup.nextDueCheck';
   static const String priceCheckTask = 'trackup.priceCheck';
   static const String seasonalReminderTask = 'trackup.seasonalReminder';
 
   static const String periodicSweepUniqueName = 'trackup_periodic_sweep';
+  static const String nextDueCheckUniqueName = 'trackup_next_due_check';
   static String productConfirmName(int productId) =>
       'PriceCheckConfirm_$productId';
   static String productRetryName(int productId) => 'PriceCheckRetry_$productId';
@@ -30,6 +32,12 @@ class BackgroundScheduler {
   @visibleForTesting
   static void setInitializedForTest(bool value) {
     _initialized = value;
+  }
+
+  /// Marks [Workmanager] as active inside a native background isolate so
+  /// follow-up sweeps, confirmation passes, and retries can be enqueued.
+  static void markInitializedInBackground() {
+    _initialized = true;
   }
 
   bool get _isMobilePlatform {
@@ -52,6 +60,7 @@ class BackgroundScheduler {
   /// (clamped `>= 15` per Android WorkManager `PeriodicWorkRequest` minimum).
   Future<void> syncPeriodicSweep({
     required int minIntervalMinutes,
+    Duration? initialDelay,
     bool forceUpdate = false,
   }) async {
     if (!_initialized || !_isMobilePlatform) return;
@@ -59,12 +68,15 @@ class BackgroundScheduler {
     if (!forceUpdate && _lastScheduledSweepMinutes == clampedMinutes) {
       return;
     }
+    final resolvedDelay = initialDelay != null
+        ? (initialDelay.isNegative ? Duration.zero : initialDelay)
+        : Duration(minutes: clampedMinutes);
     try {
       await Workmanager().registerPeriodicTask(
         BackgroundTasks.periodicSweepUniqueName,
         BackgroundTasks.periodicSweepTask,
         frequency: Duration(minutes: clampedMinutes),
-        initialDelay: Duration(minutes: clampedMinutes),
+        initialDelay: resolvedDelay,
         existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
         backoffPolicy: BackoffPolicy.exponential,
         backoffPolicyDelay: const Duration(seconds: 10),
@@ -74,8 +86,28 @@ class BackgroundScheduler {
     } catch (_) {}
   }
 
-  /// Reconciles the periodic sweep cadence from all currently active products
-  /// and [prefs], or cancels the sweep if no active products remain.
+  /// Enqueues an exact-delay `OneTimeWorkRequest` targeting the next due
+  /// product timestamp so checks run promptly when their due time arrives.
+  Future<void> scheduleNextDueSweep({required Duration delay}) async {
+    if (!_initialized || !_isMobilePlatform) return;
+    final safeDelay = delay < const Duration(seconds: 15)
+        ? const Duration(seconds: 15)
+        : delay;
+    try {
+      await Workmanager().registerOneOffTask(
+        BackgroundTasks.nextDueCheckUniqueName,
+        BackgroundTasks.nextDueCheckTask,
+        initialDelay: safeDelay,
+        existingWorkPolicy: ExistingWorkPolicy.replace,
+        backoffPolicy: BackoffPolicy.exponential,
+        backoffPolicyDelay: const Duration(seconds: 10),
+        constraints: Constraints(networkType: NetworkType.connected),
+      );
+    } catch (_) {}
+  }
+
+  /// Reconciles the periodic sweep cadence and next due one-off trigger from
+  /// all currently active products and [prefs], or cancels if none remain.
   Future<void> reconcileForProducts({
     required List<Product> activeProducts,
     required UserPreferences prefs,
@@ -85,14 +117,31 @@ class BackgroundScheduler {
       await cancelPeriodicSweep();
       return;
     }
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
     var shortest = prefs.checkIntervalMinutes;
+    int? earliestDueMs;
     for (final product in active) {
       final candidate = prefs.effectiveIntervalMinutesFor(product.id);
       if (candidate < shortest) {
         shortest = candidate;
       }
+      final dueAt = product.nextCheckAt;
+      if (dueAt != null && (earliestDueMs == null || dueAt < earliestDueMs)) {
+        earliestDueMs = dueAt;
+      }
     }
-    await syncPeriodicSweep(minIntervalMinutes: shortest);
+
+    final delayUntilNextDue = earliestDueMs == null
+        ? Duration(minutes: shortest.clamp(15, 1440))
+        : (earliestDueMs <= nowMs
+              ? const Duration(seconds: 15)
+              : Duration(milliseconds: earliestDueMs - nowMs));
+
+    await syncPeriodicSweep(
+      minIntervalMinutes: shortest,
+      initialDelay: delayUntilNextDue,
+    );
+    await scheduleNextDueSweep(delay: delayUntilNextDue);
   }
 
   /// Compatibility helper updating the shared periodic sweep cadence.
@@ -140,6 +189,9 @@ class BackgroundScheduler {
     try {
       await Workmanager().cancelByUniqueName(
         BackgroundTasks.periodicSweepUniqueName,
+      );
+      await Workmanager().cancelByUniqueName(
+        BackgroundTasks.nextDueCheckUniqueName,
       );
       _lastScheduledSweepMinutes = null;
     } catch (_) {}

@@ -79,6 +79,20 @@ void main() {
     final afterRows = await db.select(db.notificationHistoryEntries).get();
     expect(afterRows.single.isRead, isTrue);
 
+    await tester.tap(find.byTooltip('Clear all'));
+    await tester.pumpAndSettle();
+    expect(find.text('Clear notification history?'), findsOneWidget);
+
+    await tester.tap(find.text('Clear All'));
+    await tester.pumpAndSettle();
+
+    final clearedRows = await db.select(db.notificationHistoryEntries).get();
+    expect(clearedRows, isEmpty);
+    expect(
+      find.text('No price alerts yet. Drops and target hits will appear here.'),
+      findsOneWidget,
+    );
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(Duration.zero);
   });
