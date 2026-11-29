@@ -55,7 +55,7 @@ void main() {
       expect(outcome.result, isNotNull);
       expect(outcome.result!.parsedPrice, 199.99);
       expect(outcome.result!.currency, 'USD');
-      expect(outcome.result!.score, 90);
+      expect(outcome.result!.score, 96);
       expect(outcome.result!.isOutOfStock, isFalse);
     });
 
@@ -88,7 +88,7 @@ void main() {
 
         expect(outcome.result?.parsedPrice, 1499.0);
         expect(outcome.result?.source, 'dom');
-        expect(outcome.result?.score, 65);
+        expect(outcome.result?.score, 78);
       },
     );
 

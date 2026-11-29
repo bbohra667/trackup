@@ -169,14 +169,15 @@ function tuSiblingCents(el, text) {
   return base;
 }
 
-var TU_UNIT_AFTER_RX = /^[\s\u00A0]*(?:\/|per\b)[\s\u00A0]*\d*[\s\u00A0]*(?:g|gm|gms|gram|grams|kg|mg|ml|l|ltr|litre|litres|liter|liters|oz|fl[\s.]*oz|lb|lbs|count|ct|unit|units|item|items|piece|pieces|pc|pcs|sheet|sheets|wash|washes|load|loads|tablet|tablets|capsule|capsules)\b/i;
+var TU_UNIT_AFTER_RX = /^[\s\u00A0]*(?:%|percent\b|off\b|ratings?\b|reviews?\b|stars?\b|left\b|sold\b|bought\b|(?:\/|per\b)[\s\u00A0]*\d*[\s\u00A0]*(?:g|gm|gms|gram|grams|kg|mg|ml|l|ltr|litre|litres|liter|liters|oz|fl[\s.]*oz|lb|lbs|count|ct|unit|units|item|items|piece|pieces|pc|pcs|sheet|sheets|wash|washes|load|loads|tablet|tablets|capsule|capsules|mo|month|months|wk|week|yr|year)\b)/i;
+var TU_SAVINGS_BEFORE_RX = /(?:you\s+save|save|saving|discount|mrp|was|regular|list)\s*[:\-]?\s*$/i;
 
 function tuIsUnitPrice(text, end) {
-  return TU_UNIT_AFTER_RX.test(String(text || '').slice(end, end + 24));
+  return TU_UNIT_AFTER_RX.test(String(text || '').slice(end, end + 28));
 }
 
 function tuPriceRx() {
-  return /\d[\d\s\u00A0.,]*\d|\d/g;
+  return /\d{1,3}(?:['’]\d{3})+(?:[.,]\d{1,2})?|\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d{1,3}(?:,\d{2,3})+(?:\.\d{1,3})?|\d{1,3}(?:[\s\u00A0\u202F]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,3})?/g;
 }
 
 function tuPriceTokens(text) {
@@ -185,11 +186,17 @@ function tuPriceTokens(text) {
   var out = [];
   var m;
   while ((m = rx.exec(s))) {
+    var before = s.slice(Math.max(0, m.index - 24), m.index);
+    var unit = tuIsUnitPrice(s, m.index + m[0].length);
+    if (unit) continue;
+    var cleanBefore = before.replace(TU_CURRENCY_ALL_RX, '').trim();
+    var savings = TU_SAVINGS_BEFORE_RX.test(cleanBefore);
     out.push({
       raw: m[0],
       at: m.index,
       marked: tuCurrencyMarked(s, m.index, m[0].length),
-      unit: tuIsUnitPrice(s, m.index + m[0].length)
+      unit: false,
+      savings: savings
     });
   }
   return out;
@@ -198,7 +205,10 @@ function tuPriceTokens(text) {
 function tuPriceToken(text) {
   var all = tuPriceTokens(text);
   for (var i = 0; i < all.length; i++) {
-    if (all[i].marked) return all[i].raw;
+    if (all[i].marked && !all[i].savings) return all[i].raw;
+  }
+  for (var j = 0; j < all.length; j++) {
+    if (!all[j].savings) return all[j].raw;
   }
   return all.length ? all[0].raw : '';
 }
@@ -504,10 +514,127 @@ function tuChallenge() {
   return { form: form, needsHuman: needsHuman };
 }
 
-function tuBuildPriceConfig(el) {
+function tuDetectCurrencyCode(rawText, pageUrl) {
+  var text = String(rawText || '');
+  var host = '';
+  try {
+    host = (pageUrl ? new URL(pageUrl).hostname : location.hostname || '').toLowerCase();
+  } catch (_) {}
+
+  var exact = [
+    ['AU$', 'AUD'], ['CA$', 'CAD'], ['NZ$', 'NZD'], ['HK$', 'HKD'],
+    ['SG$', 'SGD'], ['MX$', 'MXN'], ['NT$', 'TWD'], ['US$', 'USD'],
+    ['A$', 'AUD'], ['C$', 'CAD'], ['S$', 'SGD'], ['R$', 'BRL'],
+    ['₹', 'INR'], ['€', 'EUR'], ['£', 'GBP'], ['₩', 'KRW'],
+    ['₺', 'TRY'], ['₽', 'RUB'], ['₫', 'VND'], ['₱', 'PHP'],
+    ['฿', 'THB'], ['zł', 'PLN'], ['CHF', 'CHF'], ['AED', 'AED'],
+    ['SAR', 'SAR'], ['PKR', 'PKR'], ['INR', 'INR'], ['EUR', 'EUR'],
+    ['GBP', 'GBP'], ['USD', 'USD'], ['JPY', 'JPY'], ['CNY', 'CNY']
+  ];
+  for (var i = 0; i < exact.length; i++) {
+    if (text.indexOf(exact[i][0]) !== -1) return exact[i][1];
+  }
+  if (/(?:^|\s)Rs\.?(?=\s|\d)/i.test(text)) {
+    return /\.pk$/i.test(host) ? 'PKR' : 'INR';
+  }
+  if (text.indexOf('¥') !== -1 || text.indexOf('￥') !== -1) {
+    return /\.cn$/i.test(host) ? 'CNY' : 'JPY';
+  }
+  if (text.indexOf('$') !== -1) {
+    if (/\.ca$/i.test(host)) return 'CAD';
+    if (/\.au$/i.test(host)) return 'AUD';
+    if (/\.sg$/i.test(host)) return 'SGD';
+    if (/\.mx$/i.test(host)) return 'MXN';
+    return 'USD';
+  }
+  if (/\.(?:in)$/i.test(host) || /(?:flipkart\.com|myntra\.com|amazon\.in|croma\.com|nykaa\.com)$/i.test(host)) return 'INR';
+  if (/\.uk$/i.test(host)) return 'GBP';
+  if (/\.(?:de|fr|it|es|nl|be|at|ie)$/i.test(host)) return 'EUR';
+  if (/\.jp$/i.test(host)) return 'JPY';
+  if (/\.ca$/i.test(host)) return 'CAD';
+  if (/\.au$/i.test(host)) return 'AUD';
+  return '';
+}
+
+function tuExtractPageMetadata() {
+  var title = '';
+  var imageUrl = '';
+  var logoUrl = '';
+  var currencyCode = '';
+
+  try {
+    var ld = tuReadJsonLd();
+    if (ld && ld.priceCurrency) currencyCode = String(ld.priceCurrency).toUpperCase();
+  } catch (_) {}
+
+  var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+  for (var s = 0; s < scripts.length; s++) {
+    try {
+      var parsed = JSON.parse(scripts[s].textContent || '{}');
+      var list = Array.isArray(parsed) ? parsed : [parsed];
+      for (var k = 0; k < list.length; k++) {
+        var item = list[k];
+        if (!item) continue;
+        if (!title && item.name && /product/i.test(String(item['@type'] || ''))) {
+          title = String(item.name).trim();
+        }
+        if (!imageUrl && item.image) {
+          var img = Array.isArray(item.image) ? item.image[0] : item.image;
+          if (typeof img === 'string') imageUrl = img;
+          else if (img && img.url) imageUrl = String(img.url);
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (!title) {
+    var ogT = document.querySelector('meta[property="og:title"]');
+    if (ogT) title = (ogT.getAttribute('content') || '').trim();
+  }
+  if (!title) {
+    var h1 = document.querySelector('h1');
+    if (h1) title = (h1.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  if (!title) {
+    title = (document.title || '').replace(/\s+/g, ' ').trim();
+  }
+  title = title.replace(/\s*[:|\-–—]\s*(?:Buy\s+Online.*|Amazon(?:\.[a-z.]+)?|Flipkart(?:\.com)?|Walmart(?:\.com)?|Best\s*Buy|Target|eBay|Myntra|Croma)\s*$/i, '').trim();
+
+  if (!imageUrl) {
+    var metaImg = document.querySelector('meta[property="og:image:secure_url"], meta[property="og:image"], meta[name="twitter:image"]');
+    if (metaImg) imageUrl = (metaImg.getAttribute('content') || '').trim();
+  }
+
+  var logoEl = document.querySelector('link[rel="apple-touch-icon"], link[rel="icon"], link[rel="shortcut icon"]');
+  if (logoEl && logoEl.getAttribute('href')) {
+    try {
+      logoUrl = new URL(logoEl.getAttribute('href'), location.href).href;
+    } catch (_) {}
+  } else {
+    try {
+      logoUrl = location.origin + '/favicon.ico';
+    } catch (_) {}
+  }
+
+  if (!currencyCode) {
+    currencyCode = tuDetectCurrencyCode(document.body ? document.body.innerText.slice(0, 1500) : '', location.href);
+  }
+
+  return {
+    title: title,
+    imageUrl: imageUrl,
+    logoUrl: logoUrl,
+    currencyCode: currencyCode
+  };
+}
+
+function tuBuildPriceConfig(el, confidenceScore) {
   var rawText = tuSiblingCents(el, tuSaleText(el) || (el.textContent || '').trim());
   var token = tuPriceToken(rawText) || rawText;
   var parsed = tuParsePrice(token);
+  var sym = tuCurrencySymbol(rawText);
+  var detectedCurrency = tuDetectCurrencyCode(rawText, location.href);
+  var cleanOriginal = sym ? (sym + ' ' + token).trim() : token;
   var rect = el.getBoundingClientRect ? el.getBoundingClientRect() : { top: 0, left: 0, width: 0, height: 0 };
   var style = {};
   try {
@@ -537,19 +664,21 @@ function tuBuildPriceConfig(el) {
   return {
     elementXPath: tuBuildXPath(el),
     cssSelectors: tuBuildCssSelectors(el),
-    textSignature: tuStoredText(rawText).slice(0, 50),
+    textSignature: tuStoredText(cleanOriginal).slice(0, 50),
     positionHash: Math.round(rect.top) + '|' + Math.round(rect.left) + '|' + Math.round(rect.width) + '|' + Math.round(rect.height),
     pricePattern: '',
     contextElements: {
       nearbyLabels: nearbyText,
       containerSelector: containerSelector,
       ancestorClasses: ancestorClasses.join('|'),
-      currencySymbol: tuCurrencySymbol(rawText),
+      currencySymbol: sym,
+      currencyCode: detectedCurrency,
+      confidence: String(typeof confidenceScore === 'number' ? confidenceScore : 75),
       isStrikethrough: String(tuIsStruck(el)),
       relativeTop: (rect.top / vh).toFixed(3),
       elementTag: el.tagName
     },
-    originalPriceText: tuStoredText(rawText),
+    originalPriceText: cleanOriginal,
     positionTop: Math.round(rect.top),
     positionLeft: Math.round(rect.left),
     fontSize: parseFloat(style.fontSize) || 14,

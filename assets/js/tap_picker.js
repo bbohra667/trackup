@@ -27,8 +27,8 @@ if (!window.__trackupTapPickerActive__) {
     var target = ev.target;
     if (!target || target.id === '__trackup_picker_box__') return;
 
-    var rawText = (target.textContent || '').trim();
-    var token = tuPriceToken(rawText);
+    var cleanText = tuSiblingCents(target, tuSaleText(target) || (target.textContent || '').trim());
+    var token = tuPriceToken(cleanText);
     if (!token) {
       return;
     }
@@ -40,7 +40,7 @@ if (!window.__trackupTapPickerActive__) {
     var owner = tuDeepestOwner(target, token);
     showBoxFor(owner);
 
-    var cfg = tuBuildPriceConfig(owner);
+    var cfg = tuBuildPriceConfig(owner, 95);
     tuEmitSelected(JSON.stringify(cfg));
   }
 

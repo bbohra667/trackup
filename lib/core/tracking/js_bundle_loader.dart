@@ -90,6 +90,8 @@ class JsBundleLoader {
   Future<String> loadHighlighterScript() => _loadRaw(priceHighlighterAsset);
   Future<String> loadPopupDismisserScript() => _loadRaw(popupDismisserAsset);
   Future<String> loadImageExtractorScript() => _loadRaw(imageExtractorAsset);
+  Future<String> buildMetadataExtractorScript() =>
+      _wrapWithPreamble('return JSON.stringify(tuExtractPageMetadata());');
   Future<String> loadReadDetectedConfigsScript() =>
       _loadRaw(readDetectedConfigsAsset);
 }
