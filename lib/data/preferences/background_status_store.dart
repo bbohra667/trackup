@@ -9,6 +9,7 @@ class BackgroundStatusStore {
   static const String lastSweepAtKey = 'last_background_sweep_at';
   static const String lastSweepOutcomeKey = 'last_background_sweep_outcome';
   static const String headsUpPriceRisesKey = 'heads_up_price_rises';
+  static const String groupByStoreKey = 'home_group_by_store';
 
   final SharedPreferencesAsync _prefs;
 
@@ -32,5 +33,13 @@ class BackgroundStatusStore {
 
   Future<void> setHeadsUpForPriceRises(bool enabled) async {
     await _prefs.setBool(headsUpPriceRisesKey, enabled);
+  }
+
+  Future<bool> getGroupByStore() async {
+    return (await _prefs.getBool(groupByStoreKey)) ?? false;
+  }
+
+  Future<void> setGroupByStore(bool enabled) async {
+    await _prefs.setBool(groupByStoreKey, enabled);
   }
 }

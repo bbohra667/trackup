@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../../core/tracking/page_metadata.dart';
 import '../../core/tracking/price_tracking_config.dart';
 
 part 'app_database.g.dart';
@@ -605,5 +606,50 @@ class AppDatabase extends _$AppDatabase {
     return (update(products)..where((p) => p.id.equals(productId))).write(
       ProductsCompanion(nextCheckAt: Value(nextCheckAtMs)),
     );
+  }
+
+  static const List<int> _domainTagPalette = [
+    0xFFE53935,
+    0xFF1E88E5,
+    0xFF43A047,
+    0xFFFB8C00,
+    0xFF8E24AA,
+    0xFF00897B,
+    0xFF3949AB,
+    0xFFD81B60,
+  ];
+
+  int _domainTagColor(String brand) {
+    var hash = 0;
+    for (final codeUnit in brand.toLowerCase().codeUnits) {
+      hash = (hash * 31 + codeUnit) & 0x7fffffff;
+    }
+    return _domainTagPalette[hash % _domainTagPalette.length];
+  }
+
+  /// Automatically resolves a clean store brand tag for [url], creating it if
+  /// not already present (case-insensitive), and attaches it to [productId].
+  Future<Tag?> ensureAndAttachDomainTag({
+    required int productId,
+    required String url,
+  }) async {
+    final brand = DomainBrandHelper.brandNameForUrl(url).trim();
+    if (brand.isEmpty) return null;
+
+    var tag =
+        await (select(tags)
+              ..where((t) => t.name.lower().equals(brand.toLowerCase())))
+            .getSingleOrNull();
+
+    tag ??= await into(tags).insertReturning(
+      TagsCompanion.insert(
+        name: brand,
+        colorArgb: _domainTagColor(brand),
+        createdAt: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
+
+    await attachTag(productId: productId, tagId: tag.id);
+    return tag;
   }
 }

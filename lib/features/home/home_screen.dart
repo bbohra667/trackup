@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
+import '../../app/theme/trackup_colors.dart';
 import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/tracking/page_metadata.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
+import 'track_url_bottom_sheet.dart';
 
 enum WatchlistFilter { all, active, dropped, targetHit, errors, paused }
 
@@ -136,6 +139,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
+    final groupByStore = ref.watch(groupByStoreProvider).value ?? false;
     final sortOption = WatchlistSortOption.fromKey(prefs.sortOption);
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
@@ -199,6 +203,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       tooltip: 'Search',
                       onPressed: () => context.push(AppRoutes.search),
                       icon: const Icon(Icons.search_rounded),
+                    ),
+                    IconButton(
+                      tooltip: groupByStore
+                          ? 'Flat List View'
+                          : 'Group by Store',
+                      onPressed: () async {
+                        await ref
+                            .read(backgroundStatusStoreProvider)
+                            .setGroupByStore(!groupByStore);
+                        ref.invalidate(groupByStoreProvider);
+                      },
+                      icon: Icon(
+                        groupByStore
+                            ? Icons.view_list_rounded
+                            : Icons.folder_copy_outlined,
+                      ),
                     ),
                     PopupMenuButton<WatchlistSortOption>(
                       tooltip: 'Sort Watchlist',
@@ -364,7 +384,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 if (items.isEmpty)
                                   FilledButton.icon(
                                     onPressed: () =>
-                                        context.push(AppRoutes.addProduct),
+                                        showTrackUrlBottomSheet(context),
                                     icon: const Icon(Icons.add_rounded),
                                     label: const Text('Track First Product'),
                                   )
@@ -386,6 +406,101 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 );
               }
 
+              if (groupByStore) {
+                final grouped = <String, List<Product>>{};
+                for (final product in filtered) {
+                  final brand = DomainBrandHelper.brandNameForUrl(product.url);
+                  final label = brand.isNotEmpty ? brand : 'Other Stores';
+                  grouped.putIfAbsent(label, () => <Product>[]).add(product);
+                }
+                final storeEntries = grouped.entries.toList(growable: false);
+                return SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    density.cardPadding,
+                    8,
+                    density.cardPadding,
+                    96,
+                  ),
+                  sliver: SliverList.separated(
+                    itemCount: storeEntries.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
+                    itemBuilder: (context, groupIndex) {
+                      final entry = storeEntries[groupIndex];
+                      final storeName = entry.key;
+                      final groupItems = entry.value;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 14,
+                                  backgroundColor:
+                                      colorScheme.secondaryContainer,
+                                  child: Text(
+                                    storeName.isNotEmpty
+                                        ? storeName[0].toUpperCase()
+                                        : '?',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          color:
+                                              colorScheme.onSecondaryContainer,
+                                        ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    storeName,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall,
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.surfaceContainerHigh,
+                                    borderRadius: BorderRadius.circular(
+                                      TrackUpMotion.pillRadius,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '${groupItems.length}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          for (var i = 0; i < groupItems.length; i++) ...[
+                            _buildProductCard(
+                              context,
+                              product: groupItems[i],
+                              brightness: brightness,
+                              accent: accent,
+                              density: density,
+                              colorScheme: colorScheme,
+                            ),
+                            if (i < groupItems.length - 1)
+                              SizedBox(height: density.listGap),
+                          ],
+                        ],
+                      );
+                    },
+                  ),
+                );
+              }
+
               return SliverPadding(
                 padding: EdgeInsets.fromLTRB(
                   density.cardPadding,
@@ -396,146 +511,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 sliver: SliverList.separated(
                   itemCount: filtered.length,
                   separatorBuilder: (_, _) => SizedBox(height: density.listGap),
-                  itemBuilder: (context, index) {
-                    final product = filtered[index];
-                    final formatted = SupportedCurrencies.formatPrice(
-                      product.currentPrice,
-                      product.currency,
-                    );
-                    final host = Uri.tryParse(product.url)?.host ?? product.url;
-                    final statusBadge = _statusBadgeFor(product);
-                    final isSelected = _selectedIds.contains(product.id);
-                    return Card(
-                      color: isSelected
-                          ? accent.softContainerFor(brightness)
-                          : null,
-                      shape: TrackUpMotion.heroCardShape(
-                        borderColor: isSelected
-                            ? accent.foregroundFor(brightness)
-                            : colorScheme.outline,
-                      ),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(
-                          TrackUpMotion.heroCardRadius,
-                        ),
-                        onLongPress: () => _toggleSelection(product.id),
-                        onTap: () {
-                          if (_inSelectionMode) {
-                            _toggleSelection(product.id);
-                          } else {
-                            context.push(
-                              AppRoutes.productDetailsPath(product.id),
-                            );
-                          }
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.all(density.cardPadding),
-                          child: Row(
-                            children: [
-                              if (_inSelectionMode) ...[
-                                Icon(
-                                  isSelected
-                                      ? Icons.check_circle_rounded
-                                      : Icons.radio_button_unchecked_rounded,
-                                  color: isSelected
-                                      ? accent.foregroundFor(brightness)
-                                      : colorScheme.onSurfaceVariant,
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      host,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      product.name,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    if (product.targetPrice != null ||
-                                        statusBadge != null) ...[
-                                      const SizedBox(height: 8),
-                                      Wrap(
-                                        spacing: 8,
-                                        runSpacing: 4,
-                                        crossAxisAlignment:
-                                            WrapCrossAlignment.center,
-                                        children: [
-                                          if (statusBadge != null)
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 3,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: colorScheme
-                                                    .surfaceContainerHigh,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                      TrackUpMotion.pillRadius,
-                                                    ),
-                                              ),
-                                              child: Text(
-                                                statusBadge,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelSmall,
-                                              ),
-                                            ),
-                                          if (product.targetPrice != null)
-                                            Text(
-                                              'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',
-                                              style: context
-                                                  .expressiveText
-                                                  .priceSmall
-                                                  .copyWith(
-                                                    color: colorScheme
-                                                        .onSurfaceVariant,
-                                                  ),
-                                            ),
-                                        ],
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: accent.softContainerFor(brightness),
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Text(
-                                  formatted,
-                                  style: context.expressiveText.priceMedium
-                                      .copyWith(
-                                        color: accent.foregroundFor(brightness),
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  itemBuilder: (context, index) => _buildProductCard(
+                    context,
+                    product: filtered[index],
+                    brightness: brightness,
+                    accent: accent,
+                    density: density,
+                    colorScheme: colorScheme,
+                  ),
                 ),
               );
             },
@@ -543,9 +526,156 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(AppRoutes.addProduct),
+        onPressed: () => showTrackUrlBottomSheet(context),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Track Price'),
+        label: const Text('Track Product'),
+      ),
+    );
+  }
+
+  Widget _buildProductCard(
+    BuildContext context, {
+    required Product product,
+    required Brightness brightness,
+    required TrackUpAccentTones accent,
+    required TrackUpDensity density,
+    required ColorScheme colorScheme,
+  }) {
+    final formatted = SupportedCurrencies.formatPrice(
+      product.currentPrice,
+      product.currency,
+    );
+    final brand = DomainBrandHelper.brandNameForUrl(product.url);
+    final storeLabel = brand.isNotEmpty
+        ? brand
+        : (Uri.tryParse(product.url)?.host ?? product.url);
+    final statusBadge = _statusBadgeFor(product);
+    final isSelected = _selectedIds.contains(product.id);
+    final hasImage = product.imageUrl != null && product.imageUrl!.isNotEmpty;
+
+    return Card(
+      color: isSelected ? accent.softContainerFor(brightness) : null,
+      shape: TrackUpMotion.heroCardShape(
+        borderColor: isSelected
+            ? accent.foregroundFor(brightness)
+            : colorScheme.outline,
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(TrackUpMotion.heroCardRadius),
+        onLongPress: () => _toggleSelection(product.id),
+        onTap: () {
+          if (_inSelectionMode) {
+            _toggleSelection(product.id);
+          } else {
+            context.push(AppRoutes.productDetailsPath(product.id));
+          }
+        },
+        child: Padding(
+          padding: EdgeInsets.all(density.cardPadding),
+          child: Row(
+            children: [
+              if (_inSelectionMode) ...[
+                Icon(
+                  isSelected
+                      ? Icons.check_circle_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  color: isSelected
+                      ? accent.foregroundFor(brightness)
+                      : colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 12),
+              ] else if (hasImage) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.network(
+                    product.imageUrl!,
+                    width: 44,
+                    height: 44,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Container(
+                      width: 44,
+                      height: 44,
+                      color: colorScheme.surfaceContainerHigh,
+                      child: const Icon(Icons.shopping_bag_outlined, size: 20),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      storeLabel,
+                      style: Theme.of(context).textTheme.labelMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      product.name,
+                      style: Theme.of(context).textTheme.titleMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (product.targetPrice != null || statusBadge != null) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (statusBadge != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.surfaceContainerHigh,
+                                borderRadius: BorderRadius.circular(
+                                  TrackUpMotion.pillRadius,
+                                ),
+                              ),
+                              child: Text(
+                                statusBadge,
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ),
+                          if (product.targetPrice != null)
+                            Text(
+                              'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',
+                              style: context.expressiveText.priceSmall.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: accent.softContainerFor(brightness),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  formatted,
+                  style: context.expressiveText.priceMedium.copyWith(
+                    color: accent.foregroundFor(brightness),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

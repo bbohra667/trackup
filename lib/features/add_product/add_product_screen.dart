@@ -85,6 +85,10 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     );
     if (selected != null && mounted) {
       setState(() => _currencyCode = selected);
+      await ref
+          .read(userPreferencesProvider.notifier)
+          .setCurrencyCode(selected);
+      await ref.read(userPreferencesProvider.notifier).setCurrencyCode(selected);
     }
   }
 

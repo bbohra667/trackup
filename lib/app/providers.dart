@@ -223,6 +223,10 @@ final headsUpPriceRisesProvider = FutureProvider<bool>((ref) {
   return ref.watch(backgroundStatusStoreProvider).getHeadsUpForPriceRises();
 });
 
+final groupByStoreProvider = FutureProvider<bool>((ref) {
+  return ref.watch(backgroundStatusStoreProvider).getGroupByStore();
+});
+
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),
 );

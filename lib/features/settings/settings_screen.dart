@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_colors.dart';
+import '../../core/currency/supported_currencies.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../shared/cadence_slider.dart';
+import '../shared/currency_picker_sheet.dart';
 import 'backup_restore_sheet.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
@@ -26,6 +28,7 @@ class SettingsScreen extends ConsumerWidget {
     final lastSweepLabel = lastSweep?.timestampMs == null
         ? 'No background sweep recorded yet'
         : '${DateFormat('MMM d, HH:mm').format(DateTime.fromMillisecondsSinceEpoch(lastSweep!.timestampMs!))} — ${lastSweep.outcome ?? 'Completed'}';
+    final defaultCurrency = SupportedCurrencies.byCode(prefs.currencyCode);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -108,6 +111,24 @@ class SettingsScreen extends ConsumerWidget {
                       await ref.read(reconcileBackgroundScheduleProvider)();
                     },
                   ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.currency_exchange_rounded),
+                  title: const Text('Default Currency'),
+                  subtitle: Text(
+                    '${defaultCurrency.symbol} ${defaultCurrency.code} — ${defaultCurrency.name}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () async {
+                    final selected = await showCurrencyPickerSheet(
+                      context,
+                      selectedCode: prefs.currencyCode,
+                    );
+                    if (selected != null) {
+                      await notifier.setCurrencyCode(selected);
+                    }
+                  },
                 ),
                 const Divider(height: 1),
                 ListTile(
