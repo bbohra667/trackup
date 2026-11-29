@@ -652,4 +652,21 @@ class AppDatabase extends _$AppDatabase {
     await attachTag(productId: productId, tagId: tag.id);
     return tag;
   }
+
+  /// Watches the earliest recorded price for every tracked product so savings
+  /// summaries stay live as history entries are created or pruned.
+  Stream<Map<int, double>> watchInitialPricesMap() {
+    return (select(priceHistoryEntries)..orderBy([
+          (e) => OrderingTerm.asc(e.timestamp),
+          (e) => OrderingTerm.asc(e.id),
+        ]))
+        .watch()
+        .map((rows) {
+          final map = <int, double>{};
+          for (final row in rows) {
+            map.putIfAbsent(row.productId, () => row.price);
+          }
+          return map;
+        });
+  }
 }

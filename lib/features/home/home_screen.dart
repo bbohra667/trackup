@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
@@ -48,8 +51,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   WatchlistFilter _selectedFilter = WatchlistFilter.all;
   int? _selectedTagId;
   final Set<int> _selectedIds = <int>{};
+  bool _checkingAll = false;
+  int _checkAllCompleted = 0;
+  int _checkAllTotal = 0;
 
   bool get _inSelectionMode => _selectedIds.isNotEmpty;
+
+  Future<void> _runCheckAll(List<Product> items) async {
+    final activeCount = items.where((p) => p.isActive && !p.isDeleted).length;
+    if (_checkingAll || activeCount == 0) return;
+    setState(() {
+      _checkingAll = true;
+      _checkAllCompleted = 0;
+      _checkAllTotal = activeCount;
+    });
+
+    try {
+      final prefs =
+          ref.read(userPreferencesProvider).value ?? const UserPreferences();
+      final result = await ref
+          .read(headlessPriceCheckerProvider)
+          .checkAllActiveProducts(
+            prefs: prefs,
+            onProgress: (done, total) {
+              if (mounted) {
+                setState(() {
+                  _checkAllCompleted = done;
+                  _checkAllTotal = total;
+                });
+              }
+            },
+          );
+      if (!mounted) return;
+      final summary = result.updated == 0 && result.failed == 0
+          ? 'All ${result.checked} products are up to date'
+          : 'Checked ${result.checked} products · ${result.updated} updated${result.failed > 0 ? ' · ${result.failed} failed' : ''}';
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(summary)));
+    } finally {
+      if (mounted) {
+        setState(() => _checkingAll = false);
+      }
+    }
+  }
 
   void _toggleSelection(int productId) {
     setState(() {
@@ -135,6 +179,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
 
     final productsAsync = ref.watch(activeProductsProvider);
+    final initialPrices =
+        ref.watch(initialPricesMapProvider).value ?? const <int, double>{};
     final tags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
     final prefs =
@@ -270,6 +316,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ],
           ),
+          if (!_inSelectionMode && (productsAsync.value?.isNotEmpty ?? false))
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  density.cardPadding,
+                  8,
+                  density.cardPadding,
+                  4,
+                ),
+                child: _DashboardSummaryCard(
+                  products: productsAsync.value!,
+                  initialPrices: initialPrices,
+                  fallbackCurrency: prefs.currencyCode,
+                  checkingAll: _checkingAll,
+                  checkAllCompleted: _checkAllCompleted,
+                  checkAllTotal: _checkAllTotal,
+                  onCheckAll: () => _runCheckAll(productsAsync.value!),
+                ),
+              ),
+            ),
           SliverToBoxAdapter(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -689,5 +755,210 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (p.failureReason != null && p.failureReason!.isNotEmpty) return 'Retry';
     if (!p.isActive) return 'Paused';
     return null;
+  }
+}
+
+class _DashboardSummaryCard extends StatelessWidget {
+  const _DashboardSummaryCard({
+    required this.products,
+    required this.initialPrices,
+    required this.fallbackCurrency,
+    required this.checkingAll,
+    required this.checkAllCompleted,
+    required this.checkAllTotal,
+    required this.onCheckAll,
+  });
+
+  final List<Product> products;
+  final Map<int, double> initialPrices;
+  final String fallbackCurrency;
+  final bool checkingAll;
+  final int checkAllCompleted;
+  final int checkAllTotal;
+  final VoidCallback onCheckAll;
+
+  String _formatLastChecked(int? timestampMs) {
+    if (timestampMs == null || timestampMs <= 0) return 'Not yet';
+    final diff = DateTime.now().difference(
+      DateTime.fromMillisecondsSinceEpoch(timestampMs),
+    );
+    if (diff.inMinutes < 1) return 'Just now';
+    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+    if (diff.inHours < 24) return '${diff.inHours}h ago';
+    return DateFormat('MMM d')
+        .format(DateTime.fromMillisecondsSinceEpoch(timestampMs));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    final accent = context.accentTones;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    String? savingsCurrency;
+    var dropsCount = 0;
+    int? latestCheckMs;
+
+    for (final p in products) {
+      final baseline = initialPrices[p.id] ?? p.currentPrice;
+      if (baseline - p.currentPrice > 0.01) {
+        dropsCount++;
+        savingsCurrency ??= p.currency;
+      }
+      if (p.lastChecked != null) {
+        latestCheckMs = latestCheckMs == null
+            ? p.lastChecked
+            : math.max(latestCheckMs, p.lastChecked!);
+      }
+    }
+
+    final displayCurrency = savingsCurrency ?? fallbackCurrency;
+    var totalSaved = 0.0;
+    for (final p in products) {
+      if (p.currency != displayCurrency) continue;
+      final baseline = initialPrices[p.id] ?? p.currentPrice;
+      if (baseline > p.currentPrice) {
+        totalSaved += baseline - p.currentPrice;
+      }
+    }
+
+    final activeCount = products
+        .where((p) => p.isActive && !p.isDeleted)
+        .length;
+    final progressValue = checkingAll && checkAllTotal > 0
+        ? (checkAllCompleted / checkAllTotal).clamp(0.0, 1.0)
+        : null;
+
+    return Card(
+      shape: TrackUpMotion.heroCardShape(borderColor: colorScheme.outline),
+      child: Padding(
+        padding: EdgeInsets.all(context.densityTokens.cardPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Total Saved',
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        SupportedCurrencies.formatPrice(
+                          totalSaved,
+                          displayCurrency,
+                        ),
+                        style: context.expressiveText.priceLarge.copyWith(
+                          color: totalSaved > 0
+                              ? accent.foregroundFor(brightness)
+                              : colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                FilledButton.tonalIcon(
+                  onPressed: (checkingAll || activeCount == 0)
+                      ? null
+                      : onCheckAll,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent.softContainerFor(brightness),
+                    foregroundColor: accent.foregroundFor(brightness),
+                  ),
+                  icon: checkingAll
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.sync_rounded, size: 18),
+                  label: Text(
+                    checkingAll
+                        ? '$checkAllCompleted/$checkAllTotal'
+                        : 'Check All',
+                  ),
+                ),
+              ],
+            ),
+            if (checkingAll) ...[
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(TrackUpMotion.pillRadius),
+                child: LinearProgressIndicator(value: progressValue),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _DashboardStatTile(
+                    label: 'Tracked',
+                    value: '${products.length}',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _DashboardStatTile(
+                    label: 'Price Drops',
+                    value: '$dropsCount',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _DashboardStatTile(
+                    label: 'Last Check',
+                    value: _formatLastChecked(latestCheckMs),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DashboardStatTile extends StatelessWidget {
+  const _DashboardStatTile({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(color: colorScheme.onSurfaceVariant),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleSmall,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
   }
 }

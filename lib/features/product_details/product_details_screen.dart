@@ -9,37 +9,153 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
+import '../../app/theme/trackup_colors.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../core/tracking/headless_price_checker.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
 
+typedef _CheckFeedback = ({String message, bool isError, bool isPositive});
+
 /// Displays tracked price metrics, interactive `fl_chart` price history,
-/// quarantine/out-of-stock status banners, and edit/recapture/trash actions.
-class ProductDetailsScreen extends ConsumerWidget {
+/// status banners, Watch Logs, and quick navbar product actions.
+class ProductDetailsScreen extends ConsumerStatefulWidget {
   const ProductDetailsScreen({super.key, required this.productId});
 
   final int productId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final productAsync = ref.watch(productByIdProvider(productId));
+  ConsumerState<ProductDetailsScreen> createState() =>
+      _ProductDetailsScreenState();
+}
+
+class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
+  bool _checkingNow = false;
+  _CheckFeedback? _lastCheckFeedback;
+
+  Future<void> _triggerCheckNow(Product product) async {
+    if (_checkingNow) return;
+    setState(() {
+      _checkingNow = true;
+      _lastCheckFeedback = null;
+    });
+    try {
+      final prefs =
+          ref.read(userPreferencesProvider).value ?? const UserPreferences();
+      final outcome = await ref
+          .read(headlessPriceCheckerProvider)
+          .checkProduct(product.id, prefs: prefs);
+      if (!mounted) return;
+      final feedback = switch (outcome) {
+        CheckOutcome.updated => (
+          message: 'Price check completed — price updated.',
+          isError: false,
+          isPositive: true,
+        ),
+        CheckOutcome.quarantined => (
+          message:
+              'Verifying an unusual price change on the next scheduled check.',
+          isError: false,
+          isPositive: false,
+        ),
+        CheckOutcome.unchanged => (
+          message: 'Price is up to date — no change detected.',
+          isError: false,
+          isPositive: false,
+        ),
+        CheckOutcome.failed => (
+          message: 'Check failed — tap Recapture if the store page changed.',
+          isError: true,
+          isPositive: false,
+        ),
+        CheckOutcome.skipped => (
+          message: 'Tracking is paused for this product.',
+          isError: false,
+          isPositive: false,
+        ),
+      };
+      setState(() => _lastCheckFeedback = feedback);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(feedback.message)));
+    } finally {
+      if (mounted) {
+        setState(() => _checkingNow = false);
+      }
+    }
+  }
+
+  Future<void> _shareDeal(
+    Product product,
+    List<PriceHistoryEntry> history,
+    TrackUpAccentTones accent,
+  ) async {
+    double? previousPrice;
+    for (var i = history.length - 1; i >= 0; i--) {
+      if ((history[i].price - product.currentPrice).abs() > 0.009) {
+        previousPrice = history[i].price;
+        break;
+      }
+    }
+    await ref
+        .read(dealCardRendererProvider)
+        .shareDealCard(
+          productName: product.name,
+          url: product.url,
+          currentPrice: product.currentPrice,
+          currencyCode: product.currency,
+          previousPrice: previousPrice,
+          accent: accent,
+        );
+  }
+
+  void _openRecapture(Product product) {
+    final uri = Uri(
+      path: AppRoutes.webview,
+      queryParameters: {'url': product.url, 'productId': product.id.toString()},
+    );
+    context.push(uri.toString());
+  }
+
+  Future<void> _handleMoreAction(String action, Product product) async {
+    final db = ref.read(appDatabaseProvider);
+    switch (action) {
+      case 'toggle_active':
+        await db.toggleProductActive(product.id, !product.isActive);
+      case 'delete':
+        await db.softDeleteProduct(product.id);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('${product.name} moved to Recently Deleted'),
+            ),
+          );
+          context.go(AppRoutes.home);
+        }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final productAsync = ref.watch(productByIdProvider(widget.productId));
     final history =
-        ref.watch(priceHistoryProvider(productId)).value ??
+        ref.watch(priceHistoryProvider(widget.productId)).value ??
         const <PriceHistoryEntry>[];
     final tags =
-        ref.watch(productTagsProvider(productId)).value ?? const <Tag>[];
+        ref.watch(productTagsProvider(widget.productId)).value ?? const <Tag>[];
+    final product = productAsync.value;
+    final accent = context.accentTones;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Product Details'),
         actions: [
-          if (productAsync.value != null)
+          if (product != null)
             IconButton(
               tooltip: 'Edit Product',
               onPressed: () =>
-                  context.push(AppRoutes.editProductPath(productId)),
+                  context.push(AppRoutes.editProductPath(product.id)),
               icon: const Icon(Icons.edit_outlined),
             ),
         ],
@@ -47,8 +163,8 @@ class ProductDetailsScreen extends ConsumerWidget {
       body: productAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) => Center(child: Text('Error loading item: $err')),
-        data: (product) {
-          if (product == null) {
+        data: (loadedProduct) {
+          if (loadedProduct == null) {
             return Center(
               child: FilledButton.tonal(
                 onPressed: () => context.go(AppRoutes.home),
@@ -57,13 +173,133 @@ class ProductDetailsScreen extends ConsumerWidget {
             );
           }
           return _ProductDetailsBody(
-            product: product,
+            product: loadedProduct,
             history: history,
             tags: tags,
             retentionDays: 365,
+            lastCheckFeedback: _lastCheckFeedback,
+            onDismissFeedback: () => setState(() => _lastCheckFeedback = null),
           );
         },
       ),
+      bottomNavigationBar: product == null
+          ? null
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainer,
+                border: Border(top: BorderSide(color: colorScheme.outline)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_checkingNow)
+                      const LinearProgressIndicator(minHeight: 3),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: FilledButton.icon(
+                              onPressed: _checkingNow
+                                  ? null
+                                  : () => _triggerCheckNow(product),
+                              icon: _checkingNow
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : const Icon(Icons.sync_rounded),
+                              label: Text(
+                                _checkingNow ? 'Checking...' : 'Check Now',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          IconButton(
+                            tooltip: 'Open Store',
+                            onPressed: () {
+                              final uri = Uri.tryParse(product.url);
+                              if (uri != null) {
+                                launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.open_in_new_rounded),
+                          ),
+                          IconButton(
+                            tooltip: 'Share Deal',
+                            onPressed: () =>
+                                _shareDeal(product, history, accent),
+                            icon: const Icon(Icons.share_outlined),
+                          ),
+                          IconButton(
+                            tooltip: 'Recapture',
+                            onPressed: () => _openRecapture(product),
+                            icon: const Icon(Icons.my_location_rounded),
+                          ),
+                          PopupMenuButton<String>(
+                            tooltip: 'More actions',
+                            icon: const Icon(Icons.more_vert_rounded),
+                            onSelected: (action) =>
+                                _handleMoreAction(action, product),
+                            itemBuilder: (context) => [
+                              PopupMenuItem(
+                                value: 'toggle_active',
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      product.isActive
+                                          ? Icons.pause_rounded
+                                          : Icons.play_arrow_rounded,
+                                      size: 20,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Text(
+                                      product.isActive
+                                          ? 'Pause Tracking'
+                                          : 'Resume Tracking',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: 'delete',
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.delete_outline_rounded,
+                                      size: 20,
+                                      color: colorScheme.error,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Text(
+                                      'Delete Product',
+                                      style: TextStyle(
+                                        color: colorScheme.error,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
     );
   }
 }
@@ -74,12 +310,16 @@ class _ProductDetailsBody extends ConsumerStatefulWidget {
     required this.history,
     required this.tags,
     required this.retentionDays,
+    required this.lastCheckFeedback,
+    required this.onDismissFeedback,
   });
 
   final Product product;
   final List<PriceHistoryEntry> history;
   final List<Tag> tags;
   final int retentionDays;
+  final _CheckFeedback? lastCheckFeedback;
+  final VoidCallback onDismissFeedback;
 
   @override
   ConsumerState<_ProductDetailsBody> createState() =>
@@ -96,6 +336,7 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
     final history = widget.history;
     final tags = widget.tags;
     final retentionDays = widget.retentionDays;
+    final lastCheckFeedback = widget.lastCheckFeedback;
     final watchLogs =
         ref.watch(watchLogsProvider(product.id)).value ??
         const <WatchLogEntry>[];
@@ -103,7 +344,6 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
     final accent = context.accentTones;
     final density = context.densityTokens;
     final colorScheme = Theme.of(context).colorScheme;
-    final db = ref.read(appDatabaseProvider);
 
     final cutoffMs = DateTime.now()
         .subtract(Duration(days: retentionDays))
@@ -122,6 +362,56 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
     return ListView(
       padding: EdgeInsets.all(density.cardPadding),
       children: [
+        if (lastCheckFeedback != null) ...[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: lastCheckFeedback.isError
+                  ? colorScheme.errorContainer
+                  : lastCheckFeedback.isPositive
+                  ? accent.softContainerFor(brightness)
+                  : colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  lastCheckFeedback.isError
+                      ? Icons.error_outline_rounded
+                      : lastCheckFeedback.isPositive
+                      ? Icons.check_circle_outline_rounded
+                      : Icons.info_outline_rounded,
+                  size: 18,
+                  color: lastCheckFeedback.isError
+                      ? colorScheme.onErrorContainer
+                      : lastCheckFeedback.isPositive
+                      ? accent.foregroundFor(brightness)
+                      : colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    lastCheckFeedback.message,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: lastCheckFeedback.isError
+                          ? colorScheme.onErrorContainer
+                          : lastCheckFeedback.isPositive
+                          ? accent.foregroundFor(brightness)
+                          : colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: 'Dismiss',
+                  onPressed: widget.onDismissFeedback,
+                  icon: const Icon(Icons.close_rounded, size: 16),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: density.listGap),
+        ],
         Card(
           child: Padding(
             padding: EdgeInsets.all(density.cardPadding),
@@ -180,7 +470,7 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                   Expanded(
                     child: Text(
                       product.pendingPrice != null
-                          ? 'Unusual reading (${SupportedCurrencies.formatPrice(product.pendingPrice!, product.currency)}) quarantined for confirmation check.'
+                          ? 'Verifying an unusual price change (${SupportedCurrencies.formatPrice(product.pendingPrice!, product.currency)}) on the next check.'
                           : product.isOutOfStock
                           ? 'Currently out of stock on the store page.'
                           : product.failureReason!,
@@ -194,13 +484,15 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
           ),
         ],
         SizedBox(height: density.listGap),
-        GridView.count(
-          crossAxisCount: 2,
+        GridView(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: density.listGap,
+            crossAxisSpacing: density.listGap,
+            mainAxisExtent: 78,
+          ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: density.listGap,
-          crossAxisSpacing: density.listGap,
-          childAspectRatio: 2.1,
           children: [
             _MetricCard(
               label: 'Current',
@@ -300,117 +592,12 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
           _WatchLogSection(
             logs: watchLogs,
             currencyCode: product.currency,
+            nextCheckAt: product.nextCheckAt,
+            isActive: product.isActive,
+            initialPriceEntry: history.isNotEmpty ? history.first : null,
             filter: _logFilter,
             onFilterChanged: (next) => setState(() => _logFilter = next),
           ),
-        SizedBox(height: density.listGap),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            FilledButton.icon(
-              onPressed: () async {
-                final prefs =
-                    ref.read(userPreferencesProvider).value ??
-                    const UserPreferences();
-                final outcome = await ref
-                    .read(headlessPriceCheckerProvider)
-                    .checkProduct(product.id, prefs: prefs);
-                if (!context.mounted) return;
-                final message = switch (outcome) {
-                  CheckOutcome.updated => 'Price check completed — updated.',
-                  CheckOutcome.quarantined =>
-                    'Unusual drop quarantined for 10m confirmation.',
-                  CheckOutcome.unchanged => 'Price unchanged.',
-                  CheckOutcome.failed =>
-                    'Check failed — tap Recapture if the page changed.',
-                  CheckOutcome.skipped => 'Product is paused.',
-                };
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(message)));
-              },
-              icon: const Icon(Icons.sync_rounded),
-              label: const Text('Check Now'),
-            ),
-            FilledButton.tonalIcon(
-              onPressed: () async {
-                double? previousPrice;
-                for (var i = history.length - 1; i >= 0; i--) {
-                  if ((history[i].price - product.currentPrice).abs() > 0.009) {
-                    previousPrice = history[i].price;
-                    break;
-                  }
-                }
-                await ref
-                    .read(dealCardRendererProvider)
-                    .shareDealCard(
-                      productName: product.name,
-                      url: product.url,
-                      currentPrice: product.currentPrice,
-                      currencyCode: product.currency,
-                      previousPrice: previousPrice,
-                      accent: accent,
-                    );
-              },
-              icon: const Icon(Icons.share_outlined),
-              label: const Text('Share Deal'),
-            ),
-            FilledButton.tonalIcon(
-              onPressed: () {
-                final uri = Uri(
-                  path: AppRoutes.webview,
-                  queryParameters: {
-                    'url': product.url,
-                    'productId': product.id.toString(),
-                  },
-                );
-                context.push(uri.toString());
-              },
-              icon: const Icon(Icons.my_location_rounded),
-              label: const Text('Recapture'),
-            ),
-            OutlinedButton.icon(
-              onPressed: () {
-                final uri = Uri.tryParse(product.url);
-                if (uri != null) {
-                  launchUrl(uri, mode: LaunchMode.externalApplication);
-                }
-              },
-              icon: const Icon(Icons.open_in_new_rounded),
-              label: const Text('Open Store'),
-            ),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  db.toggleProductActive(product.id, !product.isActive),
-              icon: Icon(
-                product.isActive
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-              ),
-              label: Text(product.isActive ? 'Pause' : 'Resume'),
-            ),
-            OutlinedButton.icon(
-              onPressed: () async {
-                await db.softDeleteProduct(product.id);
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        '${product.name} moved to Recently Deleted',
-                      ),
-                    ),
-                  );
-                  context.go(AppRoutes.home);
-                }
-              },
-              icon: Icon(
-                Icons.delete_outline_rounded,
-                color: colorScheme.error,
-              ),
-              label: Text('Delete', style: TextStyle(color: colorScheme.error)),
-            ),
-          ],
-        ),
       ],
     );
   }
@@ -456,19 +643,30 @@ class _MetricCard extends StatelessWidget {
   }
 }
 
-class _WatchLogSection extends StatelessWidget {
+class _WatchLogSection extends StatefulWidget {
   const _WatchLogSection({
     required this.logs,
     required this.currencyCode,
+    required this.nextCheckAt,
+    required this.isActive,
+    required this.initialPriceEntry,
     required this.filter,
     required this.onFilterChanged,
   });
 
   final List<WatchLogEntry> logs;
   final String currencyCode;
+  final int? nextCheckAt;
+  final bool isActive;
+  final PriceHistoryEntry? initialPriceEntry;
   final String filter;
   final ValueChanged<String> onFilterChanged;
 
+  @override
+  State<_WatchLogSection> createState() => _WatchLogSectionState();
+}
+
+class _WatchLogSectionState extends State<_WatchLogSection> {
   static const Set<String> _changeStatuses = {'dropped', 'rose', 'target_hit'};
   static const Set<String> _errorStatuses = {
     'failed',
@@ -477,33 +675,222 @@ class _WatchLogSection extends StatelessWidget {
     'out_of_stock',
   };
 
+  bool _showAll = false;
+
+  String _formatNextCheck() {
+    if (!widget.isActive) return 'Paused';
+    final nextAt = widget.nextCheckAt;
+    if (nextAt == null) return 'Scheduled';
+    final diffMin = ((nextAt - DateTime.now().millisecondsSinceEpoch) / 60000)
+        .round();
+    if (diffMin <= 1) return 'Due soon';
+    if (diffMin < 60) return 'in about $diffMin min';
+    final hours = (diffMin / 60).round();
+    return hours == 1 ? 'in about 1 hr' : 'in about $hours hr';
+  }
+
+  List<_WatchActivityRow> _buildActivityRows(
+    List<WatchLogEntry> filtered,
+    ColorScheme colorScheme,
+  ) {
+    final rows = <_WatchActivityRow>[];
+    final neutralDot = colorScheme.onSurfaceVariant.withValues(alpha: 0.7);
+    final dropGreen = Colors.green.shade600;
+    final warningAmber = Colors.orange.shade700;
+
+    var i = 0;
+    while (i < filtered.length) {
+      final entry = filtered[i];
+      if (entry.status == 'unchanged') {
+        var count = 1;
+        var lastTs = entry.timestamp;
+        while (i + count < filtered.length &&
+            filtered[i + count].status == 'unchanged') {
+          lastTs = filtered[i + count].timestamp;
+          count++;
+        }
+        final dateLabel = DateFormat('d MMM')
+            .format(DateTime.fromMillisecondsSinceEpoch(lastTs));
+        rows.add(
+          _WatchActivityRow(
+            dotColor: neutralDot,
+            title: count > 1 ? 'No change · $count checks' : 'No change',
+            trailing: dateLabel,
+            isTrailingPrice: false,
+          ),
+        );
+        i += count;
+        continue;
+      }
+
+      rows.add(
+        _describeRow(
+          entry,
+          colorScheme: colorScheme,
+          neutralDot: neutralDot,
+          dropGreen: dropGreen,
+          warningAmber: warningAmber,
+        ),
+      );
+      i++;
+    }
+
+    if (widget.filter == 'all' && widget.initialPriceEntry != null) {
+      rows.add(
+        _WatchActivityRow(
+          dotColor: neutralDot,
+          title: 'First price recorded',
+          trailing: SupportedCurrencies.formatPrice(
+            widget.initialPriceEntry!.price,
+            widget.currencyCode,
+          ),
+          isTrailingPrice: true,
+        ),
+      );
+    }
+
+    return rows;
+  }
+
+  _WatchActivityRow _describeRow(
+    WatchLogEntry e, {
+    required ColorScheme colorScheme,
+    required Color neutralDot,
+    required Color dropGreen,
+    required Color warningAmber,
+  }) {
+    final code = e.currency ?? widget.currencyCode;
+    final dateLabel = DateFormat('d MMM')
+        .format(DateTime.fromMillisecondsSinceEpoch(e.timestamp));
+    final priceLabel = e.observedPrice != null
+        ? SupportedCurrencies.formatPrice(e.observedPrice!, code)
+        : dateLabel;
+
+    switch (e.status) {
+      case 'dropped':
+        final pct = e.deltaPercent != null
+            ? ' ${e.deltaPercent!.abs().toStringAsFixed(1)}%'
+            : '';
+        return _WatchActivityRow(
+          dotColor: dropGreen,
+          title: 'Dropped$pct',
+          titleColor: dropGreen,
+          trailing: priceLabel,
+          isTrailingPrice: e.observedPrice != null,
+        );
+      case 'rose':
+        final pct = e.deltaPercent != null
+            ? ' ${e.deltaPercent!.abs().toStringAsFixed(1)}%'
+            : '';
+        return _WatchActivityRow(
+          dotColor: colorScheme.error,
+          title: 'Rose$pct',
+          titleColor: colorScheme.error,
+          trailing: priceLabel,
+          isTrailingPrice: e.observedPrice != null,
+        );
+      case 'target_hit':
+        return _WatchActivityRow(
+          dotColor: dropGreen,
+          title: 'Target hit',
+          titleColor: dropGreen,
+          trailing: priceLabel,
+          isTrailingPrice: e.observedPrice != null,
+        );
+      case 'quarantined':
+        return _WatchActivityRow(
+          dotColor: warningAmber,
+          title: 'Verifying unusual price',
+          trailing: priceLabel,
+          isTrailingPrice: e.observedPrice != null,
+        );
+      case 'out_of_stock':
+        return _WatchActivityRow(
+          dotColor: warningAmber,
+          title: 'Out of stock',
+          trailing: dateLabel,
+          isTrailingPrice: false,
+        );
+      case 'offline_skipped':
+        return _WatchActivityRow(
+          dotColor: neutralDot,
+          title: 'Skipped (offline)',
+          trailing: dateLabel,
+          isTrailingPrice: false,
+        );
+      case 'failed':
+        return _WatchActivityRow(
+          dotColor: colorScheme.error,
+          title: 'Check Failed',
+          titleColor: colorScheme.error,
+          trailing: dateLabel,
+          isTrailingPrice: false,
+        );
+      default:
+        return _WatchActivityRow(
+          dotColor: neutralDot,
+          title: 'No change',
+          trailing: dateLabel,
+          isTrailingPrice: false,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final filtered = logs.where((entry) {
-      return switch (filter) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final filtered = widget.logs.where((entry) {
+      return switch (widget.filter) {
         'changes' => _changeStatuses.contains(entry.status),
         'errors' => _errorStatuses.contains(entry.status),
         _ => true,
       };
     }).toList();
 
+    final rows = _buildActivityRows(filtered, colorScheme);
+    final visibleRows = _showAll || rows.length <= 5
+        ? rows
+        : rows.take(5).toList(growable: false);
+
     return Card(
       child: Padding(
         padding: EdgeInsets.all(context.densityTokens.cardPadding),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.schedule_rounded,
+                  size: 16,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Next check',
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+                const Spacer(),
+                Text(
+                  _formatNextCheck(),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+            const Divider(height: 20),
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    'Watch Log (${logs.length})',
-                    style: Theme.of(context).textTheme.titleMedium,
+                    'Watch Log (${widget.logs.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               runSpacing: 6,
@@ -515,18 +902,18 @@ class _WatchLogSection extends StatelessWidget {
                 ])
                   ChoiceChip(
                     label: Text(item.$2),
-                    selected: filter == item.$1,
-                    onSelected: (_) => onFilterChanged(item.$1),
+                    selected: widget.filter == item.$1,
+                    onSelected: (_) => widget.onFilterChanged(item.$1),
                   ),
               ],
             ),
-            const SizedBox(height: 12),
-            if (filtered.isEmpty)
+            const SizedBox(height: 10),
+            if (rows.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Center(
                   child: Text(
-                    logs.isEmpty
+                    widget.logs.isEmpty
                         ? 'No checks recorded yet.'
                         : 'No log entries match this filter.',
                     style: Theme.of(context).textTheme.bodyMedium,
@@ -537,13 +924,26 @@ class _WatchLogSection extends StatelessWidget {
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: filtered.length,
+                itemCount: visibleRows.length,
                 separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, index) => _WatchLogTile(
-                  entry: filtered[index],
-                  currencyCode: currencyCode,
+                itemBuilder: (context, index) =>
+                    _WatchActivityTile(row: visibleRows[index]),
+              ),
+            if (rows.length > 5) ...[
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton(
+                  onPressed: () => setState(() => _showAll = !_showAll),
+                  child: Text(
+                    _showAll ? 'SHOW LESS' : 'SHOW ALL ACTIVITY',
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      letterSpacing: 1.0,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               ),
+            ],
           ],
         ),
       ),
@@ -551,135 +951,67 @@ class _WatchLogSection extends StatelessWidget {
   }
 }
 
-class _WatchLogTile extends StatelessWidget {
-  const _WatchLogTile({required this.entry, required this.currencyCode});
+class _WatchActivityRow {
+  const _WatchActivityRow({
+    required this.dotColor,
+    required this.title,
+    required this.trailing,
+    required this.isTrailingPrice,
+    this.titleColor,
+  });
 
-  final WatchLogEntry entry;
-  final String currencyCode;
+  final Color dotColor;
+  final String title;
+  final Color? titleColor;
+  final String trailing;
+  final bool isTrailingPrice;
+}
+
+class _WatchActivityTile extends StatelessWidget {
+  const _WatchActivityTile({required this.row});
+
+  final _WatchActivityRow row;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final effectiveCurrency = entry.currency ?? currencyCode;
-    final runAt = DateTime.fromMillisecondsSinceEpoch(entry.timestamp);
-    final timeStr = DateFormat('MMM d, HH:mm').format(runAt);
-    final triggerLabel = switch (entry.trigger) {
-      'background_sweep' => 'Background',
-      'foreground_catchup' => 'Catch-up',
-      'confirm_pass' => 'Confirm',
-      'retry' => 'Retry',
-      _ => 'Manual',
-    };
-    final methodLabel = entry.fetchMethod == null
-        ? ''
-        : ' • ${entry.fetchMethod!.toUpperCase()}';
-    final durationLabel = entry.durationMs == null
-        ? ''
-        : ' • ${entry.durationMs}ms';
-
-    var delayLine = '';
-    if (entry.scheduledFor != null) {
-      final diffMin = ((entry.timestamp - entry.scheduledFor!) / 60000).round();
-      if (diffMin >= 1) {
-        final schedStr = DateFormat('HH:mm')
-            .format(DateTime.fromMillisecondsSinceEpoch(entry.scheduledFor!));
-        delayLine = '\nScheduled $schedStr (+${diffMin}m OS delay)';
-      }
-    }
-
-    final (icon, iconColor, title) = _describeEntry(
-      entry,
-      effectiveCurrency,
-      colorScheme,
-    );
-
-    final detailMessage = entry.message != null && entry.message!.isNotEmpty
-        ? '\n${entry.message}'
-        : '';
-
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: CircleAvatar(
-        backgroundColor: iconColor.withValues(alpha: 0.14),
-        child: Icon(icon, color: iconColor, size: 20),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      child: Row(
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: row.dotColor,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              row.title,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: row.titleColor ?? colorScheme.onSurface,
+                fontWeight: row.titleColor != null
+                    ? FontWeight.w600
+                    : FontWeight.w400,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            row.trailing,
+            style: row.isTrailingPrice
+                ? context.expressiveText.priceSmall.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  )
+                : Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+          ),
+        ],
       ),
-      title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
-      subtitle: Text(
-        '$timeStr • $triggerLabel$methodLabel$durationLabel$delayLine$detailMessage',
-        style: Theme.of(context).textTheme.bodySmall
-            ?.copyWith(color: colorScheme.onSurfaceVariant),
-      ),
-      isThreeLine: delayLine.isNotEmpty || detailMessage.isNotEmpty,
     );
-  }
-
-  (IconData, Color, String) _describeEntry(
-    WatchLogEntry e,
-    String code,
-    ColorScheme scheme,
-  ) {
-    String fmtDelta(double delta, double? pct) {
-      final sign = delta >= 0 ? '+' : '-';
-      final absFmt = SupportedCurrencies.formatPrice(delta.abs(), code);
-      final pctStr = pct == null
-          ? ''
-          : ' (${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(1)}%)';
-      return '$sign$absFmt$pctStr';
-    }
-
-    switch (e.status) {
-      case 'dropped':
-        final deltaStr = e.deltaAmount != null
-            ? ' ${fmtDelta(e.deltaAmount!, e.deltaPercent)}'
-            : '';
-        return (
-          Icons.trending_down_rounded,
-          Colors.green.shade700,
-          'Dropped$deltaStr',
-        );
-      case 'rose':
-        final deltaStr = e.deltaAmount != null
-            ? ' ${fmtDelta(e.deltaAmount!, e.deltaPercent)}'
-            : '';
-        return (Icons.trending_up_rounded, scheme.error, 'Rose$deltaStr');
-      case 'target_hit':
-        final priceStr = e.observedPrice != null
-            ? ' at ${SupportedCurrencies.formatPrice(e.observedPrice!, code)}'
-            : '';
-        return (Icons.star_rounded, scheme.primary, 'Target Hit$priceStr');
-      case 'quarantined':
-        final obsStr = e.observedPrice != null
-            ? ' (${SupportedCurrencies.formatPrice(e.observedPrice!, code)})'
-            : '';
-        return (
-          Icons.hourglass_top_rounded,
-          Colors.orange.shade700,
-          'Quarantined$obsStr',
-        );
-      case 'offline_skipped':
-        return (
-          Icons.cloud_off_rounded,
-          scheme.onSurfaceVariant,
-          'Offline — Deferred',
-        );
-      case 'out_of_stock':
-        return (
-          Icons.inventory_2_outlined,
-          Colors.orange.shade800,
-          'Out of Stock',
-        );
-      case 'failed':
-        return (Icons.error_outline_rounded, scheme.error, 'Check Failed');
-      default:
-        final obsStr = e.observedPrice != null
-            ? ' at ${SupportedCurrencies.formatPrice(e.observedPrice!, code)}'
-            : '';
-        return (
-          Icons.check_circle_outline_rounded,
-          scheme.primary,
-          'Unchanged$obsStr',
-        );
-    }
   }
 }
 

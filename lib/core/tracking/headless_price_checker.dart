@@ -133,6 +133,39 @@ class HeadlessPriceChecker {
     );
   }
 
+  /// Checks every active tracked product sequentially and emits live progress.
+  Future<({int checked, int updated, int failed})> checkAllActiveProducts({
+    required UserPreferences prefs,
+    bool allowWebViewFallback = true,
+    String trigger = 'manual_all',
+    void Function(int completed, int total)? onProgress,
+  }) async {
+    final active = await _db.getActiveTrackedProducts();
+    var checked = 0;
+    var updated = 0;
+    var failed = 0;
+
+    for (var i = 0; i < active.length; i++) {
+      final outcome = await checkProduct(
+        active[i].id,
+        prefs: prefs,
+        allowWebViewFallback: allowWebViewFallback,
+        trigger: trigger,
+      );
+      if (outcome != CheckOutcome.skipped) {
+        checked++;
+        if (outcome == CheckOutcome.updated) {
+          updated++;
+        } else if (outcome == CheckOutcome.failed) {
+          failed++;
+        }
+      }
+      onProgress?.call(i + 1, active.length);
+    }
+
+    return (checked: checked, updated: updated, failed: failed);
+  }
+
   Future<CheckOutcome> checkProduct(
     int productId, {
     required UserPreferences prefs,

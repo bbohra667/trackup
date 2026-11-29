@@ -88,7 +88,9 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       await ref
           .read(userPreferencesProvider.notifier)
           .setCurrencyCode(selected);
-      await ref.read(userPreferencesProvider.notifier).setCurrencyCode(selected);
+      await ref
+          .read(userPreferencesProvider.notifier)
+          .setCurrencyCode(selected);
     }
   }
 

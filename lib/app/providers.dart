@@ -227,6 +227,11 @@ final groupByStoreProvider = FutureProvider<bool>((ref) {
   return ref.watch(backgroundStatusStoreProvider).getGroupByStore();
 });
 
+final initialPricesMapProvider = StreamProvider<Map<int, double>>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchInitialPricesMap();
+});
+
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),
 );
