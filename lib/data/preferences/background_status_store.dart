@@ -1,0 +1,36 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Persists diagnostic background sweep health and notification options
+/// without altering [PreferenceKeys.all].
+class BackgroundStatusStore {
+  BackgroundStatusStore({SharedPreferencesAsync? prefs})
+    : _prefs = prefs ?? SharedPreferencesAsync();
+
+  static const String lastSweepAtKey = 'last_background_sweep_at';
+  static const String lastSweepOutcomeKey = 'last_background_sweep_outcome';
+  static const String headsUpPriceRisesKey = 'heads_up_price_rises';
+
+  final SharedPreferencesAsync _prefs;
+
+  Future<void> recordSweep({
+    required int timestampMs,
+    required String outcome,
+  }) async {
+    await _prefs.setInt(lastSweepAtKey, timestampMs);
+    await _prefs.setString(lastSweepOutcomeKey, outcome);
+  }
+
+  Future<({int? timestampMs, String? outcome})> loadLastSweep() async {
+    final ts = await _prefs.getInt(lastSweepAtKey);
+    final outcome = await _prefs.getString(lastSweepOutcomeKey);
+    return (timestampMs: ts, outcome: outcome);
+  }
+
+  Future<bool> getHeadsUpForPriceRises() async {
+    return (await _prefs.getBool(headsUpPriceRisesKey)) ?? false;
+  }
+
+  Future<void> setHeadsUpForPriceRises(bool enabled) async {
+    await _prefs.setBool(headsUpPriceRisesKey, enabled);
+  }
+}

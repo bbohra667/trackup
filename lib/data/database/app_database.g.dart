@@ -342,6 +342,39 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _nextCheckAtMeta = const VerificationMeta(
+    'nextCheckAt',
+  );
+  @override
+  late final GeneratedColumn<int> nextCheckAt = GeneratedColumn<int>(
+    'nextCheckAt',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastCheckStartedAtMeta =
+      const VerificationMeta('lastCheckStartedAt');
+  @override
+  late final GeneratedColumn<int> lastCheckStartedAt = GeneratedColumn<int>(
+    'lastCheckStartedAt',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _preferredFetchModeMeta =
+      const VerificationMeta('preferredFetchMode');
+  @override
+  late final GeneratedColumn<String> preferredFetchMode =
+      GeneratedColumn<String>(
+        'preferredFetchMode',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('auto'),
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -372,6 +405,9 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     lastReanchorTimestamp,
     failureReason,
     pauseReason,
+    nextCheckAt,
+    lastCheckStartedAt,
+    preferredFetchMode,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -609,6 +645,33 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         ),
       );
     }
+    if (data.containsKey('nextCheckAt')) {
+      context.handle(
+        _nextCheckAtMeta,
+        nextCheckAt.isAcceptableOrUnknown(
+          data['nextCheckAt']!,
+          _nextCheckAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lastCheckStartedAt')) {
+      context.handle(
+        _lastCheckStartedAtMeta,
+        lastCheckStartedAt.isAcceptableOrUnknown(
+          data['lastCheckStartedAt']!,
+          _lastCheckStartedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('preferredFetchMode')) {
+      context.handle(
+        _preferredFetchModeMeta,
+        preferredFetchMode.isAcceptableOrUnknown(
+          data['preferredFetchMode']!,
+          _preferredFetchModeMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -730,6 +793,18 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         DriftSqlType.string,
         data['${effectivePrefix}pauseReason'],
       ),
+      nextCheckAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nextCheckAt'],
+      ),
+      lastCheckStartedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lastCheckStartedAt'],
+      ),
+      preferredFetchMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preferredFetchMode'],
+      )!,
     );
   }
 
@@ -768,6 +843,9 @@ class Product extends DataClass implements Insertable<Product> {
   final int? lastReanchorTimestamp;
   final String? failureReason;
   final String? pauseReason;
+  final int? nextCheckAt;
+  final int? lastCheckStartedAt;
+  final String preferredFetchMode;
   const Product({
     required this.id,
     required this.name,
@@ -797,6 +875,9 @@ class Product extends DataClass implements Insertable<Product> {
     this.lastReanchorTimestamp,
     this.failureReason,
     this.pauseReason,
+    this.nextCheckAt,
+    this.lastCheckStartedAt,
+    required this.preferredFetchMode,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -855,6 +936,13 @@ class Product extends DataClass implements Insertable<Product> {
     if (!nullToAbsent || pauseReason != null) {
       map['pauseReason'] = Variable<String>(pauseReason);
     }
+    if (!nullToAbsent || nextCheckAt != null) {
+      map['nextCheckAt'] = Variable<int>(nextCheckAt);
+    }
+    if (!nullToAbsent || lastCheckStartedAt != null) {
+      map['lastCheckStartedAt'] = Variable<int>(lastCheckStartedAt);
+    }
+    map['preferredFetchMode'] = Variable<String>(preferredFetchMode);
     return map;
   }
 
@@ -911,6 +999,13 @@ class Product extends DataClass implements Insertable<Product> {
       pauseReason: pauseReason == null && nullToAbsent
           ? const Value.absent()
           : Value(pauseReason),
+      nextCheckAt: nextCheckAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextCheckAt),
+      lastCheckStartedAt: lastCheckStartedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastCheckStartedAt),
+      preferredFetchMode: Value(preferredFetchMode),
     );
   }
 
@@ -960,6 +1055,11 @@ class Product extends DataClass implements Insertable<Product> {
       ),
       failureReason: serializer.fromJson<String?>(json['failureReason']),
       pauseReason: serializer.fromJson<String?>(json['pauseReason']),
+      nextCheckAt: serializer.fromJson<int?>(json['nextCheckAt']),
+      lastCheckStartedAt: serializer.fromJson<int?>(json['lastCheckStartedAt']),
+      preferredFetchMode: serializer.fromJson<String>(
+        json['preferredFetchMode'],
+      ),
     );
   }
   @override
@@ -1000,6 +1100,9 @@ class Product extends DataClass implements Insertable<Product> {
       'lastReanchorTimestamp': serializer.toJson<int?>(lastReanchorTimestamp),
       'failureReason': serializer.toJson<String?>(failureReason),
       'pauseReason': serializer.toJson<String?>(pauseReason),
+      'nextCheckAt': serializer.toJson<int?>(nextCheckAt),
+      'lastCheckStartedAt': serializer.toJson<int?>(lastCheckStartedAt),
+      'preferredFetchMode': serializer.toJson<String>(preferredFetchMode),
     };
   }
 
@@ -1032,6 +1135,9 @@ class Product extends DataClass implements Insertable<Product> {
     Value<int?> lastReanchorTimestamp = const Value.absent(),
     Value<String?> failureReason = const Value.absent(),
     Value<String?> pauseReason = const Value.absent(),
+    Value<int?> nextCheckAt = const Value.absent(),
+    Value<int?> lastCheckStartedAt = const Value.absent(),
+    String? preferredFetchMode,
   }) => Product(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1073,6 +1179,11 @@ class Product extends DataClass implements Insertable<Product> {
         ? failureReason.value
         : this.failureReason,
     pauseReason: pauseReason.present ? pauseReason.value : this.pauseReason,
+    nextCheckAt: nextCheckAt.present ? nextCheckAt.value : this.nextCheckAt,
+    lastCheckStartedAt: lastCheckStartedAt.present
+        ? lastCheckStartedAt.value
+        : this.lastCheckStartedAt,
+    preferredFetchMode: preferredFetchMode ?? this.preferredFetchMode,
   );
   Product copyWithCompanion(ProductsCompanion data) {
     return Product(
@@ -1138,6 +1249,15 @@ class Product extends DataClass implements Insertable<Product> {
       pauseReason: data.pauseReason.present
           ? data.pauseReason.value
           : this.pauseReason,
+      nextCheckAt: data.nextCheckAt.present
+          ? data.nextCheckAt.value
+          : this.nextCheckAt,
+      lastCheckStartedAt: data.lastCheckStartedAt.present
+          ? data.lastCheckStartedAt.value
+          : this.lastCheckStartedAt,
+      preferredFetchMode: data.preferredFetchMode.present
+          ? data.preferredFetchMode.value
+          : this.preferredFetchMode,
     );
   }
 
@@ -1171,7 +1291,10 @@ class Product extends DataClass implements Insertable<Product> {
           ..write('reanchorFailureCount: $reanchorFailureCount, ')
           ..write('lastReanchorTimestamp: $lastReanchorTimestamp, ')
           ..write('failureReason: $failureReason, ')
-          ..write('pauseReason: $pauseReason')
+          ..write('pauseReason: $pauseReason, ')
+          ..write('nextCheckAt: $nextCheckAt, ')
+          ..write('lastCheckStartedAt: $lastCheckStartedAt, ')
+          ..write('preferredFetchMode: $preferredFetchMode')
           ..write(')'))
         .toString();
   }
@@ -1206,6 +1329,9 @@ class Product extends DataClass implements Insertable<Product> {
     lastReanchorTimestamp,
     failureReason,
     pauseReason,
+    nextCheckAt,
+    lastCheckStartedAt,
+    preferredFetchMode,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1238,7 +1364,10 @@ class Product extends DataClass implements Insertable<Product> {
           other.reanchorFailureCount == this.reanchorFailureCount &&
           other.lastReanchorTimestamp == this.lastReanchorTimestamp &&
           other.failureReason == this.failureReason &&
-          other.pauseReason == this.pauseReason);
+          other.pauseReason == this.pauseReason &&
+          other.nextCheckAt == this.nextCheckAt &&
+          other.lastCheckStartedAt == this.lastCheckStartedAt &&
+          other.preferredFetchMode == this.preferredFetchMode);
 }
 
 class ProductsCompanion extends UpdateCompanion<Product> {
@@ -1270,6 +1399,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
   final Value<int?> lastReanchorTimestamp;
   final Value<String?> failureReason;
   final Value<String?> pauseReason;
+  final Value<int?> nextCheckAt;
+  final Value<int?> lastCheckStartedAt;
+  final Value<String> preferredFetchMode;
   const ProductsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1299,6 +1431,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.lastReanchorTimestamp = const Value.absent(),
     this.failureReason = const Value.absent(),
     this.pauseReason = const Value.absent(),
+    this.nextCheckAt = const Value.absent(),
+    this.lastCheckStartedAt = const Value.absent(),
+    this.preferredFetchMode = const Value.absent(),
   });
   ProductsCompanion.insert({
     this.id = const Value.absent(),
@@ -1329,6 +1464,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.lastReanchorTimestamp = const Value.absent(),
     this.failureReason = const Value.absent(),
     this.pauseReason = const Value.absent(),
+    this.nextCheckAt = const Value.absent(),
+    this.lastCheckStartedAt = const Value.absent(),
+    this.preferredFetchMode = const Value.absent(),
   }) : name = Value(name),
        url = Value(url),
        currentPrice = Value(currentPrice),
@@ -1362,6 +1500,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Expression<int>? lastReanchorTimestamp,
     Expression<String>? failureReason,
     Expression<String>? pauseReason,
+    Expression<int>? nextCheckAt,
+    Expression<int>? lastCheckStartedAt,
+    Expression<String>? preferredFetchMode,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1398,6 +1539,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
         'lastReanchorTimestamp': lastReanchorTimestamp,
       if (failureReason != null) 'failureReason': failureReason,
       if (pauseReason != null) 'pauseReason': pauseReason,
+      if (nextCheckAt != null) 'nextCheckAt': nextCheckAt,
+      if (lastCheckStartedAt != null) 'lastCheckStartedAt': lastCheckStartedAt,
+      if (preferredFetchMode != null) 'preferredFetchMode': preferredFetchMode,
     });
   }
 
@@ -1430,6 +1574,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Value<int?>? lastReanchorTimestamp,
     Value<String?>? failureReason,
     Value<String?>? pauseReason,
+    Value<int?>? nextCheckAt,
+    Value<int?>? lastCheckStartedAt,
+    Value<String>? preferredFetchMode,
   }) {
     return ProductsCompanion(
       id: id ?? this.id,
@@ -1465,6 +1612,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
           lastReanchorTimestamp ?? this.lastReanchorTimestamp,
       failureReason: failureReason ?? this.failureReason,
       pauseReason: pauseReason ?? this.pauseReason,
+      nextCheckAt: nextCheckAt ?? this.nextCheckAt,
+      lastCheckStartedAt: lastCheckStartedAt ?? this.lastCheckStartedAt,
+      preferredFetchMode: preferredFetchMode ?? this.preferredFetchMode,
     );
   }
 
@@ -1561,6 +1711,15 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     if (pauseReason.present) {
       map['pauseReason'] = Variable<String>(pauseReason.value);
     }
+    if (nextCheckAt.present) {
+      map['nextCheckAt'] = Variable<int>(nextCheckAt.value);
+    }
+    if (lastCheckStartedAt.present) {
+      map['lastCheckStartedAt'] = Variable<int>(lastCheckStartedAt.value);
+    }
+    if (preferredFetchMode.present) {
+      map['preferredFetchMode'] = Variable<String>(preferredFetchMode.value);
+    }
     return map;
   }
 
@@ -1594,7 +1753,10 @@ class ProductsCompanion extends UpdateCompanion<Product> {
           ..write('reanchorFailureCount: $reanchorFailureCount, ')
           ..write('lastReanchorTimestamp: $lastReanchorTimestamp, ')
           ..write('failureReason: $failureReason, ')
-          ..write('pauseReason: $pauseReason')
+          ..write('pauseReason: $pauseReason, ')
+          ..write('nextCheckAt: $nextCheckAt, ')
+          ..write('lastCheckStartedAt: $lastCheckStartedAt, ')
+          ..write('preferredFetchMode: $preferredFetchMode')
           ..write(')'))
         .toString();
   }
@@ -3074,6 +3236,842 @@ class ProductTagsCompanion extends UpdateCompanion<ProductTag> {
   }
 }
 
+class $WatchLogEntriesTable extends WatchLogEntries
+    with TableInfo<$WatchLogEntriesTable, WatchLogEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WatchLogEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<int> productId = GeneratedColumn<int>(
+    'productId',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _timestampMeta = const VerificationMeta(
+    'timestamp',
+  );
+  @override
+  late final GeneratedColumn<int> timestamp = GeneratedColumn<int>(
+    'timestamp',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scheduledForMeta = const VerificationMeta(
+    'scheduledFor',
+  );
+  @override
+  late final GeneratedColumn<int> scheduledFor = GeneratedColumn<int>(
+    'scheduledFor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _triggerMeta = const VerificationMeta(
+    'trigger',
+  );
+  @override
+  late final GeneratedColumn<String> trigger = GeneratedColumn<String>(
+    'trigger',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _previousPriceMeta = const VerificationMeta(
+    'previousPrice',
+  );
+  @override
+  late final GeneratedColumn<double> previousPrice = GeneratedColumn<double>(
+    'previousPrice',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _observedPriceMeta = const VerificationMeta(
+    'observedPrice',
+  );
+  @override
+  late final GeneratedColumn<double> observedPrice = GeneratedColumn<double>(
+    'observedPrice',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deltaAmountMeta = const VerificationMeta(
+    'deltaAmount',
+  );
+  @override
+  late final GeneratedColumn<double> deltaAmount = GeneratedColumn<double>(
+    'deltaAmount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deltaPercentMeta = const VerificationMeta(
+    'deltaPercent',
+  );
+  @override
+  late final GeneratedColumn<double> deltaPercent = GeneratedColumn<double>(
+    'deltaPercent',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fetchMethodMeta = const VerificationMeta(
+    'fetchMethod',
+  );
+  @override
+  late final GeneratedColumn<String> fetchMethod = GeneratedColumn<String>(
+    'fetchMethod',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'durationMs',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _messageMeta = const VerificationMeta(
+    'message',
+  );
+  @override
+  late final GeneratedColumn<String> message = GeneratedColumn<String>(
+    'message',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    productId,
+    timestamp,
+    scheduledFor,
+    trigger,
+    status,
+    previousPrice,
+    observedPrice,
+    deltaAmount,
+    deltaPercent,
+    currency,
+    fetchMethod,
+    durationMs,
+    message,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'watch_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WatchLogEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('productId')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['productId']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('timestamp')) {
+      context.handle(
+        _timestampMeta,
+        timestamp.isAcceptableOrUnknown(data['timestamp']!, _timestampMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_timestampMeta);
+    }
+    if (data.containsKey('scheduledFor')) {
+      context.handle(
+        _scheduledForMeta,
+        scheduledFor.isAcceptableOrUnknown(
+          data['scheduledFor']!,
+          _scheduledForMeta,
+        ),
+      );
+    }
+    if (data.containsKey('trigger')) {
+      context.handle(
+        _triggerMeta,
+        trigger.isAcceptableOrUnknown(data['trigger']!, _triggerMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_triggerMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('previousPrice')) {
+      context.handle(
+        _previousPriceMeta,
+        previousPrice.isAcceptableOrUnknown(
+          data['previousPrice']!,
+          _previousPriceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observedPrice')) {
+      context.handle(
+        _observedPriceMeta,
+        observedPrice.isAcceptableOrUnknown(
+          data['observedPrice']!,
+          _observedPriceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deltaAmount')) {
+      context.handle(
+        _deltaAmountMeta,
+        deltaAmount.isAcceptableOrUnknown(
+          data['deltaAmount']!,
+          _deltaAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deltaPercent')) {
+      context.handle(
+        _deltaPercentMeta,
+        deltaPercent.isAcceptableOrUnknown(
+          data['deltaPercent']!,
+          _deltaPercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    if (data.containsKey('fetchMethod')) {
+      context.handle(
+        _fetchMethodMeta,
+        fetchMethod.isAcceptableOrUnknown(
+          data['fetchMethod']!,
+          _fetchMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('durationMs')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['durationMs']!, _durationMsMeta),
+      );
+    }
+    if (data.containsKey('message')) {
+      context.handle(
+        _messageMeta,
+        message.isAcceptableOrUnknown(data['message']!, _messageMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WatchLogEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WatchLogEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}productId'],
+      )!,
+      timestamp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}timestamp'],
+      )!,
+      scheduledFor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scheduledFor'],
+      ),
+      trigger: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trigger'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      previousPrice: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}previousPrice'],
+      ),
+      observedPrice: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}observedPrice'],
+      ),
+      deltaAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}deltaAmount'],
+      ),
+      deltaPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}deltaPercent'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      fetchMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fetchMethod'],
+      ),
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}durationMs'],
+      ),
+      message: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}message'],
+      ),
+    );
+  }
+
+  @override
+  $WatchLogEntriesTable createAlias(String alias) {
+    return $WatchLogEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class WatchLogEntry extends DataClass implements Insertable<WatchLogEntry> {
+  final int id;
+  final int productId;
+  final int timestamp;
+  final int? scheduledFor;
+  final String trigger;
+  final String status;
+  final double? previousPrice;
+  final double? observedPrice;
+  final double? deltaAmount;
+  final double? deltaPercent;
+  final String? currency;
+  final String? fetchMethod;
+  final int? durationMs;
+  final String? message;
+  const WatchLogEntry({
+    required this.id,
+    required this.productId,
+    required this.timestamp,
+    this.scheduledFor,
+    required this.trigger,
+    required this.status,
+    this.previousPrice,
+    this.observedPrice,
+    this.deltaAmount,
+    this.deltaPercent,
+    this.currency,
+    this.fetchMethod,
+    this.durationMs,
+    this.message,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['productId'] = Variable<int>(productId);
+    map['timestamp'] = Variable<int>(timestamp);
+    if (!nullToAbsent || scheduledFor != null) {
+      map['scheduledFor'] = Variable<int>(scheduledFor);
+    }
+    map['trigger'] = Variable<String>(trigger);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || previousPrice != null) {
+      map['previousPrice'] = Variable<double>(previousPrice);
+    }
+    if (!nullToAbsent || observedPrice != null) {
+      map['observedPrice'] = Variable<double>(observedPrice);
+    }
+    if (!nullToAbsent || deltaAmount != null) {
+      map['deltaAmount'] = Variable<double>(deltaAmount);
+    }
+    if (!nullToAbsent || deltaPercent != null) {
+      map['deltaPercent'] = Variable<double>(deltaPercent);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || fetchMethod != null) {
+      map['fetchMethod'] = Variable<String>(fetchMethod);
+    }
+    if (!nullToAbsent || durationMs != null) {
+      map['durationMs'] = Variable<int>(durationMs);
+    }
+    if (!nullToAbsent || message != null) {
+      map['message'] = Variable<String>(message);
+    }
+    return map;
+  }
+
+  WatchLogEntriesCompanion toCompanion(bool nullToAbsent) {
+    return WatchLogEntriesCompanion(
+      id: Value(id),
+      productId: Value(productId),
+      timestamp: Value(timestamp),
+      scheduledFor: scheduledFor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduledFor),
+      trigger: Value(trigger),
+      status: Value(status),
+      previousPrice: previousPrice == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousPrice),
+      observedPrice: observedPrice == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observedPrice),
+      deltaAmount: deltaAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deltaAmount),
+      deltaPercent: deltaPercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deltaPercent),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
+      fetchMethod: fetchMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fetchMethod),
+      durationMs: durationMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMs),
+      message: message == null && nullToAbsent
+          ? const Value.absent()
+          : Value(message),
+    );
+  }
+
+  factory WatchLogEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WatchLogEntry(
+      id: serializer.fromJson<int>(json['id']),
+      productId: serializer.fromJson<int>(json['productId']),
+      timestamp: serializer.fromJson<int>(json['timestamp']),
+      scheduledFor: serializer.fromJson<int?>(json['scheduledFor']),
+      trigger: serializer.fromJson<String>(json['trigger']),
+      status: serializer.fromJson<String>(json['status']),
+      previousPrice: serializer.fromJson<double?>(json['previousPrice']),
+      observedPrice: serializer.fromJson<double?>(json['observedPrice']),
+      deltaAmount: serializer.fromJson<double?>(json['deltaAmount']),
+      deltaPercent: serializer.fromJson<double?>(json['deltaPercent']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      fetchMethod: serializer.fromJson<String?>(json['fetchMethod']),
+      durationMs: serializer.fromJson<int?>(json['durationMs']),
+      message: serializer.fromJson<String?>(json['message']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'productId': serializer.toJson<int>(productId),
+      'timestamp': serializer.toJson<int>(timestamp),
+      'scheduledFor': serializer.toJson<int?>(scheduledFor),
+      'trigger': serializer.toJson<String>(trigger),
+      'status': serializer.toJson<String>(status),
+      'previousPrice': serializer.toJson<double?>(previousPrice),
+      'observedPrice': serializer.toJson<double?>(observedPrice),
+      'deltaAmount': serializer.toJson<double?>(deltaAmount),
+      'deltaPercent': serializer.toJson<double?>(deltaPercent),
+      'currency': serializer.toJson<String?>(currency),
+      'fetchMethod': serializer.toJson<String?>(fetchMethod),
+      'durationMs': serializer.toJson<int?>(durationMs),
+      'message': serializer.toJson<String?>(message),
+    };
+  }
+
+  WatchLogEntry copyWith({
+    int? id,
+    int? productId,
+    int? timestamp,
+    Value<int?> scheduledFor = const Value.absent(),
+    String? trigger,
+    String? status,
+    Value<double?> previousPrice = const Value.absent(),
+    Value<double?> observedPrice = const Value.absent(),
+    Value<double?> deltaAmount = const Value.absent(),
+    Value<double?> deltaPercent = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<String?> fetchMethod = const Value.absent(),
+    Value<int?> durationMs = const Value.absent(),
+    Value<String?> message = const Value.absent(),
+  }) => WatchLogEntry(
+    id: id ?? this.id,
+    productId: productId ?? this.productId,
+    timestamp: timestamp ?? this.timestamp,
+    scheduledFor: scheduledFor.present ? scheduledFor.value : this.scheduledFor,
+    trigger: trigger ?? this.trigger,
+    status: status ?? this.status,
+    previousPrice: previousPrice.present
+        ? previousPrice.value
+        : this.previousPrice,
+    observedPrice: observedPrice.present
+        ? observedPrice.value
+        : this.observedPrice,
+    deltaAmount: deltaAmount.present ? deltaAmount.value : this.deltaAmount,
+    deltaPercent: deltaPercent.present ? deltaPercent.value : this.deltaPercent,
+    currency: currency.present ? currency.value : this.currency,
+    fetchMethod: fetchMethod.present ? fetchMethod.value : this.fetchMethod,
+    durationMs: durationMs.present ? durationMs.value : this.durationMs,
+    message: message.present ? message.value : this.message,
+  );
+  WatchLogEntry copyWithCompanion(WatchLogEntriesCompanion data) {
+    return WatchLogEntry(
+      id: data.id.present ? data.id.value : this.id,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      timestamp: data.timestamp.present ? data.timestamp.value : this.timestamp,
+      scheduledFor: data.scheduledFor.present
+          ? data.scheduledFor.value
+          : this.scheduledFor,
+      trigger: data.trigger.present ? data.trigger.value : this.trigger,
+      status: data.status.present ? data.status.value : this.status,
+      previousPrice: data.previousPrice.present
+          ? data.previousPrice.value
+          : this.previousPrice,
+      observedPrice: data.observedPrice.present
+          ? data.observedPrice.value
+          : this.observedPrice,
+      deltaAmount: data.deltaAmount.present
+          ? data.deltaAmount.value
+          : this.deltaAmount,
+      deltaPercent: data.deltaPercent.present
+          ? data.deltaPercent.value
+          : this.deltaPercent,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      fetchMethod: data.fetchMethod.present
+          ? data.fetchMethod.value
+          : this.fetchMethod,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      message: data.message.present ? data.message.value : this.message,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WatchLogEntry(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('timestamp: $timestamp, ')
+          ..write('scheduledFor: $scheduledFor, ')
+          ..write('trigger: $trigger, ')
+          ..write('status: $status, ')
+          ..write('previousPrice: $previousPrice, ')
+          ..write('observedPrice: $observedPrice, ')
+          ..write('deltaAmount: $deltaAmount, ')
+          ..write('deltaPercent: $deltaPercent, ')
+          ..write('currency: $currency, ')
+          ..write('fetchMethod: $fetchMethod, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    productId,
+    timestamp,
+    scheduledFor,
+    trigger,
+    status,
+    previousPrice,
+    observedPrice,
+    deltaAmount,
+    deltaPercent,
+    currency,
+    fetchMethod,
+    durationMs,
+    message,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WatchLogEntry &&
+          other.id == this.id &&
+          other.productId == this.productId &&
+          other.timestamp == this.timestamp &&
+          other.scheduledFor == this.scheduledFor &&
+          other.trigger == this.trigger &&
+          other.status == this.status &&
+          other.previousPrice == this.previousPrice &&
+          other.observedPrice == this.observedPrice &&
+          other.deltaAmount == this.deltaAmount &&
+          other.deltaPercent == this.deltaPercent &&
+          other.currency == this.currency &&
+          other.fetchMethod == this.fetchMethod &&
+          other.durationMs == this.durationMs &&
+          other.message == this.message);
+}
+
+class WatchLogEntriesCompanion extends UpdateCompanion<WatchLogEntry> {
+  final Value<int> id;
+  final Value<int> productId;
+  final Value<int> timestamp;
+  final Value<int?> scheduledFor;
+  final Value<String> trigger;
+  final Value<String> status;
+  final Value<double?> previousPrice;
+  final Value<double?> observedPrice;
+  final Value<double?> deltaAmount;
+  final Value<double?> deltaPercent;
+  final Value<String?> currency;
+  final Value<String?> fetchMethod;
+  final Value<int?> durationMs;
+  final Value<String?> message;
+  const WatchLogEntriesCompanion({
+    this.id = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.timestamp = const Value.absent(),
+    this.scheduledFor = const Value.absent(),
+    this.trigger = const Value.absent(),
+    this.status = const Value.absent(),
+    this.previousPrice = const Value.absent(),
+    this.observedPrice = const Value.absent(),
+    this.deltaAmount = const Value.absent(),
+    this.deltaPercent = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.fetchMethod = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.message = const Value.absent(),
+  });
+  WatchLogEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required int productId,
+    required int timestamp,
+    this.scheduledFor = const Value.absent(),
+    required String trigger,
+    required String status,
+    this.previousPrice = const Value.absent(),
+    this.observedPrice = const Value.absent(),
+    this.deltaAmount = const Value.absent(),
+    this.deltaPercent = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.fetchMethod = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.message = const Value.absent(),
+  }) : productId = Value(productId),
+       timestamp = Value(timestamp),
+       trigger = Value(trigger),
+       status = Value(status);
+  static Insertable<WatchLogEntry> custom({
+    Expression<int>? id,
+    Expression<int>? productId,
+    Expression<int>? timestamp,
+    Expression<int>? scheduledFor,
+    Expression<String>? trigger,
+    Expression<String>? status,
+    Expression<double>? previousPrice,
+    Expression<double>? observedPrice,
+    Expression<double>? deltaAmount,
+    Expression<double>? deltaPercent,
+    Expression<String>? currency,
+    Expression<String>? fetchMethod,
+    Expression<int>? durationMs,
+    Expression<String>? message,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (productId != null) 'productId': productId,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (scheduledFor != null) 'scheduledFor': scheduledFor,
+      if (trigger != null) 'trigger': trigger,
+      if (status != null) 'status': status,
+      if (previousPrice != null) 'previousPrice': previousPrice,
+      if (observedPrice != null) 'observedPrice': observedPrice,
+      if (deltaAmount != null) 'deltaAmount': deltaAmount,
+      if (deltaPercent != null) 'deltaPercent': deltaPercent,
+      if (currency != null) 'currency': currency,
+      if (fetchMethod != null) 'fetchMethod': fetchMethod,
+      if (durationMs != null) 'durationMs': durationMs,
+      if (message != null) 'message': message,
+    });
+  }
+
+  WatchLogEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? productId,
+    Value<int>? timestamp,
+    Value<int?>? scheduledFor,
+    Value<String>? trigger,
+    Value<String>? status,
+    Value<double?>? previousPrice,
+    Value<double?>? observedPrice,
+    Value<double?>? deltaAmount,
+    Value<double?>? deltaPercent,
+    Value<String?>? currency,
+    Value<String?>? fetchMethod,
+    Value<int?>? durationMs,
+    Value<String?>? message,
+  }) {
+    return WatchLogEntriesCompanion(
+      id: id ?? this.id,
+      productId: productId ?? this.productId,
+      timestamp: timestamp ?? this.timestamp,
+      scheduledFor: scheduledFor ?? this.scheduledFor,
+      trigger: trigger ?? this.trigger,
+      status: status ?? this.status,
+      previousPrice: previousPrice ?? this.previousPrice,
+      observedPrice: observedPrice ?? this.observedPrice,
+      deltaAmount: deltaAmount ?? this.deltaAmount,
+      deltaPercent: deltaPercent ?? this.deltaPercent,
+      currency: currency ?? this.currency,
+      fetchMethod: fetchMethod ?? this.fetchMethod,
+      durationMs: durationMs ?? this.durationMs,
+      message: message ?? this.message,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (productId.present) {
+      map['productId'] = Variable<int>(productId.value);
+    }
+    if (timestamp.present) {
+      map['timestamp'] = Variable<int>(timestamp.value);
+    }
+    if (scheduledFor.present) {
+      map['scheduledFor'] = Variable<int>(scheduledFor.value);
+    }
+    if (trigger.present) {
+      map['trigger'] = Variable<String>(trigger.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (previousPrice.present) {
+      map['previousPrice'] = Variable<double>(previousPrice.value);
+    }
+    if (observedPrice.present) {
+      map['observedPrice'] = Variable<double>(observedPrice.value);
+    }
+    if (deltaAmount.present) {
+      map['deltaAmount'] = Variable<double>(deltaAmount.value);
+    }
+    if (deltaPercent.present) {
+      map['deltaPercent'] = Variable<double>(deltaPercent.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (fetchMethod.present) {
+      map['fetchMethod'] = Variable<String>(fetchMethod.value);
+    }
+    if (durationMs.present) {
+      map['durationMs'] = Variable<int>(durationMs.value);
+    }
+    if (message.present) {
+      map['message'] = Variable<String>(message.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WatchLogEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('timestamp: $timestamp, ')
+          ..write('scheduledFor: $scheduledFor, ')
+          ..write('trigger: $trigger, ')
+          ..write('status: $status, ')
+          ..write('previousPrice: $previousPrice, ')
+          ..write('observedPrice: $observedPrice, ')
+          ..write('deltaAmount: $deltaAmount, ')
+          ..write('deltaPercent: $deltaPercent, ')
+          ..write('currency: $currency, ')
+          ..write('fetchMethod: $fetchMethod, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3084,6 +4082,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $NotificationHistoryEntriesTable(this);
   late final $TagsTable tags = $TagsTable(this);
   late final $ProductTagsTable productTags = $ProductTagsTable(this);
+  late final $WatchLogEntriesTable watchLogEntries = $WatchLogEntriesTable(
+    this,
+  );
   late final Index idxProductsActive = Index(
     'idx_products_active',
     'CREATE INDEX idx_products_active ON products (isActive)',
@@ -3108,6 +4109,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_product_tags_tag',
     'CREATE INDEX idx_product_tags_tag ON product_tags (tagId)',
   );
+  late final Index idxWatchLogsProductTs = Index(
+    'idx_watch_logs_product_ts',
+    'CREATE INDEX idx_watch_logs_product_ts ON watch_logs (productId, timestamp)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3118,12 +4123,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     notificationHistoryEntries,
     tags,
     productTags,
+    watchLogEntries,
     idxProductsActive,
     idxProductsDeleted,
     idxPriceHistoryProductTs,
     idxNotifProduct,
     idxTagsName,
     idxProductTagsTag,
+    idxWatchLogsProductTs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3154,6 +4161,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('product_tags', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'products',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('watch_logs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -3187,6 +4201,9 @@ typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   Value<int?> lastReanchorTimestamp,
   Value<String?> failureReason,
   Value<String?> pauseReason,
+  Value<int?> nextCheckAt,
+  Value<int?> lastCheckStartedAt,
+  Value<String> preferredFetchMode,
 });
 typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int> id,
@@ -3217,6 +4234,9 @@ typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int?> lastReanchorTimestamp,
   Value<String?> failureReason,
   Value<String?> pauseReason,
+  Value<int?> nextCheckAt,
+  Value<int?> lastCheckStartedAt,
+  Value<String> preferredFetchMode,
 });
 
 final class $$ProductsTableReferences
@@ -3282,6 +4302,26 @@ final class $$ProductsTableReferences
     ).filter((f) => f.productId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_productTagsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$WatchLogEntriesTable, List<WatchLogEntry>>
+  _watchLogEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.watchLogEntries,
+    aliasName: 'products__id__watch_logs__productId',
+  );
+
+  $$WatchLogEntriesTableProcessedTableManager get watchLogEntriesRefs {
+    final manager = $$WatchLogEntriesTableTableManager(
+      $_db,
+      $_db.watchLogEntries,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _watchLogEntriesRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -3437,6 +4477,21 @@ class $$ProductsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get nextCheckAt => $composableBuilder(
+    column: $table.nextCheckAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastCheckStartedAt => $composableBuilder(
+    column: $table.lastCheckStartedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get preferredFetchMode => $composableBuilder(
+    column: $table.preferredFetchMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> priceHistoryEntriesRefs(
     Expression<bool> Function($$PriceHistoryEntriesTableFilterComposer f) f,
   ) {
@@ -3505,6 +4560,31 @@ class $$ProductsTableFilterComposer
           }) => $$ProductTagsTableFilterComposer(
             $db: $db,
             $table: $db.productTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> watchLogEntriesRefs(
+    Expression<bool> Function($$WatchLogEntriesTableFilterComposer f) f,
+  ) {
+    final $$WatchLogEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.watchLogEntries,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WatchLogEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.watchLogEntries,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -3663,6 +4743,21 @@ class $$ProductsTableOrderingComposer
     column: $table.pauseReason,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get nextCheckAt => $composableBuilder(
+    column: $table.nextCheckAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastCheckStartedAt => $composableBuilder(
+    column: $table.lastCheckStartedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get preferredFetchMode => $composableBuilder(
+    column: $table.preferredFetchMode,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -3792,6 +4887,21 @@ class $$ProductsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get nextCheckAt => $composableBuilder(
+    column: $table.nextCheckAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastCheckStartedAt => $composableBuilder(
+    column: $table.lastCheckStartedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get preferredFetchMode => $composableBuilder(
+    column: $table.preferredFetchMode,
+    builder: (column) => column,
+  );
+
   Expression<T> priceHistoryEntriesRefs<T extends Object>(
     Expression<T> Function($$PriceHistoryEntriesTableAnnotationComposer a) f,
   ) {
@@ -3871,6 +4981,31 @@ class $$ProductsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> watchLogEntriesRefs<T extends Object>(
+    Expression<T> Function($$WatchLogEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$WatchLogEntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.watchLogEntries,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WatchLogEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.watchLogEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableTableManager
@@ -3890,6 +5025,7 @@ class $$ProductsTableTableManager
             bool priceHistoryEntriesRefs,
             bool notificationHistoryEntriesRefs,
             bool productTagsRefs,
+            bool watchLogEntriesRefs,
           })
         > {
   $$ProductsTableTableManager(_$AppDatabase db, $ProductsTable table)
@@ -3933,6 +5069,9 @@ class $$ProductsTableTableManager
                 Value<int?> lastReanchorTimestamp = const Value.absent(),
                 Value<String?> failureReason = const Value.absent(),
                 Value<String?> pauseReason = const Value.absent(),
+                Value<int?> nextCheckAt = const Value.absent(),
+                Value<int?> lastCheckStartedAt = const Value.absent(),
+                Value<String> preferredFetchMode = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
                 name: name,
@@ -3962,6 +5101,9 @@ class $$ProductsTableTableManager
                 lastReanchorTimestamp: lastReanchorTimestamp,
                 failureReason: failureReason,
                 pauseReason: pauseReason,
+                nextCheckAt: nextCheckAt,
+                lastCheckStartedAt: lastCheckStartedAt,
+                preferredFetchMode: preferredFetchMode,
               ),
           createCompanionCallback:
               ({
@@ -3993,6 +5135,9 @@ class $$ProductsTableTableManager
                 Value<int?> lastReanchorTimestamp = const Value.absent(),
                 Value<String?> failureReason = const Value.absent(),
                 Value<String?> pauseReason = const Value.absent(),
+                Value<int?> nextCheckAt = const Value.absent(),
+                Value<int?> lastCheckStartedAt = const Value.absent(),
+                Value<String> preferredFetchMode = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
                 name: name,
@@ -4022,6 +5167,9 @@ class $$ProductsTableTableManager
                 lastReanchorTimestamp: lastReanchorTimestamp,
                 failureReason: failureReason,
                 pauseReason: pauseReason,
+                nextCheckAt: nextCheckAt,
+                lastCheckStartedAt: lastCheckStartedAt,
+                preferredFetchMode: preferredFetchMode,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -4036,6 +5184,7 @@ class $$ProductsTableTableManager
                 priceHistoryEntriesRefs = false,
                 notificationHistoryEntriesRefs = false,
                 productTagsRefs = false,
+                watchLogEntriesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -4044,6 +5193,7 @@ class $$ProductsTableTableManager
                     if (notificationHistoryEntriesRefs)
                       db.notificationHistoryEntries,
                     if (productTagsRefs) db.productTags,
+                    if (watchLogEntriesRefs) db.watchLogEntries,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -4108,6 +5258,26 @@ class $$ProductsTableTableManager
                           referencedColumn: 'productId',
                           typedResults: items,
                         ),
+                      if (watchLogEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Product,
+                          $ProductsTable,
+                          WatchLogEntry,
+                          $WatchLogEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._watchLogEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).watchLogEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'productId',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -4132,6 +5302,7 @@ typedef $$ProductsTableProcessedTableManager =
         bool priceHistoryEntriesRefs,
         bool notificationHistoryEntriesRefs,
         bool productTagsRefs,
+        bool watchLogEntriesRefs,
       })
     >;
 typedef $$PriceHistoryEntriesTableCreateCompanionBuilder =
@@ -5511,6 +6682,507 @@ typedef $$ProductTagsTableProcessedTableManager =
       ProductTag,
       PrefetchHooks Function({bool productId, bool tagId})
     >;
+typedef $$WatchLogEntriesTableCreateCompanionBuilder =
+    WatchLogEntriesCompanion Function({
+      Value<int> id,
+      required int productId,
+      required int timestamp,
+      Value<int?> scheduledFor,
+      required String trigger,
+      required String status,
+      Value<double?> previousPrice,
+      Value<double?> observedPrice,
+      Value<double?> deltaAmount,
+      Value<double?> deltaPercent,
+      Value<String?> currency,
+      Value<String?> fetchMethod,
+      Value<int?> durationMs,
+      Value<String?> message,
+    });
+typedef $$WatchLogEntriesTableUpdateCompanionBuilder =
+    WatchLogEntriesCompanion Function({
+      Value<int> id,
+      Value<int> productId,
+      Value<int> timestamp,
+      Value<int?> scheduledFor,
+      Value<String> trigger,
+      Value<String> status,
+      Value<double?> previousPrice,
+      Value<double?> observedPrice,
+      Value<double?> deltaAmount,
+      Value<double?> deltaPercent,
+      Value<String?> currency,
+      Value<String?> fetchMethod,
+      Value<int?> durationMs,
+      Value<String?> message,
+    });
+
+final class $$WatchLogEntriesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $WatchLogEntriesTable, WatchLogEntry> {
+  $$WatchLogEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias('watch_logs__productId__products__id');
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<int>('productId')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$WatchLogEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $WatchLogEntriesTable> {
+  $$WatchLogEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get timestamp => $composableBuilder(
+    column: $table.timestamp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduledFor => $composableBuilder(
+    column: $table.scheduledFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trigger => $composableBuilder(
+    column: $table.trigger,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get previousPrice => $composableBuilder(
+    column: $table.previousPrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get observedPrice => $composableBuilder(
+    column: $table.observedPrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get deltaAmount => $composableBuilder(
+    column: $table.deltaAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get deltaPercent => $composableBuilder(
+    column: $table.deltaPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fetchMethod => $composableBuilder(
+    column: $table.fetchMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WatchLogEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WatchLogEntriesTable> {
+  $$WatchLogEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get timestamp => $composableBuilder(
+    column: $table.timestamp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduledFor => $composableBuilder(
+    column: $table.scheduledFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trigger => $composableBuilder(
+    column: $table.trigger,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get previousPrice => $composableBuilder(
+    column: $table.previousPrice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get observedPrice => $composableBuilder(
+    column: $table.observedPrice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get deltaAmount => $composableBuilder(
+    column: $table.deltaAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get deltaPercent => $composableBuilder(
+    column: $table.deltaPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fetchMethod => $composableBuilder(
+    column: $table.fetchMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WatchLogEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WatchLogEntriesTable> {
+  $$WatchLogEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get timestamp =>
+      $composableBuilder(column: $table.timestamp, builder: (column) => column);
+
+  GeneratedColumn<int> get scheduledFor => $composableBuilder(
+    column: $table.scheduledFor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get trigger =>
+      $composableBuilder(column: $table.trigger, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<double> get previousPrice => $composableBuilder(
+    column: $table.previousPrice,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get observedPrice => $composableBuilder(
+    column: $table.observedPrice,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get deltaAmount => $composableBuilder(
+    column: $table.deltaAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get deltaPercent => $composableBuilder(
+    column: $table.deltaPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get fetchMethod => $composableBuilder(
+    column: $table.fetchMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get message =>
+      $composableBuilder(column: $table.message, builder: (column) => column);
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WatchLogEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WatchLogEntriesTable,
+          WatchLogEntry,
+          $$WatchLogEntriesTableFilterComposer,
+          $$WatchLogEntriesTableOrderingComposer,
+          $$WatchLogEntriesTableAnnotationComposer,
+          $$WatchLogEntriesTableCreateCompanionBuilder,
+          $$WatchLogEntriesTableUpdateCompanionBuilder,
+          (WatchLogEntry, $$WatchLogEntriesTableReferences),
+          WatchLogEntry,
+          PrefetchHooks Function({bool productId})
+        > {
+  $$WatchLogEntriesTableTableManager(
+    _$AppDatabase db,
+    $WatchLogEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WatchLogEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WatchLogEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WatchLogEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> productId = const Value.absent(),
+                Value<int> timestamp = const Value.absent(),
+                Value<int?> scheduledFor = const Value.absent(),
+                Value<String> trigger = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<double?> previousPrice = const Value.absent(),
+                Value<double?> observedPrice = const Value.absent(),
+                Value<double?> deltaAmount = const Value.absent(),
+                Value<double?> deltaPercent = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> fetchMethod = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<String?> message = const Value.absent(),
+              }) => WatchLogEntriesCompanion(
+                id: id,
+                productId: productId,
+                timestamp: timestamp,
+                scheduledFor: scheduledFor,
+                trigger: trigger,
+                status: status,
+                previousPrice: previousPrice,
+                observedPrice: observedPrice,
+                deltaAmount: deltaAmount,
+                deltaPercent: deltaPercent,
+                currency: currency,
+                fetchMethod: fetchMethod,
+                durationMs: durationMs,
+                message: message,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int productId,
+                required int timestamp,
+                Value<int?> scheduledFor = const Value.absent(),
+                required String trigger,
+                required String status,
+                Value<double?> previousPrice = const Value.absent(),
+                Value<double?> observedPrice = const Value.absent(),
+                Value<double?> deltaAmount = const Value.absent(),
+                Value<double?> deltaPercent = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<String?> fetchMethod = const Value.absent(),
+                Value<int?> durationMs = const Value.absent(),
+                Value<String?> message = const Value.absent(),
+              }) => WatchLogEntriesCompanion.insert(
+                id: id,
+                productId: productId,
+                timestamp: timestamp,
+                scheduledFor: scheduledFor,
+                trigger: trigger,
+                status: status,
+                previousPrice: previousPrice,
+                observedPrice: observedPrice,
+                deltaAmount: deltaAmount,
+                deltaPercent: deltaPercent,
+                currency: currency,
+                fetchMethod: fetchMethod,
+                durationMs: durationMs,
+                message: message,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WatchLogEntriesTable, WatchLogEntry>(table),
+                  $$WatchLogEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({productId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (productId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.productId,
+                        referencedTable: $$WatchLogEntriesTableReferences
+                            ._productIdTable(db),
+                        referencedColumn: $$WatchLogEntriesTableReferences
+                            ._productIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$WatchLogEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WatchLogEntriesTable,
+      WatchLogEntry,
+      $$WatchLogEntriesTableFilterComposer,
+      $$WatchLogEntriesTableOrderingComposer,
+      $$WatchLogEntriesTableAnnotationComposer,
+      $$WatchLogEntriesTableCreateCompanionBuilder,
+      $$WatchLogEntriesTableUpdateCompanionBuilder,
+      (WatchLogEntry, $$WatchLogEntriesTableReferences),
+      WatchLogEntry,
+      PrefetchHooks Function({bool productId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5528,4 +7200,6 @@ class $AppDatabaseManager {
   $$TagsTableTableManager get tags => $$TagsTableTableManager(_db, _db.tags);
   $$ProductTagsTableTableManager get productTags =>
       $$ProductTagsTableTableManager(_db, _db.productTags);
+  $$WatchLogEntriesTableTableManager get watchLogEntries =>
+      $$WatchLogEntriesTableTableManager(_db, _db.watchLogEntries);
 }

@@ -414,6 +414,9 @@ class _ConfirmCapturedPriceSheetState
       );
     } else {
       final draft = widget.draft;
+      final prefs =
+          ref.read(userPreferencesProvider).value ?? const UserPreferences();
+      final nextCheckAt = now + prefs.checkIntervalMinutes * 60 * 1000;
       await db.createProductWithInitialHistory(
         initialPrice: widget.capturedPrice,
         product: ProductsCompanion.insert(
@@ -423,10 +426,13 @@ class _ConfirmCapturedPriceSheetState
           currentPrice: widget.capturedPrice,
           targetPrice: Value(draft?.targetPrice),
           lastChecked: Value(now),
+          nextCheckAt: Value(nextCheckAt),
           notifyOnDecrease: Value(draft?.notifyOnDecrease ?? true),
           notifyOnIncrease: Value(draft?.notifyOnIncrease ?? false),
           notifyOnSignificantChange: Value(
-            draft?.notifyOnSignificantChange ?? false,
+            draft?.significantChangePercent != null
+                ? draft!.notifyOnSignificantChange
+                : false,
           ),
           significantChangePercent: Value(draft?.significantChangePercent ?? 5),
           notifyOnTargetHit: Value(draft?.notifyOnTargetHit ?? true),
@@ -436,6 +442,8 @@ class _ConfirmCapturedPriceSheetState
         ),
       );
     }
+
+    await ref.read(reconcileBackgroundScheduleProvider)();
 
     if (mounted) {
       Navigator.of(context).pop(true);

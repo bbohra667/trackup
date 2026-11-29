@@ -116,8 +116,11 @@ class SettingsScreen extends ConsumerWidget {
                       DropdownMenuItem(value: 720, child: Text('12h')),
                       DropdownMenuItem(value: 1440, child: Text('24h')),
                     ],
-                    onChanged: (val) {
-                      if (val != null) notifier.setCheckIntervalMinutes(val);
+                    onChanged: (val) async {
+                      if (val != null) {
+                        await notifier.setCheckIntervalMinutes(val);
+                        await ref.read(reconcileBackgroundScheduleProvider)();
+                      }
                     },
                   ),
                 ),

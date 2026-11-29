@@ -45,6 +45,9 @@ Product _makeProduct({
     lastReanchorTimestamp: lastReanchorTimestamp,
     failureReason: null,
     pauseReason: null,
+    nextCheckAt: null,
+    lastCheckStartedAt: null,
+    preferredFetchMode: 'auto',
   );
 }
 

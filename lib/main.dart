@@ -14,7 +14,6 @@ Future<void> main() async {
 
   final scheduler = BackgroundScheduler();
   await scheduler.initialize(trackUpCallbackDispatcher);
-  await scheduler.scheduleAutoPauseCheck();
 
   runApp(const ProviderScope(child: TrackUpApp()));
 }

@@ -94,6 +94,9 @@ void main() {
             lastReanchorTimestamp: null,
             failureReason: null,
             pauseReason: null,
+            nextCheckAt: null,
+            lastCheckStartedAt: null,
+            preferredFetchMode: 'auto',
           ),
       ];
 

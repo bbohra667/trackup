@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/tracking/domain_health_tracker.dart';
 import '../core/tracking/headless_price_checker.dart';
+import '../core/tracking/http_price_fetcher.dart';
 import '../core/tracking/js_bundle_loader.dart';
 import '../data/database/app_database.dart';
+import '../data/preferences/background_status_store.dart';
 import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
 import '../data/preferences/user_preferences_repository.dart';
@@ -148,6 +150,14 @@ final priceHistoryProvider =
       return db.watchPriceHistoryForProduct(productId);
     });
 
+final watchLogsProvider = StreamProvider.family<List<WatchLogEntry>, int>((
+  ref,
+  productId,
+) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchLogsForProduct(productId);
+});
+
 final deletedProductsProvider = StreamProvider<List<Product>>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.watchDeletedProducts();
@@ -195,6 +205,19 @@ final backgroundSchedulerProvider = Provider<BackgroundScheduler>(
   (ref) => BackgroundScheduler(),
 );
 
+final httpPriceFetcherProvider = Provider<HttpPriceFetcher>(
+  (ref) => HttpPriceFetcher(),
+);
+
+final backgroundStatusStoreProvider = Provider<BackgroundStatusStore>(
+  (ref) => BackgroundStatusStore(),
+);
+
+final lastBackgroundSweepProvider =
+    FutureProvider<({int? timestampMs, String? outcome})>((ref) {
+      return ref.watch(backgroundStatusStoreProvider).loadLastSweep();
+    });
+
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),
 );
@@ -207,5 +230,21 @@ final headlessPriceCheckerProvider = Provider<HeadlessPriceChecker>((ref) {
     domainHealthTracker: ref.watch(domainHealthTrackerProvider),
     notificationService: ref.watch(notificationServiceProvider),
     backgroundScheduler: ref.watch(backgroundSchedulerProvider),
+    httpFetcher: ref.watch(httpPriceFetcherProvider),
   );
+});
+
+final reconcileBackgroundScheduleProvider = Provider<Future<void> Function()>((
+  ref,
+) {
+  return () async {
+    final db = ref.read(appDatabaseProvider);
+    final prefs =
+        ref.read(userPreferencesProvider).value ??
+        await ref.read(userPreferencesRepositoryProvider).load();
+    final active = await db.getActiveTrackedProducts();
+    await ref
+        .read(backgroundSchedulerProvider)
+        .reconcileForProducts(activeProducts: active, prefs: prefs);
+  };
 });

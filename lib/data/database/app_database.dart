@@ -52,6 +52,11 @@ class Products extends Table {
       integer().named('lastReanchorTimestamp').nullable()();
   TextColumn get failureReason => text().named('failureReason').nullable()();
   TextColumn get pauseReason => text().named('pauseReason').nullable()();
+  IntColumn get nextCheckAt => integer().named('nextCheckAt').nullable()();
+  IntColumn get lastCheckStartedAt =>
+      integer().named('lastCheckStartedAt').nullable()();
+  TextColumn get preferredFetchMode =>
+      text().named('preferredFetchMode').withDefault(const Constant('auto'))();
 }
 
 @TableIndex(
@@ -115,6 +120,32 @@ class ProductTags extends Table {
   Set<Column> get primaryKey => {productId, tagId};
 }
 
+@TableIndex(
+  name: 'idx_watch_logs_product_ts',
+  columns: {#productId, #timestamp},
+)
+class WatchLogEntries extends Table {
+  @override
+  String get tableName => 'watch_logs';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get productId => integer()
+      .named('productId')
+      .references(Products, #id, onDelete: KeyAction.cascade)();
+  IntColumn get timestamp => integer()();
+  IntColumn get scheduledFor => integer().named('scheduledFor').nullable()();
+  TextColumn get trigger => text()();
+  TextColumn get status => text()();
+  RealColumn get previousPrice => real().named('previousPrice').nullable()();
+  RealColumn get observedPrice => real().named('observedPrice').nullable()();
+  RealColumn get deltaAmount => real().named('deltaAmount').nullable()();
+  RealColumn get deltaPercent => real().named('deltaPercent').nullable()();
+  TextColumn get currency => text().nullable()();
+  TextColumn get fetchMethod => text().named('fetchMethod').nullable()();
+  IntColumn get durationMs => integer().named('durationMs').nullable()();
+  TextColumn get message => text().nullable()();
+}
+
 @DriftDatabase(
   tables: [
     Products,
@@ -122,6 +153,7 @@ class ProductTags extends Table {
     NotificationHistoryEntries,
     Tags,
     ProductTags,
+    WatchLogEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -129,12 +161,20 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? _openDefaultConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(products, products.nextCheckAt);
+        await m.addColumn(products, products.lastCheckStartedAt);
+        await m.addColumn(products, products.preferredFetchMode);
+        await m.createTable(watchLogEntries);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -469,5 +509,101 @@ class AppDatabase extends _$AppDatabase {
         );
       }
     });
+  }
+
+  Future<int> insertWatchLog(
+    WatchLogEntriesCompanion entry, {
+    int maxEntriesPerProduct = 100,
+  }) {
+    return transaction(() async {
+      final id = await into(watchLogEntries).insert(entry);
+      if (entry.productId.present) {
+        await pruneWatchLogsForProduct(
+          entry.productId.value,
+          maxEntries: maxEntriesPerProduct,
+        );
+      }
+      return id;
+    });
+  }
+
+  Future<void> pruneWatchLogsForProduct(
+    int productId, {
+    int maxEntries = 100,
+  }) async {
+    final rows =
+        await (select(watchLogEntries)
+              ..where((w) => w.productId.equals(productId))
+              ..orderBy([
+                (w) => OrderingTerm.desc(w.timestamp),
+                (w) => OrderingTerm.desc(w.id),
+              ]))
+            .get();
+    if (rows.length <= maxEntries) return;
+    final idsToDelete = rows.skip(maxEntries).map((r) => r.id).toList();
+    await (delete(watchLogEntries)..where((w) => w.id.isIn(idsToDelete))).go();
+  }
+
+  Stream<List<WatchLogEntry>> watchLogsForProduct(int productId) {
+    return (select(watchLogEntries)
+          ..where((w) => w.productId.equals(productId))
+          ..orderBy([
+            (w) => OrderingTerm.desc(w.timestamp),
+            (w) => OrderingTerm.desc(w.id),
+          ]))
+        .watch();
+  }
+
+  Future<List<WatchLogEntry>> getWatchLogsForProduct(int productId) {
+    return (select(watchLogEntries)
+          ..where((w) => w.productId.equals(productId))
+          ..orderBy([
+            (w) => OrderingTerm.desc(w.timestamp),
+            (w) => OrderingTerm.desc(w.id),
+          ]))
+        .get();
+  }
+
+  Future<WatchLogEntry?> getLatestWatchLogForProduct(int productId) {
+    return (select(watchLogEntries)
+          ..where((w) => w.productId.equals(productId))
+          ..orderBy([
+            (w) => OrderingTerm.desc(w.timestamp),
+            (w) => OrderingTerm.desc(w.id),
+          ])
+          ..limit(1))
+        .getSingleOrNull();
+  }
+
+  Future<List<Product>> getActiveTrackedProducts() {
+    return (select(products)
+          ..where((p) => p.isDeleted.equals(false) & p.isActive.equals(true))
+          ..orderBy([(p) => OrderingTerm.asc(p.nextCheckAt)]))
+        .get();
+  }
+
+  Future<List<Product>> getDueActiveProducts(int nowMs) {
+    return (select(products)
+          ..where(
+            (p) =>
+                p.isDeleted.equals(false) &
+                p.isActive.equals(true) &
+                (p.nextCheckAt.isNull() |
+                    p.nextCheckAt.isSmallerOrEqualValue(nowMs)),
+          )
+          ..orderBy([(p) => OrderingTerm.asc(p.nextCheckAt)]))
+        .get();
+  }
+
+  Future<int> markCheckStarted(int productId, int nowMs) {
+    return (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(lastCheckStartedAt: Value(nowMs)),
+    );
+  }
+
+  Future<int> scheduleNextCheck(int productId, int nextCheckAtMs) {
+    return (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(nextCheckAt: Value(nextCheckAtMs)),
+    );
   }
 }

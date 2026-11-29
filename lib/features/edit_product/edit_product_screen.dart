@@ -149,13 +149,12 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
               ?.effectiveIntervalMinutesFor(widget.productId) ??
           _customIntervalMinutes ??
           360;
-      await ref
-          .read(backgroundSchedulerProvider)
-          .scheduleProductCheck(
-            widget.productId,
-            intervalMinutes: effectiveMinutes,
-          );
+      await db.scheduleNextCheck(
+        widget.productId,
+        DateTime.now().millisecondsSinceEpoch + effectiveMinutes * 60 * 1000,
+      );
     }
+    await ref.read(reconcileBackgroundScheduleProvider)();
 
     if (mounted) {
       await Navigator.of(context).maybePop();

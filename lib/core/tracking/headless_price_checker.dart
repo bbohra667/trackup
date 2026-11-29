@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,7 @@ import '../../data/preferences/user_preferences.dart';
 import '../../services/background/background_scheduler.dart';
 import '../../services/notifications/notification_service.dart';
 import 'domain_health_tracker.dart';
+import 'http_price_fetcher.dart';
 import 'js_bundle_loader.dart';
 import 'price_evaluation_service.dart';
 import 'price_tracking_config.dart';
@@ -46,8 +48,8 @@ class AsyncSemaphore {
 
 enum CheckOutcome { updated, quarantined, unchanged, failed, skipped }
 
-/// Coordinates offscreen headless WebView scraping, adaptive timeouts,
-/// 12-hour gated structural re-anchoring, quarantine evaluation, and alerts.
+/// Coordinates Tier 1 pure-Dart HTTP + HTML/JSON-LD extraction and Tier 2
+/// foreground WebView extraction, quarantine evaluation, Watch Logs, and alerts.
 class HeadlessPriceChecker {
   HeadlessPriceChecker({
     required AppDatabase database,
@@ -56,6 +58,7 @@ class HeadlessPriceChecker {
     required DomainHealthTracker domainHealthTracker,
     required NotificationService notificationService,
     required BackgroundScheduler backgroundScheduler,
+    HttpPriceFetcher? httpFetcher,
     PriceEvaluationService evaluationService = const PriceEvaluationService(),
   }) : _db = database,
        _jsLoader = jsBundleLoader,
@@ -63,7 +66,10 @@ class HeadlessPriceChecker {
        _healthTracker = domainHealthTracker,
        _notifications = notificationService,
        _scheduler = backgroundScheduler,
+       _httpFetcher = httpFetcher ?? HttpPriceFetcher(),
        _evaluation = evaluationService;
+
+  static const int _dedupCooldownMs = 60 * 1000;
 
   final AppDatabase _db;
   final JsBundleLoader _jsLoader;
@@ -71,51 +77,181 @@ class HeadlessPriceChecker {
   final DomainHealthTracker _healthTracker;
   final NotificationService _notifications;
   final BackgroundScheduler _scheduler;
+  final HttpPriceFetcher _httpFetcher;
   final PriceEvaluationService _evaluation;
 
   final AsyncSemaphore _semaphore = AsyncSemaphore(
     WebViewConfig.maxConcurrentChecks,
   );
 
+  /// Sweeps all due active products (`nextCheckAt == null || nextCheckAt <= now`),
+  /// respecting optional [timeBudget] (e.g., iOS `BGAppRefreshTask` ~22s cap).
+  Future<({int checked, int updated, int failed, bool hitBudget})>
+  checkDueProducts({
+    required UserPreferences prefs,
+    required bool allowWebViewFallback,
+    required String trigger,
+    Duration? timeBudget,
+  }) async {
+    final startMs = DateTime.now().millisecondsSinceEpoch;
+    final dueProducts = await _db.getDueActiveProducts(startMs);
+    var checked = 0;
+    var updated = 0;
+    var failed = 0;
+    var hitBudget = false;
+
+    for (final product in dueProducts) {
+      if (timeBudget != null) {
+        final elapsed = DateTime.now().millisecondsSinceEpoch - startMs;
+        if (elapsed >= timeBudget.inMilliseconds) {
+          hitBudget = true;
+          break;
+        }
+      }
+
+      final outcome = await checkProduct(
+        product.id,
+        prefs: prefs,
+        allowWebViewFallback: allowWebViewFallback,
+        trigger: trigger,
+      );
+      if (outcome == CheckOutcome.skipped) continue;
+      checked++;
+      if (outcome == CheckOutcome.updated ||
+          outcome == CheckOutcome.quarantined) {
+        updated++;
+      } else if (outcome == CheckOutcome.failed) {
+        failed++;
+      }
+    }
+
+    return (
+      checked: checked,
+      updated: updated,
+      failed: failed,
+      hitBudget: hitBudget,
+    );
+  }
+
   Future<CheckOutcome> checkProduct(
     int productId, {
     required UserPreferences prefs,
     int retryCount = 0,
+    bool allowWebViewFallback = true,
+    String trigger = 'manual',
   }) async {
     return _semaphore.run(() async {
+      final startedAt = DateTime.now().millisecondsSinceEpoch;
       final product = await _db.getProductById(productId);
       if (product == null || !product.isActive || product.isDeleted) {
         return CheckOutcome.skipped;
       }
 
+      // Deduplicate overlapping background reconnect + foreground resume sweeps.
+      if (trigger != 'manual' &&
+          product.lastCheckStartedAt != null &&
+          startedAt - product.lastCheckStartedAt! < _dedupCooldownMs) {
+        return CheckOutcome.skipped;
+      }
+
+      final scheduledFor = product.nextCheckAt;
       final config = PriceTrackingConfig.tryParseJsonString(
         product.priceExtractionConfigJson,
       );
       if (config == null || !config.isValid) {
-        await _db.recordCheckFailure(
-          productId: productId,
-          reason: _healthTracker.classifyFailure(
-            CheckFailureKind.selectorMissing,
-          ),
+        final reason = _healthTracker.classifyFailure(
+          CheckFailureKind.selectorMissing,
+        );
+        await _db.recordCheckFailure(productId: productId, reason: reason);
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'failed',
+          durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+          message: reason,
         );
         return CheckOutcome.failed;
       }
 
+      await _db.markCheckStarted(productId, startedAt);
       final host = DomainHealthTracker.hostForUrl(product.url);
+      final intervalMs =
+          prefs.effectiveIntervalMinutesFor(productId) * 60 * 1000;
       final timeoutMs = await _timeouts.getTimeoutMs(productId);
 
-      final result = await _runHeadlessExtraction(
-        url: product.url,
-        config: config,
-        timeoutMs: timeoutMs,
-        desktopMode: prefs.useDesktopMode,
-      );
+      ScrapedPriceResult? result;
+      String? usedMethod;
+      var httpRequiresJs = false;
+      var httpChallenge = false;
+
+      // Tier 1: Pure-Dart HTTP + HTML/JSON-LD extraction (works in background).
+      if (product.preferredFetchMode != 'webview_foreground') {
+        final httpOutcome = await _httpFetcher.fetchPrice(
+          url: product.url,
+          config: config,
+          desktopMode: prefs.useDesktopMode,
+          timeout: Duration(milliseconds: math.min(timeoutMs, 15000)),
+        );
+
+        if (httpOutcome.isOffline) {
+          final latestLog = await _db.getLatestWatchLogForProduct(productId);
+          if (latestLog?.status != 'offline_skipped') {
+            await _insertWatchLog(
+              product: product,
+              scheduledFor: scheduledFor,
+              trigger: trigger,
+              status: 'offline_skipped',
+              fetchMethod: 'http',
+              durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+              message: 'Device offline; check deferred until reconnect',
+            );
+          }
+          // Leave nextCheckAt overdue so reconnect / next sweep runs immediately.
+          return CheckOutcome.failed;
+        }
+
+        if (httpOutcome.result != null &&
+            httpOutcome.result!.parsedPrice != null) {
+          result = httpOutcome.result;
+          usedMethod = 'http';
+        } else {
+          httpChallenge = httpOutcome.isChallenge;
+          httpRequiresJs = httpOutcome.requiresJsRender;
+        }
+      }
+
+      // Tier 2: WebView extraction (foreground / allowed contexts only).
+      if (result == null &&
+          allowWebViewFallback &&
+          product.preferredFetchMode != 'http_only') {
+        final webViewResult = await _runHeadlessExtraction(
+          url: product.url,
+          config: config,
+          timeoutMs: timeoutMs,
+          desktopMode: prefs.useDesktopMode,
+        );
+        if (webViewResult != null) {
+          result = webViewResult;
+          usedMethod = 'webview';
+        }
+      }
 
       if (result != null && result.isChallenge) {
         _healthTracker.recordFailure(host);
-        await _db.recordCheckFailure(
-          productId: productId,
-          reason: _healthTracker.classifyFailure(CheckFailureKind.challenge),
+        final reason = _healthTracker.classifyFailure(
+          CheckFailureKind.challenge,
+        );
+        await _db.recordCheckFailure(productId: productId, reason: reason);
+        await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'failed',
+          fetchMethod: usedMethod ?? 'http',
+          durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+          message: reason,
         );
         return CheckOutcome.failed;
       }
@@ -123,14 +259,44 @@ class HeadlessPriceChecker {
       if (result != null && result.parsedPrice != null) {
         await _timeouts.resetToDefault(productId);
         _healthTracker.recordSuccess(host);
-        return _applyEvaluation(product: product, result: result, prefs: prefs);
+        final outcome = await _applyEvaluation(
+          product: product,
+          result: result,
+          prefs: prefs,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          fetchMethod: usedMethod ?? 'http',
+          startedAt: startedAt,
+        );
+        await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+        return outcome;
       }
 
-      // Extraction timed out or returned null without a bot challenge ->
-      // escalate timeout and attempt structural re-anchoring if cooldown passed.
+      // In background isolates when HTTP hit JS-required/challenge without WebView,
+      // record transparent diagnostic without tripping WebView-only timeouts.
+      if (!allowWebViewFallback && (httpRequiresJs || httpChallenge)) {
+        final reason = httpChallenge
+            ? _healthTracker.classifyFailure(CheckFailureKind.challenge)
+            : 'Site requires in-app browser render (deferred to app open)';
+        await _db.recordCheckFailure(productId: productId, reason: reason);
+        await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'failed',
+          fetchMethod: 'http',
+          durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+          message: reason,
+        );
+        return CheckOutcome.failed;
+      }
+
+      // Extraction timed out or returned null without challenge ->
+      // escalate timeout and attempt structural re-anchoring if eligible.
       await _timeouts.escalateTimeout(productId);
 
-      if (_evaluation.canAttemptReanchor(product)) {
+      if (allowWebViewFallback && _evaluation.canAttemptReanchor(product)) {
         final reanchored = await _runReanchorPass(
           url: product.url,
           savedConfig: config,
@@ -152,11 +318,17 @@ class HeadlessPriceChecker {
                   : null,
             );
             await _db.stampReanchorAttempt(productId, succeeded: true);
-            return _commitDecision(
+            final outcome = await _commitDecision(
               product: product,
               decision: decision,
               prefs: prefs,
+              scheduledFor: scheduledFor,
+              trigger: trigger,
+              fetchMethod: 'webview',
+              startedAt: startedAt,
             );
+            await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+            return outcome;
           }
         }
         await _db.stampReanchorAttempt(productId, succeeded: false);
@@ -164,13 +336,21 @@ class HeadlessPriceChecker {
 
       _healthTracker.recordFailure(host);
       await _scheduler.scheduleDeferredRetry(productId, retryCount);
-      await _db.recordCheckFailure(
-        productId: productId,
-        reason: _healthTracker.classifyFailure(
-          result == null
-              ? CheckFailureKind.timeout
-              : CheckFailureKind.selectorMissing,
-        ),
+      final reason = _healthTracker.classifyFailure(
+        result == null
+            ? CheckFailureKind.timeout
+            : CheckFailureKind.selectorMissing,
+      );
+      await _db.recordCheckFailure(productId: productId, reason: reason);
+      await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+      await _insertWatchLog(
+        product: product,
+        scheduledFor: scheduledFor,
+        trigger: trigger,
+        status: 'failed',
+        fetchMethod: allowWebViewFallback ? 'webview' : 'http',
+        durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+        message: reason,
       );
       return CheckOutcome.failed;
     });
@@ -180,20 +360,47 @@ class HeadlessPriceChecker {
     required Product product,
     required ScrapedPriceResult result,
     required UserPreferences prefs,
+    required int? scheduledFor,
+    required String trigger,
+    required String fetchMethod,
+    required int startedAt,
   }) async {
     final decision = _evaluation.evaluate(product: product, result: result);
-    return _commitDecision(product: product, decision: decision, prefs: prefs);
+    return _commitDecision(
+      product: product,
+      decision: decision,
+      prefs: prefs,
+      scheduledFor: scheduledFor,
+      trigger: trigger,
+      fetchMethod: fetchMethod,
+      startedAt: startedAt,
+    );
   }
 
   Future<CheckOutcome> _commitDecision({
     required Product product,
     required PriceEvaluationDecision decision,
     required UserPreferences prefs,
+    required int? scheduledFor,
+    required String trigger,
+    required String fetchMethod,
+    required int startedAt,
   }) async {
     final now = DateTime.now().millisecondsSinceEpoch;
+    final durationMs = now - startedAt;
+
     switch (decision) {
       case RejectReading(:final reason):
         await _db.recordCheckFailure(productId: product.id, reason: reason);
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'failed',
+          fetchMethod: fetchMethod,
+          durationMs: durationMs,
+          message: reason,
+        );
         return CheckOutcome.unchanged;
 
       case QuarantinePending(:final pendingPrice):
@@ -203,6 +410,23 @@ class HeadlessPriceChecker {
           timestampMs: now,
         );
         await _scheduler.scheduleConfirmationCheck(product.id);
+        final delta = pendingPrice - product.currentPrice;
+        final pct = product.currentPrice > 0
+            ? (delta / product.currentPrice) * 100.0
+            : null;
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'quarantined',
+          previousPrice: product.currentPrice,
+          observedPrice: pendingPrice,
+          deltaAmount: delta,
+          deltaPercent: pct,
+          fetchMethod: fetchMethod,
+          durationMs: durationMs,
+          message: 'Anomaly quarantined pending confirmation pass',
+        );
         return CheckOutcome.quarantined;
 
       case SwitchCurrencySilently(:final newPrice, :final newCurrency):
@@ -213,6 +437,18 @@ class HeadlessPriceChecker {
           isOutOfStock: false,
           recordHistory: false,
           timestampMs: now,
+        );
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: 'unchanged',
+          previousPrice: product.currentPrice,
+          observedPrice: newPrice,
+          currency: newCurrency,
+          fetchMethod: fetchMethod,
+          durationMs: durationMs,
+          message: 'Currency switched silently to $newCurrency',
         );
         return CheckOutcome.updated;
 
@@ -229,6 +465,32 @@ class HeadlessPriceChecker {
           isOutOfStock: isOutOfStock,
           recordHistory: changed,
           timestampMs: now,
+        );
+
+        final delta = newPrice - oldPrice;
+        final pct = oldPrice > 0 ? (delta / oldPrice) * 100.0 : null;
+        final status = isOutOfStock
+            ? 'out_of_stock'
+            : alertType == 'TARGET'
+            ? 'target_hit'
+            : changed && delta < 0
+            ? 'dropped'
+            : changed && delta > 0
+            ? 'rose'
+            : 'unchanged';
+
+        await _insertWatchLog(
+          product: product,
+          scheduledFor: scheduledFor,
+          trigger: trigger,
+          status: status,
+          previousPrice: oldPrice,
+          observedPrice: newPrice,
+          deltaAmount: changed ? delta : 0.0,
+          deltaPercent: changed ? pct : 0.0,
+          fetchMethod: fetchMethod,
+          durationMs: durationMs,
+          message: isOutOfStock ? 'Marked out of stock' : null,
         );
 
         if (alertType != null) {
@@ -254,6 +516,39 @@ class HeadlessPriceChecker {
         }
         return changed ? CheckOutcome.updated : CheckOutcome.unchanged;
     }
+  }
+
+  Future<void> _insertWatchLog({
+    required Product product,
+    required int? scheduledFor,
+    required String trigger,
+    required String status,
+    double? previousPrice,
+    double? observedPrice,
+    double? deltaAmount,
+    double? deltaPercent,
+    String? currency,
+    String? fetchMethod,
+    int? durationMs,
+    String? message,
+  }) async {
+    await _db.insertWatchLog(
+      WatchLogEntriesCompanion.insert(
+        productId: product.id,
+        timestamp: DateTime.now().millisecondsSinceEpoch,
+        scheduledFor: Value(scheduledFor),
+        trigger: trigger,
+        status: status,
+        previousPrice: Value(previousPrice ?? product.currentPrice),
+        observedPrice: Value(observedPrice),
+        deltaAmount: Value(deltaAmount),
+        deltaPercent: Value(deltaPercent),
+        currency: Value(currency ?? product.currency),
+        fetchMethod: Value(fetchMethod),
+        durationMs: Value(durationMs),
+        message: Value(message),
+      ),
+    );
   }
 
   Future<ScrapedPriceResult?> _runHeadlessExtraction({
