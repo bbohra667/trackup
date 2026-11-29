@@ -44,22 +44,38 @@ class NotificationService {
   final BackgroundStatusStore _statusStore;
   final List<String> _recentAlertLines = <String>[];
   bool _initialized = false;
+  String _androidIcon = 'ic_stat_trackup';
 
   Future<void> initialize({void Function(NotificationResponse)? onTap}) async {
     if (_initialized || kIsWeb) return;
     try {
-      const settings = InitializationSettings(
-        android: AndroidInitializationSettings('ic_stat_trackup'),
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
+      const darwinSettings = DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
       );
-      await _plugin.initialize(
-        settings: settings,
-        onDidReceiveNotificationResponse: onTap,
-      );
+      try {
+        await _plugin.initialize(
+          settings: const InitializationSettings(
+            android: AndroidInitializationSettings('ic_stat_trackup'),
+            iOS: darwinSettings,
+          ),
+          onDidReceiveNotificationResponse: onTap,
+        );
+        _androidIcon = 'ic_stat_trackup';
+      } catch (err) {
+        debugPrint(
+          'NotificationService: custom icon init failed ($err); falling back to @mipmap/ic_launcher',
+        );
+        _androidIcon = '@mipmap/ic_launcher';
+        await _plugin.initialize(
+          settings: const InitializationSettings(
+            android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+            iOS: darwinSettings,
+          ),
+          onDidReceiveNotificationResponse: onTap,
+        );
+      }
 
       final androidPlugin = _plugin
           .resolvePlatformSpecificImplementation<
@@ -67,7 +83,9 @@ class NotificationService {
           >();
       if (androidPlugin != null) {
         for (final oldId in NotificationChannels.deprecatedChannelIds) {
-          await androidPlugin.deleteNotificationChannel(channelId: oldId);
+          try {
+            await androidPlugin.deleteNotificationChannel(channelId: oldId);
+          } catch (_) {}
         }
 
         await androidPlugin.createNotificationChannelGroup(
@@ -138,8 +156,8 @@ class NotificationService {
         }
       }
       _initialized = true;
-    } catch (_) {
-      // Safe fallback in headless unit test environments.
+    } catch (err, st) {
+      debugPrint('NotificationService.initialize failed: $err\n$st');
     }
   }
 
@@ -243,7 +261,7 @@ class NotificationService {
       android: AndroidNotificationDetails(
         channelId,
         channelName,
-        icon: 'ic_stat_trackup',
+        icon: _androidIcon,
         importance: isHeadsUp ? Importance.max : Importance.defaultImportance,
         priority: isHeadsUp ? Priority.max : Priority.defaultPriority,
         playSound: isHeadsUp,
@@ -297,7 +315,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           NotificationChannels.priceDrops,
           'Price Drops',
-          icon: 'ic_stat_trackup',
+          icon: _androidIcon,
           groupKey: NotificationChannels.alertGroupId,
           setAsGroupSummary: true,
           groupAlertBehavior: GroupAlertBehavior.children,
@@ -339,7 +357,7 @@ class NotificationService {
       android: AndroidNotificationDetails(
         NotificationChannels.priceDrops,
         'Price Drops',
-        icon: 'ic_stat_trackup',
+        icon: _androidIcon,
         importance: Importance.max,
         priority: Priority.max,
         playSound: true,
