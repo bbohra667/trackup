@@ -584,6 +584,50 @@ void main() {
       );
       expect(data.title, 'Sony WH-1000XM5 Wireless Headphones');
     });
+
+    test('defers [data-hydrating="true"] SSR shells to JS render', () {
+      const html = '''
+      <html><body>
+        <main data-hydrating="true">
+          <h1>Nintendo Switch OLED</h1>
+          <span class="price">\$599.00</span>
+        </main>
+      </body></html>
+      ''';
+
+      final data = fetcher.extractPageData(
+        html,
+        url: 'https://shop.example.com/hydration',
+      );
+      expect(data.requiresJsRender, isTrue);
+      expect(data.candidates, isEmpty);
+    });
+
+    test(
+      'preserves cents across split symbol/whole/decimal/fraction spans',
+      () {
+        const html = '''
+      <html><body>
+        <span class="pr-8a1f2c a-price" data-testid="product-price">
+          <span class="a-price-symbol">\$</span>
+          <span class="a-price-whole">249</span>
+          <span class="a-price-decimal">.</span>
+          <span class="a-price-fraction">99</span>
+        </span>
+      </body></html>
+      ''';
+
+        const cfg = PriceTrackingConfig(
+          cssSelectors: ['[data-testid="product-price"]'],
+        );
+        final out = fetcher.extractFromHtml(
+          html,
+          config: cfg,
+          url: 'https://shop.example.com/earbuds',
+        );
+        expect(out.result?.parsedPrice, 249.99);
+      },
+    );
   });
 
   group('JsBundleLoader updated scripts composition', () {
@@ -592,15 +636,22 @@ void main() {
       final metaScript = await loader.buildMetadataExtractorScript();
       final detectorScript = await loader.buildAutoDetectorScript();
       final tapScript = await loader.buildTapPickerScript();
+      final bgScript = await loader.buildBackgroundExtractorScript(
+        const PriceTrackingConfig(cssSelectors: ['.price']),
+      );
 
       expect(metaScript, contains('tuExtractPageMetadata'));
       expect(metaScript, contains('tuExtractProductTitleNear'));
+      expect(metaScript, contains('tuQueryAllDeep'));
+      expect(metaScript, contains('tuIsVolatileClass'));
       expect(metaScript, contains('tuCleanProductTitle'));
       expect(metaScript, contains('TU_SAVINGS_BEFORE_RX'));
       expect(detectorScript, contains('tuDetectCurrencyCode'));
       expect(detectorScript, contains('productTitle'));
       expect(tapScript, contains('tuSaleText'));
       expect(tapScript, contains('productTitle'));
+      expect(bgScript, contains('maybeScrollForLazyContent'));
+      expect(bgScript, contains('findHeuristicFallback'));
     });
   });
 }

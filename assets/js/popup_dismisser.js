@@ -4,7 +4,7 @@
   var buttons = document.querySelectorAll('button, [role="button"], a');
   for (var i = 0; i < buttons.length; i++) {
     var btn = buttons[i];
-    var label = (btn.innerText || btn.getAttribute('aria-label') || '').trim();
+    var label = (btn.innerText || btn.textContent || btn.getAttribute('aria-label') || '').trim();
     if (label && acceptRx.test(label)) {
       var overlay = btn.closest('[role="dialog"], [class*="cookie" i], [id*="cookie" i], [class*="consent" i], [id*="consent" i], [class*="modal" i]');
       if (overlay) {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/diagnostics/diagnostic_logger.dart';
 import '../core/tracking/domain_health_tracker.dart';
 import '../core/tracking/headless_price_checker.dart';
 import '../core/tracking/http_price_fetcher.dart';
@@ -122,7 +123,19 @@ class UserPreferencesNotifier extends AsyncNotifier<UserPreferences> {
         .setPerProductCustomInterval(productId: productId, minutes: minutes);
     state = AsyncData(_current.copyWith(perProductFasterIntervals: encoded));
   }
+
+  Future<void> setDebugCheckIntervalSeconds(int seconds) async {
+    final normalized = seconds <= 0 ? 0 : seconds;
+    await ref
+        .read(userPreferencesRepositoryProvider)
+        .setDebugCheckIntervalSeconds(normalized);
+    state = AsyncData(_current.copyWith(debugCheckIntervalSeconds: normalized));
+  }
 }
+
+final diagnosticLoggerProvider = Provider<DiagnosticLogger>(
+  (ref) => DiagnosticLogger(),
+);
 
 final shareIntentServiceProvider = Provider<ShareIntentService>((ref) {
   return ShareIntentService();
@@ -223,6 +236,10 @@ final lastBackgroundSweepProvider =
 
 final headsUpPriceRisesProvider = FutureProvider<bool>((ref) {
   return ref.watch(backgroundStatusStoreProvider).getHeadsUpForPriceRises();
+});
+
+final developerModeEnabledProvider = FutureProvider<bool>((ref) {
+  return ref.watch(backgroundStatusStoreProvider).getDeveloperModeEnabled();
 });
 
 final groupByStoreProvider = FutureProvider<bool>((ref) {

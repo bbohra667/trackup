@@ -109,6 +109,8 @@ function tuIsVisible(el) {
     if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) === 0) {
       return false;
     }
+    var vw = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 0;
+    if (vw === 0) return true;
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   } catch (_) {
@@ -154,7 +156,7 @@ function tuSaleText(el) {
       if (st) out.push(st);
     }
   }
-  return out.join(' ').replace(/\s+/g, ' ').trim();
+  return out.join(' ').replace(/\s+/g, ' ').replace(/(\d)\s+\.\s+(\d{1,2})\b/g, '$1.$2').trim();
 }
 
 function tuSiblingCents(el, text) {
@@ -215,7 +217,7 @@ function tuPriceToken(text) {
 
 function tuParsePrice(raw) {
   if (raw === null || raw === undefined) return NaN;
-  var s = tuPriceToken(raw).replace(/\s+/g, '');
+  var s = tuPriceToken(raw).replace(/[\s'’\u00A0\u202F]+/g, '');
   if (!s) return NaN;
   while (s.length && (s.charAt(s.length - 1) === '.' || s.charAt(s.length - 1) === ',')) {
     s = s.substring(0, s.length - 1);
@@ -246,15 +248,17 @@ var TU_CURRENCY_ALL_RX = new RegExp(TU_CURRENCY_RX.source, 'g');
 
 function tuUnitBeside(node, raw) {
   var value = tuParsePrice(raw);
+  if (!isFinite(value)) return false;
   for (var a = node && node.parentElement, i = 0; a && i < 3; i++, a = a.parentElement) {
     var t = a.textContent || '';
     if (t.length > 600) break;
-    var toks = tuPriceTokens(t);
+    var rx = tuPriceRx();
     var from = 0;
-    for (var k = 0; k < toks.length; k++) {
-      var gap = t.slice(from, toks[k].at).replace(TU_CURRENCY_ALL_RX, '');
-      if (!/^[\s\u00A0(]*$/.test(gap) || tuParsePrice(toks[k].raw) !== value) break;
-      from = toks[k].at + toks[k].raw.length;
+    var m;
+    while ((m = rx.exec(t))) {
+      var gap = t.slice(from, m.index).replace(TU_CURRENCY_ALL_RX, '');
+      if (!/^[\s\u00A0(]*$/.test(gap) || tuParsePrice(m[0]) !== value) break;
+      from = m.index + m[0].length;
       var u = TU_UNIT_AFTER_RX.exec(t.slice(from));
       if (u) {
         if (/^[\s\u00A0)]*$/.test(t.slice(from + u[0].length))) return true;
@@ -417,21 +421,70 @@ function tuBuildXPath(el) {
   return parts.join('');
 }
 
+function tuIsVolatileClass(c) {
+  if (!c) return true;
+  if (/^(?:css|sc|jsx|tw|pr|box|style|emotion)-[a-z0-9]{4,}$/i.test(c)) return true;
+  if (/(?:^|[-_])[0-9a-f]{6,}$/i.test(c)) return true;
+  if (/^_[A-Za-z0-9]{5,}$/.test(c)) return true;
+  return false;
+}
+
+function tuQueryAllDeep(root, selector) {
+  var results = [];
+  if (!root || !selector) return results;
+  var roots = [root];
+  var seen = [];
+  for (var r = 0; r < roots.length && r < 40; r++) {
+    var curRoot = roots[r];
+    if (!curRoot || seen.indexOf(curRoot) !== -1) continue;
+    seen.push(curRoot);
+    try {
+      var list = curRoot.querySelectorAll(selector);
+      for (var i = 0; i < list.length; i++) {
+        results.push(list[i]);
+      }
+      var all = curRoot.querySelectorAll('*');
+      for (var j = 0; j < all.length && roots.length < 40; j++) {
+        if (all[j].shadowRoot) {
+          roots.push(all[j].shadowRoot);
+        }
+      }
+    } catch (_) {}
+  }
+  return results;
+}
+
+function tuWalkParentOrHost(el) {
+  if (!el) return null;
+  if (el.parentElement) return el.parentElement;
+  if (el.parentNode && el.parentNode.nodeType === 11 && el.parentNode.host) {
+    return el.parentNode.host;
+  }
+  return null;
+}
+
 function tuBuildCssSelectors(el) {
   var selectors = [];
   if (!el || el.nodeType !== 1) return selectors;
   if (el.id) selectors.push('#' + tuCssEsc(el.id));
 
-  var cls = tuClass(el).trim().split(/\s+/).filter(Boolean);
-  if (cls.length) {
-    var clsSel = cls.slice(0, 3).map(function (c) { return '.' + tuCssEsc(c); }).join('');
-    if (clsSel) selectors.push(el.tagName.toLowerCase() + clsSel);
-  }
-
   var attrs = ['data-testid', 'data-test', 'itemprop', 'data-price', 'name'];
   for (var i = 0; i < attrs.length; i++) {
     var aVal = el.getAttribute(attrs[i]);
     if (aVal) selectors.push(el.tagName.toLowerCase() + '[' + attrs[i] + '="' + aVal.replace(/"/g, '\\"') + '"]');
+  }
+
+  var cls = tuClass(el).trim().split(/\s+/).filter(Boolean);
+  var stableCls = cls.filter(function (c) { return !tuIsVolatileClass(c); });
+  if (stableCls.length) {
+    var stableSel = stableCls.slice(0, 3).map(function (c) { return '.' + tuCssEsc(c); }).join('');
+    if (stableSel) selectors.push(el.tagName.toLowerCase() + stableSel);
+    for (var sc = 0; sc < stableCls.length && sc < 2; sc++) {
+      selectors.push('.' + tuCssEsc(stableCls[sc]));
+    }
+  } else if (cls.length) {
+    var clsSel = cls.slice(0, 3).map(function (c) { return '.' + tuCssEsc(c); }).join('');
+    if (clsSel) selectors.push(el.tagName.toLowerCase() + clsSel);
   }
 
   var chain = [];
@@ -441,12 +494,24 @@ function tuBuildCssSelectors(el) {
       chain.unshift('#' + tuCssEsc(cur.id));
       break;
     }
-    var curCls = tuClass(cur).trim().split(/\s+/).filter(Boolean);
-    var step = cur.tagName.toLowerCase();
-    if (curCls.length) {
-      step += '.' + tuCssEsc(curCls[0]);
+    var curAttrs = ['data-testid', 'itemprop'];
+    var curStep = cur.tagName.toLowerCase();
+    var addedAttr = false;
+    for (var ca = 0; ca < curAttrs.length; ca++) {
+      var av = cur.getAttribute(curAttrs[ca]);
+      if (av) {
+        curStep += '[' + curAttrs[ca] + '="' + av.replace(/"/g, '\\"') + '"]';
+        addedAttr = true;
+        break;
+      }
     }
-    chain.unshift(step);
+    if (!addedAttr) {
+      var curCls = tuClass(cur).trim().split(/\s+/).filter(function (c) { return !tuIsVolatileClass(c); });
+      if (curCls.length) {
+        curStep += '.' + tuCssEsc(curCls[0]);
+      }
+    }
+    chain.unshift(curStep);
   }
   if (chain.length) selectors.push(chain.join(' > '));
 
@@ -610,12 +675,12 @@ function tuIsVisibleTitleEl(el) {
 
 function tuExtractProductTitleNear(el) {
   if (!el) return '';
-  var primarySel = '#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], h1, [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i], [class*="item-title" i]';
+  var primarySel = '#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], h1, [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i], [class*="item-title" i], [class*="shadow-title" i]';
   var secondarySel = 'h2, h3, .nm, [class*="prod-name" i], [class*="product-name" i], [class*="item-name" i], [class*="card-title" i]';
-  var cur = el;
-  for (var depth = 0; depth < 7 && cur && cur !== document.body && cur !== document.documentElement; depth++, cur = cur.parentElement) {
+  var cur = el.parentNode && el.parentNode.nodeType === 11 ? el.parentNode : el;
+  for (var depth = 0; depth < 8 && cur && cur !== document.body && cur !== document.documentElement; depth++, cur = tuWalkParentOrHost(cur)) {
     try {
-      var primaryList = cur.querySelectorAll(primarySel);
+      var primaryList = tuQueryAllDeep(cur, primarySel);
       for (var i = 0; i < primaryList.length; i++) {
         var cand = primaryList[i];
         if ((cand.tagName || '').toUpperCase() === 'META') continue;
@@ -623,7 +688,7 @@ function tuExtractProductTitleNear(el) {
           return tuCleanProductTitle(cand.textContent);
         }
       }
-      var secondaryList = cur.querySelectorAll(secondarySel);
+      var secondaryList = tuQueryAllDeep(cur, secondarySel);
       for (var j = 0; j < secondaryList.length; j++) {
         var sec = secondaryList[j];
         if ((sec.tagName || '').toUpperCase() === 'META') continue;
@@ -644,14 +709,15 @@ function tuExtractPageMetadata() {
 
   try {
     var ld = tuReadJsonLd();
-    if (ld && ld.priceCurrency) currencyCode = String(ld.priceCurrency).toUpperCase();
+    var ldCurr = ld && (ld.currency || ld.priceCurrency);
+    if (ldCurr) currencyCode = String(ldCurr).toUpperCase();
   } catch (_) {}
 
   var scripts = document.querySelectorAll('script[type="application/ld+json"]');
   for (var s = 0; s < scripts.length; s++) {
     try {
       var parsed = JSON.parse(scripts[s].textContent || '{}');
-      var list = Array.isArray(parsed) ? parsed : [parsed];
+      var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed]);
       for (var k = 0; k < list.length; k++) {
         var item = list[k];
         if (!item) continue;
@@ -670,7 +736,7 @@ function tuExtractPageMetadata() {
 
   if (!title) {
     try {
-      var explicitEls = document.querySelectorAll('#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i]');
+      var explicitEls = tuQueryAllDeep(document, '#productTitle, [data-testid*="product-title" i], [data-testid*="productTitle" i], [itemprop="name"], [class*="product-title" i], [class*="product_title" i], [class*="productTitle" i], [class*="pdp-title" i], [class*="shadow-title" i]');
       for (var e = 0; e < explicitEls.length; e++) {
         var el = explicitEls[e];
         if ((el.tagName || '').toUpperCase() === 'META') continue;
@@ -682,7 +748,7 @@ function tuExtractPageMetadata() {
     } catch (_) {}
   }
   if (!title) {
-    var h1List = document.querySelectorAll('h1');
+    var h1List = tuQueryAllDeep(document, 'h1');
     for (var h = 0; h < h1List.length; h++) {
       var h1 = h1List[h];
       if (!tuIsInsideChrome(h1) && tuIsVisibleTitleEl(h1) && tuIsValidTitleText(h1.textContent)) {
@@ -721,7 +787,8 @@ function tuExtractPageMetadata() {
   }
 
   if (!currencyCode) {
-    currencyCode = tuDetectCurrencyCode(document.body ? document.body.innerText.slice(0, 1500) : '', location.href);
+    var bodyText = document.body ? (document.body.innerText || document.body.textContent || '') : '';
+    currencyCode = tuDetectCurrencyCode(bodyText.slice(0, 1500), location.href);
   }
 
   return {

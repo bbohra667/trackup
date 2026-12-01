@@ -142,6 +142,7 @@ class UserPreferences {
     this.quietHoursEnabled = false,
     this.quietHoursStart = 22,
     this.quietHoursEnd = 8,
+    this.debugCheckIntervalSeconds = 0,
   });
 
   final int checkIntervalMinutes;
@@ -186,6 +187,7 @@ class UserPreferences {
   final bool quietHoursEnabled;
   final int quietHoursStart;
   final int quietHoursEnd;
+  final int debugCheckIntervalSeconds;
 
   ThemeMode get materialThemeMode => switch (themeMode.toUpperCase()) {
     'LIGHT' => ThemeMode.light,
@@ -208,6 +210,14 @@ class UserPreferences {
 
   int effectiveIntervalMinutesFor(int productId) =>
       customIntervalFor(productId) ?? checkIntervalMinutes;
+
+  /// Effective check interval accounting for optional developer test acceleration.
+  Duration effectiveIntervalDurationFor(int productId) {
+    if (debugCheckIntervalSeconds > 0) {
+      return Duration(seconds: debugCheckIntervalSeconds);
+    }
+    return Duration(minutes: effectiveIntervalMinutesFor(productId));
+  }
 
   UserPreferences copyWith({
     int? checkIntervalMinutes,
@@ -253,6 +263,7 @@ class UserPreferences {
     bool? quietHoursEnabled,
     int? quietHoursStart,
     int? quietHoursEnd,
+    int? debugCheckIntervalSeconds,
   }) {
     return UserPreferences(
       checkIntervalMinutes: checkIntervalMinutes ?? this.checkIntervalMinutes,
@@ -320,6 +331,8 @@ class UserPreferences {
       quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
       quietHoursStart: quietHoursStart ?? this.quietHoursStart,
       quietHoursEnd: quietHoursEnd ?? this.quietHoursEnd,
+      debugCheckIntervalSeconds:
+          debugCheckIntervalSeconds ?? this.debugCheckIntervalSeconds,
     );
   }
 }

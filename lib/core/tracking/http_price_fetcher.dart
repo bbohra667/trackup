@@ -65,12 +65,12 @@ class HttpPriceFetcher {
   );
 
   static final RegExp _badAncestorClassRx = RegExp(
-    r'sponsor|related|carousel|p13n|recommend|upsell|cross-sell|emi|installment|saving|discount-pct|badge-off|shipping-threshold|nav|footer|header|menu',
+    r'sponsor|related|carousel|p13n|recommend|upsell|cross-sell|emi|installment|saving|discount-pct|badge-off|shipping-threshold|unit-note|ship-note|cookie-banner|nav|footer|header|menu',
     caseSensitive: false,
   );
 
   static final RegExp _noiseTextRx = RegExp(
-    r'^\s*(?:you\s+save|save\s+|emi\s|no[- ]cost\s+emi|free\s+(?:shipping|delivery)\s+over|\d+(?:\.\d+)?\s*(?:★|stars?|ratings?|reviews?)|only\s+\d+\s+left|\d+%\s*off)\b',
+    r'^\s*(?:you\s+save|save\s+|emi\s|no[- ]cost\s+emi|free\s+(?:shipping|delivery)\s+over|\d+(?:\.\d+)?\s*(?:★|stars?|ratings?|reviews?)|only\s+\d+\s+left|\d+%\s*off|loading\b|fetching\b)\b',
     caseSensitive: false,
   );
 
@@ -122,8 +122,11 @@ class HttpPriceFetcher {
       if (statusCode == 404 || statusCode == 410) {
         return HttpFetchOutcome.failed('HTTP $statusCode');
       }
-      if (statusCode >= 500 || statusCode == 403 || statusCode == 429) {
+      if (statusCode == 403 || statusCode == 429) {
         return HttpFetchOutcome.challenge('HTTP $statusCode');
+      }
+      if (statusCode >= 500) {
+        return HttpFetchOutcome.failed('HTTP $statusCode');
       }
       if (statusCode < 200 || statusCode >= 400 || body.trim().isEmpty) {
         return HttpFetchOutcome.needsJs('Empty or non-200 HTTP $statusCode');
@@ -236,6 +239,26 @@ class HttpPriceFetcher {
     final title = _extractTitle(document, jsonLdBlocks, brandName: brandName);
     final imageUrl = _extractProductImage(document, jsonLdBlocks, url: url);
     final siteLogoUrl = _extractSiteLogo(document, jsonLdBlocks, url: url);
+
+    // Client-side hydration markers indicate SSR values may be placeholders
+    // that only resolve to live pricing after JS execution.
+    if (document.querySelector('[data-hydrating="true"]') != null) {
+      return ExtractedPageData(
+        url: url,
+        domain: domain,
+        brandName: brandName,
+        detectedCurrency: CurrencyDetector.detect(
+          pageUrl: url,
+          fallbackCode: fallbackCurrency,
+        ),
+        title: title,
+        imageUrl: imageUrl,
+        siteLogoUrl: siteLogoUrl,
+        candidates: const [],
+        isOutOfStock: _detectPageOutOfStock(jsonLdBlocks),
+        requiresJsRender: true,
+      );
+    }
 
     final rawCandidates = <PriceCandidate>[];
 
@@ -1167,7 +1190,11 @@ class HttpPriceFetcher {
     }
 
     walk(el);
-    return buf.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    return buf
+        .toString()
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAll(RegExp(r'(\d)\s+\.\s+(\d{1,2})\b'), r'$1.$2')
+        .trim();
   }
 
   static bool _isHiddenElement(dom.Element el) {
@@ -1201,7 +1228,12 @@ class HttpPriceFetcher {
     for (var depth = 0; cur != null && depth < 6; depth++) {
       final cls = cur.attributes['class'] ?? '';
       final id = cur.id;
-      if (_badAncestorClassRx.hasMatch(cls) ||
+      final role = (cur.attributes['role'] ?? '').toLowerCase();
+      if (role == 'dialog' ||
+          role == 'banner' ||
+          role == 'navigation' ||
+          role == 'contentinfo' ||
+          _badAncestorClassRx.hasMatch(cls) ||
           _badAncestorClassRx.hasMatch(id)) {
         return true;
       }

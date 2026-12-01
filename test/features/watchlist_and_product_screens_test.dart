@@ -175,7 +175,9 @@ void main() {
     await drainDriftTimers(tester, db);
   });
 
-  testWidgets('EditProductScreen saves title update', (tester) async {
+  testWidgets('EditProductScreen saves title and image URL updates', (
+    tester,
+  ) async {
     final db = AppDatabase(NativeDatabase.memory());
     final id = await db.insertProduct(
       ProductsCompanion.insert(
@@ -189,6 +191,10 @@ void main() {
     await pumpWithDb(tester, db, EditProductScreen(productId: id));
 
     await tester.enterText(find.byType(TextFormField).first, '50mm Prime Lens');
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Product Image URL (optional)'),
+      'https://cdn.example.com/50mm.jpg',
+    );
     await tester.scrollUntilVisible(
       find.text('Save Changes'),
       150,
@@ -199,6 +205,7 @@ void main() {
 
     final updated = await db.getProductById(id);
     expect(updated!.name, '50mm Prime Lens');
+    expect(updated.imageUrl, 'https://cdn.example.com/50mm.jpg');
     await drainDriftTimers(tester, db);
   });
 }

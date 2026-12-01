@@ -7,7 +7,6 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
-import '../../data/preferences/user_preferences.dart';
 
 /// Diagnostic checklist guiding users through notification access, Play-safe
 /// battery optimization deep-links, and background sweep health.
@@ -181,33 +180,6 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          FilledButton.tonalIcon(
-            onPressed: _isMobilePlatform
-                ? () async {
-                    if (!_notificationStatus.isGranted) {
-                      await _requestNotification();
-                    }
-                    final prefs =
-                        ref.read(userPreferencesProvider).value ??
-                        const UserPreferences();
-                    await ref
-                        .read(notificationServiceProvider)
-                        .showTestHeadsUpAlert(prefs: prefs);
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Test heads-up alert sent — minimize the app or watch your status bar.',
-                          ),
-                        ),
-                      );
-                    }
-                  }
-                : null,
-            icon: const Icon(Icons.notifications_active_outlined),
-            label: const Text('Test Heads-Up Alert'),
-          ),
-          const SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: _isMobilePlatform ? openAppSettings : null,
             icon: const Icon(Icons.settings_applications_outlined),

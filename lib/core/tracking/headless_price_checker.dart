@@ -4,14 +4,18 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:trackup_native_scraper/trackup_native_scraper.dart';
 
 import '../../data/database/app_database.dart';
 import '../../data/preferences/timeout_store.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../../services/background/background_scheduler.dart';
 import '../../services/notifications/notification_service.dart';
+import '../diagnostics/diagnostic_logger.dart';
 import 'domain_health_tracker.dart';
 import 'http_price_fetcher.dart';
 import 'js_bundle_loader.dart';
@@ -186,10 +190,20 @@ class HeadlessPriceChecker {
         return CheckOutcome.skipped;
       }
 
-      // Deduplicate overlapping background reconnect + foreground resume sweeps.
+      // Deduplicate overlapping background reconnect + foreground resume sweeps,
+      // scaling cooldown proportionally when accelerated test mode is active.
+      final intervalMs = prefs
+          .effectiveIntervalDurationFor(productId)
+          .inMilliseconds;
+      final effectiveCooldownMs = math.min(
+        _dedupCooldownMs,
+        math.max(1000, intervalMs ~/ 2),
+      );
       if (trigger != 'manual' &&
+          trigger != 'manual_all' &&
+          trigger != 'connectivity_restored' &&
           product.lastCheckStartedAt != null &&
-          startedAt - product.lastCheckStartedAt! < _dedupCooldownMs) {
+          startedAt - product.lastCheckStartedAt! < effectiveCooldownMs) {
         return CheckOutcome.skipped;
       }
 
@@ -227,6 +241,13 @@ class HeadlessPriceChecker {
       final reason = _healthTracker.classifyFailure(
         CheckFailureKind.selectorMissing,
       );
+      await DiagnosticLogger.record(
+        category: 'parser',
+        level: 'error',
+        productId: productId,
+        message: 'Invalid or empty extraction config',
+        detail: product.priceExtractionConfigJson,
+      );
       await _db.recordCheckFailure(productId: productId, reason: reason);
       await _insertWatchLog(
         product: product,
@@ -241,13 +262,16 @@ class HeadlessPriceChecker {
 
     await _db.markCheckStarted(productId, startedAt);
     final host = DomainHealthTracker.hostForUrl(product.url);
-    final intervalMs = prefs.effectiveIntervalMinutesFor(productId) * 60 * 1000;
+    final intervalMs = prefs
+        .effectiveIntervalDurationFor(productId)
+        .inMilliseconds;
     final timeoutMs = await _timeouts.getTimeoutMs(productId);
 
     ScrapedPriceResult? result;
     String? usedMethod;
     var httpRequiresJs = false;
     var httpChallenge = false;
+    String? httpTechDetail;
 
     // Tier 1: Pure-Dart HTTP + HTML/JSON-LD extraction (works in background).
     if (product.preferredFetchMode != 'webview_foreground') {
@@ -259,6 +283,13 @@ class HeadlessPriceChecker {
       );
 
       if (httpOutcome.isOffline) {
+        await DiagnosticLogger.record(
+          category: 'network',
+          level: 'warn',
+          productId: productId,
+          message: 'HTTP check skipped offline ($trigger)',
+          detail: httpOutcome.errorMessage,
+        );
         final latestLog = await _db.getLatestWatchLogForProduct(productId);
         if (latestLog?.status != 'offline_skipped') {
           await _insertWatchLog(
@@ -268,10 +299,10 @@ class HeadlessPriceChecker {
             status: 'offline_skipped',
             fetchMethod: 'http',
             durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
-            message: 'Device offline; check deferred until reconnect',
+            message: 'Offline — will check once back online',
           );
         }
-        // Leave nextCheckAt overdue so reconnect / next sweep runs immediately.
+        await _db.markOfflineDeferred(productId, startedAt);
         return CheckOutcome.failed;
       }
 
@@ -282,10 +313,11 @@ class HeadlessPriceChecker {
       } else {
         httpChallenge = httpOutcome.isChallenge;
         httpRequiresJs = httpOutcome.requiresJsRender;
+        httpTechDetail = httpOutcome.errorMessage;
       }
     }
 
-    // Tier 2: WebView extraction (foreground / allowed contexts only).
+    // Tier 2: WebView extraction (foreground or Android offscreen background).
     if (result == null &&
         allowWebViewFallback &&
         product.preferredFetchMode != 'http_only') {
@@ -294,6 +326,7 @@ class HeadlessPriceChecker {
         config: config,
         timeoutMs: timeoutMs,
         desktopMode: prefs.useDesktopMode,
+        productId: productId,
       );
       if (webViewResult != null) {
         result = webViewResult;
@@ -303,6 +336,13 @@ class HeadlessPriceChecker {
 
     if (result != null && result.isChallenge) {
       _healthTracker.recordFailure(host);
+      await DiagnosticLogger.record(
+        category: 'network',
+        level: 'warn',
+        productId: productId,
+        message: 'Store returned challenge page ($usedMethod)',
+        detail: product.url,
+      );
       final reason = _healthTracker.classifyFailure(CheckFailureKind.challenge);
       await _db.recordCheckFailure(productId: productId, reason: reason);
       await _db.scheduleNextCheck(productId, startedAt + intervalMs);
@@ -334,12 +374,21 @@ class HeadlessPriceChecker {
       return outcome;
     }
 
-    // In background isolates when HTTP hit JS-required/challenge without WebView,
-    // record transparent diagnostic without tripping WebView-only timeouts.
+    // When WebView fallback is unavailable in this execution context and HTTP
+    // hit JS-required/challenge, record clean user message & internal details.
     if (!allowWebViewFallback && (httpRequiresJs || httpChallenge)) {
+      await DiagnosticLogger.record(
+        category: 'background',
+        level: 'info',
+        productId: productId,
+        message: httpChallenge
+            ? 'Background HTTP hit challenge'
+            : 'Background HTTP deferred JS-rendered page',
+        detail: httpTechDetail ?? product.url,
+      );
       final reason = httpChallenge
           ? _healthTracker.classifyFailure(CheckFailureKind.challenge)
-          : 'Site requires in-app browser render (deferred to app open)';
+          : 'Needs quick in-app refresh — will update next check';
       await _db.recordCheckFailure(productId: productId, reason: reason);
       await _db.scheduleNextCheck(productId, startedAt + intervalMs);
       await _insertWatchLog(
@@ -398,10 +447,27 @@ class HeadlessPriceChecker {
 
     _healthTracker.recordFailure(host);
     await _scheduler.scheduleDeferredRetry(productId, retryCount);
+    final isHttpError =
+        httpTechDetail != null && httpTechDetail.startsWith('HTTP ');
+    final httpCode = isHttpError
+        ? int.tryParse(httpTechDetail.replaceFirst('HTTP ', '').trim())
+        : null;
+    final failureKind = isHttpError
+        ? CheckFailureKind.httpError
+        : (result == null
+              ? CheckFailureKind.timeout
+              : CheckFailureKind.selectorMissing);
+    await DiagnosticLogger.record(
+      category: 'parser',
+      level: 'error',
+      productId: productId,
+      message: 'Price extraction failed ($trigger)',
+      detail:
+          'kind=${failureKind.name} http=${httpTechDetail ?? 'none'} url=${product.url}',
+    );
     final reason = _healthTracker.classifyFailure(
-      result == null
-          ? CheckFailureKind.timeout
-          : CheckFailureKind.selectorMissing,
+      failureKind,
+      httpStatus: httpCode,
     );
     await _db.recordCheckFailure(productId: productId, reason: reason);
     await _db.scheduleNextCheck(productId, startedAt + intervalMs);
@@ -452,7 +518,16 @@ class HeadlessPriceChecker {
 
     switch (decision) {
       case RejectReading(:final reason):
-        await _db.recordCheckFailure(productId: product.id, reason: reason);
+        await DiagnosticLogger.record(
+          category: 'parser',
+          level: 'warn',
+          productId: product.id,
+          message: 'Rejected price reading',
+          detail: '$fetchMethod: $reason',
+        );
+        const userReason =
+            'Could not verify the current price — will retry next check.';
+        await _db.recordCheckFailure(productId: product.id, reason: userReason);
         await _insertWatchLog(
           product: product,
           scheduledFor: scheduledFor,
@@ -460,11 +535,18 @@ class HeadlessPriceChecker {
           status: 'failed',
           fetchMethod: fetchMethod,
           durationMs: durationMs,
-          message: reason,
+          message: userReason,
         );
         return CheckOutcome.unchanged;
 
-      case QuarantinePending(:final pendingPrice):
+      case QuarantinePending(:final pendingPrice, :final reason):
+        await DiagnosticLogger.record(
+          category: 'parser',
+          level: 'info',
+          productId: product.id,
+          message: 'Quarantined unusual price reading ($pendingPrice)',
+          detail: reason,
+        );
         await _db.storePendingPrice(
           productId: product.id,
           pendingPrice: pendingPrice,
@@ -486,7 +568,7 @@ class HeadlessPriceChecker {
           deltaPercent: pct,
           fetchMethod: fetchMethod,
           durationMs: durationMs,
-          message: 'Anomaly quarantined pending confirmation pass',
+          message: 'Verifying unusual price change',
         );
         return CheckOutcome.quarantined;
 
@@ -509,7 +591,7 @@ class HeadlessPriceChecker {
           currency: newCurrency,
           fetchMethod: fetchMethod,
           durationMs: durationMs,
-          message: 'Currency switched silently to $newCurrency',
+          message: 'Updated currency to $newCurrency',
         );
         return CheckOutcome.updated;
 
@@ -617,7 +699,53 @@ class HeadlessPriceChecker {
     required PriceTrackingConfig config,
     required int timeoutMs,
     required bool desktopMode,
+    int? productId,
   }) async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        final jsBudget = math.max(800, timeoutMs - 3000);
+        final script = await _jsLoader.buildBackgroundExtractorScript(
+          config,
+          jsBudgetMs: jsBudget,
+        );
+        final rawJson = await TrackUpNativeScraper.extractPrice(
+          url: url,
+          script: script,
+          timeoutMs: timeoutMs,
+          userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
+          headers: WebViewConfig.navHeaders,
+          blockedHosts: WebViewConfig.blockedAnalyticsHosts.toList(
+            growable: false,
+          ),
+          blockedExtensions: WebViewConfig.blockedMediaExtensions.toList(
+            growable: false,
+          ),
+        );
+        if (rawJson == null) {
+          await DiagnosticLogger.record(
+            category: 'webview',
+            level: 'warn',
+            productId: productId,
+            message: 'Offscreen WebView timed out after ${timeoutMs}ms',
+            detail: url,
+          );
+          return null;
+        }
+        return ScrapedPriceResult.tryParseJsonString(rawJson);
+      } on MissingPluginException {
+        // Fall through to HeadlessInAppWebView in tests or unlinked runners.
+      } catch (err) {
+        await DiagnosticLogger.record(
+          category: 'webview',
+          level: 'error',
+          productId: productId,
+          message: 'Offscreen WebView exception',
+          detail: err.toString(),
+        );
+        return null;
+      }
+    }
+
     final completer = Completer<ScrapedPriceResult?>();
     HeadlessInAppWebView? headless;
     Timer? guardTimer;
@@ -665,12 +793,28 @@ class HeadlessPriceChecker {
       );
 
       guardTimer = Timer(Duration(milliseconds: timeoutMs), () {
-        if (!completer.isCompleted) completer.complete(null);
+        if (!completer.isCompleted) {
+          DiagnosticLogger.record(
+            category: 'webview',
+            level: 'warn',
+            productId: productId,
+            message: 'Headless WebView timed out after ${timeoutMs}ms',
+            detail: url,
+          );
+          completer.complete(null);
+        }
       });
 
       await headless.run();
       return await completer.future;
-    } catch (_) {
+    } catch (err) {
+      await DiagnosticLogger.record(
+        category: 'webview',
+        level: 'error',
+        productId: productId,
+        message: 'Headless WebView exception',
+        detail: err.toString(),
+      );
       return null;
     } finally {
       guardTimer?.cancel();
@@ -685,6 +829,48 @@ class HeadlessPriceChecker {
     required int timeoutMs,
     required bool desktopMode,
   }) async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        final script = await _jsLoader.buildAutoDetectorScript(
+          existingConfig: savedConfig,
+        );
+        final raw = await TrackUpNativeScraper.evaluateScript(
+          url: url,
+          script: script,
+          settleMs: 1500,
+          timeoutMs: timeoutMs,
+          userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
+          headers: WebViewConfig.navHeaders,
+          blockedHosts: WebViewConfig.blockedAnalyticsHosts.toList(
+            growable: false,
+          ),
+          blockedExtensions: WebViewConfig.blockedMediaExtensions.toList(
+            growable: false,
+          ),
+        );
+        if (raw == null || raw.isEmpty) return null;
+        final decoded = jsonDecode(raw);
+        if (decoded is List && decoded.isNotEmpty && decoded.first is Map) {
+          final map = (decoded.first as Map).map(
+            (k, v) => MapEntry(k.toString(), v),
+          );
+          final candidate = PriceTrackingConfig.fromJson(map);
+          final parsed = ScrapedPriceResult(
+            price: candidate.price ?? candidate.originalPriceText ?? '',
+            source: 'dom',
+            symbol: candidate.contextElements['currencySymbol'] ?? '',
+            score: 60,
+          );
+          return (config: candidate, result: parsed);
+        }
+        return null;
+      } on MissingPluginException {
+        // Fall through to HeadlessInAppWebView in tests or unlinked runners.
+      } catch (_) {
+        return null;
+      }
+    }
+
     final completer =
         Completer<({PriceTrackingConfig config, ScrapedPriceResult result})?>();
     HeadlessInAppWebView? headless;

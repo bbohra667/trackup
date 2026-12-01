@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../core/currency/supported_currencies.dart';
+import '../../core/diagnostics/diagnostic_logger.dart';
 import '../../core/tracking/price_evaluation_service.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/background_status_store.dart';
@@ -158,6 +159,12 @@ class NotificationService {
       _initialized = true;
     } catch (err, st) {
       debugPrint('NotificationService.initialize failed: $err\n$st');
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'error',
+        message: 'Notification service initialization failed',
+        detail: err.toString(),
+      );
     }
   }
 
@@ -204,11 +211,27 @@ class NotificationService {
       startHour: prefs.quietHoursStart,
       endHour: prefs.quietHoursEnd,
     )) {
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'info',
+        productId: product.id,
+        message: 'Skipped notification due to quiet hours',
+        detail:
+            'changeType=$changeType window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
+      );
       return;
     }
 
     await initialize();
-    if (!_initialized) return;
+    if (!_initialized) {
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'error',
+        productId: product.id,
+        message: 'Dropped notification because NotificationService was uninitialized',
+      );
+      return;
+    }
 
     final oldFormatted = SupportedCurrencies.formatPrice(
       oldPrice,
@@ -257,6 +280,8 @@ class NotificationService {
       _recentAlertLines.removeAt(0);
     }
 
+    final useGroupSummary =
+        _recentAlertLines.length >= NotificationChannels.summaryThreshold;
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         channelId,
@@ -273,15 +298,15 @@ class NotificationService {
         channelAction: AndroidNotificationChannelAction.createIfNotExists,
         visibility: NotificationVisibility.public,
         category: AndroidNotificationCategory.reminder,
-        groupAlertBehavior: isHeadsUp
-            ? GroupAlertBehavior.all
-            : GroupAlertBehavior.children,
+        groupAlertBehavior: useGroupSummary
+            ? GroupAlertBehavior.children
+            : GroupAlertBehavior.all,
         styleInformation: BigTextStyleInformation(
           body,
           contentTitle: headline,
           summaryText: channelName,
         ),
-        groupKey: NotificationChannels.alertGroupId,
+        groupKey: useGroupSummary ? NotificationChannels.alertGroupId : null,
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,
@@ -302,13 +327,31 @@ class NotificationService {
       notificationId += 1;
     }
 
-    await _plugin.show(
-      id: notificationId,
-      title: headline,
-      body: body,
-      notificationDetails: details,
-      payload: product.id.toString(),
-    );
+    try {
+      await _plugin.show(
+        id: notificationId,
+        title: headline,
+        body: body,
+        notificationDetails: details,
+        payload: product.id.toString(),
+      );
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'info',
+        productId: product.id,
+        message: 'Dispatched $changeType alert ($channelId)',
+        detail: 'id=$notificationId headsUp=$isHeadsUp $body',
+      );
+    } catch (err) {
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'error',
+        productId: product.id,
+        message: 'Failed to display $changeType alert',
+        detail: err.toString(),
+      );
+      rethrow;
+    }
 
     if (_recentAlertLines.length >= NotificationChannels.summaryThreshold) {
       final summaryDetails = NotificationDetails(

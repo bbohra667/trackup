@@ -179,6 +179,8 @@ class AppDatabase extends _$AppDatabase {
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      await customStatement('PRAGMA journal_mode = WAL');
+      await customStatement('PRAGMA busy_timeout = 5000');
     },
   );
 
@@ -609,6 +611,19 @@ class AppDatabase extends _$AppDatabase {
     return (update(products)..where((p) => p.id.equals(productId))).write(
       ProductsCompanion(nextCheckAt: Value(nextCheckAtMs)),
     );
+  }
+
+  /// Pulls a future `nextCheckAt` back to [dueAtMs] when an offline check is
+  /// skipped, leaving already-overdue timestamps intact without resetting
+  /// `lastCheckStartedAt`.
+  Future<int> markOfflineDeferred(int productId, int dueAtMs) async {
+    final current = await getProductById(productId);
+    if (current != null &&
+        current.nextCheckAt != null &&
+        current.nextCheckAt! <= dueAtMs) {
+      return 0;
+    }
+    return scheduleNextCheck(productId, dueAtMs);
   }
 
   static const List<int> _domainTagPalette = [

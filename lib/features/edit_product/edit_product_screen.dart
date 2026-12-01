@@ -25,6 +25,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _urlController = TextEditingController();
+  final _imageUrlController = TextEditingController();
   final _targetController = TextEditingController();
   final _notesController = TextEditingController();
 
@@ -47,6 +48,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   void dispose() {
     _nameController.dispose();
     _urlController.dispose();
+    _imageUrlController.dispose();
     _targetController.dispose();
     _notesController.dispose();
     super.dispose();
@@ -57,6 +59,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _hydrated = true;
     _nameController.text = product.name;
     _urlController.text = product.url;
+    _imageUrlController.text = product.imageUrl ?? '';
     _targetController.text = product.targetPrice != null
         ? product.targetPrice!.toString()
         : '';
@@ -103,6 +106,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     }
 
     final parsedTarget = double.tryParse(_targetController.text.trim());
+    final trimmedImageUrl = _imageUrlController.text.trim();
     final db = ref.read(appDatabaseProvider);
 
     await db.updateProduct(
@@ -110,6 +114,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
       ProductsCompanion(
         name: Value(_nameController.text.trim()),
         url: Value(normalizedUrl),
+        imageUrl: Value(trimmedImageUrl.isEmpty ? null : trimmedImageUrl),
         currency: Value(_currencyCode),
         targetPrice: Value(
           parsedTarget != null && parsedTarget > 0 ? parsedTarget : null,
@@ -232,6 +237,70 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                                   null
                               ? 'Enter a valid http/https URL'
                               : null,
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 52,
+                              height: 52,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerHighest,
+                              ),
+                              child: _imageUrlController.text.trim().isNotEmpty
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                        _imageUrlController.text.trim(),
+                                        width: 52,
+                                        height: 52,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, _, _) => const Icon(
+                                          Icons.broken_image_outlined,
+                                        ),
+                                      ),
+                                    )
+                                  : const Icon(Icons.image_outlined),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: TextFormField(
+                                controller: _imageUrlController,
+                                keyboardType: TextInputType.url,
+                                decoration: InputDecoration(
+                                  labelText: 'Product Image URL (optional)',
+                                  hintText: 'https://...',
+                                  border: const OutlineInputBorder(),
+                                  suffixIcon:
+                                      _imageUrlController.text.trim().isNotEmpty
+                                      ? IconButton(
+                                          tooltip: 'Clear image',
+                                          onPressed: () => setState(
+                                            () => _imageUrlController.clear(),
+                                          ),
+                                          icon: const Icon(Icons.clear_rounded),
+                                        )
+                                      : null,
+                                ),
+                                onChanged: (_) => setState(() {}),
+                                validator: (value) {
+                                  final raw = (value ?? '').trim();
+                                  if (raw.isEmpty) return null;
+                                  final uri = Uri.tryParse(raw);
+                                  if (uri == null ||
+                                      (!uri.isScheme('http') &&
+                                          !uri.isScheme('https'))) {
+                                    return 'Enter a valid http/https image URL';
+                                  }
+                                  return null;
+                                },
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 14),
                         Row(

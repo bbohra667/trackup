@@ -34,15 +34,18 @@ class DomainHealthTracker {
 
   String classifyFailure(CheckFailureKind kind, {int? httpStatus}) {
     return switch (kind) {
-      CheckFailureKind.network => 'Network issue — check connection and retry.',
+      CheckFailureKind.network =>
+        'Connection issue — will retry when back online.',
       CheckFailureKind.timeout =>
-        'Price detection timed out — store page loaded slowly.',
+        'Store took too long to respond — will try again soon.',
       CheckFailureKind.challenge =>
-        'Store requested a human verification check.',
+        'Store requested a quick browser check — tap Check Now when open.',
       CheckFailureKind.httpError =>
-        'Store returned HTTP ${httpStatus ?? 'error'}.',
+        httpStatus != null && httpStatus == 404
+            ? 'Product page could not be found — tap Open Store to verify.'
+            : 'Store is temporarily unavailable — will try again later.',
       CheckFailureKind.selectorMissing =>
-        'Unable to detect price on page — tap Recapture to re-select.',
+        'Unable to read price on page — tap Recapture to re-select.',
     };
   }
 }

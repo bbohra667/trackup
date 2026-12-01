@@ -88,17 +88,35 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(AboutScreen), findsOneWidget);
+      // Diagnostics & Debug Tools stays hidden until Version is tapped 5 times.
+      expect(find.text('Diagnostics & Debug Tools'), findsNothing);
+
       for (var i = 0; i < 5; i++) {
         await tester.tap(find.text('Version'));
         await tester.pumpAndSettle();
       }
 
       expect(find.text('Debug Tools'), findsOneWidget);
+      expect(find.text('Developer Options'), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -350));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Send Test Alert'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Send Test Alert'));
       await tester.pumpAndSettle();
 
       final alerts = await db.select(db.notificationHistoryEntries).get();
       expect(alerts.length, 1);
+
+      // Toggling Developer Options off returns to AboutScreen and hides it again.
+      await tester.drag(find.byType(ListView), const Offset(0, 350));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Developer Options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Developer Options'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AboutScreen), findsOneWidget);
+      expect(find.text('Diagnostics & Debug Tools'), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(Duration.zero);
@@ -123,6 +141,7 @@ void main() {
 
       expect(find.text('Price Drop Notifications'), findsOneWidget);
       expect(find.text('Unrestricted Background Checks'), findsOneWidget);
+      expect(find.text('Test Heads-Up Alert'), findsNothing);
 
       await tester.pumpWidget(
         ProviderScope(

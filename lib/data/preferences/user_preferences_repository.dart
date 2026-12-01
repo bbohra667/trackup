@@ -10,6 +10,9 @@ class UserPreferencesRepository {
   UserPreferencesRepository({SharedPreferencesAsync? prefs})
     : _prefs = prefs ?? SharedPreferencesAsync();
 
+  static const String debugCheckIntervalSecondsKey =
+      'debug_check_interval_seconds';
+
   final SharedPreferencesAsync _prefs;
 
   Future<UserPreferences> load() async {
@@ -103,8 +106,13 @@ class UserPreferencesRepository {
       quietHoursStart:
           await _prefs.getInt(PreferenceKeys.quietHoursStart) ?? 22,
       quietHoursEnd: await _prefs.getInt(PreferenceKeys.quietHoursEnd) ?? 8,
+      debugCheckIntervalSeconds:
+          await _prefs.getInt(debugCheckIntervalSecondsKey) ?? 0,
     );
   }
+
+  Future<void> setDebugCheckIntervalSeconds(int seconds) =>
+      _prefs.setInt(debugCheckIntervalSecondsKey, seconds <= 0 ? 0 : seconds);
 
   Future<void> setThemeMode(String mode) =>
       _prefs.setString(PreferenceKeys.themeMode, mode);

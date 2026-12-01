@@ -24,7 +24,8 @@ if (!window.__trackupTapPickerActive__) {
 
   function handleSelectionEvent(ev) {
     if (!window.__trackupTapPickerActive__) return;
-    var target = ev.target;
+    var path = ev.composedPath ? ev.composedPath() : null;
+    var target = (path && path.length) ? path[0] : ev.target;
     if (!target || target.id === '__trackup_picker_box__') return;
 
     var cleanText = tuSiblingCents(target, tuSaleText(target) || (target.textContent || '').trim());

@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../../core/diagnostics/diagnostic_logger.dart';
 import '../../core/tracking/price_evaluation_service.dart';
 import '../../data/database/app_database.dart';
+import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../notifications/notification_service.dart';
 
 /// Task names and unique work identifiers for coordinated background sweeps.
 abstract final class BackgroundTasks {
@@ -23,8 +26,26 @@ abstract final class BackgroundTasks {
 /// Schedules a single coordinated WorkManager / `BGAppRefreshTask` periodic
 /// due-product sweep alongside one-off confirmation and deferred retry passes.
 class BackgroundScheduler {
+  BackgroundScheduler({BackgroundStatusStore? statusStore})
+    : _statusStore = statusStore ?? BackgroundStatusStore();
+
+  final BackgroundStatusStore _statusStore;
   static bool _initialized = false;
   static int? _lastScheduledSweepMinutes;
+
+  static ForegroundServiceConfig? get _androidForegroundConfig {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+      return null;
+    }
+    return ForegroundServiceConfig(
+      notificationTitle: 'TrackUp',
+      notificationText: 'Checking tracked prices...',
+      notificationChannelId: NotificationChannels.trackingStatus,
+      notificationChannelName: 'Tracking Status',
+      notificationId: 10042,
+      foregroundServiceType: ForegroundServiceType.dataSync,
+    );
+  }
 
   @visibleForTesting
   static bool get isInitializedForTest => _initialized;
@@ -65,7 +86,12 @@ class BackgroundScheduler {
   }) async {
     if (!_initialized || !_isMobilePlatform) return;
     final clampedMinutes = minIntervalMinutes.clamp(15, 1440);
-    if (!forceUpdate && _lastScheduledSweepMinutes == clampedMinutes) {
+    final previousMinutes = await _statusStore.getScheduledSweepMinutes();
+    final intervalChanged =
+        previousMinutes != null && previousMinutes != clampedMinutes;
+    if (!forceUpdate &&
+        !intervalChanged &&
+        _lastScheduledSweepMinutes == clampedMinutes) {
       return;
     }
     final resolvedDelay = initialDelay != null
@@ -77,22 +103,34 @@ class BackgroundScheduler {
         BackgroundTasks.periodicSweepTask,
         frequency: Duration(minutes: clampedMinutes),
         initialDelay: resolvedDelay,
-        existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
+        existingWorkPolicy: (forceUpdate || intervalChanged)
+            ? ExistingPeriodicWorkPolicy.update
+            : ExistingPeriodicWorkPolicy.keep,
         backoffPolicy: BackoffPolicy.exponential,
         backoffPolicyDelay: const Duration(seconds: 10),
         constraints: Constraints(networkType: NetworkType.connected),
+        foregroundServiceConfig: _androidForegroundConfig,
       );
       _lastScheduledSweepMinutes = clampedMinutes;
-    } catch (_) {}
+      await _statusStore.setScheduledSweepMinutes(clampedMinutes);
+    } catch (err) {
+      await DiagnosticLogger.record(
+        category: 'background',
+        level: 'error',
+        message: 'Failed to schedule periodic WorkManager sweep',
+        detail: err.toString(),
+      );
+    }
   }
 
   /// Enqueues an exact-delay `OneTimeWorkRequest` targeting the next due
   /// product timestamp so checks run promptly when their due time arrives.
-  Future<void> scheduleNextDueSweep({required Duration delay}) async {
+  Future<void> scheduleNextDueSweep({
+    required Duration delay,
+    Duration minimumDelay = const Duration(seconds: 15),
+  }) async {
     if (!_initialized || !_isMobilePlatform) return;
-    final safeDelay = delay < const Duration(seconds: 15)
-        ? const Duration(seconds: 15)
-        : delay;
+    final safeDelay = delay < minimumDelay ? minimumDelay : delay;
     try {
       await Workmanager().registerOneOffTask(
         BackgroundTasks.nextDueCheckUniqueName,
@@ -102,8 +140,16 @@ class BackgroundScheduler {
         backoffPolicy: BackoffPolicy.exponential,
         backoffPolicyDelay: const Duration(seconds: 10),
         constraints: Constraints(networkType: NetworkType.connected),
+        foregroundServiceConfig: _androidForegroundConfig,
       );
-    } catch (_) {}
+    } catch (err) {
+      await DiagnosticLogger.record(
+        category: 'background',
+        level: 'error',
+        message: 'Failed to schedule next due sweep',
+        detail: err.toString(),
+      );
+    }
   }
 
   /// Reconciles the periodic sweep cadence and next due one-off trigger from
@@ -118,12 +164,17 @@ class BackgroundScheduler {
       return;
     }
     final nowMs = DateTime.now().millisecondsSinceEpoch;
-    var shortest = prefs.checkIntervalMinutes;
+    var shortestMinutes = prefs.checkIntervalMinutes;
+    Duration? shortestDuration;
     int? earliestDueMs;
     for (final product in active) {
-      final candidate = prefs.effectiveIntervalMinutesFor(product.id);
-      if (candidate < shortest) {
-        shortest = candidate;
+      final candidateMin = prefs.effectiveIntervalMinutesFor(product.id);
+      if (candidateMin < shortestMinutes) {
+        shortestMinutes = candidateMin;
+      }
+      final candidateDur = prefs.effectiveIntervalDurationFor(product.id);
+      if (shortestDuration == null || candidateDur < shortestDuration) {
+        shortestDuration = candidateDur;
       }
       final dueAt = product.nextCheckAt;
       if (dueAt != null && (earliestDueMs == null || dueAt < earliestDueMs)) {
@@ -131,17 +182,25 @@ class BackgroundScheduler {
       }
     }
 
+    final isDebugAccelerated = prefs.debugCheckIntervalSeconds > 0;
+    final minDelay = isDebugAccelerated
+        ? const Duration(seconds: 5)
+        : const Duration(seconds: 15);
     final delayUntilNextDue = earliestDueMs == null
-        ? Duration(minutes: shortest.clamp(15, 1440))
+        ? (shortestDuration ??
+              Duration(minutes: shortestMinutes.clamp(15, 1440)))
         : (earliestDueMs <= nowMs
-              ? const Duration(seconds: 15)
+              ? minDelay
               : Duration(milliseconds: earliestDueMs - nowMs));
 
     await syncPeriodicSweep(
-      minIntervalMinutes: shortest,
+      minIntervalMinutes: shortestMinutes,
       initialDelay: delayUntilNextDue,
     );
-    await scheduleNextDueSweep(delay: delayUntilNextDue);
+    await scheduleNextDueSweep(
+      delay: delayUntilNextDue,
+      minimumDelay: minDelay,
+    );
   }
 
   /// Compatibility helper updating the shared periodic sweep cadence.
@@ -162,6 +221,7 @@ class BackgroundScheduler {
         inputData: <String, dynamic>{'productId': productId},
         existingWorkPolicy: ExistingWorkPolicy.replace,
         constraints: Constraints(networkType: NetworkType.connected),
+        foregroundServiceConfig: _androidForegroundConfig,
       );
     } catch (_) {}
   }
@@ -180,6 +240,7 @@ class BackgroundScheduler {
         },
         existingWorkPolicy: ExistingWorkPolicy.replace,
         constraints: Constraints(networkType: NetworkType.connected),
+        foregroundServiceConfig: _androidForegroundConfig,
       );
     } catch (_) {}
   }
@@ -194,6 +255,7 @@ class BackgroundScheduler {
         BackgroundTasks.nextDueCheckUniqueName,
       );
       _lastScheduledSweepMinutes = null;
+      await _statusStore.setScheduledSweepMinutes(null);
     } catch (_) {}
   }
 }

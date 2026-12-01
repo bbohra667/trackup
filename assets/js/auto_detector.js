@@ -8,8 +8,8 @@ var seenNodes = [];
 
 var noiseLineRx = /^\s*(?:you\s+save|save\s+|emi\s|no[- ]cost\s+emi|free\s+(?:shipping|delivery)\s+over|only\s+\d+\s+left|\d+%\s*off)\b/i;
 
-var nodes = document.querySelectorAll('span, div, p, b, strong, ins, bdi, data, td');
-for (var i = 0; i < nodes.length && candidates.length < 40; i++) {
+var nodes = tuQueryAllDeep(document, 'span, div, p, b, strong, ins, bdi, data, td, h1, h2, h3, h4, em, li, mark, dd, output');
+for (var i = 0; i < nodes.length && candidates.length < 60; i++) {
   var el = nodes[i];
   if (!tuIsVisible(el)) continue;
   if (tuInOtherProductBlock(el) || tuInForeignProductLink(el) || tuInUnselectedOption(el)) continue;
@@ -41,8 +41,9 @@ for (var i = 0; i < nodes.length && candidates.length < 40; i++) {
   if (rect.top >= 0 && rect.top < 750) rank += 18;
   if (fontSize >= 18) rank += 14;
   if (/price|amount|big-pr/i.test(tuClass(owner)) || /price/i.test(owner.id || '')) rank += 12;
-  if (ldInfo && isFinite(ldInfo.price) && ldInfo.price > 0) {
-    if (Math.abs(parsed - ldInfo.price) / ldInfo.price <= 0.02) rank += 22;
+  var ldVal = ldInfo ? tuParsePrice(ldInfo.price) : NaN;
+  if (isFinite(ldVal) && ldVal > 0) {
+    if (Math.abs(parsed - ldVal) / ldVal <= 0.02) rank += 22;
   }
   if (savedConfig && savedConfig.price) {
     var oldVal = tuParsePrice(savedConfig.price);

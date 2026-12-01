@@ -16,15 +16,15 @@ void main() {
       expect(tracker.failureStreak(host), 0);
     });
 
-    test('classifies failures into clear diagnostics', () {
+    test('classifies failures into clear user-friendly diagnostics', () {
       final tracker = DomainHealthTracker();
       expect(
         tracker.classifyFailure(CheckFailureKind.timeout),
-        contains('timed out'),
+        contains('too long to respond'),
       );
       expect(
         tracker.classifyFailure(CheckFailureKind.httpError, httpStatus: 503),
-        contains('503'),
+        contains('temporarily unavailable'),
       );
       expect(
         tracker.classifyFailure(CheckFailureKind.selectorMissing),

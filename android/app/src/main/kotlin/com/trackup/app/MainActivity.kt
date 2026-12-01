@@ -42,15 +42,29 @@ class MainActivity : FlutterActivity() {
                         result.success(ignoring)
                     }
                     "openBatteryOptimizationSettings" -> {
-                        val batteryIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                        if (batteryIntent.resolveActivity(packageManager) != null) {
-                            startActivity(batteryIntent)
-                        } else {
-                            val appDetails = Intent(
-                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.fromParts("package", packageName, null),
+                        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                        val ignoring = pm?.isIgnoringBatteryOptimizations(packageName) ?: false
+                        val directPrompt = if (!ignoring) {
+                            Intent(
+                                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                Uri.parse("package:$packageName"),
                             )
-                            startActivity(appDetails)
+                        } else {
+                            null
+                        }
+                        if (directPrompt != null && directPrompt.resolveActivity(packageManager) != null) {
+                            startActivity(directPrompt)
+                        } else {
+                            val batteryIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                            if (batteryIntent.resolveActivity(packageManager) != null) {
+                                startActivity(batteryIntent)
+                            } else {
+                                val appDetails = Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.fromParts("package", packageName, null),
+                                )
+                                startActivity(appDetails)
+                            }
                         }
                         result.success(true)
                     }

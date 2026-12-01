@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -23,6 +24,9 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
   bool _shareInitialized = false;
   bool _catchUpRunning = false;
   bool _wasOffline = false;
+  bool _isResumed = true;
+  int _activeTickerSeconds = 0;
+  Timer? _foregroundTimer;
   AppLifecycleListener? _lifecycleListener;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
 
@@ -30,11 +34,25 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
   void initState() {
     super.initState();
     _lifecycleListener = AppLifecycleListener(
-      onResume: () => _runForegroundCatchUp(trigger: 'foreground_catchup'),
+      onResume: () {
+        _isResumed = true;
+        _syncForegroundTimer(
+          ref.read(userPreferencesProvider).value ?? const UserPreferences(),
+        );
+        unawaited(_runForegroundCatchUp(trigger: 'foreground_catchup'));
+      },
+      onPause: () {
+        _isResumed = false;
+        _foregroundTimer?.cancel();
+        _foregroundTimer = null;
+      },
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initShareListener();
       _initConnectivityCatchUp();
+      _syncForegroundTimer(
+        ref.read(userPreferencesProvider).value ?? const UserPreferences(),
+      );
       unawaited(ref.read(reconcileBackgroundScheduleProvider)());
       unawaited(_runForegroundCatchUp(trigger: 'foreground_catchup'));
     });
@@ -42,9 +60,25 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
 
   @override
   void dispose() {
+    _foregroundTimer?.cancel();
     _lifecycleListener?.dispose();
     _connectivitySub?.cancel();
     super.dispose();
+  }
+
+  void _syncForegroundTimer(UserPreferences prefs) {
+    if (!mounted || !_isResumed) return;
+    final desiredSeconds = prefs.debugCheckIntervalSeconds > 0
+        ? math.max(5, prefs.debugCheckIntervalSeconds)
+        : 30;
+    if (_foregroundTimer != null && _activeTickerSeconds == desiredSeconds) {
+      return;
+    }
+    _foregroundTimer?.cancel();
+    _activeTickerSeconds = desiredSeconds;
+    _foregroundTimer = Timer.periodic(Duration(seconds: desiredSeconds), (_) {
+      unawaited(_runForegroundCatchUp(trigger: 'foreground_timer'));
+    });
   }
 
   void _initConnectivityCatchUp() {
@@ -57,7 +91,7 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
         }
         if (_wasOffline) {
           _wasOffline = false;
-          unawaited(_runForegroundCatchUp(trigger: 'foreground_catchup'));
+          unawaited(_runForegroundCatchUp(trigger: 'connectivity_restored'));
         }
       }, onError: (_) {});
     } catch (_) {
@@ -112,6 +146,7 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
   Widget build(BuildContext context) {
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
+    _syncForegroundTimer(prefs);
     final router = ref.watch(routerProvider);
 
     return DynamicColorBuilder(

@@ -49,6 +49,7 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   String _extractedTitle = '';
   String _detectedPageCurrency = '';
   String _capturedImageUrl = '';
+  List<String> _candidateImageUrls = const [];
   List<PriceTrackingConfig> _detectedConfigs = const [];
   bool _sheetOpen = false;
 
@@ -81,15 +82,77 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
     final tapPicker = await loader.buildTapPickerScript();
     await controller.evaluateJavascript(source: tapPicker);
 
-    if (_capturedImageUrl.isEmpty) {
+    await _captureProductImages();
+
+    final capturedUrl = _currentUrl;
+    for (final delayMs in const [750, 1800, 3000]) {
+      Future<void>.delayed(Duration(milliseconds: delayMs), () {
+        if (!mounted || _sheetOpen || _lastInjectedUrl != capturedUrl) return;
+        _refreshDynamicExtraction();
+      });
+    }
+  }
+
+  Future<void> _captureProductImages() async {
+    final controller = _controller;
+    if (controller == null || !mounted) return;
+    try {
+      final loader = ref.read(jsBundleLoaderProvider);
       final imageScript = await loader.loadImageExtractorScript();
       final imgResult = await controller.evaluateJavascript(
         source: imageScript,
       );
-      if (imgResult is String && imgResult.startsWith('http') && mounted) {
-        setState(() => _capturedImageUrl = imgResult);
+      final rawList = await controller.evaluateJavascript(
+        source: 'JSON.stringify(window.__trackupCandidateImages__ || [])',
+      );
+      final list = <String>[];
+      void addValid(Object? candidate) {
+        final s = (candidate ?? '').toString().trim();
+        if ((s.startsWith('http://') || s.startsWith('https://')) &&
+            !list.contains(s)) {
+          list.add(s);
+        }
       }
-    }
+
+      if (rawList != null) {
+        final decoded = rawList is String ? jsonDecode(rawList) : rawList;
+        if (decoded is List) {
+          for (final item in decoded) {
+            addValid(item);
+          }
+        }
+      }
+      addValid(imgResult);
+      addValid(_capturedImageUrl);
+
+      if (!mounted) return;
+      setState(() {
+        _candidateImageUrls = list;
+        if (list.isNotEmpty) {
+          _capturedImageUrl = list.first;
+        }
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _refreshDynamicExtraction() async {
+    final controller = _controller;
+    if (controller == null || !mounted || _sheetOpen) return;
+    try {
+      final loader = ref.read(jsBundleLoaderProvider);
+      final metaScript = await loader.buildMetadataExtractorScript();
+      final metaRaw = await controller.evaluateJavascript(source: metaScript);
+      _parsePageMetadata(metaRaw);
+
+      final detector = await loader.buildAutoDetectorScript();
+      final detectedRaw = await controller.evaluateJavascript(source: detector);
+      _parseDetectedConfigs(detectedRaw);
+
+      final highlighter = await loader.loadHighlighterScript();
+      await controller.evaluateJavascript(source: highlighter);
+
+      await _captureProductImages();
+    } catch (_) {}
   }
 
   void _parsePageMetadata(Object? raw) {
@@ -102,7 +165,12 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
         final currencyCode = (decoded['currencyCode'] ?? '').toString().trim();
         setState(() {
           if (title.isNotEmpty) _extractedTitle = title;
-          if (imageUrl.startsWith('http')) _capturedImageUrl = imageUrl;
+          if (imageUrl.startsWith('http')) {
+            if (_capturedImageUrl.isEmpty) _capturedImageUrl = imageUrl;
+            if (!_candidateImageUrls.contains(imageUrl)) {
+              _candidateImageUrls = <String>[..._candidateImageUrls, imageUrl];
+            }
+          }
           if (currencyCode.isNotEmpty) _detectedPageCurrency = currencyCode;
         });
       }
@@ -330,6 +398,14 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
       }
     }
 
+    if (_candidateImageUrls.isEmpty && _controller != null) {
+      await _captureProductImages();
+      if (!mounted) {
+        _sheetOpen = false;
+        return;
+      }
+    }
+
     final draft = widget.draft;
     final prefs =
         ref.read(userPreferencesProvider).value ?? const UserPreferences();
@@ -359,6 +435,7 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
         capturedPrice: initialPrice,
         config: config,
         imageUrl: _capturedImageUrl,
+        candidateImages: _candidateImageUrls,
         productId: widget.productId,
         draft: draft,
       ),
@@ -585,6 +662,7 @@ class _ConfirmCapturedPriceSheet extends ConsumerStatefulWidget {
     required this.capturedPrice,
     required this.config,
     required this.imageUrl,
+    this.candidateImages = const [],
     this.productId,
     this.draft,
   });
@@ -595,6 +673,7 @@ class _ConfirmCapturedPriceSheet extends ConsumerStatefulWidget {
   final double capturedPrice;
   final PriceTrackingConfig config;
   final String imageUrl;
+  final List<String> candidateImages;
   final int? productId;
   final AddProductDraft? draft;
 
@@ -608,6 +687,7 @@ class _ConfirmCapturedPriceSheetState
   late final TextEditingController _nameController;
   late final TextEditingController _targetPriceController;
   late String _currencyCode;
+  late String _selectedImageUrl;
   bool _useCustomCadence = false;
   int _customCadenceMinutes = 60;
   bool _notifyOnDecrease = true;
@@ -622,6 +702,7 @@ class _ConfirmCapturedPriceSheetState
     super.initState();
     _nameController = TextEditingController(text: widget.defaultName);
     _currencyCode = widget.currencyCode;
+    _selectedImageUrl = widget.imageUrl;
 
     final draft = widget.draft;
     final prefs =
@@ -664,6 +745,133 @@ class _ConfirmCapturedPriceSheetState
     }
   }
 
+  Future<void> _pickImage() async {
+    final candidates = <String>[
+      if (_selectedImageUrl.isNotEmpty) _selectedImageUrl,
+      ...widget.candidateImages.where((u) => u != _selectedImageUrl),
+    ];
+    final customController = TextEditingController(text: _selectedImageUrl);
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetCtx) {
+        final colorScheme = Theme.of(sheetCtx).colorScheme;
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              16 + MediaQuery.viewInsetsOf(sheetCtx).bottom,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Choose Product Image',
+                  style: Theme.of(sheetCtx).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  candidates.isNotEmpty
+                      ? 'Tap a detected image or paste any custom image URL.'
+                      : 'No images were auto-detected. Paste a custom image URL below.',
+                  style: Theme.of(sheetCtx).textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+                if (candidates.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 92,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: candidates.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
+                      itemBuilder: (_, index) {
+                        final candidateUrl = candidates[index];
+                        final isSelected = candidateUrl == _selectedImageUrl;
+                        return InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => Navigator.of(sheetCtx).pop(candidateUrl),
+                          child: Container(
+                            width: 92,
+                            height: 92,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: isSelected
+                                    ? colorScheme.primary
+                                    : colorScheme.outlineVariant,
+                                width: isSelected ? 2.5 : 1,
+                              ),
+                              color: colorScheme.surfaceContainerHighest,
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.network(
+                                candidateUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) =>
+                                    const Icon(Icons.broken_image_outlined),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 14),
+                TextField(
+                  controller: customController,
+                  decoration: const InputDecoration(
+                    labelText: 'Custom Image URL',
+                    hintText: 'https://...',
+                    border: OutlineInputBorder(),
+                  ),
+                  keyboardType: TextInputType.url,
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    if (_selectedImageUrl.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: () => Navigator.of(sheetCtx).pop(''),
+                        icon: const Icon(Icons.hide_image_outlined, size: 18),
+                        label: const Text('Remove'),
+                      ),
+                    const Spacer(),
+                    FilledButton(
+                      onPressed: () {
+                        final raw = customController.text.trim();
+                        if (raw.isEmpty) {
+                          Navigator.of(sheetCtx).pop('');
+                          return;
+                        }
+                        final uri = Uri.tryParse(raw);
+                        if (uri != null &&
+                            (uri.isScheme('http') || uri.isScheme('https'))) {
+                          Navigator.of(sheetCtx).pop(raw);
+                        }
+                      },
+                      child: const Text('Use URL'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    customController.dispose();
+    if (chosen != null && mounted) {
+      setState(() => _selectedImageUrl = chosen);
+    }
+  }
+
   Future<void> _saveProduct() async {
     if (_saving) return;
     setState(() => _saving = true);
@@ -692,7 +900,7 @@ class _ConfirmCapturedPriceSheetState
         config: widget.config,
         updatedPrice: widget.capturedPrice,
         currency: _currencyCode,
-        imageUrl: widget.imageUrl.isNotEmpty ? widget.imageUrl : null,
+        imageUrl: _selectedImageUrl.isNotEmpty ? _selectedImageUrl : null,
       );
       await ref
           .read(userPreferencesProvider.notifier)
@@ -719,7 +927,7 @@ class _ConfirmCapturedPriceSheetState
           notifyOnTargetHit: Value(_notifyOnTargetHit),
           createdAt: now,
           priceExtractionConfigJson: Value(widget.config.toJsonString()),
-          imageUrl: Value(widget.imageUrl.isEmpty ? null : widget.imageUrl),
+          imageUrl: Value(_selectedImageUrl.isEmpty ? null : _selectedImageUrl),
         ),
       );
       final prefsNotifier = ref.read(userPreferencesProvider.notifier);
@@ -765,24 +973,59 @@ class _ConfirmCapturedPriceSheetState
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                if (widget.imageUrl.isNotEmpty) ...[
-                  ClipRRect(
+                Tooltip(
+                  message: 'Choose product image',
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      widget.imageUrl,
-                      width: 52,
-                      height: 52,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Container(
-                        width: 52,
-                        height: 52,
-                        color: colorScheme.surfaceContainerHighest,
-                        child: const Icon(Icons.shopping_bag_outlined),
-                      ),
+                    onTap: _pickImage,
+                    child: Stack(
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: colorScheme.outlineVariant,
+                            ),
+                          ),
+                          child: _selectedImageUrl.isNotEmpty
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(11),
+                                  child: Image.network(
+                                    _selectedImageUrl,
+                                    width: 56,
+                                    height: 56,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.add_photo_alternate_outlined,
+                                    ),
+                                  ),
+                                )
+                              : const Icon(Icons.add_photo_alternate_outlined),
+                        ),
+                        Positioned(
+                          right: 2,
+                          bottom: 2,
+                          child: Container(
+                            padding: const EdgeInsets.all(3),
+                            decoration: BoxDecoration(
+                              color: colorScheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.edit_rounded,
+                              size: 11,
+                              color: colorScheme.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                ],
+                ),
+                const SizedBox(width: 12),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,

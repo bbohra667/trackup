@@ -10,6 +10,9 @@ class BackgroundStatusStore {
   static const String lastSweepOutcomeKey = 'last_background_sweep_outcome';
   static const String headsUpPriceRisesKey = 'heads_up_price_rises';
   static const String groupByStoreKey = 'home_group_by_store';
+  static const String scheduledSweepMinutesKey =
+      'scheduled_sweep_interval_minutes';
+  static const String developerModeEnabledKey = 'developer_mode_enabled';
 
   final SharedPreferencesAsync _prefs;
 
@@ -41,5 +44,25 @@ class BackgroundStatusStore {
 
   Future<void> setGroupByStore(bool enabled) async {
     await _prefs.setBool(groupByStoreKey, enabled);
+  }
+
+  Future<int?> getScheduledSweepMinutes() async {
+    return _prefs.getInt(scheduledSweepMinutesKey);
+  }
+
+  Future<void> setScheduledSweepMinutes(int? minutes) async {
+    if (minutes == null) {
+      await _prefs.remove(scheduledSweepMinutesKey);
+    } else {
+      await _prefs.setInt(scheduledSweepMinutesKey, minutes);
+    }
+  }
+
+  Future<bool> getDeveloperModeEnabled() async {
+    return (await _prefs.getBool(developerModeEnabledKey)) ?? false;
+  }
+
+  Future<void> setDeveloperModeEnabled(bool enabled) async {
+    await _prefs.setBool(developerModeEnabledKey, enabled);
   }
 }

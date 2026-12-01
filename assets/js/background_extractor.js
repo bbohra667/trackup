@@ -30,7 +30,9 @@ function gatherCandidates(cfg) {
   var selectors = Array.isArray(cfg.cssSelectors) ? cfg.cssSelectors : [];
   for (var i = 0; i < selectors.length; i++) {
     try {
-      var list = document.querySelectorAll(selectors[i]);
+      var list = typeof tuQueryAllDeep === 'function'
+        ? tuQueryAllDeep(document, selectors[i])
+        : document.querySelectorAll(selectors[i]);
       for (var j = 0; j < list.length && j < 15; j++) {
         pushUnique(list[j]);
       }
@@ -110,7 +112,7 @@ function getOracle() {
 function pageSaysOutOfStock() {
   var rx = /out of stock|sold out|currently unavailable|stock out/i;
   try {
-    if (!document.body || !rx.test(document.body.innerText || '')) return false;
+    if (!document.body || !rx.test(document.body.innerText || document.body.textContent || '')) return false;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
@@ -160,7 +162,68 @@ function send(raw, source, symbol, score) {
 }
 
 var BEST = null;
+var startedAtMs = Date.now();
+var lastMutationAtMs = startedAtMs;
+var didLazyScroll = false;
+
+function findHeuristicFallback() {
+  var nodes = typeof tuQueryAllDeep === 'function'
+    ? tuQueryAllDeep(document, 'span, div, p, b, strong, ins, bdi, data, td')
+    : document.querySelectorAll('span, div, p, b, strong, ins, bdi, data, td');
+  var bestFallback = null;
+  var bestRank = -1;
+  var oracle = getOracle();
+  for (var i = 0; i < nodes.length && i < 120; i++) {
+    var el = nodes[i];
+    if (!tuIsVisible(el) || tuInOtherProductBlock(el) || tuInForeignProductLink(el) || tuInUnselectedOption(el)) continue;
+    if (tuIsStruck(el)) continue;
+    var t = tuSiblingCents(el, tuSaleText(el));
+    if (!t || t.length > 85) continue;
+    var toks = tuPriceTokens(t).filter(function (tk) { return tk.marked && !tk.unit && !tk.savings; });
+    if (!toks.length || tuUnitBeside(el, toks[0].raw)) continue;
+    var owner = tuDeepestOwner(el, toks[0].raw);
+    var parsed = tuParsePrice(toks[0].raw);
+    if (!isFinite(parsed) || parsed <= 0) continue;
+    var r = 45;
+    if (/price|amount|big-pr/i.test(tuClass(owner)) || /price/i.test(owner.id || '')) r += 15;
+    if (oracle && tuParsePrice(oracle.price) > 0) {
+      var ov = tuParsePrice(oracle.price);
+      if (Math.abs(parsed - ov) / ov <= 0.02) r += 25;
+    }
+    if (r > bestRank) {
+      bestRank = r;
+      bestFallback = { score: r, raw: toks[0].raw, symbol: tuCurrencySymbol(t) };
+    }
+  }
+  return bestFallback;
+}
+
+function maybeScrollForLazyContent() {
+  if (didLazyScroll || BEST) return;
+  try {
+    var docH = document.documentElement ? document.documentElement.scrollHeight : 0;
+    var winH = window.innerHeight || 915;
+    if (docH > winH + 100) {
+      didLazyScroll = true;
+      window.scrollTo(0, Math.round(docH * 0.65));
+      setTimeout(function () {
+        try { window.scrollTo(0, docH); } catch (_) {}
+        if (!finished) scan();
+      }, 180);
+    }
+  } catch (_) {}
+}
+
+function isHydratingNow() {
+  try {
+    return !!document.querySelector('[data-hydrating="true"]');
+  } catch (_) {
+    return false;
+  }
+}
+
 function scan() {
+  if (finished) return;
   var candidates = gatherCandidates(config);
   var bestEl = null;
   var bestScore = -1;
@@ -175,8 +238,21 @@ function scan() {
   var text = firstText(bestEl);
   var raw = tuPriceToken(text).trim();
   if (!raw) return;
-  if (!BEST || bestScore > BEST.score) {
-    BEST = { score: bestScore, raw: raw, symbol: tuCurrencySymbol(text) };
+  var hydratingNow = isHydratingNow();
+  if (
+    !BEST ||
+    (BEST.hydrating && !hydratingNow) ||
+    bestEl === BEST.el ||
+    bestScore > BEST.score ||
+    (bestScore === BEST.score && raw !== BEST.raw)
+  ) {
+    BEST = {
+      el: bestEl,
+      hydrating: hydratingNow,
+      score: bestScore,
+      raw: raw,
+      symbol: tuCurrencySymbol(text)
+    };
   }
 }
 
@@ -188,6 +264,11 @@ function finish() {
   if (observer) observer.disconnect();
   if (BEST) {
     send(BEST.raw, 'dom', BEST.symbol, BEST.score);
+    return;
+  }
+  var fallback = findHeuristicFallback();
+  if (fallback) {
+    send(fallback.raw, 'dom', fallback.symbol, fallback.score);
     return;
   }
   var O = getOracle();
@@ -204,11 +285,20 @@ if (challenge) {
 } else {
   scan();
   var pollInterval = setInterval(function () {
-    if (!finished) scan();
+    if (finished) return;
+    scan();
+    var now = Date.now();
+    if (!BEST && now - startedAtMs >= 450) {
+      maybeScrollForLazyContent();
+    }
+    if (BEST && !isHydratingNow() && (now - startedAtMs >= 1000) && (now - lastMutationAtMs >= 650)) {
+      finish();
+    }
   }, 200);
   var mutCount = 0;
   var observer = new MutationObserver(function () {
     if (finished) return;
+    lastMutationAtMs = Date.now();
     mutCount++;
     if (mutCount > 60) {
       observer.disconnect();
@@ -217,5 +307,5 @@ if (challenge) {
     scan();
   });
   observer.observe(document, { childList: true, subtree: true, characterData: true });
-  setTimeout(finish, Math.max(400, (/*JS_BUDGET_MS*/) - 400));
+  setTimeout(finish, Math.max(500, (/*JS_BUDGET_MS*/) - 400));
 }

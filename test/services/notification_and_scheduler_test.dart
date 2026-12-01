@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import 'package:trackup/data/preferences/background_status_store.dart';
 import 'package:trackup/features/home/home_screen.dart';
 import 'package:trackup/services/background/background_scheduler.dart';
 import 'package:trackup/services/notifications/notification_service.dart';
+import 'package:trackup_native_scraper/trackup_native_scraper.dart';
 
 void main() {
   setUpAll(() {
@@ -61,6 +63,74 @@ void main() {
       BackgroundScheduler.markInitializedInBackground();
       expect(BackgroundScheduler.isInitializedForTest, isTrue);
     });
+
+    test(
+      'BackgroundStatusStore persists scheduled sweep interval minutes cleanly',
+      () async {
+        final store = BackgroundStatusStore();
+        expect(await store.getScheduledSweepMinutes(), isNull);
+
+        await store.setScheduledSweepMinutes(15);
+        expect(await store.getScheduledSweepMinutes(), 15);
+
+        await store.setScheduledSweepMinutes(60);
+        expect(await store.getScheduledSweepMinutes(), 60);
+
+        await store.setScheduledSweepMinutes(null);
+        expect(await store.getScheduledSweepMinutes(), isNull);
+      },
+    );
+
+    test(
+      'TrackUpNativeScraper sends expected MethodChannel arguments',
+      () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        const channel = MethodChannel('com.trackup.app/native_scraper');
+        final recorded = <MethodCall>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async {
+              recorded.add(call);
+              if (call.method == 'extractPrice') {
+                return '{"price":"249.00","source":"dom"}';
+              }
+              if (call.method == 'evaluateScript') {
+                return '[{"price":"249.00"}]';
+              }
+              return null;
+            });
+        addTearDown(() {
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(channel, null);
+        });
+
+        final extracted = await TrackUpNativeScraper.extractPrice(
+          url: 'https://example.com/#p-1',
+          script: 'window.PriceBridge.onPriceResult("{}")',
+          timeoutMs: 25000,
+          userAgent: 'TestUA',
+          blockedHosts: const ['doubleclick.net'],
+          blockedExtensions: const ['.mp4'],
+        );
+        expect(extracted, '{"price":"249.00","source":"dom"}');
+
+        final evaluated = await TrackUpNativeScraper.evaluateScript(
+          url: 'https://example.com/#p-1',
+          script: 'JSON.stringify([])',
+          settleMs: 1500,
+          timeoutMs: 25000,
+          userAgent: 'TestUA',
+        );
+        expect(evaluated, '[{"price":"249.00"}]');
+        expect(recorded.length, 2);
+        expect(recorded[0].method, 'extractPrice');
+        expect(
+          (recorded[0].arguments as Map)['url'],
+          'https://example.com/#p-1',
+        );
+        expect(recorded[1].method, 'evaluateScript');
+        expect((recorded[1].arguments as Map)['settleMs'], 1500);
+      },
+    );
   });
 
   group('HomeScreen live product checking indicator', () {

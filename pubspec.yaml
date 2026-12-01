@@ -60,6 +60,8 @@ dependencies:
   connectivity_plus: ^7.3.2
   file_picker: ^13.4.1
   crypto: ^3.0.8
+  trackup_native_scraper:
+    path: packages/trackup_native_scraper
 
 dev_dependencies:
   flutter_test:
