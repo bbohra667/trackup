@@ -35,9 +35,76 @@ abstract final class WebViewConfig {
     'google-analytics.com',
     'googletagmanager.com',
     'googlesyndication.com',
+    'googleadservices.com',
+    'adservice.google.com',
+    'pagead2.googlesyndication.com',
+    'tpc.googlesyndication.com',
+    'partner.googleadservices.com',
     'connect.facebook.net',
     'analytics.tiktok.com',
     'hotjar.com',
+    'taboola.com',
+    'outbrain.com',
+    'criteo.com',
+    'criteo.net',
+    'adroll.com',
+    'amazon-adsystem.com',
+    'pubmatic.com',
+    'rubiconproject.com',
+    'openx.net',
+    'adnxs.com',
+    'media.net',
+    'mgid.com',
+    'revcontent.com',
+    'sharethrough.com',
+    'smartadserver.com',
+    'casalemedia.com',
+    'teads.tv',
+    'popads.net',
+    'popcash.net',
+    'propellerads.com',
+    'adsterra.com',
+    'exoclick.com',
+    'quantserve.com',
+    'fullstory.com',
+    'mixpanel.com',
+    'segment.io',
+    'appsflyer.com',
+    'adjust.com',
+    'branch.io',
+    'ads-twitter.com',
+    'ads.linkedin.com',
+    'bat.bing.com',
+    'ads.yahoo.com',
+    'bidswitch.net',
+    'triplelift.com',
+    'gumgum.com',
+    'sovrn.com',
+    'lijit.com',
+    '33across.com',
+    'yieldmo.com',
+    'zemanta.com',
+    'adsrvr.org',
+    'bluekai.com',
+    'krxd.net',
+    'demdex.net',
+    'omtrdc.net',
+    'chartbeat.com',
+    'moatads.com',
+    'doubleverify.com',
+    'iasds01.com',
+    'adform.net',
+    'serving-sys.com',
+    'flashtalking.com',
+    'turn.com',
+    'rlcdn.com',
+    'tapad.com',
+    'agkn.com',
+    'spotxchange.com',
+    'aniview.com',
+    'connatix.com',
+    'primis.tech',
+    'vidoomy.com',
   };
 
   static const Set<String> blockedMediaExtensions = {
@@ -69,18 +136,25 @@ abstract final class WebViewConfig {
     return false;
   }
 
-  static List<ContentBlocker> buildContentBlockers({bool blockMedia = true}) {
-    final escapedHosts = blockedAnalyticsHosts
-        .map((h) => h.replaceAll('.', r'\.'))
-        .join('|');
-    final blockers = <ContentBlocker>[
-      ContentBlocker(
-        trigger: ContentBlockerTrigger(
-          urlFilter: 'https?://([^/]*\\.)?($escapedHosts)(/|\$)',
+  static List<ContentBlocker> buildContentBlockers({
+    bool blockMedia = true,
+    bool enableAdBlock = true,
+  }) {
+    final blockers = <ContentBlocker>[];
+
+    if (enableAdBlock) {
+      final escapedHosts = blockedAnalyticsHosts
+          .map((h) => h.replaceAll('.', r'\.'))
+          .join('|');
+      blockers.add(
+        ContentBlocker(
+          trigger: ContentBlockerTrigger(
+            urlFilter: 'https?://([^/]*\\.)?($escapedHosts)(/|\$)',
+          ),
+          action: ContentBlockerAction(type: ContentBlockerActionType.BLOCK),
         ),
-        action: ContentBlockerAction(type: ContentBlockerActionType.BLOCK),
-      ),
-    ];
+      );
+    }
 
     if (blockMedia) {
       final exts = blockedMediaExtensions.map((e) => e.substring(1)).join('|');

@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -13,6 +15,7 @@ import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/currency_detector.dart';
 import '../../core/currency/price_cleaner.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/tracking/ad_blocker_service.dart';
 import '../../core/tracking/price_tracking_config.dart';
 import '../../core/tracking/webview_config.dart';
 import '../../data/database/app_database.dart';
@@ -52,11 +55,69 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   List<String> _candidateImageUrls = const [];
   List<PriceTrackingConfig> _detectedConfigs = const [];
   bool _sheetOpen = false;
+  bool _adBlockEnabled = true;
+  int _blockedCount = 0;
+  int _pendingBlockedHits = 0;
+  bool _blockedUpdateScheduled = false;
 
   @override
   void initState() {
     super.initState();
     _currentUrl = widget.initialUrl;
+    unawaited(_initAdBlocker());
+  }
+
+  Future<void> _initAdBlocker() async {
+    await ref.read(adBlockerServiceProvider).ensureLoaded();
+    final enabled = await ref.read(adBlockerEnabledProvider.future);
+    if (!mounted) return;
+    if (enabled != _adBlockEnabled) {
+      setState(() => _adBlockEnabled = enabled);
+      final controller = _controller;
+      if (controller != null) {
+        await controller.setSettings(
+          settings: InAppWebViewSettings(
+            contentBlockers: WebViewConfig.buildContentBlockers(
+              enableAdBlock: enabled,
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _toggleAdBlocker() async {
+    final next = !_adBlockEnabled;
+    setState(() {
+      _adBlockEnabled = next;
+      _blockedCount = 0;
+      _pendingBlockedHits = 0;
+    });
+    final controller = _controller;
+    if (controller != null) {
+      await controller.setSettings(
+        settings: InAppWebViewSettings(
+          contentBlockers: WebViewConfig.buildContentBlockers(
+            enableAdBlock: next,
+          ),
+        ),
+      );
+      await controller.reload();
+    }
+  }
+
+  void _recordBlockedHit() {
+    if (!mounted) return;
+    _pendingBlockedHits++;
+    if (_blockedUpdateScheduled) return;
+    _blockedUpdateScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _blockedUpdateScheduled = false;
+      if (!mounted || _pendingBlockedHits == 0) return;
+      final delta = _pendingBlockedHits;
+      _pendingBlockedHits = 0;
+      setState(() => _blockedCount += delta);
+    });
   }
 
   Future<void> _injectInteractiveScripts() async {
@@ -64,6 +125,12 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
     if (controller == null) return;
     _lastInjectedUrl = _currentUrl;
     final loader = ref.read(jsBundleLoaderProvider);
+
+    if (_adBlockEnabled) {
+      try {
+        await controller.injectCSSCode(source: AdBlockerService.cosmeticCss);
+      } catch (_) {}
+    }
 
     final dismisser = await loader.loadPopupDismisserScript();
     await controller.evaluateJavascript(source: dismisser);
@@ -475,6 +542,19 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: _adBlockEnabled
+                ? 'Ad Blocker On ($_blockedCount blocked) — Tap to pause'
+                : 'Ad Blocker Off — Tap to enable',
+            onPressed: _toggleAdBlocker,
+            icon: Badge(
+              isLabelVisible: _adBlockEnabled && _blockedCount > 0,
+              label: Text('$_blockedCount'),
+              child: Icon(
+                _adBlockEnabled ? Icons.shield_rounded : Icons.shield_outlined,
+              ),
+            ),
+          ),
+          IconButton(
             tooltip: desktopMode ? 'Switch to Mobile View' : 'Desktop Mode',
             onPressed: () => _toggleDesktopMode(desktopMode),
             icon: Icon(
@@ -507,8 +587,73 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
               javaScriptEnabled: true,
               domStorageEnabled: true,
               userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
-              contentBlockers: WebViewConfig.buildContentBlockers(),
+              contentBlockers: WebViewConfig.buildContentBlockers(
+                enableAdBlock: _adBlockEnabled,
+              ),
             ),
+            shouldInterceptRequest: (controller, request) async {
+              if (!_adBlockEnabled) return null;
+              final url = request.url;
+              if (ref
+                  .read(adBlockerServiceProvider)
+                  .shouldBlockUri(
+                    url,
+                    pageHost: Uri.tryParse(_currentUrl)?.host,
+                    enabled: _adBlockEnabled,
+                  )) {
+                _recordBlockedHit();
+                return WebResourceResponse(
+                  contentType: 'text/plain',
+                  data: Uint8List(0),
+                  statusCode: 204,
+                  reasonPhrase: 'No Content',
+                );
+              }
+              return null;
+            },
+            shouldOverrideUrlLoading: (controller, navigationAction) async {
+              final url = navigationAction.request.url;
+              if (_adBlockEnabled &&
+                  url != null &&
+                  ref
+                      .read(adBlockerServiceProvider)
+                      .shouldBlockUri(
+                        url,
+                        pageHost: Uri.tryParse(_currentUrl)?.host,
+                        enabled: _adBlockEnabled,
+                      )) {
+                _recordBlockedHit();
+                return NavigationActionPolicy.CANCEL;
+              }
+              return NavigationActionPolicy.ALLOW;
+            },
+            onCreateWindow: (controller, createWindowAction) async {
+              final url = createWindowAction.request.url;
+              if (_adBlockEnabled &&
+                  (url == null ||
+                      ref
+                          .read(adBlockerServiceProvider)
+                          .shouldBlockUri(
+                            url,
+                            pageHost: Uri.tryParse(_currentUrl)?.host,
+                            enabled: true,
+                          ))) {
+                _recordBlockedHit();
+                return false;
+              }
+              if (url != null) {
+                await controller.loadUrl(
+                  urlRequest: createWindowAction.request,
+                );
+              }
+              return false;
+            },
+            onLoadStart: (controller, url) {
+              _pendingBlockedHits = 0;
+              if (mounted) {
+                setState(() => _blockedCount = 0);
+              }
+            },
             onWebViewCreated: (controller) {
               _controller = controller;
               controller.addJavaScriptHandler(

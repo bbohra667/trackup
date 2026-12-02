@@ -16,6 +16,10 @@ class BackgroundStatusStore {
       'scheduled_sweep_interval_minutes';
   static const String developerModeEnabledKey = 'developer_mode_enabled';
   static const String uiScaleKey = 'app_ui_scale';
+  static const String adBlockerEnabledKey = 'ad_blocker_enabled';
+  static const String adFilterSourceKey = 'ad_filter_source';
+  static const String adFilterUpdatedAtKey = 'ad_filter_updated_at';
+  static const String adFilterDomainCountKey = 'ad_filter_domain_count';
 
   static const double minUiScale = 0.85;
   static const double maxUiScale = 1.15;
@@ -85,5 +89,39 @@ class BackgroundStatusStore {
   Future<void> setUiScale(double scale) async {
     final clamped = scale.clamp(minUiScale, maxUiScale);
     await _prefs.setDouble(uiScaleKey, clamped);
+  }
+
+  Future<bool> getAdBlockerEnabled() async {
+    return (await _prefs.getBool(adBlockerEnabledKey)) ?? true;
+  }
+
+  Future<void> setAdBlockerEnabled(bool enabled) async {
+    await _prefs.setBool(adBlockerEnabledKey, enabled);
+  }
+
+  Future<String> getAdFilterSource() async {
+    return (await _prefs.getString(adFilterSourceKey)) ?? 'adguard_dns';
+  }
+
+  Future<void> setAdFilterSource(String sourceKey) async {
+    await _prefs.setString(adFilterSourceKey, sourceKey);
+  }
+
+  Future<({int? updatedAtMs, int domainCount})> getAdFilterMeta() async {
+    final updatedAtMs = await _prefs.getInt(adFilterUpdatedAtKey);
+    final domainCount = (await _prefs.getInt(adFilterDomainCountKey)) ?? 0;
+    return (updatedAtMs: updatedAtMs, domainCount: domainCount);
+  }
+
+  Future<void> setAdFilterMeta({
+    required int? updatedAtMs,
+    required int domainCount,
+  }) async {
+    if (updatedAtMs == null) {
+      await _prefs.remove(adFilterUpdatedAtKey);
+    } else {
+      await _prefs.setInt(adFilterUpdatedAtKey, updatedAtMs);
+    }
+    await _prefs.setInt(adFilterDomainCountKey, domainCount);
   }
 }

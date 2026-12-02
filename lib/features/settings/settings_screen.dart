@@ -13,6 +13,7 @@ import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
+import 'ad_blocker_sheet.dart';
 import 'backup_restore_sheet.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
@@ -36,6 +37,10 @@ class SettingsScreen extends ConsumerWidget {
     final accent = context.accentTones;
     final headsUpPriceRises =
         ref.watch(headsUpPriceRisesProvider).value ?? false;
+    final adBlockEnabled = ref.watch(adBlockerEnabledProvider).value ?? true;
+    final adFilterMeta =
+        ref.watch(adFilterMetaProvider).value ??
+        (updatedAtMs: null, domainCount: 0);
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
     final lastSweepLabel = lastSweep?.timestampMs == null
         ? 'No background sweep recorded yet'
@@ -240,6 +245,24 @@ class SettingsScreen extends ConsumerWidget {
                   subtitle: const Text('Use desktop Chrome user-agent'),
                   value: prefs.useDesktopMode,
                   onChanged: notifier.setUseDesktopMode,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.shield_outlined),
+                  title: const Text('Ad Blocker'),
+                  subtitle: Text(
+                    adBlockEnabled
+                        ? (adFilterMeta.domainCount > 0
+                              ? 'On · ${adFilterMeta.domainCount} filter domains'
+                              : 'On · Built-in list')
+                        : 'Off',
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (_) => const AdBlockerSheet(),
+                  ),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(

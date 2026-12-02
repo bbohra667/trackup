@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/diagnostics/diagnostic_logger.dart';
+import '../core/tracking/ad_blocker_service.dart';
 import '../core/tracking/domain_health_tracker.dart';
 import '../core/tracking/headless_price_checker.dart';
 import '../core/tracking/http_price_fetcher.dart';
@@ -310,6 +311,28 @@ final dealCardRendererProvider = Provider<DealCardRenderer>(
 final backupRestoreServiceProvider = Provider<BackupRestoreService>(
   (ref) => const BackupRestoreService(),
 );
+
+final adBlockerServiceProvider = Provider<AdBlockerService>((ref) {
+  return AdBlockerService(
+    statusStore: ref.watch(backgroundStatusStoreProvider),
+  );
+});
+
+final adBlockerEnabledProvider = FutureProvider<bool>((ref) {
+  return ref.watch(backgroundStatusStoreProvider).getAdBlockerEnabled();
+});
+
+final adFilterSourceProvider = FutureProvider<AdFilterListSource>((ref) async {
+  final key = await ref
+      .watch(backgroundStatusStoreProvider)
+      .getAdFilterSource();
+  return AdFilterListSource.fromKey(key);
+});
+
+final adFilterMetaProvider =
+    FutureProvider<({int? updatedAtMs, int domainCount})>((ref) {
+      return ref.watch(backgroundStatusStoreProvider).getAdFilterMeta();
+    });
 
 final headlessPriceCheckerProvider = Provider<HeadlessPriceChecker>((ref) {
   return HeadlessPriceChecker(
