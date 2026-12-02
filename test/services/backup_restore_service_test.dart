@@ -268,9 +268,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.scrollUntilVisible(
+      find.text('Backup & Restore'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Backup & Restore'));
     await tester.tap(find.text('Backup & Restore'));
     await tester.pumpAndSettle();
 

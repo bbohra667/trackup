@@ -6,6 +6,7 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/preferences/background_status_store.dart';
 import '../data/preferences/user_preferences.dart';
 import 'providers.dart';
 import 'router.dart';
@@ -146,6 +147,13 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
   Widget build(BuildContext context) {
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
+    final uiScale =
+        (ref.watch(uiScaleProvider).value ??
+                BackgroundStatusStore.defaultUiScale)
+            .clamp(
+              BackgroundStatusStore.minUiScale,
+              BackgroundStatusStore.maxUiScale,
+            );
     _syncForegroundTimer(prefs);
     final router = ref.watch(routerProvider);
 
@@ -167,6 +175,30 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
             dynamicScheme: useDynamic ? darkDynamic : null,
           ),
           routerConfig: router,
+          builder: (context, child) {
+            if (child == null) return const SizedBox.shrink();
+            if ((uiScale - 1.0).abs() < 0.001) return child;
+            final mq = MediaQuery.of(context);
+            return MediaQuery(
+              data: mq.copyWith(
+                size: mq.size / uiScale,
+                devicePixelRatio: mq.devicePixelRatio * uiScale,
+                padding: mq.padding / uiScale,
+                viewPadding: mq.viewPadding / uiScale,
+                viewInsets: mq.viewInsets / uiScale,
+                systemGestureInsets: mq.systemGestureInsets / uiScale,
+              ),
+              child: FittedBox(
+                fit: BoxFit.fill,
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: mq.size.width / uiScale,
+                  height: mq.size.height / uiScale,
+                  child: child,
+                ),
+              ),
+            );
+          },
         );
       },
     );

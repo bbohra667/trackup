@@ -134,6 +134,26 @@ class UserPreferencesNotifier extends AsyncNotifier<UserPreferences> {
   }
 }
 
+class UiScaleNotifier extends AsyncNotifier<double> {
+  @override
+  Future<double> build() {
+    return ref.read(backgroundStatusStoreProvider).getUiScale();
+  }
+
+  Future<void> setScale(double scale) async {
+    final clamped = scale.clamp(
+      BackgroundStatusStore.minUiScale,
+      BackgroundStatusStore.maxUiScale,
+    );
+    state = AsyncData(clamped);
+    await ref.read(backgroundStatusStoreProvider).setUiScale(clamped);
+  }
+}
+
+final uiScaleProvider = AsyncNotifierProvider<UiScaleNotifier, double>(
+  UiScaleNotifier.new,
+);
+
 final diagnosticLoggerProvider = Provider<DiagnosticLogger>(
   (ref) => DiagnosticLogger(),
 );

@@ -53,7 +53,18 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final sliderRect = tester.getRect(find.byType(Slider));
+      final cadenceSlider = find.descendant(
+        of: find.byType(CadenceSlider),
+        matching: find.byType(Slider),
+      );
+      await tester.scrollUntilVisible(
+        cadenceSlider,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      final sliderRect = tester.getRect(cadenceSlider);
       await tester.tapAt(Offset(sliderRect.left + 8, sliderRect.center.dy));
       await tester.pumpAndSettle();
 

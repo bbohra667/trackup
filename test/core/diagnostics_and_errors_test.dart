@@ -1,11 +1,16 @@
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:trackup/app/app.dart';
+import 'package:trackup/app/providers.dart';
+import 'package:trackup/app/theme/trackup_typography.dart';
 import 'package:trackup/core/diagnostics/diagnostic_logger.dart';
 import 'package:trackup/core/tracking/domain_health_tracker.dart';
 import 'package:trackup/core/tracking/headless_price_checker.dart';
@@ -38,6 +43,11 @@ class _MockHttpAdapter implements HttpClientAdapter {
 }
 
 void main() {
+  setUpAll(() {
+    TrackUpTypography.useGoogleFonts = false;
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  });
+
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
@@ -247,6 +257,82 @@ void main() {
       expect(timeout.toLowerCase(), isNot(contains('timed out')));
       expect(timeout, contains('try again'));
     });
+  });
+
+  group('BackgroundStatusStore UI scale', () {
+    test(
+      'defaults to 1.0, persists scale, and clamps out-of-range values',
+      () async {
+        final store = BackgroundStatusStore();
+        expect(await store.getUiScale(), BackgroundStatusStore.defaultUiScale);
+
+        await store.setUiScale(0.9);
+        expect(await store.getUiScale(), closeTo(0.9, 0.0001));
+
+        await store.setUiScale(2.5);
+        expect(await store.getUiScale(), BackgroundStatusStore.maxUiScale);
+
+        await store.setUiScale(0.2);
+        expect(await store.getUiScale(), BackgroundStatusStore.minUiScale);
+      },
+    );
+
+    testWidgets('hit-tests edge buttons reliably at 85% DPI scale', (
+      tester,
+    ) async {
+      await UserPreferencesRepository().setHasCompletedOnboarding(true);
+      await BackgroundStatusStore().setUiScale(0.85);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWith((ref) {
+              final db = AppDatabase(NativeDatabase.memory());
+              ref.onDispose(db.close);
+              return db;
+            }),
+          ],
+          child: const TrackUpApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Bottom-right Track Product FAB sits beyond unscaled edge unless
+      // FittedBox properly expands child layout bounds.
+      await tester.tap(find.text('Track Product'));
+      await tester.pumpAndSettle();
+      expect(find.text('Product URL'), findsOneWidget);
+
+      // Dismiss bottom sheet, then tap top-right Settings icon.
+      Navigator.of(tester.element(find.text('Product URL'))).pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('Display Size (DPI)'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(Duration.zero);
+    });
+  });
+
+  group('BackgroundStatusStore UI scale', () {
+    test(
+      'defaults to 1.0, persists scale, and clamps out-of-range values',
+      () async {
+        final store = BackgroundStatusStore();
+        expect(await store.getUiScale(), BackgroundStatusStore.defaultUiScale);
+
+        await store.setUiScale(0.9);
+        expect(await store.getUiScale(), closeTo(0.9, 0.0001));
+
+        await store.setUiScale(2.5);
+        expect(await store.getUiScale(), BackgroundStatusStore.maxUiScale);
+
+        await store.setUiScale(0.2);
+        expect(await store.getUiScale(), BackgroundStatusStore.minUiScale);
+      },
+    );
   });
 
   group('UserPreferences accelerated test interval', () {

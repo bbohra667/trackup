@@ -15,6 +15,11 @@ class BackgroundStatusStore {
   static const String scheduledSweepMinutesKey =
       'scheduled_sweep_interval_minutes';
   static const String developerModeEnabledKey = 'developer_mode_enabled';
+  static const String uiScaleKey = 'app_ui_scale';
+
+  static const double minUiScale = 0.85;
+  static const double maxUiScale = 1.15;
+  static const double defaultUiScale = 1.0;
 
   final SharedPreferencesAsync _prefs;
 
@@ -69,5 +74,16 @@ class BackgroundStatusStore {
     if (!enabled) {
       await DiagnosticLogger(prefs: _prefs).clear();
     }
+  }
+
+  Future<double> getUiScale() async {
+    final stored = await _prefs.getDouble(uiScaleKey);
+    if (stored == null) return defaultUiScale;
+    return stored.clamp(minUiScale, maxUiScale);
+  }
+
+  Future<void> setUiScale(double scale) async {
+    final clamped = scale.clamp(minUiScale, maxUiScale);
+    await _prefs.setDouble(uiScaleKey, clamped);
   }
 }

@@ -6,7 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_colors.dart';
+import '../../app/theme/trackup_motion.dart';
+import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
@@ -22,6 +25,15 @@ class SettingsScreen extends ConsumerWidget {
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
     final notifier = ref.read(userPreferencesProvider.notifier);
+    final uiScale =
+        (ref.watch(uiScaleProvider).value ??
+                BackgroundStatusStore.defaultUiScale)
+            .clamp(
+              BackgroundStatusStore.minUiScale,
+              BackgroundStatusStore.maxUiScale,
+            );
+    final brightness = Theme.of(context).brightness;
+    final accent = context.accentTones;
     final headsUpPriceRises =
         ref.watch(headsUpPriceRisesProvider).value ?? false;
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
@@ -86,6 +98,75 @@ class SettingsScreen extends ConsumerWidget {
                               prefs.accentColor.toLowerCase() == preset.key,
                           onTap: () => notifier.setAccentColor(preset.key),
                         ),
+                    ],
+                  ),
+                  const Divider(height: 28),
+                  Row(
+                    children: [
+                      Text(
+                        'Display Size (DPI)',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const Spacer(),
+                      if ((uiScale - 1.0).abs() >= 0.001)
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                          ),
+                          onPressed: () => ref
+                              .read(uiScaleProvider.notifier)
+                              .setScale(BackgroundStatusStore.defaultUiScale),
+                          child: const Text('Reset'),
+                        ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: accent.softContainerFor(brightness),
+                          borderRadius: BorderRadius.circular(
+                            TrackUpMotion.pillRadius,
+                          ),
+                        ),
+                        child: Text(
+                          '${(uiScale * 100).round()}%',
+                          style: context.expressiveText.labelMedium.copyWith(
+                            color: accent.foregroundFor(brightness),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Resize the entire app interface',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  Slider(
+                    value: uiScale,
+                    min: BackgroundStatusStore.minUiScale,
+                    max: BackgroundStatusStore.maxUiScale,
+                    divisions: 6,
+                    onChanged: (val) =>
+                        ref.read(uiScaleProvider.notifier).setScale(val),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '85%',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                      Text(
+                        '100%',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                      Text(
+                        '115%',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
                     ],
                   ),
                 ],
