@@ -215,14 +215,17 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.sync_rounded),
                   title: const Text('Last Background Sweep'),
-                  subtitle: Text(lastSweepLabel),
+                  subtitle: Text(
+                    lastSweepLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
                   title: const Text('Heads-Up for Price Rises'),
-                  subtitle: const Text(
-                    'Show priority pop-up banners when prices increase',
-                  ),
+                  subtitle: const Text('Show priority pop-up banners'),
                   value: headsUpPriceRises,
                   onChanged: (enabled) async {
                     await ref
