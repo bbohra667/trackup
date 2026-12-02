@@ -247,26 +247,24 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           flex: 2,
-                          child: OutlinedButton(
-                            onPressed: _openCurrencyPicker,
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size.fromHeight(56),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(4),
+                            onTap: _openCurrencyPicker,
+                            child: InputDecorator(
+                              decoration: InputDecoration(
+                                labelText: 'Currency',
+                                prefixText: '${currency.symbol} ',
+                                border: const OutlineInputBorder(),
+                                suffixIcon: const Icon(
+                                  Icons.arrow_drop_down_rounded,
+                                ),
                               ),
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  currency.code,
-                                  style: context.expressiveText.priceSmall,
-                                ),
-                                Text(
-                                  currency.symbol,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ],
+                              child: Text(
+                                currency.code,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                              ),
                             ),
                           ),
                         ),

@@ -86,6 +86,8 @@ void main() {
         expect(find.text('Last Check'), findsOneWidget);
         expect(find.text('2m ago'), findsOneWidget);
         expect(find.text('Check All'), findsOneWidget);
+        expect(find.textContaining('20% added'), findsOneWidget);
+        expect(find.text('Original price'), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(Duration.zero);
@@ -203,6 +205,15 @@ void main() {
         Navigator.of(tester.element(find.text('Pause Tracking'))).pop();
         await tester.pumpAndSettle();
 
+        // Switch chart ranges (1D, 1W, 1M, 1Y) cleanly.
+        expect(find.text('1D'), findsOneWidget);
+        expect(find.text('1W'), findsOneWidget);
+        expect(find.text('1M'), findsOneWidget);
+        expect(find.text('1Y'), findsOneWidget);
+        await tester.tap(find.text('1W'));
+        await tester.pumpAndSettle();
+        expect(find.text('Price History (1W)'), findsOneWidget);
+
         await tester.ensureVisible(find.text('Watch Log'));
         await tester.tap(find.text('Watch Log'));
         await tester.pumpAndSettle();
@@ -212,6 +223,7 @@ void main() {
         expect(find.textContaining('Rose 0.1%'), findsOneWidget);
         expect(find.text('Verifying unusual price'), findsOneWidget);
         expect(find.textContaining('Quarantined'), findsNothing);
+        expect(find.text('Clear Log'), findsOneWidget);
 
         await tester.ensureVisible(find.text('SHOW ALL ACTIVITY'));
         await tester.pumpAndSettle();
@@ -225,6 +237,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('SHOW LESS'), findsOneWidget);
         expect(find.text('First price recorded'), findsOneWidget);
+
+        // Clear Watch Log removes entries cleanly.
+        await tester.ensureVisible(find.text('Clear Log'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Clear Log'));
+        await tester.pumpAndSettle();
+        expect(find.text('Watch Log (0)'), findsOneWidget);
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(Duration.zero);

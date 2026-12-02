@@ -48,8 +48,11 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  static const int _untaggedFolderId = -1;
+
   WatchlistFilter _selectedFilter = WatchlistFilter.all;
   int? _selectedTagId;
+  int? _openFolderTagId;
   final Set<int> _selectedIds = <int>{};
   bool _checkingAll = false;
   int _checkAllCompleted = 0;
@@ -181,308 +184,507 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final productsAsync = ref.watch(activeProductsProvider);
     final initialPrices =
         ref.watch(initialPricesMapProvider).value ?? const <int, double>{};
+    final previousPrices =
+        ref.watch(previousPricesMapProvider).value ?? const <int, double>{};
     final checkingIds =
         ref.watch(checkingProductIdsProvider).value ?? const <int>{};
     final tags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
-    final groupByStore = ref.watch(groupByStoreProvider).value ?? false;
+    final folderView = ref.watch(groupByStoreProvider).value ?? false;
     final sortOption = WatchlistSortOption.fromKey(prefs.sortOption);
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final density = context.densityTokens;
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar.large(
-            leading: _inSelectionMode
-                ? IconButton(
-                    tooltip: 'Clear Selection',
-                    onPressed: () => setState(_selectedIds.clear),
-                    icon: const Icon(Icons.close_rounded),
-                  )
-                : null,
-            title: Text(
-              _inSelectionMode ? '${_selectedIds.length} selected' : 'TrackUp',
-              style: Theme.of(context).textTheme.headlineLarge,
-            ),
-            actions: _inSelectionMode
-                ? [
-                    IconButton(
-                      tooltip: 'Select All',
-                      onPressed: () {
-                        final visible = _filterAndSort(
-                          productsAsync.value ?? const [],
-                          tagMap,
-                          sortOption,
-                        );
-                        setState(() {
-                          _selectedIds
-                            ..clear()
-                            ..addAll(visible.map((p) => p.id));
-                        });
-                      },
-                      icon: const Icon(Icons.select_all_rounded),
-                    ),
-                    IconButton(
-                      tooltip: 'Pause Selected',
-                      onPressed: () => _applyBulkActive(false),
-                      icon: const Icon(Icons.pause_circle_outline_rounded),
-                    ),
-                    IconButton(
-                      tooltip: 'Resume Selected',
-                      onPressed: () => _applyBulkActive(true),
-                      icon: const Icon(Icons.play_circle_outline_rounded),
-                    ),
-                    IconButton(
-                      tooltip: 'Delete Selected',
-                      onPressed: _deleteSelected,
-                      icon: Icon(
-                        Icons.delete_outline_rounded,
-                        color: colorScheme.error,
-                      ),
-                    ),
-                  ]
-                : [
-                    IconButton(
-                      tooltip: 'Search',
-                      onPressed: () => context.push(AppRoutes.search),
-                      icon: const Icon(Icons.search_rounded),
-                    ),
-                    IconButton(
-                      tooltip: groupByStore
-                          ? 'Flat List View'
-                          : 'Group by Store',
-                      onPressed: () async {
-                        await ref
-                            .read(backgroundStatusStoreProvider)
-                            .setGroupByStore(!groupByStore);
-                        ref.invalidate(groupByStoreProvider);
-                      },
-                      icon: Icon(
-                        groupByStore
-                            ? Icons.view_list_rounded
-                            : Icons.folder_copy_outlined,
-                      ),
-                    ),
-                    PopupMenuButton<WatchlistSortOption>(
-                      tooltip: 'Sort Watchlist',
-                      icon: const Icon(Icons.sort_rounded),
-                      initialValue: sortOption,
-                      onSelected: (opt) => ref
-                          .read(userPreferencesProvider.notifier)
-                          .setSortOption(opt.key),
-                      itemBuilder: (context) => [
-                        for (final option in WatchlistSortOption.values)
-                          PopupMenuItem(
-                            value: option,
-                            child: Row(
-                              children: [
-                                if (option == sortOption)
-                                  Icon(
-                                    Icons.check_rounded,
-                                    size: 18,
-                                    color: colorScheme.primary,
-                                  )
-                                else
-                                  const SizedBox(width: 18),
-                                const SizedBox(width: 8),
-                                Text(option.label),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                    IconButton(
-                      tooltip: 'Notifications',
-                      onPressed: () =>
-                          context.push(AppRoutes.notificationHistory),
-                      icon: Badge(
-                        isLabelVisible:
-                            (ref.watch(unreadNotificationCountProvider).value ??
-                                0) >
-                            0,
-                        label: Text(
-                          '${ref.watch(unreadNotificationCountProvider).value ?? 0}',
-                        ),
-                        child: const Icon(Icons.notifications_none_rounded),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Settings',
-                      onPressed: () => context.push(AppRoutes.settings),
-                      icon: const Icon(Icons.settings_outlined),
-                    ),
-                  ],
-          ),
-          if (!_inSelectionMode && (productsAsync.value?.isNotEmpty ?? false))
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  density.cardPadding,
-                  8,
-                  density.cardPadding,
-                  4,
-                ),
-                child: _DashboardSummaryCard(
-                  products: productsAsync.value!,
-                  initialPrices: initialPrices,
-                  fallbackCurrency: prefs.currencyCode,
-                  checkingAll: _checkingAll,
-                  activeCheckingCount: checkingIds.length,
-                  checkAllCompleted: _checkAllCompleted,
-                  checkAllTotal: _checkAllTotal,
-                  onCheckAll: () => _runCheckAll(productsAsync.value!),
-                ),
+    String appBarTitle = 'TrackUp';
+    if (_inSelectionMode) {
+      appBarTitle = '${_selectedIds.length} selected';
+    } else if (folderView && _openFolderTagId != null) {
+      if (_openFolderTagId == _untaggedFolderId) {
+        appBarTitle = 'Untagged';
+      } else {
+        for (final t in tags) {
+          if (t.id == _openFolderTagId) {
+            appBarTitle = t.name;
+            break;
+          }
+        }
+      }
+    }
+    final isBrandTitle =
+        !_inSelectionMode && !(folderView && _openFolderTagId != null);
+
+    return PopScope(
+      canPop: !(folderView && _openFolderTagId != null && !_inSelectionMode),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && folderView && _openFolderTagId != null) {
+          setState(() => _openFolderTagId = null);
+        }
+      },
+      child: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              leading: _inSelectionMode
+                  ? IconButton(
+                      tooltip: 'Clear Selection',
+                      onPressed: () => setState(_selectedIds.clear),
+                      icon: const Icon(Icons.close_rounded),
+                    )
+                  : (folderView && _openFolderTagId != null)
+                  ? IconButton(
+                      tooltip: 'Back to Folders',
+                      onPressed: () => setState(() => _openFolderTagId = null),
+                      icon: const Icon(Icons.arrow_back_rounded),
+                    )
+                  : null,
+              title: Text(
+                appBarTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: isBrandTitle
+                    ? Theme.of(context).textTheme.headlineLarge
+                    : Theme.of(context).textTheme.titleLarge,
               ),
-            ),
-          SliverToBoxAdapter(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(
-                horizontal: density.cardPadding,
-                vertical: 8,
-              ),
-              child: Row(
-                children: [
-                  for (final filter in WatchlistFilter.values) ...[
-                    FilterChip(
-                      selected: _selectedFilter == filter,
-                      showCheckmark: false,
-                      selectedColor: accent.softContainerFor(brightness),
-                      label: Text(switch (filter) {
-                        WatchlistFilter.all => 'All',
-                        WatchlistFilter.active => 'Active',
-                        WatchlistFilter.dropped => 'Price Dropped',
-                        WatchlistFilter.targetHit => 'Target Hit',
-                        WatchlistFilter.errors => 'Errors',
-                        WatchlistFilter.paused => 'Paused',
-                      }),
-                      onSelected: (_) {
-                        setState(() => _selectedFilter = filter);
-                      },
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  if (tags.isNotEmpty) ...[
-                    const SizedBox(width: 4),
-                    for (final tag in tags) ...[
-                      FilterChip(
-                        selected: _selectedTagId == tag.id,
-                        avatar: CircleAvatar(
-                          backgroundColor: Color(tag.colorArgb),
-                          radius: 6,
-                        ),
-                        label: Text(tag.name),
-                        onSelected: (selected) {
-                          setState(
-                            () => _selectedTagId = selected ? tag.id : null,
+              actions: _inSelectionMode
+                  ? [
+                      IconButton(
+                        tooltip: 'Select All',
+                        onPressed: () {
+                          final visible = _filterAndSort(
+                            productsAsync.value ?? const [],
+                            tagMap,
+                            sortOption,
                           );
+                          setState(() {
+                            _selectedIds
+                              ..clear()
+                              ..addAll(visible.map((p) => p.id));
+                          });
+                        },
+                        icon: const Icon(Icons.select_all_rounded),
+                      ),
+                      IconButton(
+                        tooltip: 'Pause Selected',
+                        onPressed: () => _applyBulkActive(false),
+                        icon: const Icon(Icons.pause_circle_outline_rounded),
+                      ),
+                      IconButton(
+                        tooltip: 'Resume Selected',
+                        onPressed: () => _applyBulkActive(true),
+                        icon: const Icon(Icons.play_circle_outline_rounded),
+                      ),
+                      IconButton(
+                        tooltip: 'Delete Selected',
+                        onPressed: _deleteSelected,
+                        icon: Icon(
+                          Icons.delete_outline_rounded,
+                          color: colorScheme.error,
+                        ),
+                      ),
+                    ]
+                  : [
+                      IconButton(
+                        tooltip: folderView ? 'List View' : 'Folder View',
+                        onPressed: () async {
+                          setState(() => _openFolderTagId = null);
+                          await ref
+                              .read(backgroundStatusStoreProvider)
+                              .setGroupByStore(!folderView);
+                          ref.invalidate(groupByStoreProvider);
+                        },
+                        icon: Icon(
+                          folderView
+                              ? Icons.view_list_rounded
+                              : Icons.folder_copy_outlined,
+                        ),
+                      ),
+                      PopupMenuButton<WatchlistSortOption>(
+                        tooltip: 'Sort Watchlist',
+                        icon: const Icon(Icons.sort_rounded),
+                        initialValue: sortOption,
+                        onSelected: (opt) => ref
+                            .read(userPreferencesProvider.notifier)
+                            .setSortOption(opt.key),
+                        itemBuilder: (context) => [
+                          for (final option in WatchlistSortOption.values)
+                            PopupMenuItem(
+                              value: option,
+                              child: Row(
+                                children: [
+                                  if (option == sortOption)
+                                    Icon(
+                                      Icons.check_rounded,
+                                      size: 18,
+                                      color: colorScheme.primary,
+                                    )
+                                  else
+                                    const SizedBox(width: 18),
+                                  const SizedBox(width: 8),
+                                  Text(option.label),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                      IconButton(
+                        tooltip: 'Notifications',
+                        onPressed: () =>
+                            context.push(AppRoutes.notificationHistory),
+                        icon: Badge(
+                          isLabelVisible:
+                              (ref
+                                      .watch(unreadNotificationCountProvider)
+                                      .value ??
+                                  0) >
+                              0,
+                          label: Text(
+                            '${ref.watch(unreadNotificationCountProvider).value ?? 0}',
+                          ),
+                          child: const Icon(Icons.notifications_none_rounded),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Settings',
+                        onPressed: () => context.push(AppRoutes.settings),
+                        icon: const Icon(Icons.settings_outlined),
+                      ),
+                    ],
+            ),
+            if (!_inSelectionMode && (productsAsync.value?.isNotEmpty ?? false))
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    density.cardPadding,
+                    8,
+                    density.cardPadding,
+                    4,
+                  ),
+                  child: _DashboardSummaryCard(
+                    products: productsAsync.value!,
+                    initialPrices: initialPrices,
+                    fallbackCurrency: prefs.currencyCode,
+                    checkingAll: _checkingAll,
+                    activeCheckingCount: checkingIds.length,
+                    checkAllCompleted: _checkAllCompleted,
+                    checkAllTotal: _checkAllTotal,
+                    onCheckAll: () => _runCheckAll(productsAsync.value!),
+                  ),
+                ),
+              ),
+            SliverToBoxAdapter(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.symmetric(
+                  horizontal: density.cardPadding,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    for (final filter in WatchlistFilter.values) ...[
+                      FilterChip(
+                        selected: _selectedFilter == filter,
+                        showCheckmark: false,
+                        selectedColor: accent.softContainerFor(brightness),
+                        label: Text(switch (filter) {
+                          WatchlistFilter.all => 'All',
+                          WatchlistFilter.active => 'Active',
+                          WatchlistFilter.dropped => 'Price Dropped',
+                          WatchlistFilter.targetHit => 'Target Hit',
+                          WatchlistFilter.errors => 'Errors',
+                          WatchlistFilter.paused => 'Paused',
+                        }),
+                        onSelected: (_) {
+                          setState(() => _selectedFilter = filter);
                         },
                       ),
                       const SizedBox(width: 8),
                     ],
+                    if (tags.isNotEmpty) ...[
+                      const SizedBox(width: 4),
+                      for (final tag in tags) ...[
+                        FilterChip(
+                          selected: _selectedTagId == tag.id,
+                          avatar: CircleAvatar(
+                            backgroundColor: Color(tag.colorArgb),
+                            radius: 6,
+                          ),
+                          label: Text(tag.name),
+                          onSelected: (selected) {
+                            setState(
+                              () => _selectedTagId = selected ? tag.id : null,
+                            );
+                          },
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                    ],
                   ],
-                ],
-              ),
-            ),
-          ),
-          productsAsync.when(
-            loading: () => const SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(child: CircularProgressIndicator()),
-            ),
-            error: (err, _) => SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text('Unable to load watchlist: $err'),
                 ),
               ),
             ),
-            data: (items) {
-              final filtered = _filterAndSort(items, tagMap, sortOption);
-              if (filtered.isEmpty) {
-                return SliverFillRemaining(
-                  hasScrollBody: false,
+            productsAsync.when(
+              loading: () => const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (err, _) => SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
                   child: Padding(
-                    padding: EdgeInsets.all(density.cardPadding),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 420),
-                        child: Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                CircleAvatar(
-                                  radius: 30,
-                                  backgroundColor: accent.softContainerFor(
-                                    brightness,
+                    padding: const EdgeInsets.all(24),
+                    child: Text('Unable to load watchlist: $err'),
+                  ),
+                ),
+              ),
+              data: (items) {
+                final filtered = _filterAndSort(items, tagMap, sortOption);
+                if (filtered.isEmpty) {
+                  return SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Padding(
+                      padding: EdgeInsets.all(density.cardPadding),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 30,
+                                    backgroundColor: accent.softContainerFor(
+                                      brightness,
+                                    ),
+                                    child: Icon(
+                                      Icons.price_check_rounded,
+                                      size: 32,
+                                      color: accent.foregroundFor(brightness),
+                                    ),
                                   ),
-                                  child: Icon(
-                                    Icons.price_check_rounded,
-                                    size: 32,
-                                    color: accent.foregroundFor(brightness),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    items.isEmpty
+                                        ? 'Your watchlist is ready'
+                                        : 'No matching items',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineSmall,
+                                    textAlign: TextAlign.center,
                                   ),
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  items.isEmpty
-                                      ? 'Your watchlist is ready'
-                                      : 'No matching items',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall,
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  items.isEmpty
-                                      ? 'Add any store link and tap the price on the page to start private, on-device price monitoring.'
-                                      : 'Try switching filters or clearing your active selection.',
-                                  style: Theme.of(context).textTheme.bodyMedium,
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 20),
-                                if (items.isEmpty)
-                                  FilledButton.icon(
-                                    onPressed: () =>
-                                        showTrackUrlBottomSheet(context),
-                                    icon: const Icon(Icons.add_rounded),
-                                    label: const Text('Track First Product'),
-                                  )
-                                else
-                                  FilledButton.tonal(
-                                    onPressed: () => setState(() {
-                                      _selectedFilter = WatchlistFilter.all;
-                                      _selectedTagId = null;
-                                    }),
-                                    child: const Text('Reset Filters'),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    items.isEmpty
+                                        ? 'Add any store link and tap the price on the page to start private, on-device price monitoring.'
+                                        : 'Try switching filters or clearing your active selection.',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium,
+                                    textAlign: TextAlign.center,
                                   ),
-                              ],
+                                  const SizedBox(height: 20),
+                                  if (items.isEmpty)
+                                    FilledButton.icon(
+                                      onPressed: () =>
+                                          showTrackUrlBottomSheet(context),
+                                      icon: const Icon(Icons.add_rounded),
+                                      label: const Text('Track First Product'),
+                                    )
+                                  else
+                                    FilledButton.tonal(
+                                      onPressed: () => setState(() {
+                                        _selectedFilter = WatchlistFilter.all;
+                                        _selectedTagId = null;
+                                      }),
+                                      child: const Text('Reset Filters'),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              }
-
-              if (groupByStore) {
-                final grouped = <String, List<Product>>{};
-                for (final product in filtered) {
-                  final brand = DomainBrandHelper.brandNameForUrl(product.url);
-                  final label = brand.isNotEmpty ? brand : 'Other Stores';
-                  grouped.putIfAbsent(label, () => <Product>[]).add(product);
+                  );
                 }
-                final storeEntries = grouped.entries.toList(growable: false);
+
+                if (folderView) {
+                  if (_openFolderTagId == null) {
+                    final folders =
+                        <({int id, String name, Color color, int count})>[];
+                    for (final tag in tags) {
+                      final count = filtered
+                          .where(
+                            (p) => (tagMap[p.id] ?? const <int>{}).contains(
+                              tag.id,
+                            ),
+                          )
+                          .length;
+                      if (count > 0 || items.isNotEmpty) {
+                        folders.add((
+                          id: tag.id,
+                          name: tag.name,
+                          color: Color(tag.colorArgb),
+                          count: count,
+                        ));
+                      }
+                    }
+                    final untaggedCount = filtered
+                        .where((p) => (tagMap[p.id] ?? const <int>{}).isEmpty)
+                        .length;
+                    if (untaggedCount > 0 || folders.isEmpty) {
+                      folders.add((
+                        id: _untaggedFolderId,
+                        name: 'Untagged',
+                        color: colorScheme.primary,
+                        count: untaggedCount,
+                      ));
+                    }
+
+                    return SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        density.cardPadding,
+                        8,
+                        density.cardPadding,
+                        96,
+                      ),
+                      sliver: SliverGrid(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: density.listGap,
+                          crossAxisSpacing: density.listGap,
+                          mainAxisExtent: 108,
+                        ),
+                        delegate: SliverChildBuilderDelegate((context, idx) {
+                          final folder = folders[idx];
+                          return Card(
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(
+                                TrackUpMotion.heroCardRadius,
+                              ),
+                              onTap: () =>
+                                  setState(() => _openFolderTagId = folder.id),
+                              child: Padding(
+                                padding: EdgeInsets.all(density.cardPadding),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.folder_rounded,
+                                          size: 28,
+                                          color: folder.color,
+                                        ),
+                                        const Spacer(),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 2,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: colorScheme
+                                                .surfaceContainerHigh,
+                                            borderRadius: BorderRadius.circular(
+                                              TrackUpMotion.pillRadius,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            '${folder.count}',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelSmall,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Text(
+                                      folder.name,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        }, childCount: folders.length),
+                      ),
+                    );
+                  }
+
+                  final folderItems = filtered.where((p) {
+                    final pTags = tagMap[p.id] ?? const <int>{};
+                    if (_openFolderTagId == _untaggedFolderId) {
+                      return pTags.isEmpty;
+                    }
+                    return pTags.contains(_openFolderTagId);
+                  }).toList();
+
+                  if (folderItems.isEmpty) {
+                    return SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'No items in this folder',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 12),
+                              FilledButton.tonal(
+                                onPressed: () =>
+                                    setState(() => _openFolderTagId = null),
+                                child: const Text('Back to Folders'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
+                  return SliverPadding(
+                    padding: EdgeInsets.fromLTRB(
+                      density.cardPadding,
+                      8,
+                      density.cardPadding,
+                      96,
+                    ),
+                    sliver: SliverList.separated(
+                      itemCount: folderItems.length,
+                      separatorBuilder: (_, _) =>
+                          SizedBox(height: density.listGap),
+                      itemBuilder: (context, index) => _buildProductCard(
+                        context,
+                        product: folderItems[index],
+                        initialPrice: initialPrices[folderItems[index].id],
+                        previousPrice: previousPrices[folderItems[index].id],
+                        isChecking: checkingIds.contains(folderItems[index].id),
+                        brightness: brightness,
+                        accent: accent,
+                        density: density,
+                        colorScheme: colorScheme,
+                      ),
+                    ),
+                  );
+                }
+
                 return SliverPadding(
                   padding: EdgeInsets.fromLTRB(
                     density.cardPadding,
@@ -491,117 +693,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     96,
                   ),
                   sliver: SliverList.separated(
-                    itemCount: storeEntries.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 16),
-                    itemBuilder: (context, groupIndex) {
-                      final entry = storeEntries[groupIndex];
-                      final storeName = entry.key;
-                      final groupItems = entry.value;
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 14,
-                                  backgroundColor:
-                                      colorScheme.secondaryContainer,
-                                  child: Text(
-                                    storeName.isNotEmpty
-                                        ? storeName[0].toUpperCase()
-                                        : '?',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(
-                                          color:
-                                              colorScheme.onSecondaryContainer,
-                                        ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    storeName,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall,
-                                  ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: colorScheme.surfaceContainerHigh,
-                                    borderRadius: BorderRadius.circular(
-                                      TrackUpMotion.pillRadius,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    '${groupItems.length}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          for (var i = 0; i < groupItems.length; i++) ...[
-                            _buildProductCard(
-                              context,
-                              product: groupItems[i],
-                              isChecking: checkingIds.contains(
-                                groupItems[i].id,
-                              ),
-                              brightness: brightness,
-                              accent: accent,
-                              density: density,
-                              colorScheme: colorScheme,
-                            ),
-                            if (i < groupItems.length - 1)
-                              SizedBox(height: density.listGap),
-                          ],
-                        ],
-                      );
-                    },
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, _) =>
+                        SizedBox(height: density.listGap),
+                    itemBuilder: (context, index) => _buildProductCard(
+                      context,
+                      product: filtered[index],
+                      initialPrice: initialPrices[filtered[index].id],
+                      previousPrice: previousPrices[filtered[index].id],
+                      isChecking: checkingIds.contains(filtered[index].id),
+                      brightness: brightness,
+                      accent: accent,
+                      density: density,
+                      colorScheme: colorScheme,
+                    ),
                   ),
                 );
-              }
-
-              return SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  density.cardPadding,
-                  8,
-                  density.cardPadding,
-                  96,
-                ),
-                sliver: SliverList.separated(
-                  itemCount: filtered.length,
-                  separatorBuilder: (_, _) => SizedBox(height: density.listGap),
-                  itemBuilder: (context, index) => _buildProductCard(
-                    context,
-                    product: filtered[index],
-                    isChecking: checkingIds.contains(filtered[index].id),
-                    brightness: brightness,
-                    accent: accent,
-                    density: density,
-                    colorScheme: colorScheme,
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => showTrackUrlBottomSheet(context),
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Track Product'),
+              },
+            ),
+          ],
+        ),
+        floatingActionButton: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FloatingActionButton.extended(
+              heroTag: 'track_product_fab',
+              onPressed: () => showTrackUrlBottomSheet(context),
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Track Product'),
+            ),
+            const SizedBox(width: 12),
+            FloatingActionButton(
+              heroTag: 'search_watchlist_fab',
+              tooltip: 'Search',
+              onPressed: () => context.push(AppRoutes.search),
+              child: const Icon(Icons.search_rounded),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -609,6 +738,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _buildProductCard(
     BuildContext context, {
     required Product product,
+    required double? initialPrice,
+    required double? previousPrice,
     required bool isChecking,
     required Brightness brightness,
     required TrackUpAccentTones accent,
@@ -626,6 +757,66 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final statusBadge = _statusBadgeFor(product);
     final isSelected = _selectedIds.contains(product.id);
     final hasImage = product.imageUrl != null && product.imageUrl!.isNotEmpty;
+    final dropFg = brightness == Brightness.dark
+        ? const Color(0xFF7BD690)
+        : const Color(0xFF066C3F);
+    final dropBg = brightness == Brightness.dark
+        ? const Color(0xFF183820)
+        : const Color(0xFFCFF3D6);
+    final riseFg = brightness == Brightness.dark
+        ? const Color(0xFFFF9B91)
+        : const Color(0xFFB32309);
+    final riseBg = brightness == Brightness.dark
+        ? const Color(0xFF451E1B)
+        : const Color(0xFFFFE0DB);
+
+    Widget buildDeltaBadge({required double baseline, required String suffix}) {
+      final diff = product.currentPrice - baseline;
+      final absDiff = diff.abs();
+      if (absDiff <= 0.01) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(TrackUpMotion.pillRadius),
+          ),
+          child: Text(
+            'Original price',
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        );
+      }
+      final isDrop = diff < 0;
+      final pct = baseline > 0 ? (absDiff / baseline) * 100.0 : 0.0;
+      final pctText = pct >= 1.0
+          ? '${pct.toStringAsFixed(0)}%'
+          : '${pct.toStringAsFixed(1)}%';
+      final fg = isDrop ? dropFg : riseFg;
+      final bg = isDrop ? dropBg : riseBg;
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(TrackUpMotion.pillRadius),
+        ),
+        child: Text(
+          '${isDrop ? '▼' : '▲'} $pctText $suffix',
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: fg, fontWeight: FontWeight.w600),
+        ),
+      );
+    }
+
+    final initialDeltaBadge = initialPrice != null
+        ? buildDeltaBadge(baseline: initialPrice, suffix: 'added')
+        : null;
+    final hasPrevDelta =
+        previousPrice != null &&
+        (product.currentPrice - previousPrice).abs() > 0.01 &&
+        (initialPrice == null || (previousPrice - initialPrice).abs() > 0.01);
+    final prevDeltaBadge = hasPrevDelta
+        ? buildDeltaBadge(baseline: previousPrice, suffix: 'prev')
+        : null;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -663,20 +854,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const SizedBox(width: 12),
                   ] else if (hasImage) ...[
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                    Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: colorScheme.outline.withValues(alpha: 0.6),
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
                       child: Image.network(
                         product.imageUrl!,
-                        width: 44,
-                        height: 44,
-                        fit: BoxFit.cover,
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        frameBuilder: (context, child, _, _) => Padding(
+                          padding: const EdgeInsets.all(3),
+                          child: child,
+                        ),
                         errorBuilder: (_, _, _) => Container(
-                          width: 44,
-                          height: 44,
+                          width: 56,
+                          height: 56,
                           color: colorScheme.surfaceContainerHigh,
-                          child: const Icon(
+                          alignment: Alignment.center,
+                          child: Icon(
                             Icons.shopping_bag_outlined,
-                            size: 20,
+                            size: 22,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -702,10 +909,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         if (isChecking ||
                             product.targetPrice != null ||
-                            statusBadge != null) ...[
+                            statusBadge != null ||
+                            initialDeltaBadge != null ||
+                            prevDeltaBadge != null) ...[
                           const SizedBox(height: 8),
                           Wrap(
-                            spacing: 8,
+                            spacing: 6,
                             runSpacing: 4,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
@@ -768,6 +977,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                         .labelSmall,
                                   ),
                                 ),
+                              ?initialDeltaBadge,
+                              ?prevDeltaBadge,
                               if (product.targetPrice != null)
                                 Text(
                                   'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',

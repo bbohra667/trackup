@@ -87,10 +87,10 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _selectedTagIds = assignedTags.map((t) => t.id).toSet();
   }
 
-  void _hydrateInterval(int? customIntervalMinutes) {
+  void _hydrateInterval(int? customIntervalMinutes, int fallbackMinutes) {
     if (_hydratedInterval) return;
     _hydratedInterval = true;
-    _customIntervalMinutes = customIntervalMinutes;
+    _customIntervalMinutes = customIntervalMinutes ?? 60;
   }
 
   Future<void> _save() async {
@@ -165,7 +165,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     final productAsync = ref.watch(productByIdProvider(widget.productId));
     final assignedTagsAsync = ref.watch(productTagsProvider(widget.productId));
     final prefsAsync = ref.watch(userPreferencesProvider);
-    final globalIntervalMinutes = prefsAsync.value?.checkIntervalMinutes ?? 360;
+    final globalIntervalMinutes = prefsAsync.value?.checkIntervalMinutes ?? 60;
     final allTags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final density = context.densityTokens;
 
@@ -202,6 +202,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
           if (prefsAsync.hasValue) {
             _hydrateInterval(
               prefsAsync.value!.customIntervalFor(widget.productId),
+              globalIntervalMinutes,
             );
           }
           final currency = SupportedCurrencies.byCode(_currencyCode);
@@ -333,14 +334,9 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                             const SizedBox(width: 12),
                             Expanded(
                               flex: 2,
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  minimumSize: const Size.fromHeight(56),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                ),
-                                onPressed: () async {
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(4),
+                                onTap: () async {
                                   final selected =
                                       await showCurrencyPickerSheet(
                                         context,
@@ -350,9 +346,23 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                                     setState(() => _currencyCode = selected);
                                   }
                                 },
-                                child: Text(
-                                  currency.code,
-                                  style: context.expressiveText.priceSmall,
+                                child: InputDecorator(
+                                  decoration: InputDecoration(
+                                    labelText: 'Currency',
+                                    prefixText: '${currency.symbol} ',
+                                    border: const OutlineInputBorder(),
+                                    suffixIcon: const Icon(
+                                      Icons.arrow_drop_down_rounded,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    currency.code,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge,
+                                  ),
                                 ),
                               ),
                             ),
@@ -432,38 +442,12 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Check Cadence & Engine',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        CadenceSlider(
+                          title: 'Check Frequency',
+                          minutes: _customIntervalMinutes ?? 60,
+                          onChanged: (minutes) =>
+                              setState(() => _customIntervalMinutes = minutes),
                         ),
-                        SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: const Text('Custom check cadence'),
-                          subtitle: Text(
-                            _customIntervalMinutes == null
-                                ? 'Using global schedule (${CadenceStops.formatMinutes(globalIntervalMinutes)})'
-                                : 'Custom: every ${CadenceStops.formatMinutes(_customIntervalMinutes!)}',
-                          ),
-                          value: _customIntervalMinutes != null,
-                          onChanged: (enabled) {
-                            setState(() {
-                              _customIntervalMinutes = enabled
-                                  ? (_customIntervalMinutes ??
-                                        globalIntervalMinutes)
-                                  : null;
-                            });
-                          },
-                        ),
-                        if (_customIntervalMinutes != null) ...[
-                          const SizedBox(height: 8),
-                          CadenceSlider(
-                            title: 'Product Interval',
-                            minutes: _customIntervalMinutes!,
-                            onChanged: (minutes) => setState(
-                              () => _customIntervalMinutes = minutes,
-                            ),
-                          ),
-                        ],
                         const Divider(height: 24),
                         Text(
                           'Fetch Engine',

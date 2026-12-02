@@ -570,6 +570,12 @@ class AppDatabase extends _$AppDatabase {
         .get();
   }
 
+  Future<void> clearWatchLogsForProduct(int productId) async {
+    await (delete(
+      watchLogEntries,
+    )..where((w) => w.productId.equals(productId))).go();
+  }
+
   Future<WatchLogEntry?> getLatestWatchLogForProduct(int productId) {
     return (select(watchLogEntries)
           ..where((w) => w.productId.equals(productId))
@@ -685,6 +691,27 @@ class AppDatabase extends _$AppDatabase {
             map.putIfAbsent(row.productId, () => row.price);
           }
           return map;
+        });
+  }
+
+  /// Watches the previous recorded price (immediately preceding the latest
+  /// reading) for each product so UI cards can show check-over-check deltas.
+  Stream<Map<int, double>> watchPreviousPricesMap() {
+    return (select(priceHistoryEntries)..orderBy([
+          (e) => OrderingTerm.desc(e.timestamp),
+          (e) => OrderingTerm.desc(e.id),
+        ]))
+        .watch()
+        .map((rows) {
+          final seenLatest = <int>{};
+          final prevMap = <int, double>{};
+          for (final row in rows) {
+            if (seenLatest.add(row.productId)) {
+              continue;
+            }
+            prevMap.putIfAbsent(row.productId, () => row.price);
+          }
+          return prevMap;
         });
   }
 }

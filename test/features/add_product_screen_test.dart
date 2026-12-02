@@ -64,11 +64,10 @@ void main() {
       expect(find.text('PKR'), findsOneWidget);
 
       // Submitting blank URL shows inline validation error.
-      await tester.scrollUntilVisible(
-        find.text('Select Price on Page'),
-        150,
-        scrollable: find.byType(Scrollable).first,
-      );
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Select Price on Page'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Select Price on Page'));
       await tester.pumpAndSettle();
 

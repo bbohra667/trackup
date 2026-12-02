@@ -141,15 +141,30 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     final history =
         ref.watch(priceHistoryProvider(widget.productId)).value ??
         const <PriceHistoryEntry>[];
-    final tags =
-        ref.watch(productTagsProvider(widget.productId)).value ?? const <Tag>[];
     final product = productAsync.value;
     final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Product Details'),
+        title: product == null
+            ? const Text('Product Details')
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    Uri.tryParse(product.url)?.host ?? product.url,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                ],
+              ),
         actions: [
           if (product != null)
             IconButton(
@@ -175,7 +190,6 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           return _ProductDetailsBody(
             product: loadedProduct,
             history: history,
-            tags: tags,
             retentionDays: 365,
             lastCheckFeedback: _lastCheckFeedback,
             onDismissFeedback: () => setState(() => _lastCheckFeedback = null),
@@ -308,7 +322,6 @@ class _ProductDetailsBody extends ConsumerStatefulWidget {
   const _ProductDetailsBody({
     required this.product,
     required this.history,
-    required this.tags,
     required this.retentionDays,
     required this.lastCheckFeedback,
     required this.onDismissFeedback,
@@ -316,7 +329,6 @@ class _ProductDetailsBody extends ConsumerStatefulWidget {
 
   final Product product;
   final List<PriceHistoryEntry> history;
-  final List<Tag> tags;
   final int retentionDays;
   final _CheckFeedback? lastCheckFeedback;
   final VoidCallback onDismissFeedback;
@@ -329,13 +341,19 @@ class _ProductDetailsBody extends ConsumerStatefulWidget {
 class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
   String _activeTab = 'history';
   String _logFilter = 'all';
+  String _chartRange = '1Y';
+
+  static const Map<String, Duration> _rangeDurations = {
+    '1D': Duration(days: 1),
+    '1W': Duration(days: 7),
+    '1M': Duration(days: 30),
+    '1Y': Duration(days: 365),
+  };
 
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
     final history = widget.history;
-    final tags = widget.tags;
-    final retentionDays = widget.retentionDays;
     final lastCheckFeedback = widget.lastCheckFeedback;
     final watchLogs =
         ref.watch(watchLogsProvider(product.id)).value ??
@@ -345,8 +363,10 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
     final density = context.densityTokens;
     final colorScheme = Theme.of(context).colorScheme;
 
+    final rangeDuration =
+        _rangeDurations[_chartRange] ?? const Duration(days: 365);
     final cutoffMs = DateTime.now()
-        .subtract(Duration(days: retentionDays))
+        .subtract(rangeDuration)
         .millisecondsSinceEpoch;
     final windowedHistory = history
         .where((e) => e.timestamp >= cutoffMs)
@@ -357,7 +377,6 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
         : windowedHistory.map((e) => e.price).toList();
     final lowPrice = prices.reduce(math.min);
     final highPrice = prices.reduce(math.max);
-    final host = Uri.tryParse(product.url)?.host ?? product.url;
 
     return ListView(
       padding: EdgeInsets.all(density.cardPadding),
@@ -412,50 +431,13 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
           ),
           SizedBox(height: density.listGap),
         ],
-        Card(
-          child: Padding(
-            padding: EdgeInsets.all(density.cardPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(host, style: Theme.of(context).textTheme.labelMedium),
-                const SizedBox(height: 6),
-                Text(
-                  product.name,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                if (tags.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final tag in tags)
-                        Chip(
-                          avatar: CircleAvatar(
-                            backgroundColor: Color(tag.colorArgb),
-                            radius: 6,
-                          ),
-                          label: Text(tag.name),
-                        ),
-                    ],
-                  ),
-                ],
-                if (product.notes.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    product.notes,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
+        if (product.notes.isNotEmpty) ...[
+          Text(product.notes, style: Theme.of(context).textTheme.bodyMedium),
+          SizedBox(height: density.listGap),
+        ],
         if (product.pendingPrice != null ||
             product.isOutOfStock ||
             (product.failureReason?.isNotEmpty ?? false)) ...[
-          SizedBox(height: density.listGap),
           Card(
             color: accent.softContainerFor(brightness),
             child: Padding(
@@ -482,14 +464,14 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
               ),
             ),
           ),
+          SizedBox(height: density.listGap),
         ],
-        SizedBox(height: density.listGap),
         GridView(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             mainAxisSpacing: density.listGap,
             crossAxisSpacing: density.listGap,
-            mainAxisExtent: 78,
+            mainAxisExtent: 74,
           ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -512,14 +494,14 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                   : 'Not set',
             ),
             _MetricCard(
-              label: 'Lowest (${retentionDays}d)',
+              label: 'Lowest ($_chartRange)',
               value: SupportedCurrencies.formatPrice(
                 lowPrice,
                 product.currency,
               ),
             ),
             _MetricCard(
-              label: 'Highest (${retentionDays}d)',
+              label: 'Highest ($_chartRange)',
               value: SupportedCurrencies.formatPrice(
                 highPrice,
                 product.currency,
@@ -555,18 +537,39 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Price History (${retentionDays}d)',
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Price History ($_chartRange)',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final range in const ['1D', '1W', '1M', '1Y'])
+                        ChoiceChip(
+                          label: Text(range),
+                          selected: _chartRange == range,
+                          visualDensity: VisualDensity.compact,
+                          onSelected: (_) =>
+                              setState(() => _chartRange = range),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
                   SizedBox(
-                    height: 200,
+                    height: 210,
                     child: windowedHistory.length < 2
                         ? Center(
                             child: Text(
                               windowedHistory.isEmpty
-                                  ? 'History points appear after checks run.'
+                                  ? 'No history points in this $_chartRange window.'
                                   : '1 reading logged — next check plots the trend curve.',
                               style: Theme.of(context).textTheme.bodyMedium,
                               textAlign: TextAlign.center,
@@ -576,6 +579,7 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                             entries: windowedHistory,
                             currencyCode: product.currency,
                             targetPrice: product.targetPrice,
+                            rangeKey: _chartRange,
                             lineColor: accent.foregroundFor(brightness),
                             fillColor: accent
                                 .softContainerFor(brightness)
@@ -597,6 +601,16 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
             initialPriceEntry: history.isNotEmpty ? history.first : null,
             filter: _logFilter,
             onFilterChanged: (next) => setState(() => _logFilter = next),
+            onClearLogs: () async {
+              await ref
+                  .read(appDatabaseProvider)
+                  .clearWatchLogsForProduct(product.id);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Watch log cleared.')),
+                );
+              }
+            },
           ),
       ],
     );
@@ -652,6 +666,7 @@ class _WatchLogSection extends StatefulWidget {
     required this.initialPriceEntry,
     required this.filter,
     required this.onFilterChanged,
+    required this.onClearLogs,
   });
 
   final List<WatchLogEntry> logs;
@@ -661,6 +676,7 @@ class _WatchLogSection extends StatefulWidget {
   final PriceHistoryEntry? initialPriceEntry;
   final String filter;
   final ValueChanged<String> onFilterChanged;
+  final VoidCallback onClearLogs;
 
   @override
   State<_WatchLogSection> createState() => _WatchLogSectionState();
@@ -676,6 +692,10 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
   };
 
   bool _showAll = false;
+
+  String _formatDateTime(int tsMs) =>
+      DateFormat('d MMM, HH:mm')
+          .format(DateTime.fromMillisecondsSinceEpoch(tsMs));
 
   String _formatNextCheck() {
     if (!widget.isActive) return 'Paused';
@@ -703,20 +723,16 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
       final entry = filtered[i];
       if (entry.status == 'unchanged') {
         var count = 1;
-        var lastTs = entry.timestamp;
         while (i + count < filtered.length &&
             filtered[i + count].status == 'unchanged') {
-          lastTs = filtered[i + count].timestamp;
           count++;
         }
-        final dateLabel = DateFormat('d MMM')
-            .format(DateTime.fromMillisecondsSinceEpoch(lastTs));
         rows.add(
           _WatchActivityRow(
             dotColor: neutralDot,
             title: count > 1 ? 'No change · $count checks' : 'No change',
-            trailing: dateLabel,
-            isTrailingPrice: false,
+            subtitle: _formatDateTime(entry.timestamp),
+            trailing: null,
           ),
         );
         i += count;
@@ -740,11 +756,11 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
         _WatchActivityRow(
           dotColor: neutralDot,
           title: 'First price recorded',
+          subtitle: _formatDateTime(widget.initialPriceEntry!.timestamp),
           trailing: SupportedCurrencies.formatPrice(
             widget.initialPriceEntry!.price,
             widget.currencyCode,
           ),
-          isTrailingPrice: true,
         ),
       );
     }
@@ -760,11 +776,10 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
     required Color warningAmber,
   }) {
     final code = e.currency ?? widget.currencyCode;
-    final dateLabel = DateFormat('d MMM')
-        .format(DateTime.fromMillisecondsSinceEpoch(e.timestamp));
+    final dateTimeLabel = _formatDateTime(e.timestamp);
     final priceLabel = e.observedPrice != null
         ? SupportedCurrencies.formatPrice(e.observedPrice!, code)
-        : dateLabel;
+        : null;
 
     switch (e.status) {
       case 'dropped':
@@ -775,8 +790,8 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
           dotColor: dropGreen,
           title: 'Dropped$pct',
           titleColor: dropGreen,
+          subtitle: dateTimeLabel,
           trailing: priceLabel,
-          isTrailingPrice: e.observedPrice != null,
         );
       case 'rose':
         final pct = e.deltaPercent != null
@@ -786,52 +801,48 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
           dotColor: colorScheme.error,
           title: 'Rose$pct',
           titleColor: colorScheme.error,
+          subtitle: dateTimeLabel,
           trailing: priceLabel,
-          isTrailingPrice: e.observedPrice != null,
         );
       case 'target_hit':
         return _WatchActivityRow(
           dotColor: dropGreen,
           title: 'Target hit',
           titleColor: dropGreen,
+          subtitle: dateTimeLabel,
           trailing: priceLabel,
-          isTrailingPrice: e.observedPrice != null,
         );
       case 'quarantined':
         return _WatchActivityRow(
           dotColor: warningAmber,
           title: 'Verifying unusual price',
+          subtitle: dateTimeLabel,
           trailing: priceLabel,
-          isTrailingPrice: e.observedPrice != null,
         );
       case 'out_of_stock':
         return _WatchActivityRow(
           dotColor: warningAmber,
           title: 'Out of stock',
-          trailing: dateLabel,
-          isTrailingPrice: false,
+          subtitle: dateTimeLabel,
         );
       case 'offline_skipped':
         return _WatchActivityRow(
           dotColor: neutralDot,
           title: 'Skipped (offline)',
-          trailing: dateLabel,
-          isTrailingPrice: false,
+          subtitle: dateTimeLabel,
         );
       case 'failed':
         return _WatchActivityRow(
           dotColor: colorScheme.error,
           title: 'Check Failed',
           titleColor: colorScheme.error,
-          trailing: dateLabel,
-          isTrailingPrice: false,
+          subtitle: dateTimeLabel,
         );
       default:
         return _WatchActivityRow(
           dotColor: neutralDot,
           title: 'No change',
-          trailing: dateLabel,
-          isTrailingPrice: false,
+          subtitle: dateTimeLabel,
         );
     }
   }
@@ -888,6 +899,16 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
+                if (widget.logs.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: widget.onClearLogs,
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                    icon: const Icon(Icons.delete_sweep_outlined, size: 17),
+                    label: const Text('Clear Log'),
+                  ),
               ],
             ),
             const SizedBox(height: 8),
@@ -955,16 +976,16 @@ class _WatchActivityRow {
   const _WatchActivityRow({
     required this.dotColor,
     required this.title,
-    required this.trailing,
-    required this.isTrailingPrice,
+    required this.subtitle,
+    this.trailing,
     this.titleColor,
   });
 
   final Color dotColor;
   final String title;
+  final String subtitle;
   final Color? titleColor;
-  final String trailing;
-  final bool isTrailingPrice;
+  final String? trailing;
 }
 
 class _WatchActivityTile extends StatelessWidget {
@@ -976,7 +997,7 @@ class _WatchActivityTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 11),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
           Container(
@@ -989,26 +1010,36 @@ class _WatchActivityTile extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              row.title,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: row.titleColor ?? colorScheme.onSurface,
-                fontWeight: row.titleColor != null
-                    ? FontWeight.w600
-                    : FontWeight.w400,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  row.title,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: row.titleColor ?? colorScheme.onSurface,
+                    fontWeight: row.titleColor != null
+                        ? FontWeight.w600
+                        : FontWeight.w400,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  row.subtitle,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: 8),
-          Text(
-            row.trailing,
-            style: row.isTrailingPrice
-                ? context.expressiveText.priceSmall.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  )
-                : Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: colorScheme.onSurfaceVariant),
-          ),
+          if (row.trailing != null) ...[
+            const SizedBox(width: 8),
+            Text(
+              row.trailing!,
+              style: context.expressiveText.priceSmall.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -1020,6 +1051,7 @@ class _PriceLineChart extends StatelessWidget {
     required this.entries,
     required this.currencyCode,
     required this.targetPrice,
+    required this.rangeKey,
     required this.lineColor,
     required this.fillColor,
     required this.gridColor,
@@ -1029,10 +1061,25 @@ class _PriceLineChart extends StatelessWidget {
   final List<PriceHistoryEntry> entries;
   final String currencyCode;
   final double? targetPrice;
+  final String rangeKey;
   final Color lineColor;
   final Color fillColor;
   final Color gridColor;
   final Color textColor;
+
+  String _compactAxisPrice(double val) {
+    final sym = SupportedCurrencies.byCode(currencyCode).symbol;
+    if (val >= 1000000) {
+      final m = val / 1000000;
+      return '$sym${m.toStringAsFixed(m >= 10 ? 0 : 1)}M';
+    }
+    if (val >= 1000) {
+      final k = val / 1000;
+      final whole = (k - k.roundToDouble()).abs() < 0.05;
+      return '$sym${whole ? k.toStringAsFixed(0) : k.toStringAsFixed(1)}k';
+    }
+    return '$sym${val.toStringAsFixed(0)}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1045,16 +1092,22 @@ class _PriceLineChart extends StatelessWidget {
     final minVal = allValues.reduce(math.min);
     final maxVal = allValues.reduce(math.max);
     final padding = math.max(1.0, (maxVal - minVal) * 0.15);
+    final minY = math.max(0.0, minVal - padding);
+    final maxY = maxVal + padding;
+    final yInterval = math.max(1.0, (maxY - minY) / 3);
+    final xInterval = math.max(1.0, (entries.length - 1) / 3);
 
     return LineChart(
       LineChartData(
         minX: 0,
         maxX: (entries.length - 1).toDouble(),
-        minY: math.max(0.0, minVal - padding),
-        maxY: maxVal + padding,
+        minY: minY,
+        maxY: maxY,
+        clipData: const FlClipData.all(),
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
+          horizontalInterval: yInterval,
           getDrawingHorizontalLine: (_) =>
               FlLine(color: gridColor.withValues(alpha: 0.4), strokeWidth: 1),
         ),
@@ -1065,26 +1118,49 @@ class _PriceLineChart extends StatelessWidget {
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 52,
-              getTitlesWidget: (val, _) => Text(
-                SupportedCurrencies.formatPrice(val, currencyCode),
-                style: TextStyle(fontSize: 10, color: textColor),
-                overflow: TextOverflow.ellipsis,
-              ),
+              reservedSize: 54,
+              interval: yInterval,
+              getTitlesWidget: (val, meta) {
+                if ((val - meta.min).abs() < yInterval * 0.25 ||
+                    (meta.max - val).abs() < yInterval * 0.25) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Text(
+                    _compactAxisPrice(val),
+                    style: TextStyle(fontSize: 10, color: textColor),
+                    maxLines: 1,
+                    overflow: TextOverflow.clip,
+                    textAlign: TextAlign.right,
+                  ),
+                );
+              },
             ),
           ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              interval: math.max(1, (entries.length / 3).floorToDouble()),
-              getTitlesWidget: (val, _) {
+              reservedSize: 22,
+              interval: xInterval,
+              getTitlesWidget: (val, meta) {
+                if (val > 0 &&
+                    val < meta.max &&
+                    (meta.max - val) < xInterval * 0.4) {
+                  return const SizedBox.shrink();
+                }
                 final idx = val.round().clamp(0, entries.length - 1);
                 final dt = DateTime.fromMillisecondsSinceEpoch(
                   entries[idx].timestamp,
                 );
-                return Text(
-                  DateFormat('MM/dd').format(dt),
-                  style: TextStyle(fontSize: 10, color: textColor),
+                final fmt = rangeKey == '1D' ? 'HH:mm' : 'd MMM';
+                return Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    DateFormat(fmt).format(dt),
+                    style: TextStyle(fontSize: 10, color: textColor),
+                    maxLines: 1,
+                  ),
                 );
               },
             ),

@@ -251,6 +251,11 @@ final initialPricesMapProvider = StreamProvider<Map<int, double>>((ref) {
   return db.watchInitialPricesMap();
 });
 
+final previousPricesMapProvider = StreamProvider<Map<int, double>>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.watchPreviousPricesMap();
+});
+
 final checkingProductIdsProvider = StreamProvider<Set<int>>((ref) {
   final checker = ref.watch(headlessPriceCheckerProvider);
   final controller = StreamController<Set<int>>();

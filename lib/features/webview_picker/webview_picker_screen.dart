@@ -688,7 +688,6 @@ class _ConfirmCapturedPriceSheetState
   late final TextEditingController _targetPriceController;
   late String _currencyCode;
   late String _selectedImageUrl;
-  bool _useCustomCadence = false;
   int _customCadenceMinutes = 60;
   bool _notifyOnDecrease = true;
   bool _notifyOnIncrease = false;
@@ -708,11 +707,8 @@ class _ConfirmCapturedPriceSheetState
     final prefs =
         ref.read(userPreferencesProvider).value ?? const UserPreferences();
     _customCadenceMinutes = widget.productId != null
-        ? prefs.effectiveIntervalMinutesFor(widget.productId!)
-        : prefs.checkIntervalMinutes;
-    _useCustomCadence =
-        widget.productId != null &&
-        prefs.customIntervalFor(widget.productId!) != null;
+        ? (prefs.customIntervalFor(widget.productId!) ?? 60)
+        : 60;
 
     _notifyOnDecrease = draft?.notifyOnDecrease ?? prefs.notifyOnDecrease;
     _notifyOnIncrease = draft?.notifyOnIncrease ?? prefs.notifyOnIncrease;
@@ -877,8 +873,6 @@ class _ConfirmCapturedPriceSheetState
     setState(() => _saving = true);
 
     final db = ref.read(appDatabaseProvider);
-    final prefs =
-        ref.read(userPreferencesProvider).value ?? const UserPreferences();
     final name = _nameController.text.trim().isEmpty
         ? widget.defaultName
         : _nameController.text.trim();
@@ -889,9 +883,7 @@ class _ConfirmCapturedPriceSheetState
     final effectiveTarget = (parsedTarget != null && parsedTarget > 0)
         ? parsedTarget
         : null;
-    final effectiveIntervalMinutes = _useCustomCadence
-        ? _customCadenceMinutes
-        : prefs.checkIntervalMinutes;
+    final effectiveIntervalMinutes = _customCadenceMinutes;
     final nextCheckAt = now + effectiveIntervalMinutes * 60 * 1000;
 
     if (widget.productId != null) {
@@ -906,7 +898,7 @@ class _ConfirmCapturedPriceSheetState
           .read(userPreferencesProvider.notifier)
           .setPerProductCustomInterval(
             productId: widget.productId!,
-            minutes: _useCustomCadence ? _customCadenceMinutes : null,
+            minutes: _customCadenceMinutes,
           );
       await db.scheduleNextCheck(widget.productId!, nextCheckAt);
     } else {
@@ -933,7 +925,7 @@ class _ConfirmCapturedPriceSheetState
       final prefsNotifier = ref.read(userPreferencesProvider.notifier);
       await prefsNotifier.setPerProductCustomInterval(
         productId: productId,
-        minutes: _useCustomCadence ? _customCadenceMinutes : null,
+        minutes: _customCadenceMinutes,
       );
       await prefsNotifier.setCurrencyCode(_currencyCode);
       await db.ensureAndAttachDomainTag(productId: productId, url: widget.url);
@@ -951,8 +943,6 @@ class _ConfirmCapturedPriceSheetState
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
-    final prefs =
-        ref.watch(userPreferencesProvider).value ?? const UserPreferences();
     final formatted = SupportedCurrencies.formatPrice(
       widget.capturedPrice,
       _currencyCode,
@@ -1058,26 +1048,12 @@ class _ConfirmCapturedPriceSheetState
                 border: OutlineInputBorder(),
               ),
             ),
-            const SizedBox(height: 12),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Custom Check Frequency'),
-              subtitle: Text(
-                _useCustomCadence
-                    ? 'Overrides your global schedule for this product'
-                    : 'Using global default (${CadenceStops.formatMinutes(prefs.checkIntervalMinutes)})',
-              ),
-              value: _useCustomCadence,
-              onChanged: (val) => setState(() => _useCustomCadence = val),
+            const SizedBox(height: 14),
+            CadenceSlider(
+              title: 'Check Frequency',
+              minutes: _customCadenceMinutes,
+              onChanged: (val) => setState(() => _customCadenceMinutes = val),
             ),
-            if (_useCustomCadence) ...[
-              const SizedBox(height: 8),
-              CadenceSlider(
-                title: 'Product Check Interval',
-                minutes: _customCadenceMinutes,
-                onChanged: (val) => setState(() => _customCadenceMinutes = val),
-              ),
-            ],
             if (widget.productId == null) ...[
               const Divider(height: 24),
               Text(

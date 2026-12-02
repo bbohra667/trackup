@@ -114,6 +114,47 @@ abstract final class TrackUpTheme {
         foregroundColor: colorScheme.onPrimary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          if (states.contains(WidgetState.disabled)) {
+            return isSelected
+                ? colorScheme.surface
+                : colorScheme.onSurface.withValues(alpha: 0.38);
+          }
+          if (isSelected) return colorScheme.onPrimary;
+          return isDark ? colorScheme.outline : colorScheme.onSurfaceVariant;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          if (states.contains(WidgetState.disabled)) {
+            return isSelected
+                ? colorScheme.onSurface.withValues(alpha: 0.12)
+                : colorScheme.surfaceContainerHighest.withValues(alpha: 0.4);
+          }
+          if (isSelected) return colorScheme.primary;
+          return isDark
+              ? colorScheme.surfaceContainerHighest
+              : colorScheme.surface;
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return Colors.transparent;
+          if (states.contains(WidgetState.disabled)) {
+            return colorScheme.onSurface.withValues(alpha: 0.12);
+          }
+          return isDark
+              ? colorScheme.outline
+              : colorScheme.onSurfaceVariant.withValues(alpha: 0.6);
+        }),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        showDragHandle: true,
+        dragHandleColor: colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
+        backgroundColor: colorScheme.surfaceContainer,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+      ),
       dividerTheme: DividerThemeData(color: colorScheme.outline, thickness: 1),
       extensions: <ThemeExtension<dynamic>>[tone, typo.expressive, density],
     );

@@ -191,11 +191,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.drag(find.byType(ListView), const Offset(0, -550));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Custom check cadence'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Custom check cadence'));
+      await tester.ensureVisible(find.text('Check Frequency'));
       await tester.pumpAndSettle();
 
       await tester.ensureVisible(find.byType(Slider).last);

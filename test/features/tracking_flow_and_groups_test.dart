@@ -265,13 +265,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Nova X5 Phone'), findsOneWidget);
 
-      // Enable Group by Store view.
-      await tester.tap(find.byTooltip('Group by Store'));
+      // Enable Tag Folder view.
+      await tester.tap(find.byTooltip('Folder View'));
       await tester.pumpAndSettle();
 
-      expect(find.byTooltip('Flat List View'), findsOneWidget);
+      expect(find.byTooltip('List View'), findsOneWidget);
       expect(find.text('Amazon'), findsAtLeastNWidgets(2));
       expect(find.text('Flipkart'), findsAtLeastNWidgets(2));
+      // Inside folder grid, individual product cards are hidden until folder is tapped.
+      expect(find.text('Echo Speaker'), findsNothing);
+
+      // Open Amazon folder card and confirm Echo Speaker opens as a list.
+      await tester.ensureVisible(find.byIcon(Icons.folder_rounded).first);
+      await tester.tap(find.text('Amazon').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Echo Speaker'), findsOneWidget);
+      expect(find.text('Nova X5 Phone'), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(Duration.zero);
