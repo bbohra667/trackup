@@ -195,7 +195,7 @@ class BackgroundScheduler {
 
     await syncPeriodicSweep(
       minIntervalMinutes: shortestMinutes,
-      initialDelay: delayUntilNextDue,
+      initialDelay: delayUntilNextDue + const Duration(minutes: 5),
     );
     await scheduleNextDueSweep(
       delay: delayUntilNextDue,

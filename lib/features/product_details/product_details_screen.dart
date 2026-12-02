@@ -150,6 +150,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
         title: product == null
             ? const Text('Product Details')
             : Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -167,11 +168,14 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               ),
         actions: [
           if (product != null)
-            IconButton(
-              tooltip: 'Edit Product',
-              onPressed: () =>
-                  context.push(AppRoutes.editProductPath(product.id)),
-              icon: const Icon(Icons.edit_outlined),
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: IconButton(
+                tooltip: 'Edit Product',
+                onPressed: () =>
+                    context.push(AppRoutes.editProductPath(product.id)),
+                icon: const Icon(Icons.edit_outlined),
+              ),
             ),
         ],
       ),
@@ -378,240 +382,302 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
     final lowPrice = prices.reduce(math.min);
     final highPrice = prices.reduce(math.max);
 
-    return ListView(
-      padding: EdgeInsets.all(density.cardPadding),
-      children: [
-        if (lastCheckFeedback != null) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-              color: lastCheckFeedback.isError
-                  ? colorScheme.errorContainer
-                  : lastCheckFeedback.isPositive
-                  ? accent.softContainerFor(brightness)
-                  : colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  lastCheckFeedback.isError
-                      ? Icons.error_outline_rounded
-                      : lastCheckFeedback.isPositive
-                      ? Icons.check_circle_outline_rounded
-                      : Icons.info_outline_rounded,
-                  size: 18,
-                  color: lastCheckFeedback.isError
-                      ? colorScheme.onErrorContainer
-                      : lastCheckFeedback.isPositive
-                      ? accent.foregroundFor(brightness)
-                      : colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    lastCheckFeedback.message,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: lastCheckFeedback.isError
-                          ? colorScheme.onErrorContainer
-                          : lastCheckFeedback.isPositive
-                          ? accent.foregroundFor(brightness)
-                          : colorScheme.onSurface,
-                    ),
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            density.cardPadding,
+            density.cardPadding,
+            density.cardPadding,
+            0,
+          ),
+          sliver: SliverList.list(
+            children: [
+              if (lastCheckFeedback != null) ...[
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
                   ),
-                ),
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  tooltip: 'Dismiss',
-                  onPressed: widget.onDismissFeedback,
-                  icon: const Icon(Icons.close_rounded, size: 16),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: density.listGap),
-        ],
-        if (product.notes.isNotEmpty) ...[
-          Text(product.notes, style: Theme.of(context).textTheme.bodyMedium),
-          SizedBox(height: density.listGap),
-        ],
-        if (product.pendingPrice != null ||
-            product.isOutOfStock ||
-            (product.failureReason?.isNotEmpty ?? false)) ...[
-          Card(
-            color: accent.softContainerFor(brightness),
-            child: Padding(
-              padding: EdgeInsets.all(density.cardPadding),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.info_outline_rounded,
-                    color: accent.foregroundFor(brightness),
+                  decoration: BoxDecoration(
+                    color: lastCheckFeedback.isError
+                        ? colorScheme.errorContainer
+                        : lastCheckFeedback.isPositive
+                        ? accent.softContainerFor(brightness)
+                        : colorScheme.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      product.pendingPrice != null
-                          ? 'Verifying an unusual price change (${SupportedCurrencies.formatPrice(product.pendingPrice!, product.currency)}) on the next check.'
-                          : product.isOutOfStock
-                          ? 'Currently out of stock on the store page.'
-                          : product.failureReason!,
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(color: accent.foregroundFor(brightness)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: density.listGap),
-        ],
-        GridView(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: density.listGap,
-            crossAxisSpacing: density.listGap,
-            mainAxisExtent: 74,
-          ),
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            _MetricCard(
-              label: 'Current',
-              value: SupportedCurrencies.formatPrice(
-                product.currentPrice,
-                product.currency,
-              ),
-              highlight: true,
-            ),
-            _MetricCard(
-              label: 'Target',
-              value: product.targetPrice != null
-                  ? SupportedCurrencies.formatPrice(
-                      product.targetPrice!,
-                      product.currency,
-                    )
-                  : 'Not set',
-            ),
-            _MetricCard(
-              label: 'Lowest ($_chartRange)',
-              value: SupportedCurrencies.formatPrice(
-                lowPrice,
-                product.currency,
-              ),
-            ),
-            _MetricCard(
-              label: 'Highest ($_chartRange)',
-              value: SupportedCurrencies.formatPrice(
-                highPrice,
-                product.currency,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: density.listGap),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(
-                value: 'history',
-                icon: Icon(Icons.show_chart_rounded),
-                label: Text('Price History'),
-              ),
-              ButtonSegment(
-                value: 'logs',
-                icon: Icon(Icons.receipt_long_rounded),
-                label: Text('Watch Log'),
-              ),
-            ],
-            selected: {_activeTab},
-            onSelectionChanged: (sel) => setState(() => _activeTab = sel.first),
-          ),
-        ),
-        SizedBox(height: density.listGap),
-        if (_activeTab == 'history')
-          Card(
-            child: Padding(
-              padding: EdgeInsets.all(density.cardPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                  child: Row(
                     children: [
+                      Icon(
+                        lastCheckFeedback.isError
+                            ? Icons.error_outline_rounded
+                            : lastCheckFeedback.isPositive
+                            ? Icons.check_circle_outline_rounded
+                            : Icons.info_outline_rounded,
+                        size: 18,
+                        color: lastCheckFeedback.isError
+                            ? colorScheme.onErrorContainer
+                            : lastCheckFeedback.isPositive
+                            ? accent.foregroundFor(brightness)
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Price History ($_chartRange)',
-                          style: Theme.of(context).textTheme.titleMedium,
+                          lastCheckFeedback.message,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: lastCheckFeedback.isError
+                                    ? colorScheme.onErrorContainer
+                                    : lastCheckFeedback.isPositive
+                                    ? accent.foregroundFor(brightness)
+                                    : colorScheme.onSurface,
+                              ),
                         ),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Dismiss',
+                        onPressed: widget.onDismissFeedback,
+                        icon: const Icon(Icons.close_rounded, size: 16),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final range in const ['1D', '1W', '1M', '1Y'])
-                        ChoiceChip(
-                          label: Text(range),
-                          selected: _chartRange == range,
-                          visualDensity: VisualDensity.compact,
-                          onSelected: (_) =>
-                              setState(() => _chartRange = range),
+                ),
+                SizedBox(height: density.listGap),
+              ],
+              if (product.notes.isNotEmpty) ...[
+                Text(
+                  product.notes,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                SizedBox(height: density.listGap),
+              ],
+              if (product.pendingPrice != null ||
+                  product.isOutOfStock ||
+                  (product.failureReason?.isNotEmpty ?? false)) ...[
+                Card(
+                  color: accent.softContainerFor(brightness),
+                  child: Padding(
+                    padding: EdgeInsets.all(density.cardPadding),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.info_outline_rounded,
+                          color: accent.foregroundFor(brightness),
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    height: 210,
-                    child: windowedHistory.length < 2
-                        ? Center(
-                            child: Text(
-                              windowedHistory.isEmpty
-                                  ? 'No history points in this $_chartRange window.'
-                                  : '1 reading logged — next check plots the trend curve.',
-                              style: Theme.of(context).textTheme.bodyMedium,
-                              textAlign: TextAlign.center,
-                            ),
-                          )
-                        : _PriceLineChart(
-                            entries: windowedHistory,
-                            currencyCode: product.currency,
-                            targetPrice: product.targetPrice,
-                            rangeKey: _chartRange,
-                            lineColor: accent.foregroundFor(brightness),
-                            fillColor: accent
-                                .softContainerFor(brightness)
-                                .withValues(alpha: 0.45),
-                            gridColor: colorScheme.outline,
-                            textColor: colorScheme.onSurfaceVariant,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            product.pendingPrice != null
+                                ? 'Verifying an unusual price change (${SupportedCurrencies.formatPrice(product.pendingPrice!, product.currency)}) on the next check.'
+                                : product.isOutOfStock
+                                ? 'Currently out of stock on the store page.'
+                                : product.failureReason!,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: accent.foregroundFor(brightness),
+                                ),
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: density.listGap),
+              ],
+              GridView(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: density.listGap,
+                  crossAxisSpacing: density.listGap,
+                  mainAxisExtent: 74,
+                ),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  _MetricCard(
+                    label: 'Current',
+                    value: SupportedCurrencies.formatPrice(
+                      product.currentPrice,
+                      product.currency,
+                    ),
+                    highlight: true,
+                  ),
+                  _MetricCard(
+                    label: 'Target',
+                    value: product.targetPrice != null
+                        ? SupportedCurrencies.formatPrice(
+                            product.targetPrice!,
+                            product.currency,
+                          )
+                        : 'Not set',
+                  ),
+                  _MetricCard(
+                    label: 'Lowest ($_chartRange)',
+                    value: SupportedCurrencies.formatPrice(
+                      lowPrice,
+                      product.currency,
+                    ),
+                  ),
+                  _MetricCard(
+                    label: 'Highest ($_chartRange)',
+                    value: SupportedCurrencies.formatPrice(
+                      highPrice,
+                      product.currency,
+                    ),
                   ),
                 ],
               ),
-            ),
-          )
-        else
-          _WatchLogSection(
-            logs: watchLogs,
-            currencyCode: product.currency,
-            nextCheckAt: product.nextCheckAt,
-            isActive: product.isActive,
-            initialPriceEntry: history.isNotEmpty ? history.first : null,
-            filter: _logFilter,
-            onFilterChanged: (next) => setState(() => _logFilter = next),
-            onClearLogs: () async {
-              await ref
-                  .read(appDatabaseProvider)
-                  .clearWatchLogsForProduct(product.id);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Watch log cleared.')),
-                );
-              }
-            },
+              SizedBox(height: density.listGap),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(
+                      value: 'history',
+                      icon: Icon(Icons.show_chart_rounded),
+                      label: Text('Price History'),
+                    ),
+                    ButtonSegment(
+                      value: 'logs',
+                      icon: Icon(Icons.receipt_long_rounded),
+                      label: Text('Watch Log'),
+                    ),
+                  ],
+                  selected: {_activeTab},
+                  onSelectionChanged: (sel) =>
+                      setState(() => _activeTab = sel.first),
+                ),
+              ),
+              SizedBox(height: density.listGap),
+            ],
           ),
+        ),
+        SliverLayoutBuilder(
+          builder: (context, sliverConstraints) {
+            final minCardHeight = math.max(
+              300.0,
+              sliverConstraints.viewportMainAxisExtent -
+                  sliverConstraints.precedingScrollExtent -
+                  density.cardPadding,
+            );
+            return SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                density.cardPadding,
+                0,
+                density.cardPadding,
+                density.cardPadding,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: _activeTab == 'history'
+                    ? SizedBox(
+                        height: minCardHeight,
+                        child: Card(
+                          child: Padding(
+                            padding: EdgeInsets.all(density.cardPadding),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        'Price History ($_chartRange)',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    for (final range in const [
+                                      '1D',
+                                      '1W',
+                                      '1M',
+                                      '1Y',
+                                    ])
+                                      ChoiceChip(
+                                        label: Text(range),
+                                        selected: _chartRange == range,
+                                        visualDensity: VisualDensity.compact,
+                                        onSelected: (_) =>
+                                            setState(() => _chartRange = range),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 14),
+                                Expanded(
+                                  child: windowedHistory.length < 2
+                                      ? Center(
+                                          child: Text(
+                                            windowedHistory.isEmpty
+                                                ? 'No history points in this $_chartRange window.'
+                                                : '1 reading logged — next check plots the trend curve.',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium,
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        )
+                                      : _PriceLineChart(
+                                          entries: windowedHistory,
+                                          currencyCode: product.currency,
+                                          targetPrice: product.targetPrice,
+                                          rangeKey: _chartRange,
+                                          lineColor: accent.foregroundFor(
+                                            brightness,
+                                          ),
+                                          fillColor: accent
+                                              .softContainerFor(brightness)
+                                              .withValues(alpha: 0.45),
+                                          gridColor: colorScheme.outline,
+                                          textColor:
+                                              colorScheme.onSurfaceVariant,
+                                        ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    : ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: minCardHeight),
+                        child: _WatchLogSection(
+                          logs: watchLogs,
+                          currencyCode: product.currency,
+                          nextCheckAt: product.nextCheckAt,
+                          isActive: product.isActive,
+                          initialPriceEntry: history.isNotEmpty
+                              ? history.first
+                              : null,
+                          filter: _logFilter,
+                          onFilterChanged: (next) =>
+                              setState(() => _logFilter = next),
+                          onClearLogs: () async {
+                            await ref
+                                .read(appDatabaseProvider)
+                                .clearWatchLogsForProduct(product.id);
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Watch log cleared.'),
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -1097,113 +1163,121 @@ class _PriceLineChart extends StatelessWidget {
     final yInterval = math.max(1.0, (maxY - minY) / 3);
     final xInterval = math.max(1.0, (entries.length - 1) / 3);
 
-    return LineChart(
-      LineChartData(
-        minX: 0,
-        maxX: (entries.length - 1).toDouble(),
-        minY: minY,
-        maxY: maxY,
-        clipData: const FlClipData.all(),
-        gridData: FlGridData(
-          show: true,
-          drawVerticalLine: false,
-          horizontalInterval: yInterval,
-          getDrawingHorizontalLine: (_) =>
-              FlLine(color: gridColor.withValues(alpha: 0.4), strokeWidth: 1),
-        ),
-        borderData: FlBorderData(show: false),
-        titlesData: FlTitlesData(
-          topTitles: const AxisTitles(),
-          rightTitles: const AxisTitles(),
-          leftTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 54,
-              interval: yInterval,
-              getTitlesWidget: (val, meta) {
-                if ((val - meta.min).abs() < yInterval * 0.25 ||
-                    (meta.max - val).abs() < yInterval * 0.25) {
-                  return const SizedBox.shrink();
-                }
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: Text(
-                    _compactAxisPrice(val),
-                    style: TextStyle(fontSize: 10, color: textColor),
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    textAlign: TextAlign.right,
-                  ),
-                );
-              },
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(right: 16, top: 6),
+      child: LineChart(
+        LineChartData(
+          minX: 0,
+          maxX: (entries.length - 1).toDouble(),
+          minY: minY,
+          maxY: maxY,
+          clipData: const FlClipData.none(),
+          gridData: FlGridData(
+            show: true,
+            drawVerticalLine: false,
+            horizontalInterval: yInterval,
+            getDrawingHorizontalLine: (_) =>
+                FlLine(color: gridColor.withValues(alpha: 0.4), strokeWidth: 1),
           ),
-          bottomTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 22,
-              interval: xInterval,
-              getTitlesWidget: (val, meta) {
-                if (val > 0 &&
-                    val < meta.max &&
-                    (meta.max - val) < xInterval * 0.4) {
-                  return const SizedBox.shrink();
-                }
-                final idx = val.round().clamp(0, entries.length - 1);
-                final dt = DateTime.fromMillisecondsSinceEpoch(
-                  entries[idx].timestamp,
-                );
-                final fmt = rangeKey == '1D' ? 'HH:mm' : 'd MMM';
-                return Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    DateFormat(fmt).format(dt),
-                    style: TextStyle(fontSize: 10, color: textColor),
-                    maxLines: 1,
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        extraLinesData: ExtraLinesData(
-          horizontalLines: [
-            if (targetPrice != null)
-              HorizontalLine(
-                y: targetPrice!,
-                color: lineColor.withValues(alpha: 0.65),
-                strokeWidth: 1.5,
-                dashArray: [6, 4],
+          borderData: FlBorderData(show: false),
+          titlesData: FlTitlesData(
+            topTitles: const AxisTitles(),
+            rightTitles: const AxisTitles(),
+            leftTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                reservedSize: 44,
+                interval: yInterval,
+                getTitlesWidget: (val, meta) {
+                  if ((val - meta.min).abs() < yInterval * 0.25 ||
+                      (meta.max - val).abs() < yInterval * 0.25) {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: Text(
+                      _compactAxisPrice(val),
+                      style: TextStyle(fontSize: 10, color: textColor),
+                      maxLines: 1,
+                      overflow: TextOverflow.clip,
+                      textAlign: TextAlign.right,
+                    ),
+                  );
+                },
               ),
+            ),
+            bottomTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                reservedSize: 22,
+                interval: xInterval,
+                getTitlesWidget: (val, meta) {
+                  if (val > 0 &&
+                      val < meta.max &&
+                      (meta.max - val) < xInterval * 0.4) {
+                    return const SizedBox.shrink();
+                  }
+                  final idx = val.round().clamp(0, entries.length - 1);
+                  final dt = DateTime.fromMillisecondsSinceEpoch(
+                    entries[idx].timestamp,
+                  );
+                  final fmt = rangeKey == '1D' ? 'HH:mm' : 'd MMM';
+                  return SideTitleWidget(
+                    meta: meta,
+                    space: 6,
+                    fitInside: SideTitleFitInsideData.fromTitleMeta(
+                      meta,
+                      distanceFromEdge: 0,
+                    ),
+                    child: Text(
+                      DateFormat(fmt).format(dt),
+                      style: TextStyle(fontSize: 10, color: textColor),
+                      maxLines: 1,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          extraLinesData: ExtraLinesData(
+            horizontalLines: [
+              if (targetPrice != null)
+                HorizontalLine(
+                  y: targetPrice!,
+                  color: lineColor.withValues(alpha: 0.65),
+                  strokeWidth: 1.5,
+                  dashArray: [6, 4],
+                ),
+            ],
+          ),
+          lineTouchData: LineTouchData(
+            touchTooltipData: LineTouchTooltipData(
+              getTooltipColor: (_) => lineColor,
+              getTooltipItems: (touched) => touched
+                  .map(
+                    (spot) => LineTooltipItem(
+                      SupportedCurrencies.formatPrice(spot.y, currencyCode),
+                      const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          lineBarsData: [
+            LineChartBarData(
+              spots: spots,
+              isCurved: true,
+              color: lineColor,
+              barWidth: 3,
+              dotData: FlDotData(show: entries.length <= 12),
+              belowBarData: BarAreaData(show: true, color: fillColor),
+            ),
           ],
         ),
-        lineTouchData: LineTouchData(
-          touchTooltipData: LineTouchTooltipData(
-            getTooltipColor: (_) => lineColor,
-            getTooltipItems: (touched) => touched
-                .map(
-                  (spot) => LineTooltipItem(
-                    SupportedCurrencies.formatPrice(spot.y, currencyCode),
-                    const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
-                    ),
-                  ),
-                )
-                .toList(),
-          ),
-        ),
-        lineBarsData: [
-          LineChartBarData(
-            spots: spots,
-            isCurved: true,
-            color: lineColor,
-            barWidth: 3,
-            dotData: FlDotData(show: entries.length <= 12),
-            belowBarData: BarAreaData(show: true, color: fillColor),
-          ),
-        ],
       ),
     );
   }

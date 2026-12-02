@@ -9,6 +9,7 @@ import '../core/tracking/http_price_fetcher.dart';
 import '../core/tracking/js_bundle_loader.dart';
 import '../data/database/app_database.dart';
 import '../data/preferences/background_status_store.dart';
+import '../data/preferences/product_image_style_store.dart';
 import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
 import '../data/preferences/user_preferences_repository.dart';
@@ -273,6 +274,14 @@ final checkingProductIdsProvider = StreamProvider<Set<int>>((ref) {
   });
   return controller.stream;
 });
+
+final productImageStyleStoreProvider = Provider<ProductImageStyleStore>(
+  (ref) => ProductImageStyleStore(),
+);
+
+final productImageStylesProvider = FutureProvider<Map<int, ProductImageStyle>>(
+  (ref) => ref.watch(productImageStyleStoreProvider).loadAll(),
+);
 
 final dealCardRendererProvider = Provider<DealCardRenderer>(
   (ref) => const DealCardRenderer(),

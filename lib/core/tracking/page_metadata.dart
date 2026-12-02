@@ -140,6 +140,9 @@ abstract final class DomainBrandHelper {
 
     final clean = cleanDomainForUrl(url);
     if (clean.isEmpty) return 'Store';
+    if (RegExp(r'^\d{1,3}(\.\d{1,3}){3}$').hasMatch(clean)) {
+      return clean;
+    }
     final parts = clean.split('.').where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) return 'Store';
 

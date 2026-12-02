@@ -215,8 +215,29 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<int> insertNotificationHistory(
-    NotificationHistoryEntriesCompanion entry,
-  ) => into(notificationHistoryEntries).insert(entry);
+    NotificationHistoryEntriesCompanion entry, {
+    int maxEntries = 200,
+  }) {
+    return transaction(() async {
+      final id = await into(notificationHistoryEntries).insert(entry);
+      await pruneNotificationHistory(maxEntries: maxEntries);
+      return id;
+    });
+  }
+
+  Future<void> pruneNotificationHistory({int maxEntries = 200}) async {
+    final rows =
+        await (select(notificationHistoryEntries)..orderBy([
+              (n) => OrderingTerm.desc(n.timestamp),
+              (n) => OrderingTerm.desc(n.id),
+            ]))
+            .get();
+    if (rows.length <= maxEntries) return;
+    final idsToDelete = rows.skip(maxEntries).map((r) => r.id).toList();
+    await (delete(
+      notificationHistoryEntries,
+    )..where((n) => n.id.isIn(idsToDelete))).go();
+  }
 
   Future<List<NotificationHistoryEntry>> getNotificationsForProduct(
     int productId,
@@ -513,8 +534,36 @@ class AppDatabase extends _$AppDatabase {
             note: const Value('Auto check'),
           ),
         );
+        await prunePriceHistoryForProduct(productId);
       }
     });
+  }
+
+  /// Bounds stored price history per product while preserving the earliest
+  /// baseline entry (used for initial-price deltas and total saved).
+  Future<void> prunePriceHistoryForProduct(
+    int productId, {
+    int maxEntries = 1000,
+  }) async {
+    if (maxEntries < 2) return;
+    final rows =
+        await (select(priceHistoryEntries)
+              ..where((e) => e.productId.equals(productId))
+              ..orderBy([
+                (e) => OrderingTerm.asc(e.timestamp),
+                (e) => OrderingTerm.asc(e.id),
+              ]))
+            .get();
+    if (rows.length <= maxEntries) return;
+    final deleteCount = rows.length - maxEntries;
+    final idsToDelete = rows
+        .skip(1)
+        .take(deleteCount)
+        .map((r) => r.id)
+        .toList();
+    await (delete(
+      priceHistoryEntries,
+    )..where((e) => e.id.isIn(idsToDelete))).go();
   }
 
   Future<int> insertWatchLog(
@@ -611,6 +660,41 @@ class AppDatabase extends _$AppDatabase {
     return (update(products)..where((p) => p.id.equals(productId))).write(
       ProductsCompanion(lastCheckStartedAt: Value(nowMs)),
     );
+  }
+
+  /// Atomically claims a check slot for [productId] by setting
+  /// `lastCheckStartedAt = nowMs` only if the product is still active, due
+  /// (when [requireDue] is true), and outside the deduplication cooldown
+  /// (when [ignoreCooldown] is false). Returns `true` if claimed.
+  Future<bool> tryClaimProductCheck({
+    required int productId,
+    required int nowMs,
+    required int cooldownMs,
+    bool ignoreCooldown = false,
+    bool requireDue = false,
+  }) async {
+    final whereClauses = <String>['id = ?', 'isDeleted = 0', 'isActive = 1'];
+    final variables = <Variable<Object>>[
+      Variable.withInt(nowMs),
+      Variable.withInt(productId),
+    ];
+    if (requireDue) {
+      whereClauses.add('(nextCheckAt IS NULL OR nextCheckAt <= ?)');
+      variables.add(Variable.withInt(nowMs));
+    }
+    if (!ignoreCooldown) {
+      whereClauses.add(
+        '(lastCheckStartedAt IS NULL OR lastCheckStartedAt <= ?)',
+      );
+      variables.add(Variable.withInt(nowMs - cooldownMs));
+    }
+    final updatedRows = await customUpdate(
+      'UPDATE products SET lastCheckStartedAt = ? '
+      'WHERE ${whereClauses.join(' AND ')}',
+      variables: variables,
+      updates: {products},
+    );
+    return updatedRows > 0;
   }
 
   Future<int> scheduleNextCheck(int productId, int nextCheckAtMs) {

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../data/preferences/background_status_store.dart';
+
 /// Structured internal diagnostic event persisted for developer inspection
 /// without exposing technical error details to end users.
 @immutable
@@ -80,20 +82,27 @@ class DiagnosticLogger {
     int? productId,
     String? detail,
   }) async {
-    final entry = DiagnosticEntry(
-      timestampMs: DateTime.now().millisecondsSinceEpoch,
-      level: level,
-      category: category,
-      productId: productId,
-      message: message,
-      detail: detail,
-    );
-    debugPrint(
-      '[TrackUp/$category/${level.toUpperCase()}]'
-      '${productId != null ? ' [#$productId]' : ''} $message'
-      '${detail != null && detail.isNotEmpty ? ' :: $detail' : ''}',
-    );
     try {
+      final devEnabled =
+          (await _prefs.getBool(
+            BackgroundStatusStore.developerModeEnabledKey,
+          )) ??
+          false;
+      if (!devEnabled) return;
+
+      final entry = DiagnosticEntry(
+        timestampMs: DateTime.now().millisecondsSinceEpoch,
+        level: level,
+        category: category,
+        productId: productId,
+        message: message,
+        detail: detail,
+      );
+      debugPrint(
+        '[TrackUp/$category/${level.toUpperCase()}]'
+        '${productId != null ? ' [#$productId]' : ''} $message'
+        '${detail != null && detail.isNotEmpty ? ' :: $detail' : ''}',
+      );
       final existing = await loadEntries();
       final next = <DiagnosticEntry>[entry, ...existing];
       if (next.length > maxEntries) {

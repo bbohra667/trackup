@@ -1,4 +1,8 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart' show Value;
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,9 +10,12 @@ import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../data/database/app_database.dart';
+import '../../data/preferences/product_image_style_store.dart';
 import '../add_product/add_product_draft.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
+import '../shared/product_image_editor_sheet.dart';
+import '../shared/product_thumbnail.dart';
 
 /// Edits product metadata, target threshold, alert rules, notes, active status,
 /// and assigned watchlist tags.
@@ -32,6 +39,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   bool _hydrated = false;
   bool _hydratedTags = false;
   bool _hydratedInterval = false;
+  bool _hydratedImageStyle = false;
   String _currencyCode = 'USD';
   bool _isActive = true;
   bool _notifyOnDecrease = true;
@@ -41,8 +49,11 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   int _significantChangePercent = 5;
   int? _customIntervalMinutes;
   String _preferredFetchMode = 'auto';
+  ProductImageStyle _imageStyle = ProductImageStyle.defaultStyle;
+  String? _originalImageUrl;
   Set<int> _selectedTagIds = <int>{};
   bool _saving = false;
+  bool _pickingImage = false;
 
   @override
   void dispose() {
@@ -59,6 +70,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _hydrated = true;
     _nameController.text = product.name;
     _urlController.text = product.url;
+    _originalImageUrl = product.imageUrl;
     _imageUrlController.text = product.imageUrl ?? '';
     _targetController.text = product.targetPrice != null
         ? product.targetPrice!.toString()
@@ -91,6 +103,73 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     if (_hydratedInterval) return;
     _hydratedInterval = true;
     _customIntervalMinutes = customIntervalMinutes ?? 60;
+  }
+
+  void _hydrateImageStyle(Map<int, ProductImageStyle> styles) {
+    if (_hydratedImageStyle) return;
+    _hydratedImageStyle = true;
+    _imageStyle = styles[widget.productId] ?? ProductImageStyle.defaultStyle;
+  }
+
+  Future<void> _pickImageFromPhone() async {
+    if (_pickingImage) return;
+    setState(() => _pickingImage = true);
+    try {
+      final file = await FilePicker.pickFile(
+        dialogTitle: 'Select Product Image',
+        type: FileType.image,
+      );
+      if (file == null) return;
+
+      String savedPath;
+      if (file.path != null && File(file.path!).existsSync()) {
+        savedPath = await ProductImageFileHelper.copyPickedImage(
+          productId: widget.productId,
+          sourcePath: file.path!,
+        );
+      } else {
+        final chunks = <int>[];
+        await for (final chunk in file.readAsByteStream()) {
+          chunks.addAll(chunk);
+        }
+        if (chunks.isEmpty) {
+          throw StateError('Unable to read image file');
+        }
+        final ext = (file.extension?.trim().isNotEmpty ?? false)
+            ? '.${file.extension!.trim()}'
+            : '.jpg';
+        savedPath = await ProductImageFileHelper.savePickedImageBytes(
+          productId: widget.productId,
+          bytes: Uint8List.fromList(chunks),
+          extension: ext,
+        );
+      }
+      if (!mounted) return;
+      setState(() {
+        _imageUrlController.text = savedPath;
+      });
+    } catch (err) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Could not load image: $err')));
+      }
+    } finally {
+      if (mounted) setState(() => _pickingImage = false);
+    }
+  }
+
+  Future<void> _customizeImage() async {
+    final raw = _imageUrlController.text.trim();
+    if (raw.isEmpty) return;
+    final updated = await showProductImageEditorSheet(
+      context,
+      imageUrl: raw,
+      initialStyle: _imageStyle,
+    );
+    if (updated != null && mounted) {
+      setState(() => _imageStyle = updated);
+    }
   }
 
   Future<void> _save() async {
@@ -153,6 +232,18 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
         DateTime.now().millisecondsSinceEpoch + effectiveMinutes * 60 * 1000,
       );
     }
+    await ref
+        .read(productImageStyleStoreProvider)
+        .setStyle(
+          widget.productId,
+          trimmedImageUrl.isEmpty
+              ? ProductImageStyle.defaultStyle
+              : _imageStyle,
+        );
+    ref.invalidate(productImageStylesProvider);
+    if (_originalImageUrl != null && _originalImageUrl != trimmedImageUrl) {
+      await ProductImageFileHelper.deleteIfManaged(_originalImageUrl);
+    }
     await ref.read(reconcileBackgroundScheduleProvider)();
 
     if (mounted) {
@@ -165,6 +256,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     final productAsync = ref.watch(productByIdProvider(widget.productId));
     final assignedTagsAsync = ref.watch(productTagsProvider(widget.productId));
     final prefsAsync = ref.watch(userPreferencesProvider);
+    final imageStylesAsync = ref.watch(productImageStylesProvider);
     final globalIntervalMinutes = prefsAsync.value?.checkIntervalMinutes ?? 60;
     final allTags = ref.watch(allTagsProvider).value ?? const <Tag>[];
     final density = context.densityTokens;
@@ -205,7 +297,12 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
               globalIntervalMinutes,
             );
           }
+          if (imageStylesAsync.hasValue) {
+            _hydrateImageStyle(imageStylesAsync.value!);
+          }
           final currency = SupportedCurrencies.byCode(_currencyCode);
+          final currentImage = _imageUrlController.text.trim();
+          final hasImage = currentImage.isNotEmpty;
 
           return Form(
             key: _formKey,
@@ -241,67 +338,93 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                         ),
                         const SizedBox(height: 14),
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              width: 52,
-                              height: 52,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .surfaceContainerHighest,
-                              ),
-                              child: _imageUrlController.text.trim().isNotEmpty
-                                  ? ClipRRect(
-                                      borderRadius: BorderRadius.circular(12),
-                                      child: Image.network(
-                                        _imageUrlController.text.trim(),
-                                        width: 52,
-                                        height: 52,
-                                        fit: BoxFit.cover,
-                                        errorBuilder: (_, _, _) => const Icon(
-                                          Icons.broken_image_outlined,
-                                        ),
-                                      ),
-                                    )
-                                  : const Icon(Icons.image_outlined),
+                            ProductThumbnail(
+                              imageUrl: currentImage,
+                              style: _imageStyle,
+                              size: 60,
+                              borderRadius: 12,
+                              fallbackIcon: Icons.image_outlined,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: TextFormField(
-                                controller: _imageUrlController,
-                                keyboardType: TextInputType.url,
-                                decoration: InputDecoration(
-                                  labelText: 'Product Image URL (optional)',
-                                  hintText: 'https://...',
-                                  border: const OutlineInputBorder(),
-                                  suffixIcon:
-                                      _imageUrlController.text.trim().isNotEmpty
-                                      ? IconButton(
-                                          tooltip: 'Clear image',
-                                          onPressed: () => setState(
-                                            () => _imageUrlController.clear(),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton.outlined(
+                                  tooltip: 'Upload from phone',
+                                  onPressed: _pickingImage
+                                      ? null
+                                      : _pickImageFromPhone,
+                                  icon: _pickingImage
+                                      ? const SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
                                           ),
-                                          icon: const Icon(Icons.clear_rounded),
                                         )
-                                      : null,
+                                      : const Icon(Icons.upload_rounded),
                                 ),
-                                onChanged: (_) => setState(() {}),
-                                validator: (value) {
-                                  final raw = (value ?? '').trim();
-                                  if (raw.isEmpty) return null;
-                                  final uri = Uri.tryParse(raw);
-                                  if (uri == null ||
-                                      (!uri.isScheme('http') &&
-                                          !uri.isScheme('https'))) {
-                                    return 'Enter a valid http/https image URL';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                const SizedBox(width: 8),
+                                IconButton.outlined(
+                                  tooltip: 'Customize image',
+                                  onPressed: hasImage ? _customizeImage : null,
+                                  icon: const Icon(Icons.crop_rounded),
+                                ),
+                                const SizedBox(width: 8),
+                                IconButton.outlined(
+                                  tooltip: 'Remove image',
+                                  onPressed: hasImage
+                                      ? () => setState(() {
+                                          _imageUrlController.clear();
+                                          _imageStyle =
+                                              ProductImageStyle.defaultStyle;
+                                        })
+                                      : null,
+                                  icon: const Icon(
+                                    Icons.delete_outline_rounded,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 12),
+                        TextFormField(
+                          controller: _imageUrlController,
+                          keyboardType: TextInputType.url,
+                          decoration: InputDecoration(
+                            labelText: 'Product Image URL (optional)',
+                            hintText: 'https://...',
+                            border: const OutlineInputBorder(),
+                            suffixIcon: hasImage
+                                ? IconButton(
+                                    tooltip: 'Clear image',
+                                    onPressed: () => setState(() {
+                                      _imageUrlController.clear();
+                                      _imageStyle =
+                                          ProductImageStyle.defaultStyle;
+                                    }),
+                                    icon: const Icon(Icons.clear_rounded),
+                                  )
+                                : null,
+                          ),
+                          onChanged: (_) => setState(() {}),
+                          validator: (value) {
+                            final raw = (value ?? '').trim();
+                            if (raw.isEmpty) return null;
+                            if (ProductImageFileHelper.isLocalPath(raw)) {
+                              return null;
+                            }
+                            final uri = Uri.tryParse(raw);
+                            if (uri == null ||
+                                (!uri.isScheme('http') &&
+                                    !uri.isScheme('https'))) {
+                              return 'Enter a valid http/https image URL';
+                            }
+                            return null;
+                          },
                         ),
                         const SizedBox(height: 14),
                         Row(

@@ -13,7 +13,9 @@ import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../core/tracking/page_metadata.dart';
 import '../../data/database/app_database.dart';
+import '../../data/preferences/product_image_style_store.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../shared/product_thumbnail.dart';
 import 'track_url_bottom_sheet.dart';
 
 enum WatchlistFilter { all, active, dropped, targetHit, errors, paused }
@@ -192,6 +194,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final tagMap = ref.watch(productTagIdsMapProvider).value ?? const {};
     final prefs =
         ref.watch(userPreferencesProvider).value ?? const UserPreferences();
+    final imageStyles =
+        ref.watch(productImageStylesProvider).value ??
+        const <int, ProductImageStyle>{};
     final folderView = ref.watch(groupByStoreProvider).value ?? false;
     final sortOption = WatchlistSortOption.fromKey(prefs.sortOption);
     final brightness = Theme.of(context).brightness;
@@ -673,6 +678,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       itemBuilder: (context, index) => _buildProductCard(
                         context,
                         product: folderItems[index],
+                        imageStyle:
+                            imageStyles[folderItems[index].id] ??
+                            ProductImageStyle.defaultStyle,
                         initialPrice: initialPrices[folderItems[index].id],
                         previousPrice: previousPrices[folderItems[index].id],
                         isChecking: checkingIds.contains(folderItems[index].id),
@@ -699,6 +707,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     itemBuilder: (context, index) => _buildProductCard(
                       context,
                       product: filtered[index],
+                      imageStyle:
+                          imageStyles[filtered[index].id] ??
+                          ProductImageStyle.defaultStyle,
                       initialPrice: initialPrices[filtered[index].id],
                       previousPrice: previousPrices[filtered[index].id],
                       isChecking: checkingIds.contains(filtered[index].id),
@@ -738,6 +749,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _buildProductCard(
     BuildContext context, {
     required Product product,
+    required ProductImageStyle imageStyle,
     required double? initialPrice,
     required double? previousPrice,
     required bool isChecking,
@@ -756,7 +768,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         : (Uri.tryParse(product.url)?.host ?? product.url);
     final statusBadge = _statusBadgeFor(product);
     final isSelected = _selectedIds.contains(product.id);
-    final hasImage = product.imageUrl != null && product.imageUrl!.isNotEmpty;
     final dropFg = brightness == Brightness.dark
         ? const Color(0xFF7BD690)
         : const Color(0xFF066C3F);
@@ -818,6 +829,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ? buildDeltaBadge(baseline: previousPrice, suffix: 'prev')
         : null;
 
+    final hasFooter =
+        isChecking ||
+        statusBadge != null ||
+        initialDeltaBadge != null ||
+        prevDeltaBadge != null ||
+        product.targetPrice != null;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       color: isSelected ? accent.softContainerFor(brightness) : null,
@@ -841,79 +859,84 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             Padding(
               padding: EdgeInsets.all(density.cardPadding),
-              child: Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (_inSelectionMode) ...[
-                    Icon(
-                      isSelected
-                          ? Icons.check_circle_rounded
-                          : Icons.radio_button_unchecked_rounded,
-                      color: isSelected
-                          ? accent.foregroundFor(brightness)
-                          : colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 12),
-                  ] else if (hasImage) ...[
-                    Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: colorScheme.outline.withValues(alpha: 0.6),
+                  Row(
+                    children: [
+                      if (_inSelectionMode) ...[
+                        Icon(
+                          isSelected
+                              ? Icons.check_circle_rounded
+                              : Icons.radio_button_unchecked_rounded,
+                          color: isSelected
+                              ? accent.foregroundFor(brightness)
+                              : colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 12),
+                      ] else ...[
+                        ProductThumbnail(
+                          imageUrl: product.imageUrl,
+                          style: imageStyle,
+                          size: 56,
+                          borderRadius: 12,
+                          placeholderText: product.name,
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              storeLabel,
+                              style: Theme.of(context).textTheme.labelMedium,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              product.name,
+                              style: Theme.of(context).textTheme.titleMedium,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
                         ),
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        product.imageUrl!,
-                        width: 56,
-                        height: 56,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                        frameBuilder: (context, child, _, _) => Padding(
-                          padding: const EdgeInsets.all(3),
-                          child: child,
+                      const SizedBox(width: 12),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
-                        errorBuilder: (_, _, _) => Container(
-                          width: 56,
-                          height: 56,
-                          color: colorScheme.surfaceContainerHigh,
-                          alignment: Alignment.center,
-                          child: Icon(
-                            Icons.shopping_bag_outlined,
-                            size: 22,
-                            color: colorScheme.onSurfaceVariant,
+                        decoration: BoxDecoration(
+                          color: accent.softContainerFor(brightness),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Text(
+                          formatted,
+                          style: context.expressiveText.priceMedium.copyWith(
+                            color: accent.foregroundFor(brightness),
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                  if (hasFooter) ...[
+                    const SizedBox(height: 10),
+                    Divider(
+                      height: 1,
+                      thickness: 1,
+                      color: colorScheme.outline.withValues(alpha: 0.45),
                     ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          storeLabel,
-                          style: Theme.of(context).textTheme.labelMedium,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          product.name,
-                          style: Theme.of(context).textTheme.titleMedium,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (isChecking ||
-                            product.targetPrice != null ||
-                            statusBadge != null ||
-                            initialDeltaBadge != null ||
-                            prevDeltaBadge != null) ...[
-                          const SizedBox(height: 8),
-                          Wrap(
+                        Expanded(
+                          child: Wrap(
                             spacing: 6,
                             runSpacing: 4,
                             crossAxisAlignment: WrapCrossAlignment.center,
@@ -978,7 +1001,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ),
                                 ),
                               ?initialDeltaBadge,
+                            ],
+                          ),
+                        ),
+                        if (prevDeltaBadge != null ||
+                            product.targetPrice != null) ...[
+                          const SizedBox(width: 8),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
                               ?prevDeltaBadge,
+                              if (prevDeltaBadge != null &&
+                                  product.targetPrice != null)
+                                const SizedBox(width: 8),
                               if (product.targetPrice != null)
                                 Text(
                                   'Target ${SupportedCurrencies.formatPrice(product.targetPrice!, product.currency)}',
@@ -992,24 +1027,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent.softContainerFor(brightness),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      formatted,
-                      style: context.expressiveText.priceMedium.copyWith(
-                        color: accent.foregroundFor(brightness),
-                      ),
-                    ),
-                  ),
+                  ],
                 ],
               ),
             ),

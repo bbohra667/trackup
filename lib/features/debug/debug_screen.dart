@@ -151,7 +151,9 @@ class _DebugScreenState extends ConsumerState<DebugScreen> {
           Card(
             child: SwitchListTile(
               title: const Text('Developer Options'),
-              subtitle: const Text('Show Diagnostics & Debug Tools in About'),
+              subtitle: const Text(
+                'Show Debug Tools and collect diagnostic logs (turning off clears logs)',
+              ),
               value: devEnabled,
               onChanged: (enabled) async {
                 await ref

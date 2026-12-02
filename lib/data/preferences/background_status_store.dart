@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/diagnostics/diagnostic_logger.dart';
+
 /// Persists diagnostic background sweep health and notification options
 /// without altering [PreferenceKeys.all].
 class BackgroundStatusStore {
@@ -64,5 +66,8 @@ class BackgroundStatusStore {
 
   Future<void> setDeveloperModeEnabled(bool enabled) async {
     await _prefs.setBool(developerModeEnabledKey, enabled);
+    if (!enabled) {
+      await DiagnosticLogger(prefs: _prefs).clear();
+    }
   }
 }

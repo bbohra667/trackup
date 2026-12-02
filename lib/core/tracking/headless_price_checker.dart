@@ -190,8 +190,8 @@ class HeadlessPriceChecker {
         return CheckOutcome.skipped;
       }
 
-      // Deduplicate overlapping background reconnect + foreground resume sweeps,
-      // scaling cooldown proportionally when accelerated test mode is active.
+      // Atomically claim a check slot in SQLite so overlapping WorkManager
+      // sweeps and foreground timers cannot both check the same product.
       final intervalMs = prefs
           .effectiveIntervalDurationFor(productId)
           .inMilliseconds;
@@ -199,11 +199,22 @@ class HeadlessPriceChecker {
         _dedupCooldownMs,
         math.max(1000, intervalMs ~/ 2),
       );
-      if (trigger != 'manual' &&
-          trigger != 'manual_all' &&
-          trigger != 'connectivity_restored' &&
-          product.lastCheckStartedAt != null &&
-          startedAt - product.lastCheckStartedAt! < effectiveCooldownMs) {
+      final ignoreCooldown =
+          trigger == 'manual' ||
+          trigger == 'manual_all' ||
+          trigger == 'connectivity_restored';
+      final requireDue =
+          trigger == 'background_sweep' ||
+          trigger == 'foreground_timer' ||
+          trigger == 'foreground_catchup';
+      final claimed = await _db.tryClaimProductCheck(
+        productId: productId,
+        nowMs: startedAt,
+        cooldownMs: effectiveCooldownMs,
+        ignoreCooldown: ignoreCooldown,
+        requireDue: requireDue,
+      );
+      if (!claimed) {
         return CheckOutcome.skipped;
       }
 
@@ -260,7 +271,6 @@ class HeadlessPriceChecker {
       return CheckOutcome.failed;
     }
 
-    await _db.markCheckStarted(productId, startedAt);
     final host = DomainHealthTracker.hostForUrl(product.url);
     final intervalMs = prefs
         .effectiveIntervalDurationFor(productId)
