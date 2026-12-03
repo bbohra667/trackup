@@ -27,31 +27,42 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
   });
 
-  testWidgets('OnboardingScreen advances through all 5 slides to Get Started', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          theme: TrackUpTheme.build(
-            brightness: Brightness.light,
-            accentKey: 'red',
+  testWidgets(
+    'OnboardingScreen advances through all 7 slides including permission prompts to Get Started',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: TrackUpTheme.build(
+              brightness: Brightness.light,
+              accentKey: 'red',
+            ),
+            home: const OnboardingScreen(),
           ),
-          home: const OnboardingScreen(),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Private by Design'), findsOneWidget);
-    for (var i = 0; i < 4; i++) {
+      expect(find.text('Private by Design'), findsOneWidget);
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('100% Open Source & Unlimited'), findsOneWidget);
+
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
-    }
+      expect(find.text('Allow Price Drop Alerts'), findsOneWidget);
+      expect(find.text('Allow Notifications'), findsOneWidget);
 
-    expect(find.text('100% Open Source & Unlimited'), findsOneWidget);
-    expect(find.text('Get Started'), findsOneWidget);
-  });
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Unrestricted Background Checks'), findsOneWidget);
+      expect(find.text('Open Battery Settings'), findsOneWidget);
+      expect(find.text('Get Started'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'AboutScreen 5-tap version gesture opens DebugScreen and logs test alert',

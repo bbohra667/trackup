@@ -1,11 +1,18 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
+
+enum _OnboardingPermissionKind { none, notifications, battery }
 
 class _OnboardingSlide {
   const _OnboardingSlide({
@@ -13,15 +20,17 @@ class _OnboardingSlide {
     required this.body,
     required this.assetPath,
     required this.fallbackIcon,
+    this.permissionKind = _OnboardingPermissionKind.none,
   });
 
   final String title;
   final String body;
   final String assetPath;
   final IconData fallbackIcon;
+  final _OnboardingPermissionKind permissionKind;
 }
 
-const List<_OnboardingSlide> _slides = [
+const List<_OnboardingSlide> _baseSlides = [
   _OnboardingSlide(
     title: 'Private by Design',
     body: 'All price extraction, anomaly detection, and price history stay strictly on your device — no accounts or external servers.',
@@ -52,10 +61,26 @@ const List<_OnboardingSlide> _slides = [
     assetPath: 'assets/images/onboarding/slide_5_opensource.png',
     fallbackIcon: Icons.favorite_outline_rounded,
   ),
+  _OnboardingSlide(
+    title: 'Allow Price Drop Alerts',
+    body: 'Enable notifications so TrackUp can alert you the moment a tracked price drops, hits your target, or comes back in stock.',
+    assetPath: 'assets/images/onboarding/slide_6_notifications.png',
+    fallbackIcon: Icons.notifications_active_outlined,
+    permissionKind: _OnboardingPermissionKind.notifications,
+  ),
 ];
 
-/// Full 5-page Material 3 Expressive onboarding walkthrough showcasing custom
-/// illustrations, spring dot indicators, Skip, and Get Started actions.
+const _OnboardingSlide _batterySlide = _OnboardingSlide(
+  title: 'Unrestricted Background Checks',
+  body: 'Set TrackUp to Unrestricted in Android Battery Optimization so scheduled price checks keep running reliably in the background.',
+  assetPath: 'assets/images/onboarding/slide_7_battery.png',
+  fallbackIcon: Icons.battery_saver_rounded,
+  permissionKind: _OnboardingPermissionKind.battery,
+);
+
+/// Full Material 3 Expressive onboarding walkthrough showcasing custom
+/// illustrations, spring dot indicators, notification & battery permission setup,
+/// Skip, and Get Started actions.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -64,13 +89,94 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  static const MethodChannel _platformChannel = MethodChannel(
+    'com.trackup.app/platform_settings',
+  );
+
   final _pageController = PageController();
   int _pageIndex = 0;
+  bool _notificationGranted = false;
+  bool _batteryUnrestricted = false;
+  AppLifecycleListener? _lifecycleListener;
+
+  bool get _isMobilePlatform {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(
+      onResume: _refreshPermissionStatuses,
+    );
+    unawaited(_refreshPermissionStatuses());
+  }
 
   @override
   void dispose() {
     _pageController.dispose();
+    _lifecycleListener?.dispose();
     super.dispose();
+  }
+
+  Future<void> _refreshPermissionStatuses() async {
+    if (!_isMobilePlatform) return;
+    try {
+      final notif = await Permission.notification.status;
+      var battery = true;
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        try {
+          battery =
+              await _platformChannel.invokeMethod<bool>(
+                'isIgnoringBatteryOptimizations',
+              ) ??
+              false;
+        } catch (_) {
+          battery = false;
+        }
+      }
+      if (mounted) {
+        setState(() {
+          _notificationGranted = notif.isGranted;
+          _batteryUnrestricted = battery;
+        });
+      }
+    } catch (_) {
+      // Ignore missing platform bindings in widget tests.
+    }
+  }
+
+  Future<void> _requestNotification() async {
+    if (!_isMobilePlatform) return;
+    try {
+      await ref.read(notificationServiceProvider).requestPermissions();
+      final next = await Permission.notification.request();
+      if (mounted) {
+        setState(() => _notificationGranted = next.isGranted);
+      }
+      if (next.isPermanentlyDenied) {
+        await openAppSettings();
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _openBatterySettings() async {
+    if (!_isMobilePlatform) return;
+    try {
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        await _platformChannel.invokeMethod<bool>(
+          'openBatteryOptimizationSettings',
+        );
+        return;
+      }
+      await openAppSettings();
+    } catch (_) {
+      try {
+        await openAppSettings();
+      } catch (_) {}
+    }
   }
 
   Future<void> _complete() async {
@@ -82,12 +188,53 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
+  Widget? _buildPermissionAction(BuildContext context, _OnboardingSlide slide) {
+    final brightness = Theme.of(context).brightness;
+    final accent = context.accentTones;
+
+    switch (slide.permissionKind) {
+      case _OnboardingPermissionKind.none:
+        return null;
+      case _OnboardingPermissionKind.notifications:
+        if (_notificationGranted) {
+          return _GrantedStatusChip(
+            label: 'Notifications Enabled',
+            backgroundColor: accent.softContainerFor(brightness),
+            foregroundColor: accent.foregroundFor(brightness),
+          );
+        }
+        return FilledButton.tonalIcon(
+          onPressed: _requestNotification,
+          icon: const Icon(Icons.notifications_active_outlined),
+          label: const Text('Allow Notifications'),
+        );
+      case _OnboardingPermissionKind.battery:
+        if (_batteryUnrestricted) {
+          return _GrantedStatusChip(
+            label: 'Battery Unrestricted',
+            backgroundColor: accent.softContainerFor(brightness),
+            foregroundColor: accent.foregroundFor(brightness),
+          );
+        }
+        return FilledButton.tonalIcon(
+          onPressed: _openBatterySettings,
+          icon: const Icon(Icons.battery_saver_rounded),
+          label: const Text('Open Battery Settings'),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
-    final isLastPage = _pageIndex == _slides.length - 1;
+    final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    final slides = isIOS
+        ? _baseSlides
+        : <_OnboardingSlide>[..._baseSlides, _batterySlide];
+    final currentIndex = _pageIndex.clamp(0, slides.length - 1);
+    final isLastPage = currentIndex == slides.length - 1;
 
     return Scaffold(
       appBar: AppBar(
@@ -101,10 +248,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: _slides.length,
+                  itemCount: slides.length,
                   onPageChanged: (index) => setState(() => _pageIndex = index),
                   itemBuilder: (context, index) {
-                    final slide = _slides[index];
+                    final slide = slides[index];
+                    final permissionAction = _buildPermissionAction(
+                      context,
+                      slide,
+                    );
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -139,36 +290,40 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 24),
                         Text(
                           slide.title,
                           style: Theme.of(context).textTheme.headlineSmall,
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         Text(
                           slide.body,
                           style: Theme.of(context).textTheme.bodyLarge
                               ?.copyWith(color: colorScheme.onSurfaceVariant),
                           textAlign: TextAlign.center,
                         ),
+                        if (permissionAction != null) ...[
+                          const SizedBox(height: 16),
+                          permissionAction,
+                        ],
                       ],
                     );
                   },
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  for (var i = 0; i < _slides.length; i++)
+                  for (var i = 0; i < slides.length; i++)
                     AnimatedContainer(
                       duration: TrackUpMotion.fastDuration,
                       margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: i == _pageIndex ? 26 : 8,
+                      width: i == currentIndex ? 26 : 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: i == _pageIndex
+                        color: i == currentIndex
                             ? accent.foregroundFor(brightness)
                             : colorScheme.outline,
                         borderRadius: BorderRadius.circular(
@@ -178,7 +333,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
@@ -194,6 +349,42 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _GrantedStatusChip extends StatelessWidget {
+  const _GrantedStatusChip({
+    required this.label,
+    required this.backgroundColor,
+    required this.foregroundColor,
+  });
+
+  final String label;
+  final Color backgroundColor;
+  final Color foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(TrackUpMotion.pillRadius),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.check_circle_rounded, size: 18, color: foregroundColor),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: context.expressiveText.labelLarge.copyWith(
+              color: foregroundColor,
+            ),
+          ),
+        ],
       ),
     );
   }
