@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/router.dart';
-import '../../services/share/share_intent_service.dart';
+import '../../core/url/url_extractor.dart';
 import '../add_product/add_product_draft.dart';
 
 /// Opens the simplified "Track Product" bottom sheet containing a product URL
@@ -46,8 +46,13 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
       }
       return;
     }
-    final extracted = ShareIntentService.extractFirstUrl(raw) ?? raw;
-    setState(() => _urlController.text = extracted);
+    final extracted = UrlExtractor.extractFirstUrl(raw) ?? raw;
+    setState(() {
+      _urlController.value = TextEditingValue(
+        text: extracted,
+        selection: TextSelection.collapsed(offset: extracted.length),
+      );
+    });
   }
 
   void _continueToPage() {
@@ -103,12 +108,21 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
               controller: _urlController,
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.go,
+              inputFormatters: const [UrlExtractionInputFormatter()],
+              onChanged: (_) => setState(() {}),
               onFieldSubmitted: (_) => _continueToPage(),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Product URL',
                 hintText: 'https://www.amazon.com/dp/...',
-                prefixIcon: Icon(Icons.public_rounded),
-                border: OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.public_rounded),
+                border: const OutlineInputBorder(),
+                suffixIcon: _urlController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Clear URL',
+                        onPressed: () => setState(() => _urlController.clear()),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
               ),
               validator: (val) {
                 if (AddProductUrlHelper.normalizeUrlString(val ?? '') == null) {

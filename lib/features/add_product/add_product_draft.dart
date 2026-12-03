@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/url/url_extractor.dart';
+
 /// Draft parameters carried from [AddProductScreen] into [WebViewPickerScreen].
 @immutable
 class AddProductDraft {
@@ -30,19 +32,8 @@ class AddProductDraft {
 
 /// Normalizes and validates user-pasted product URLs.
 abstract final class AddProductUrlHelper {
-  static Uri? normalizeUri(String rawInput) {
-    var trimmed = rawInput.trim();
-    if (trimmed.isEmpty) return null;
-
-    if (!trimmed.contains('://')) {
-      trimmed = 'https://$trimmed';
-    }
-    final uri = Uri.tryParse(trimmed);
-    if (uri == null) return null;
-    if (uri.scheme != 'http' && uri.scheme != 'https') return null;
-    if (uri.host.trim().isEmpty || !uri.host.contains('.')) return null;
-    return uri;
-  }
+  static Uri? normalizeUri(String rawInput) =>
+      UrlExtractor.normalizeUri(rawInput);
 
   static String? normalizeUrlString(String rawInput) =>
       normalizeUri(rawInput)?.toString();

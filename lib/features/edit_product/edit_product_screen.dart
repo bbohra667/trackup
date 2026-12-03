@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/url/url_extractor.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/product_image_style_store.dart';
 import '../add_product/add_product_draft.dart';
@@ -326,6 +327,10 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                         const SizedBox(height: 14),
                         TextFormField(
                           controller: _urlController,
+                          keyboardType: TextInputType.url,
+                          inputFormatters: const [
+                            UrlExtractionInputFormatter(),
+                          ],
                           decoration: const InputDecoration(
                             labelText: 'Store URL',
                             border: OutlineInputBorder(),

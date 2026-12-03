@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/url/url_extractor.dart';
+
 /// Receives shared URLs via Android `ACTION_SEND` MethodChannel and extracts
 /// normalized HTTP/HTTPS links for instant tracking.
 class ShareIntentService {
@@ -8,22 +10,11 @@ class ShareIntentService {
     : _channel = channel ?? const MethodChannel(_channelName);
 
   static const String _channelName = 'com.trackup.app/share_intent';
-  static final RegExp _urlRx = RegExp(
-    r'https?://[^\s<>"]+',
-    caseSensitive: false,
-  );
 
   final MethodChannel _channel;
 
-  static String? extractFirstUrl(String? rawText) {
-    if (rawText == null || rawText.trim().isEmpty) return null;
-    final match = _urlRx.firstMatch(rawText);
-    if (match == null) return null;
-    final candidate = match[0]!.replaceAll(RegExp(r'[),.;!?]+$'), '');
-    final uri = Uri.tryParse(candidate);
-    if (uri == null || uri.host.trim().isEmpty) return null;
-    return uri.toString();
-  }
+  static String? extractFirstUrl(String? rawText) =>
+      UrlExtractor.extractFirstUrl(rawText);
 
   Future<String?> fetchInitialSharedUrl() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {

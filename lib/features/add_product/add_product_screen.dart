@@ -8,6 +8,7 @@ import '../../app/router.dart';
 import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/url/url_extractor.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../shared/currency_picker_sheet.dart';
 import 'add_product_draft.dart';
@@ -75,7 +76,13 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       }
       return;
     }
-    setState(() => _urlController.text = raw);
+    final extracted = UrlExtractor.extractFirstUrl(raw) ?? raw;
+    setState(() {
+      _urlController.value = TextEditingValue(
+        text: extracted,
+        selection: TextSelection.collapsed(offset: extracted.length),
+      );
+    });
   }
 
   Future<void> _openCurrencyPicker() async {
@@ -183,6 +190,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                       controller: _urlController,
                       keyboardType: TextInputType.url,
                       textInputAction: TextInputAction.next,
+                      inputFormatters: const [UrlExtractionInputFormatter()],
                       decoration: InputDecoration(
                         labelText: 'Product Page URL',
                         hintText: 'https://store.example.com/item',

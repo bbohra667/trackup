@@ -6,6 +6,7 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/url/url_extractor.dart';
 import '../data/preferences/background_status_store.dart';
 import '../data/preferences/user_preferences.dart';
 import 'providers.dart';
@@ -129,9 +130,10 @@ class _TrackUpAppState extends ConsumerState<TrackUpApp> {
     final shareService = ref.read(shareIntentServiceProvider);
     void openSharedUrl(String url) {
       if (!mounted) return;
+      final normalized = UrlExtractor.normalizeUrlString(url) ?? url;
       final target = Uri(
-        path: AppRoutes.addProduct,
-        queryParameters: {'url': url},
+        path: AppRoutes.webview,
+        queryParameters: {'url': normalized},
       ).toString();
       ref.read(routerProvider).push(target);
     }
