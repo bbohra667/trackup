@@ -1,0 +1,351 @@
+name: Release APKs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump strategy
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan_and_verify:
+    name: Plan Release & Verify Tests
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.plan.outputs.should_release }}
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      last_tag: ${{ steps.plan.outputs.last_tag }}
+
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Compute next semantic version and release eligibility
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_BUMP: ${{ inputs.bump }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+
+          def git(*args: str) -> str:
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          def write_output(key: str, value: str) -> None:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write(f"{key}={value}\n")
+
+          event_name = os.environ.get("EVENT_NAME", "")
+          input_bump = os.environ.get("INPUT_BUMP", "auto") or "auto"
+          head_msg = git("log", "-1", "--format=%s%n%b")
+
+          if event_name == "push" and (
+              "[skip release]" in head_msg or "[skip ci]" in head_msg
+          ):
+              print("Skipping release due to [skip release] / [skip ci] marker.")
+              write_output("should_release", "false")
+              raise SystemExit(0)
+
+          existing_on_head = git("tag", "--points-at", "HEAD", "v*")
+          if existing_on_head:
+              print(f"HEAD is already tagged ({existing_on_head}); skipping.")
+              write_output("should_release", "false")
+              raise SystemExit(0)
+
+          try:
+              last_tag = git("describe", "--tags", "--abbrev=0", "--match", "v*")
+          except subprocess.CalledProcessError:
+              last_tag = ""
+
+          if not last_tag:
+              pubspec = open("pubspec.yaml", encoding="utf-8").read()
+              match = re.search(
+                  r"^version:\s*([0-9]+\.[0-9]+\.[0-9]+)", pubspec, re.M
+              )
+              version = match.group(1) if match else "1.0.0"
+          else:
+              commit_count = int(git("rev-list", "--count", f"{last_tag}..HEAD"))
+              if commit_count == 0:
+                  print("No new commits since last tag.")
+                  write_output("should_release", "false")
+                  raise SystemExit(0)
+
+              base = last_tag.lstrip("v")
+              major, minor, patch = (int(x) for x in base.split(".")[:3])
+
+              bump = input_bump
+              if bump == "auto":
+                  log_raw = git(
+                      "log", "--format=%s%x1f%b%x1e", f"{last_tag}..HEAD"
+                  )
+                  bump = "patch"
+                  for entry in log_raw.split("\x1e"):
+                      entry = entry.strip()
+                      if not entry:
+                          continue
+                      subj, _, body = entry.partition("\x1f")
+                      if (
+                          re.match(r"^[a-z]+(\([^)]+\))?!:", subj)
+                          or "BREAKING CHANGE:" in body
+                      ):
+                          bump = "major"
+                          break
+                      if re.match(r"^feat(\([^)]+\))?:", subj):
+                          bump = "minor"
+
+              if bump == "major":
+                  major, minor, patch = major + 1, 0, 0
+              elif bump == "minor":
+                  minor, patch = minor + 1, 0
+              else:
+                  patch += 1
+              version = f"{major}.{minor}.{patch}"
+
+          while git("tag", "-l", f"v{version}"):
+              major, minor, patch = (int(x) for x in version.split("."))
+              version = f"{major}.{minor}.{patch + 1}"
+
+          tag = f"v{version}"
+          print(f"Planned release: {tag} (previous: {last_tag or 'none'})")
+          write_output("should_release", "true")
+          write_output("version", version)
+          write_output("tag", tag)
+          write_output("last_tag", last_tag)
+          PY
+
+      - name: Set up Flutter
+        if: steps.plan.outputs.should_release == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: steps.plan.outputs.should_release == 'true'
+        run: flutter pub get
+
+      - name: Verify analysis and tests before building release
+        if: steps.plan.outputs.should_release == 'true'
+        run: |
+          dart format --output=none --set-exit-if-changed lib test
+          flutter analyze
+          flutter test
+
+  build_and_release:
+    name: Build APKs & Publish Release
+    needs: plan_and_verify
+    if: needs.plan_and_verify.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Configure Android release signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "${KEYSTORE_BASE64}" ] && [ -n "${KEYSTORE_PASSWORD}" ] && [ -n "${KEY_ALIAS}" ] && [ -n "${KEY_PASSWORD}" ]; then
+            printf '%s' "${KEYSTORE_BASE64}" | tr -d '\r\n' | base64 --decode > android/app/upload-keystore.jks
+            python3 - <<'PY'
+          import os
+
+          def esc(val: str) -> str:
+              return val.replace("\\", "\\\\")
+
+          props = [
+              "storeFile=upload-keystore.jks",
+              f"keyAlias={esc(os.environ['KEY_ALIAS'])}",
+              f"storePassword={esc(os.environ['KEYSTORE_PASSWORD'])}",
+              f"keyPassword={esc(os.environ['KEY_PASSWORD'])}",
+          ]
+          with open("android/key.properties", "w", encoding="utf-8") as fh:
+              fh.write("\n".join(props) + "\n")
+          PY
+            echo "signed_with_release_key=true" >> "${GITHUB_OUTPUT}"
+            echo "Release signing configured from repository secrets."
+          else
+            echo "signed_with_release_key=false" >> "${GITHUB_OUTPUT}"
+            echo "::warning::Signing secrets missing; APK will be signed with the debug keystore."
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build split-per-abi APKs
+        env:
+          VERSION: ${{ needs.plan_and_verify.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          mkdir -p release-assets
+          flutter build apk --release --split-per-abi \
+            --build-name="${VERSION}" \
+            --build-number="${BUILD_NUMBER}"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
+            "release-assets/TrackUp-v${VERSION}-arm64-v8a.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk \
+            "release-assets/TrackUp-v${VERSION}-armeabi-v7a.apk"
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk \
+            "release-assets/TrackUp-v${VERSION}-x86_64.apk"
+
+      - name: Build universal APK and generate SHA-256 checksums
+        env:
+          VERSION: ${{ needs.plan_and_verify.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          flutter build apk --release \
+            --build-name="${VERSION}" \
+            --build-number="${BUILD_NUMBER}"
+          cp build/app/outputs/flutter-apk/app-release.apk \
+            "release-assets/TrackUp-v${VERSION}-universal.apk"
+          (cd release-assets && sha256sum *.apk > SHA256SUMS.txt)
+          ls -lh release-assets/
+
+      - name: Generate categorized release notes
+        env:
+          VERSION: ${{ needs.plan_and_verify.outputs.version }}
+          TAG: ${{ needs.plan_and_verify.outputs.tag }}
+          LAST_TAG: ${{ needs.plan_and_verify.outputs.last_tag }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          SIGNED_RELEASE: ${{ steps.signing.outputs.signed_with_release_key }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+
+          tag = os.environ["TAG"]
+          version = os.environ["VERSION"]
+          last_tag = os.environ.get("LAST_TAG", "")
+          build_num = os.environ["BUILD_NUMBER"]
+          signed_release = os.environ.get("SIGNED_RELEASE") == "true"
+          repo = os.environ["REPO"]
+
+          rev_range = f"{last_tag}..HEAD" if last_tag else "HEAD"
+          raw = subprocess.check_output(
+              ["git", "log", "--format=%H%x1f%s%x1f%b%x1e", rev_range],
+              text=True,
+          )
+
+          breaking = []
+          features = []
+          fixes = []
+          others = []
+
+          for entry in raw.split("\x1e"):
+              entry = entry.strip()
+              if not entry:
+                  continue
+              sha, subj, body = (entry.split("\x1f") + ["", ""])[:3]
+              short_sha = sha[:7]
+              line = f"- {subj} (`{short_sha}`)"
+              if re.match(r"^[a-z]+(\([^)]+\))?!:", subj) or "BREAKING CHANGE:" in body:
+                  breaking.append(line)
+              elif re.match(r"^feat(\([^)]+\))?:", subj):
+                  features.append(line)
+              elif re.match(r"^fix(\([^)]+\))?:", subj):
+                  fixes.append(line)
+              else:
+                  others.append(line)
+
+          lines = [
+              f"## TrackUp {tag} (Build `{build_num}`)",
+              "",
+          ]
+
+          if breaking:
+              lines += ["### Breaking Changes", *breaking, ""]
+          if features:
+              lines += ["### Features", *features, ""]
+          if fixes:
+              lines += ["### Bug Fixes", *fixes, ""]
+          if others:
+              lines += ["### Other Changes", *others, ""]
+
+          signing_note = (
+              "Signed with the official TrackUp release key."
+              if signed_release
+              else "Preview build signed with a debug key."
+          )
+
+          lines += [
+              "### Downloads",
+              "| File | Architecture | Recommended For |",
+              "| --- | --- | --- |",
+              f"| `TrackUp-{tag}-arm64-v8a.apk` | `arm64-v8a` | Most modern Android phones (smallest download) |",
+              f"| `TrackUp-{tag}-armeabi-v7a.apk` | `armeabi-v7a` | Older 32-bit ARM Android devices |",
+              f"| `TrackUp-{tag}-x86_64.apk` | `x86_64` | Android emulators & ChromeOS x86_64 |",
+              f"| `TrackUp-{tag}-universal.apk` | All ABIs | Single APK compatible with any Android device |",
+              "| `SHA256SUMS.txt` | — | SHA-256 verification checksums |",
+              "",
+              f"> {signing_note}",
+          ]
+
+          if last_tag:
+              lines += [
+                  "",
+                  f"**Full Changelog**: https://github.com/{repo}/compare/{last_tag}...{tag}",
+              ]
+
+          with open("release_notes.md", "w", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Push release git tag
+        env:
+          TAG: ${{ needs.plan_and_verify.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "${TAG}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.plan_and_verify.outputs.tag }}
+          name: TrackUp ${{ needs.plan_and_verify.outputs.tag }}
+          body_path: release_notes.md
+          files: release-assets/*

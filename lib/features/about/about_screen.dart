@@ -2,23 +2,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../app/router.dart';
-import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
 
-/// Displays TrackUp's open-source mission, app version, and a 5-tap version
-/// shortcut to unlock Developer Options ([DebugScreen]).
+/// Displays TrackUp's open-source mission, GitHub & license links, app version,
+/// and a 5-tap version shortcut to unlock Developer Options ([DebugScreen]).
 class AboutScreen extends ConsumerStatefulWidget {
   const AboutScreen({super.key});
+
+  static const String repoUrl = 'https://github.com/bbohra667/trackup';
+  static const String releasesUrl = '$repoUrl/releases';
+  static const String issuesUrl = '$repoUrl/issues';
+  static const String licenseUrl = '$repoUrl/blob/main/LICENSE';
 
   @override
   ConsumerState<AboutScreen> createState() => _AboutScreenState();
 }
 
 class _AboutScreenState extends ConsumerState<AboutScreen> {
-  String _versionLabel = 'v1.0.0 (1)';
+  String _versionLabel = 'v1.0.0';
   int _tapCount = 0;
 
   @override
@@ -32,7 +37,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
       final info = await PackageInfo.fromPlatform();
       if (mounted) {
         setState(() {
-          _versionLabel = 'v${info.version} (${info.buildNumber})';
+          _versionLabel = 'v${info.version}';
         });
       }
     } catch (_) {
@@ -55,10 +60,29 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     }
   }
 
+  Future<void> _openExternalUrl(String url) async {
+    final uri = Uri.parse(url);
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open link in browser.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open link in browser.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    final accent = context.accentTones;
     final devEnabled = ref.watch(developerModeEnabledProvider).value ?? false;
 
     return Scaffold(
@@ -72,25 +96,6 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent.softContainerFor(brightness),
-                      borderRadius: BorderRadius.circular(
-                        TrackUpMotion.pillRadius,
-                      ),
-                    ),
-                    child: Text(
-                      'Open Source · Local First',
-                      style: context.expressiveText.labelMedium.copyWith(
-                        color: accent.foregroundFor(brightness),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
                   Text(
                     'TrackUp',
                     style: Theme.of(context).textTheme.headlineMedium,
@@ -99,6 +104,13 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   Text(
                     'A completely open-source, private price tracker running 100% on your device. No accounts, no ads, no paywalls, and no data collection.',
                     style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Built by Burhanuddin Bohra',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
@@ -126,6 +138,56 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     onTap: () => context.push(AppRoutes.debug),
                   ),
                 ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.code_rounded),
+                  title: const Text('Source Code'),
+                  subtitle: const Text('github.com/bbohra667/trackup'),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () => _openExternalUrl(AboutScreen.repoUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.system_update_alt_rounded),
+                  title: const Text('Releases & Updates'),
+                  subtitle: const Text('Check GitHub Releases for new APKs'),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () => _openExternalUrl(AboutScreen.releasesUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.feedback_outlined),
+                  title: const Text('Report a Bug or Request Feature'),
+                  subtitle: const Text('Open an issue on GitHub'),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () => _openExternalUrl(AboutScreen.issuesUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.gavel_rounded),
+                  title: const Text('License'),
+                  subtitle: const Text('Apache License 2.0'),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () => _openExternalUrl(AboutScreen.licenseUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: const Text('Open-Source Licenses'),
+                  subtitle: const Text('View third-party package notices'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: 'TrackUp',
+                    applicationVersion: _versionLabel,
+                  ),
+                ),
               ],
             ),
           ),

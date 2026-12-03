@@ -164,4 +164,36 @@ void main() {
       expect(AppRoutes.home, '/home');
     },
   );
+
+  testWidgets('AboutScreen displays GitHub links and Apache-2.0 license', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: TrackUpTheme.build(
+            brightness: Brightness.light,
+            accentKey: 'red',
+          ),
+          home: const AboutScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Open Source · Local First · Apache-2.0'), findsNothing);
+    expect(find.text('Built by Burhanuddin Bohra'), findsOneWidget);
+    expect(find.text('v1.0.0'), findsOneWidget);
+    expect(find.text('Source Code'), findsOneWidget);
+    expect(find.text('github.com/bbohra667/trackup'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Releases & Updates'), findsOneWidget);
+    expect(find.text('Report a Bug or Request Feature'), findsOneWidget);
+    expect(find.text('License'), findsOneWidget);
+    expect(find.text('Apache License 2.0'), findsOneWidget);
+    expect(find.text('Open-Source Licenses'), findsOneWidget);
+  });
 }
