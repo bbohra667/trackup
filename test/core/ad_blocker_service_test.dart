@@ -193,10 +193,8 @@ plain.adservice.test
       );
     });
 
-    test(
-      'honors AdGuard badfilter exclusions, skips unsupported modifiers, and handles regional ccTLDs',
-      () {
-        const rules = '''
+    test('honors AdGuard badfilter exclusions, skips unsupported modifiers, and handles regional ccTLDs', () {
+      const rules = '''
 ||ads.example.com^
 ||broken-rule.example^
 ||broken-rule.example^\$badfilter
@@ -204,77 +202,70 @@ plain.adservice.test
 ||conditional-only.example^\$dnstype=AAAA
 ||denyallow-rule.example^\$denyallow=sub.example
 ''';
-        final parsed = AdBlockerService.parseFilterList(rules);
-        expect(parsed, contains('ads.example.com'));
-        expect(parsed, contains('important-ad.example'));
-        expect(parsed, isNot(contains('broken-rule.example')));
-        expect(parsed, isNot(contains('conditional-only.example')));
-        expect(parsed, isNot(contains('denyallow-rule.example')));
+      final parsed = AdBlockerService.parseFilterList(rules);
+      expect(parsed, contains('ads.example.com'));
+      expect(parsed, contains('important-ad.example'));
+      expect(parsed, isNot(contains('broken-rule.example')));
+      expect(parsed, isNot(contains('conditional-only.example')));
+      expect(parsed, isNot(contains('denyallow-rule.example')));
 
-        expect(
-          AdBlockerService.isSameSite('ads.co.kr', 'shop.co.kr'),
-          isFalse,
-        );
-        expect(
-          AdBlockerService.isSameSite('tracker.com.hk', 'store.com.hk'),
-          isFalse,
-        );
-        expect(
-          AdBlockerService.isSameSite('img.store.co.kr', 'www.store.co.kr'),
-          isTrue,
-        );
-      },
-    );
+      expect(AdBlockerService.isSameSite('ads.co.kr', 'shop.co.kr'), isFalse);
+      expect(
+        AdBlockerService.isSameSite('tracker.com.hk', 'store.com.hk'),
+        isFalse,
+      );
+      expect(
+        AdBlockerService.isSameSite('img.store.co.kr', 'www.store.co.kr'),
+        isTrue,
+      );
+    });
 
-    test(
-      'concurrent ensureLoaded calls await the disk read and totalRuleCount deduplicates overlap',
-      () async {
-        final tempDir = await Directory.systemTemp.createTemp(
-          'trackup_adblock_concurrent_',
-        );
-        addTearDown(() async {
-          if (await tempDir.exists()) {
-            await tempDir.delete(recursive: true);
-          }
-        });
+    test('concurrent ensureLoaded calls await the disk read and totalRuleCount deduplicates overlap', () async {
+      final tempDir = await Directory.systemTemp.createTemp(
+        'trackup_adblock_concurrent_',
+      );
+      addTearDown(() async {
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
 
-        final statusStore = BackgroundStatusStore();
-        final dio = Dio()
-          ..httpClientAdapter = _FakeFilterAdapter('''
+      final statusStore = BackgroundStatusStore();
+      final dio = Dio()
+        ..httpClientAdapter = _FakeFilterAdapter('''
 ||doubleclick.net^
 ||unique-filter-domain.example^
 ''');
 
-        final writer = AdBlockerService(
-          statusStore: statusStore,
-          dio: dio,
-          cacheDirProvider: () async => tempDir,
-        );
-        await writer.updateFilterList(AdFilterListSource.adguardDns);
-        // doubleclick.net overlaps built-in hosts, unique-filter-domain.example does not.
-        expect(
-          writer.totalRuleCount,
-          WebViewConfig.blockedAnalyticsHosts.length + 1,
-        );
+      final writer = AdBlockerService(
+        statusStore: statusStore,
+        dio: dio,
+        cacheDirProvider: () async => tempDir,
+      );
+      await writer.updateFilterList(AdFilterListSource.adguardDns);
+      // doubleclick.net overlaps built-in hosts, unique-filter-domain.example does not.
+      expect(
+        writer.totalRuleCount,
+        WebViewConfig.blockedAnalyticsHosts.length + 1,
+      );
 
-        final concurrentReader = AdBlockerService(
-          statusStore: statusStore,
-          cacheDirProvider: () async => tempDir,
-        );
-        await Future.wait([
-          concurrentReader.ensureLoaded(),
-          concurrentReader.ensureLoaded(),
-        ]);
-        expect(concurrentReader.downloadedCount, 2);
-        expect(
-          concurrentReader.shouldBlockUri(
-            Uri.parse('https://unique-filter-domain.example/ad.js'),
-            pageHost: 'shop.co.kr',
-          ),
-          isTrue,
-        );
-      },
-    );
+      final concurrentReader = AdBlockerService(
+        statusStore: statusStore,
+        cacheDirProvider: () async => tempDir,
+      );
+      await Future.wait([
+        concurrentReader.ensureLoaded(),
+        concurrentReader.ensureLoaded(),
+      ]);
+      expect(concurrentReader.downloadedCount, 2);
+      expect(
+        concurrentReader.shouldBlockUri(
+          Uri.parse('https://unique-filter-domain.example/ad.js'),
+          pageHost: 'shop.co.kr',
+        ),
+        isTrue,
+      );
+    });
 
     test('downloads, caches, reloads, and clears AdGuard/OISD filter lists cleanly', () async {
       final tempDir = await Directory.systemTemp.createTemp(

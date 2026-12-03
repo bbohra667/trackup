@@ -238,10 +238,60 @@ abstract final class AccentToneRegistry {
     pink,
   ];
 
+  static final RegExp _customHexRegex = RegExp(
+    r'^(?:custom:)?#?([0-9a-f]{6})$',
+  );
+
+  /// Parses `'custom:#RRGGBB'` or `'#RRGGBB'` keys into a [Color].
+  static Color? tryParseCustomColor(String key) {
+    final normalized = key.trim().toLowerCase();
+    final match = _customHexRegex.firstMatch(normalized);
+    if (match == null) return null;
+    final value = int.tryParse(match.group(1)!, radix: 16);
+    if (value == null) return null;
+    return Color(0xFF000000 | value);
+  }
+
+  /// Encodes a custom [color] into its persisted `'custom:#RRGGBB'` preference key.
+  static String customKeyForColor(Color color) {
+    final rgb = (color.toARGB32() & 0xFFFFFF)
+        .toRadixString(16)
+        .padLeft(6, '0')
+        .toUpperCase();
+    return 'custom:#$rgb';
+  }
+
+  /// Derives readable light/dark tonal tokens from an arbitrary custom [seed].
+  static TrackUpAccentTones fromCustomColor(Color seed) {
+    final lightScheme = ColorScheme.fromSeed(
+      seedColor: seed,
+      brightness: Brightness.light,
+    );
+    final darkScheme = ColorScheme.fromSeed(
+      seedColor: seed,
+      brightness: Brightness.dark,
+    );
+    return TrackUpAccentTones(
+      key: customKeyForColor(seed),
+      label: 'Custom',
+      seed: seed,
+      fill: seed,
+      onFill: seed.computeLuminance() > 0.42 ? sharedOnFill : Colors.white,
+      fgLight: lightScheme.primary,
+      softLight: lightScheme.primaryContainer,
+      fgDark: darkScheme.primary,
+      softDark: darkScheme.primaryContainer,
+    );
+  }
+
   static TrackUpAccentTones byKey(String key) {
     final normalized = key.trim().toLowerCase();
     for (final preset in presets) {
       if (preset.key == normalized) return preset;
+    }
+    final customColor = tryParseCustomColor(normalized);
+    if (customColor != null) {
+      return fromCustomColor(customColor);
     }
     return red;
   }

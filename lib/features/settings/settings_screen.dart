@@ -15,6 +15,7 @@ import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
 import 'ad_blocker_sheet.dart';
 import 'backup_restore_sheet.dart';
+import 'custom_accent_color_sheet.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
 /// the 10-swatch AccentTones selector, and core organization sub-routes.
@@ -103,6 +104,27 @@ class SettingsScreen extends ConsumerWidget {
                               prefs.accentColor.toLowerCase() == preset.key,
                           onTap: () => notifier.setAccentColor(preset.key),
                         ),
+                      _CustomAccentSwatch(
+                        customColor: AccentToneRegistry.tryParseCustomColor(
+                          prefs.accentColor,
+                        ),
+                        onTap: () async {
+                          final initial =
+                              AccentToneRegistry.tryParseCustomColor(
+                                prefs.accentColor,
+                              ) ??
+                              AccentToneRegistry.byKey(prefs.accentColor).fill;
+                          final picked = await showCustomAccentColorSheet(
+                            context,
+                            initialColor: initial,
+                          );
+                          if (picked != null) {
+                            await notifier.setAccentColor(
+                              AccentToneRegistry.customKeyForColor(picked),
+                            );
+                          }
+                        },
+                      ),
                     ],
                   ),
                   const Divider(height: 28),
@@ -374,6 +396,55 @@ class _AccentSwatch extends StatelessWidget {
             child: isSelected
                 ? Icon(Icons.check_rounded, size: 18, color: preset.onFill)
                 : null,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CustomAccentSwatch extends StatelessWidget {
+  const _CustomAccentSwatch({required this.customColor, required this.onTap});
+
+  final Color? customColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isSelected = customColor != null;
+    final iconColor = isSelected
+        ? (customColor!.computeLuminance() > 0.42
+              ? AccentToneRegistry.sharedOnFill
+              : Colors.white)
+        : colorScheme.onSurfaceVariant;
+
+    return Tooltip(
+      message: 'Custom Color',
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 40,
+          height: 40,
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: isSelected ? colorScheme.onSurface : colorScheme.outline,
+              width: isSelected ? 2.5 : 1.5,
+            ),
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: customColor ?? colorScheme.surfaceContainerHigh,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isSelected ? Icons.check_rounded : Icons.colorize_rounded,
+              size: 18,
+              color: iconColor,
+            ),
           ),
         ),
       ),

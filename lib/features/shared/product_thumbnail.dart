@@ -1,13 +1,15 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/preferences/product_image_cache.dart';
 import '../../data/preferences/product_image_style_store.dart';
 
-/// Renders a product thumbnail supporting both remote URLs and local image
-/// files with persisted Fit / Fill / Stretch / Crop styling, or a clean
-/// first-letter placeholder when no image is available.
-class ProductThumbnail extends StatelessWidget {
+/// Renders a product thumbnail supporting both local image files and cached
+/// remote URLs (via [ProductImageCache]) with persisted Fit / Fill / Stretch /
+/// Crop styling, or a clean first-letter placeholder when unavailable.
+class ProductThumbnail extends StatefulWidget {
   const ProductThumbnail({
     super.key,
     required this.imageUrl,
@@ -16,6 +18,7 @@ class ProductThumbnail extends StatelessWidget {
     this.borderRadius = 12,
     this.fallbackIcon = Icons.shopping_bag_outlined,
     this.placeholderText,
+    this.imageCache,
   });
 
   final String? imageUrl;
@@ -24,15 +27,68 @@ class ProductThumbnail extends StatelessWidget {
   final double borderRadius;
   final IconData fallbackIcon;
   final String? placeholderText;
+  final ProductImageCache? imageCache;
+
+  @override
+  State<ProductThumbnail> createState() => _ProductThumbnailState();
+}
+
+class _ProductThumbnailState extends State<ProductThumbnail> {
+  File? _cachedFile;
+
+  ProductImageCache get _cache =>
+      widget.imageCache ?? ProductImageCache.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncOrFetchImage();
+  }
+
+  @override
+  void didUpdateWidget(covariant ProductThumbnail oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.imageUrl != widget.imageUrl ||
+        oldWidget.imageCache != widget.imageCache) {
+      _syncOrFetchImage();
+    }
+  }
+
+  void _syncOrFetchImage() {
+    final trimmed = (widget.imageUrl ?? '').trim();
+    if (trimmed.isEmpty || ProductImageFileHelper.isLocalPath(trimmed)) {
+      _cachedFile = null;
+      return;
+    }
+
+    final syncHit = _cache.getCachedFileSync(trimmed);
+    if (syncHit != null) {
+      _cachedFile = syncHit;
+      return;
+    }
+
+    _cachedFile = null;
+    unawaited(_loadRemoteToCache(trimmed));
+  }
+
+  Future<void> _loadRemoteToCache(String url) async {
+    final file = await _cache.resolveOrFetch(url);
+    if (!mounted) return;
+    if ((widget.imageUrl ?? '').trim() != url) return;
+    if (file != null) {
+      setState(() => _cachedFile = file);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final trimmed = (imageUrl ?? '').trim();
-    final trimmedPlaceholder = (placeholderText ?? '').trim();
+    final trimmed = (widget.imageUrl ?? '').trim();
+    final trimmedPlaceholder = (widget.placeholderText ?? '').trim();
     final initialChar = trimmedPlaceholder.isNotEmpty
         ? trimmedPlaceholder.substring(0, 1).toUpperCase()
         : null;
+    final size = widget.size;
 
     Widget fallbackBox() => Container(
       width: size,
@@ -49,19 +105,24 @@ class ProductThumbnail extends StatelessWidget {
               ),
             )
           : Icon(
-              fallbackIcon,
+              widget.fallbackIcon,
               size: (size * 0.4).clamp(18.0, 42.0),
               color: colorScheme.onSurfaceVariant,
             ),
     );
 
-    if (trimmed.isEmpty) {
+    final isLocal = ProductImageFileHelper.isLocalPath(trimmed);
+    final File? fileToRender = isLocal
+        ? File(ProductImageFileHelper.resolveLocalPath(trimmed))
+        : _cachedFile;
+
+    if (trimmed.isEmpty || fileToRender == null) {
       return Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(widget.borderRadius),
           border: Border.all(color: colorScheme.outline.withValues(alpha: 0.6)),
         ),
         clipBehavior: Clip.antiAlias,
@@ -69,7 +130,7 @@ class ProductThumbnail extends StatelessWidget {
       );
     }
 
-    final boxFit = switch (style.fit) {
+    final boxFit = switch (widget.style.fit) {
       ProductImageFit.contain => BoxFit.contain,
       ProductImageFit.cover => BoxFit.cover,
       ProductImageFit.fill => BoxFit.fill,
@@ -78,50 +139,40 @@ class ProductThumbnail extends StatelessWidget {
 
     Widget frameWrapper(BuildContext _, Widget child, int? _, bool _) {
       Widget transformed = child;
-      if (style.fit == ProductImageFit.crop) {
+      if (widget.style.fit == ProductImageFit.crop) {
         transformed = Transform.translate(
-          offset: Offset(style.offsetX * size, style.offsetY * size),
-          child: Transform.scale(scale: style.zoom, child: child),
+          offset: Offset(
+            widget.style.offsetX * size,
+            widget.style.offsetY * size,
+          ),
+          child: Transform.scale(scale: widget.style.zoom, child: child),
         );
-      } else if (style.fit == ProductImageFit.contain) {
+      } else if (widget.style.fit == ProductImageFit.contain) {
         transformed = Padding(padding: const EdgeInsets.all(3), child: child);
       }
       return transformed;
     }
 
-    final isLocal = ProductImageFileHelper.isLocalPath(trimmed);
-    final Widget imageWidget = isLocal
-        ? Image.file(
-            File(ProductImageFileHelper.resolveLocalPath(trimmed)),
-            width: size,
-            height: size,
-            fit: boxFit,
-            alignment: Alignment.center,
-            frameBuilder: frameWrapper,
-            errorBuilder: (_, _, _) => fallbackBox(),
-          )
-        : Image.network(
-            trimmed,
-            width: size,
-            height: size,
-            fit: boxFit,
-            alignment: Alignment.center,
-            frameBuilder: frameWrapper,
-            errorBuilder: (_, _, _) => fallbackBox(),
-          );
-
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: style.fit == ProductImageFit.contain
+        color: widget.style.fit == ProductImageFit.contain
             ? Colors.white
             : colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(borderRadius),
+        borderRadius: BorderRadius.circular(widget.borderRadius),
         border: Border.all(color: colorScheme.outline.withValues(alpha: 0.6)),
       ),
       clipBehavior: Clip.antiAlias,
-      child: imageWidget,
+      child: Image.file(
+        fileToRender,
+        width: size,
+        height: size,
+        fit: boxFit,
+        alignment: Alignment.center,
+        frameBuilder: frameWrapper,
+        errorBuilder: (_, _, _) => fallbackBox(),
+      ),
     );
   }
 }
