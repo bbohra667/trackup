@@ -48,6 +48,7 @@ class TranslationsMr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$mr permissions = _Translations$permissions$mr._(_root);
 	@override late final _Translations$about$mr about = _Translations$about$mr._(_root);
 	@override late final _Translations$productDetails$mr productDetails = _Translations$productDetails$mr._(_root);
+	@override late final _Translations$update$mr update = _Translations$update$mr._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$mr extends Translations$settings$en {
 	@override String get recentlyDeleted => 'अलीकडे हटवलेले';
 	@override String get permissions => 'परवानग्या';
 	@override String get aboutTrackUp => 'TrackUp बद्दल';
+	@override String get autoCheckUpdates => 'अपडेट्स आपोआप तपासा';
+	@override String get autoCheckUpdatesSubtitle => 'ॲप उघडताना GitHub Releases तपासा';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$mr extends Translations$about$en {
 	@override String get openSourceLicenses => 'ओपन-सोर्स परवाने';
 	@override String get openSourceLicensesSubtitle => 'तृतीय-पक्ष पॅकेज सूचना पहा';
 	@override String get openLinkError => 'ब्राउझरमध्ये लिंक उघडता आली नाही.';
+	@override String get checkForUpdates => 'अपडेट्स तपासा';
+	@override String get checkingForUpdates => 'GitHub Releases तपासत आहे...';
+	@override String get upToDate => 'तुम्ही आधीपासूनच नवीनतम आवृत्ती वापरत आहात.';
+	@override String get updateCheckFailed => 'सध्या अपडेट्स तपासता आले नाहीत.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$mr extends Translations$productDetails$en {
 	@override String get checkNow => 'आत्ता तपासा';
 	@override String get clearLog => 'लॉग साफ करा';
 	@override String get watchLogCleared => 'वॉच लॉग साफ केला.';
+}
+
+// Path: update
+class _Translations$update$mr extends Translations$update$en {
+	_Translations$update$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'नवीन अपडेट उपलब्ध आहे';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'नवीन काय आहे';
+	@override String get noReleaseNotes => 'बग सुधारणा आणि कार्यक्षमता सुधारणा.';
+	@override String get updateNow => 'आता अपडेट करा';
+	@override String get downloadApk => 'APK डाउनलोड करा';
+	@override String downloading({required Object percent}) => 'APK डाउनलोड होत आहे... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 चेकसम तपासत आहे...';
+	@override String get startingInstaller => 'Android इंस्टॉलर उघडत आहे...';
+	@override String savedToDownloads({required Object path}) => '${path} मध्ये जतन केले';
+	@override String get installPermissionNeeded => 'Android सेटिंग्जमध्ये TrackUp ला अपडेट्स इंस्टॉल करण्याची परवानगी द्या, नंतर पुन्हा आता अपडेट करा वर टॅप करा.';
+	@override String get openSettings => 'सेटिंग्ज उघडा';
+	@override String get skipVersion => 'ही आवृत्ती वगळा';
+	@override String get viewOnGithub => 'GitHub वर पहा';
+	@override String get cancelDownload => 'रद्द करा';
+	@override String downloadFailed({required Object error}) => 'अपडेट अयशस्वी झाले: ${error}';
 }
 
 /// The flat map containing all translations for locale <mr>.
@@ -387,6 +419,8 @@ extension on TranslationsMr {
 			'settings.recentlyDeleted' => 'अलीकडे हटवलेले',
 			'settings.permissions' => 'परवानग्या',
 			'settings.aboutTrackUp' => 'TrackUp बद्दल',
+			'settings.autoCheckUpdates' => 'अपडेट्स आपोआप तपासा',
+			'settings.autoCheckUpdatesSubtitle' => 'ॲप उघडताना GitHub Releases तपासा',
 			'permissions.title' => 'परवानग्या',
 			'permissions.refreshStatus' => 'स्थिती रीफ्रेश करा',
 			'permissions.priceDropNotifications' => 'किंमत घट सूचना',
@@ -415,6 +449,10 @@ extension on TranslationsMr {
 			'about.openSourceLicenses' => 'ओपन-सोर्स परवाने',
 			'about.openSourceLicensesSubtitle' => 'तृतीय-पक्ष पॅकेज सूचना पहा',
 			'about.openLinkError' => 'ब्राउझरमध्ये लिंक उघडता आली नाही.',
+			'about.checkForUpdates' => 'अपडेट्स तपासा',
+			'about.checkingForUpdates' => 'GitHub Releases तपासत आहे...',
+			'about.upToDate' => 'तुम्ही आधीपासूनच नवीनतम आवृत्ती वापरत आहात.',
+			'about.updateCheckFailed' => 'सध्या अपडेट्स तपासता आले नाहीत.',
 			'productDetails.current' => 'सध्याची',
 			'productDetails.target' => 'लक्ष्य',
 			'productDetails.notSet' => 'सेट नाही',
@@ -425,6 +463,22 @@ extension on TranslationsMr {
 			'productDetails.checkNow' => 'आत्ता तपासा',
 			'productDetails.clearLog' => 'लॉग साफ करा',
 			'productDetails.watchLogCleared' => 'वॉच लॉग साफ केला.',
+			'update.title' => 'नवीन अपडेट उपलब्ध आहे',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'नवीन काय आहे',
+			'update.noReleaseNotes' => 'बग सुधारणा आणि कार्यक्षमता सुधारणा.',
+			'update.updateNow' => 'आता अपडेट करा',
+			'update.downloadApk' => 'APK डाउनलोड करा',
+			'update.downloading' => ({required Object percent}) => 'APK डाउनलोड होत आहे... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 चेकसम तपासत आहे...',
+			'update.startingInstaller' => 'Android इंस्टॉलर उघडत आहे...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} मध्ये जतन केले',
+			'update.installPermissionNeeded' => 'Android सेटिंग्जमध्ये TrackUp ला अपडेट्स इंस्टॉल करण्याची परवानगी द्या, नंतर पुन्हा आता अपडेट करा वर टॅप करा.',
+			'update.openSettings' => 'सेटिंग्ज उघडा',
+			'update.skipVersion' => 'ही आवृत्ती वगळा',
+			'update.viewOnGithub' => 'GitHub वर पहा',
+			'update.cancelDownload' => 'रद्द करा',
+			'update.downloadFailed' => ({required Object error}) => 'अपडेट अयशस्वी झाले: ${error}',
 			_ => null,
 		};
 	}

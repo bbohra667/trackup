@@ -114,7 +114,9 @@
     "backupRestore": "バックアップと復元",
     "recentlyDeleted": "最近削除した項目",
     "permissions": "権限",
-    "aboutTrackUp": "TrackUp について"
+    "aboutTrackUp": "TrackUp について",
+    "autoCheckUpdates": "アップデートを自動確認",
+    "autoCheckUpdatesSubtitle": "アプリ起動時に GitHub Releases を確認します"
   },
   "permissions": {
     "title": "権限",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "オープンソースライセンス",
     "openSourceLicensesSubtitle": "サードパーティパッケージの表記を見る",
-    "openLinkError": "ブラウザでリンクを開けませんでした。"
+    "openLinkError": "ブラウザでリンクを開けませんでした。",
+    "checkForUpdates": "アップデートを確認",
+    "checkingForUpdates": "GitHub Releases を確認中...",
+    "upToDate": "すでに最新バージョンをご利用です。",
+    "updateCheckFailed": "現在アップデートを確認できませんでした。"
   },
   "productDetails": {
     "current": "現在",
@@ -159,5 +165,23 @@
     "checkNow": "今すぐ確認",
     "clearLog": "ログを削除",
     "watchLogCleared": "監視ログを削除しました。"
+  },
+  "update": {
+    "title": "アップデートが利用可能",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "更新内容",
+    "noReleaseNotes": "バグ修正およびパフォーマンス改善。",
+    "updateNow": "今すぐ更新",
+    "downloadApk": "APK をダウンロード",
+    "downloading": "APK をダウンロード中... $percent%",
+    "verifyingSha256": "SHA-256 チェックサムを確認中...",
+    "startingInstaller": "Android インストーラーを起動中...",
+    "savedToDownloads": "$path に保存しました",
+    "installPermissionNeeded": "Android の設定で TrackUp にアプリのインストールを許可してから、もう一度「今すぐ更新」をタップしてください。",
+    "openSettings": "設定を開く",
+    "skipVersion": "このバージョンをスキップ",
+    "viewOnGithub": "GitHub で見る",
+    "cancelDownload": "キャンセル",
+    "downloadFailed": "アップデート失敗: $error"
   }
 }

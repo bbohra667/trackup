@@ -48,6 +48,7 @@ class TranslationsMs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ms permissions = _Translations$permissions$ms._(_root);
 	@override late final _Translations$about$ms about = _Translations$about$ms._(_root);
 	@override late final _Translations$productDetails$ms productDetails = _Translations$productDetails$ms._(_root);
+	@override late final _Translations$update$ms update = _Translations$update$ms._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ms extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Baru Dipadamkan';
 	@override String get permissions => 'Kebenaran';
 	@override String get aboutTrackUp => 'Perihal TrackUp';
+	@override String get autoCheckUpdates => 'Semak Kemas Kini Secara Automatik';
+	@override String get autoCheckUpdatesSubtitle => 'Semak GitHub Releases apabila membuka aplikasi';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ms extends Translations$about$en {
 	@override String get openSourceLicenses => 'Lesen Sumber Terbuka';
 	@override String get openSourceLicensesSubtitle => 'Lihat notis pakej pihak ketiga';
 	@override String get openLinkError => 'Tidak dapat membuka pautan dalam pelayar.';
+	@override String get checkForUpdates => 'Semak Kemas Kini';
+	@override String get checkingForUpdates => 'Menyemak GitHub Releases...';
+	@override String get upToDate => 'Anda sudah menggunakan versi terkini.';
+	@override String get updateCheckFailed => 'Tidak dapat menyemak kemas kini buat masa ini.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ms extends Translations$productDetails$en {
 	@override String get checkNow => 'Semak Sekarang';
 	@override String get clearLog => 'Kosongkan Log';
 	@override String get watchLogCleared => 'Log pantauan dikosongkan.';
+}
+
+// Path: update
+class _Translations$update$ms extends Translations$update$en {
+	_Translations$update$ms._(TranslationsMs root) : this._root = root, super.internal(root);
+
+	final TranslationsMs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kemas Kini Tersedia';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Pembaharuan';
+	@override String get noReleaseNotes => 'Pembaikan pepijat dan peningkatan prestasi.';
+	@override String get updateNow => 'Kemas Kini Sekarang';
+	@override String get downloadApk => 'Muat Turun APK';
+	@override String downloading({required Object percent}) => 'Memuat turun APK... ${percent}%';
+	@override String get verifyingSha256 => 'Mengesahkan checksum SHA-256...';
+	@override String get startingInstaller => 'Membuka pemasang Android...';
+	@override String savedToDownloads({required Object path}) => 'Disimpan ke ${path}';
+	@override String get installPermissionNeeded => 'Benarkan TrackUp memasang kemas kini dalam tetapan Android, kemudian ketik Kemas Kini Sekarang semula.';
+	@override String get openSettings => 'Buka Tetapan';
+	@override String get skipVersion => 'Langkau versi ini';
+	@override String get viewOnGithub => 'Lihat di GitHub';
+	@override String get cancelDownload => 'Batal';
+	@override String downloadFailed({required Object error}) => 'Kemas kini gagal: ${error}';
 }
 
 /// The flat map containing all translations for locale <ms>.
@@ -387,6 +419,8 @@ extension on TranslationsMs {
 			'settings.recentlyDeleted' => 'Baru Dipadamkan',
 			'settings.permissions' => 'Kebenaran',
 			'settings.aboutTrackUp' => 'Perihal TrackUp',
+			'settings.autoCheckUpdates' => 'Semak Kemas Kini Secara Automatik',
+			'settings.autoCheckUpdatesSubtitle' => 'Semak GitHub Releases apabila membuka aplikasi',
 			'permissions.title' => 'Kebenaran',
 			'permissions.refreshStatus' => 'Segarkan Status',
 			'permissions.priceDropNotifications' => 'Pemberitahuan Penurunan Harga',
@@ -415,6 +449,10 @@ extension on TranslationsMs {
 			'about.openSourceLicenses' => 'Lesen Sumber Terbuka',
 			'about.openSourceLicensesSubtitle' => 'Lihat notis pakej pihak ketiga',
 			'about.openLinkError' => 'Tidak dapat membuka pautan dalam pelayar.',
+			'about.checkForUpdates' => 'Semak Kemas Kini',
+			'about.checkingForUpdates' => 'Menyemak GitHub Releases...',
+			'about.upToDate' => 'Anda sudah menggunakan versi terkini.',
+			'about.updateCheckFailed' => 'Tidak dapat menyemak kemas kini buat masa ini.',
 			'productDetails.current' => 'Semasa',
 			'productDetails.target' => 'Sasaran',
 			'productDetails.notSet' => 'Belum ditetapkan',
@@ -425,6 +463,22 @@ extension on TranslationsMs {
 			'productDetails.checkNow' => 'Semak Sekarang',
 			'productDetails.clearLog' => 'Kosongkan Log',
 			'productDetails.watchLogCleared' => 'Log pantauan dikosongkan.',
+			'update.title' => 'Kemas Kini Tersedia',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Pembaharuan',
+			'update.noReleaseNotes' => 'Pembaikan pepijat dan peningkatan prestasi.',
+			'update.updateNow' => 'Kemas Kini Sekarang',
+			'update.downloadApk' => 'Muat Turun APK',
+			'update.downloading' => ({required Object percent}) => 'Memuat turun APK... ${percent}%',
+			'update.verifyingSha256' => 'Mengesahkan checksum SHA-256...',
+			'update.startingInstaller' => 'Membuka pemasang Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Disimpan ke ${path}',
+			'update.installPermissionNeeded' => 'Benarkan TrackUp memasang kemas kini dalam tetapan Android, kemudian ketik Kemas Kini Sekarang semula.',
+			'update.openSettings' => 'Buka Tetapan',
+			'update.skipVersion' => 'Langkau versi ini',
+			'update.viewOnGithub' => 'Lihat di GitHub',
+			'update.cancelDownload' => 'Batal',
+			'update.downloadFailed' => ({required Object error}) => 'Kemas kini gagal: ${error}',
 			_ => null,
 		};
 	}

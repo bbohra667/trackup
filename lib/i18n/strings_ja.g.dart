@@ -48,6 +48,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ja permissions = _Translations$permissions$ja._(_root);
 	@override late final _Translations$about$ja about = _Translations$about$ja._(_root);
 	@override late final _Translations$productDetails$ja productDetails = _Translations$productDetails$ja._(_root);
+	@override late final _Translations$update$ja update = _Translations$update$ja._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get recentlyDeleted => '最近削除した項目';
 	@override String get permissions => '権限';
 	@override String get aboutTrackUp => 'TrackUp について';
+	@override String get autoCheckUpdates => 'アップデートを自動確認';
+	@override String get autoCheckUpdatesSubtitle => 'アプリ起動時に GitHub Releases を確認します';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ja extends Translations$about$en {
 	@override String get openSourceLicenses => 'オープンソースライセンス';
 	@override String get openSourceLicensesSubtitle => 'サードパーティパッケージの表記を見る';
 	@override String get openLinkError => 'ブラウザでリンクを開けませんでした。';
+	@override String get checkForUpdates => 'アップデートを確認';
+	@override String get checkingForUpdates => 'GitHub Releases を確認中...';
+	@override String get upToDate => 'すでに最新バージョンをご利用です。';
+	@override String get updateCheckFailed => '現在アップデートを確認できませんでした。';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ja extends Translations$productDetails$en {
 	@override String get checkNow => '今すぐ確認';
 	@override String get clearLog => 'ログを削除';
 	@override String get watchLogCleared => '監視ログを削除しました。';
+}
+
+// Path: update
+class _Translations$update$ja extends Translations$update$en {
+	_Translations$update$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'アップデートが利用可能';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => '更新内容';
+	@override String get noReleaseNotes => 'バグ修正およびパフォーマンス改善。';
+	@override String get updateNow => '今すぐ更新';
+	@override String get downloadApk => 'APK をダウンロード';
+	@override String downloading({required Object percent}) => 'APK をダウンロード中... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 チェックサムを確認中...';
+	@override String get startingInstaller => 'Android インストーラーを起動中...';
+	@override String savedToDownloads({required Object path}) => '${path} に保存しました';
+	@override String get installPermissionNeeded => 'Android の設定で TrackUp にアプリのインストールを許可してから、もう一度「今すぐ更新」をタップしてください。';
+	@override String get openSettings => '設定を開く';
+	@override String get skipVersion => 'このバージョンをスキップ';
+	@override String get viewOnGithub => 'GitHub で見る';
+	@override String get cancelDownload => 'キャンセル';
+	@override String downloadFailed({required Object error}) => 'アップデート失敗: ${error}';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -387,6 +419,8 @@ extension on TranslationsJa {
 			'settings.recentlyDeleted' => '最近削除した項目',
 			'settings.permissions' => '権限',
 			'settings.aboutTrackUp' => 'TrackUp について',
+			'settings.autoCheckUpdates' => 'アップデートを自動確認',
+			'settings.autoCheckUpdatesSubtitle' => 'アプリ起動時に GitHub Releases を確認します',
 			'permissions.title' => '権限',
 			'permissions.refreshStatus' => '状態を更新',
 			'permissions.priceDropNotifications' => '値下げ通知',
@@ -415,6 +449,10 @@ extension on TranslationsJa {
 			'about.openSourceLicenses' => 'オープンソースライセンス',
 			'about.openSourceLicensesSubtitle' => 'サードパーティパッケージの表記を見る',
 			'about.openLinkError' => 'ブラウザでリンクを開けませんでした。',
+			'about.checkForUpdates' => 'アップデートを確認',
+			'about.checkingForUpdates' => 'GitHub Releases を確認中...',
+			'about.upToDate' => 'すでに最新バージョンをご利用です。',
+			'about.updateCheckFailed' => '現在アップデートを確認できませんでした。',
 			'productDetails.current' => '現在',
 			'productDetails.target' => '目標',
 			'productDetails.notSet' => '未設定',
@@ -425,6 +463,22 @@ extension on TranslationsJa {
 			'productDetails.checkNow' => '今すぐ確認',
 			'productDetails.clearLog' => 'ログを削除',
 			'productDetails.watchLogCleared' => '監視ログを削除しました。',
+			'update.title' => 'アップデートが利用可能',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => '更新内容',
+			'update.noReleaseNotes' => 'バグ修正およびパフォーマンス改善。',
+			'update.updateNow' => '今すぐ更新',
+			'update.downloadApk' => 'APK をダウンロード',
+			'update.downloading' => ({required Object percent}) => 'APK をダウンロード中... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 チェックサムを確認中...',
+			'update.startingInstaller' => 'Android インストーラーを起動中...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} に保存しました',
+			'update.installPermissionNeeded' => 'Android の設定で TrackUp にアプリのインストールを許可してから、もう一度「今すぐ更新」をタップしてください。',
+			'update.openSettings' => '設定を開く',
+			'update.skipVersion' => 'このバージョンをスキップ',
+			'update.viewOnGithub' => 'GitHub で見る',
+			'update.cancelDownload' => 'キャンセル',
+			'update.downloadFailed' => ({required Object error}) => 'アップデート失敗: ${error}',
 			_ => null,
 		};
 	}

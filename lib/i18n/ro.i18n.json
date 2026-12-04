@@ -114,7 +114,9 @@
     "backupRestore": "Backup și restaurare",
     "recentlyDeleted": "Șterse recent",
     "permissions": "Permisiuni",
-    "aboutTrackUp": "Despre TrackUp"
+    "aboutTrackUp": "Despre TrackUp",
+    "autoCheckUpdates": "Verificare automată a actualizărilor",
+    "autoCheckUpdatesSubtitle": "Verifică GitHub Releases la deschiderea aplicației"
   },
   "permissions": {
     "title": "Permisiuni",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licența Apache 2.0",
     "openSourceLicenses": "Licențe open-source",
     "openSourceLicensesSubtitle": "Vezi notificările pachetelor terțe",
-    "openLinkError": "Nu s-a putut deschide linkul în browser."
+    "openLinkError": "Nu s-a putut deschide linkul în browser.",
+    "checkForUpdates": "Caută actualizări",
+    "checkingForUpdates": "Se verifică GitHub Releases...",
+    "upToDate": "Folosești deja cea mai recentă versiune.",
+    "updateCheckFailed": "Nu s-au putut verifica actualizările acum."
   },
   "productDetails": {
     "current": "Curent",
@@ -159,5 +165,23 @@
     "checkNow": "Verifică acum",
     "clearLog": "Șterge jurnalul",
     "watchLogCleared": "Jurnalul a fost șters."
+  },
+  "update": {
+    "title": "Actualizare disponibilă",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Noutăți",
+    "noReleaseNotes": "Remedieri de erori și îmbunătățiri de performanță.",
+    "updateNow": "Actualizează acum",
+    "downloadApk": "Descarcă APK",
+    "downloading": "Se descarcă APK... $percent%",
+    "verifyingSha256": "Se verifică suma SHA-256...",
+    "startingInstaller": "Se deschide programul de instalare Android...",
+    "savedToDownloads": "Salvat în $path",
+    "installPermissionNeeded": "Permite aplicației TrackUp să instaleze actualizări din setările Android, apoi atinge din nou Actualizează acum.",
+    "openSettings": "Deschide setările",
+    "skipVersion": "Omite această versiune",
+    "viewOnGithub": "Vezi pe GitHub",
+    "cancelDownload": "Anulează",
+    "downloadFailed": "Actualizarea a eșuat: $error"
   }
 }

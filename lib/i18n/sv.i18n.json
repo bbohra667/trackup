@@ -114,7 +114,9 @@
     "backupRestore": "Säkerhetskopia & återställ",
     "recentlyDeleted": "Nyligen borttagna",
     "permissions": "Behörigheter",
-    "aboutTrackUp": "Om TrackUp"
+    "aboutTrackUp": "Om TrackUp",
+    "autoCheckUpdates": "Sök efter uppdateringar automatiskt",
+    "autoCheckUpdatesSubtitle": "Kontrollera GitHub Releases när appen öppnas"
   },
   "permissions": {
     "title": "Behörigheter",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Öppen källkodslicenser",
     "openSourceLicensesSubtitle": "Visa tredjepartspakets notiser",
-    "openLinkError": "Kunde inte öppna länken i webbläsaren."
+    "openLinkError": "Kunde inte öppna länken i webbläsaren.",
+    "checkForUpdates": "Sök efter uppdateringar",
+    "checkingForUpdates": "Kontrollerar GitHub Releases...",
+    "upToDate": "Du har redan den senaste versionen.",
+    "updateCheckFailed": "Kunde inte söka efter uppdateringar just nu."
   },
   "productDetails": {
     "current": "Aktuellt",
@@ -159,5 +165,23 @@
     "checkNow": "Kontrollera nu",
     "clearLog": "Rensa logg",
     "watchLogCleared": "Bevakningsloggen rensad."
+  },
+  "update": {
+    "title": "Uppdatering tillgänglig",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Nyheter",
+    "noReleaseNotes": "Buggfixar och prestandaförbättringar.",
+    "updateNow": "Uppdatera nu",
+    "downloadApk": "Ladda ner APK",
+    "downloading": "Laddar ner APK... $percent%",
+    "verifyingSha256": "Verifierar SHA-256-kontrollsumma...",
+    "startingInstaller": "Öppnar Android-installeraren...",
+    "savedToDownloads": "Sparad i $path",
+    "installPermissionNeeded": "Tillåt TrackUp att installera uppdateringar i Android-inställningarna och tryck sedan på Uppdatera nu igen.",
+    "openSettings": "Öppna inställningar",
+    "skipVersion": "Hoppa över den här versionen",
+    "viewOnGithub": "Visa på GitHub",
+    "cancelDownload": "Avbryt",
+    "downloadFailed": "Uppdateringen misslyckades: $error"
   }
 }

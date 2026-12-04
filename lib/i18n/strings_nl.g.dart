@@ -48,6 +48,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$nl permissions = _Translations$permissions$nl._(_root);
 	@override late final _Translations$about$nl about = _Translations$about$nl._(_root);
 	@override late final _Translations$productDetails$nl productDetails = _Translations$productDetails$nl._(_root);
+	@override late final _Translations$update$nl update = _Translations$update$nl._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Onlangs verwijderd';
 	@override String get permissions => 'Machtigingen';
 	@override String get aboutTrackUp => 'Over TrackUp';
+	@override String get autoCheckUpdates => 'Automatisch controleren op updates';
+	@override String get autoCheckUpdatesSubtitle => 'Controleer GitHub Releases bij het openen van de app';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$nl extends Translations$about$en {
 	@override String get openSourceLicenses => 'Open-source licenties';
 	@override String get openSourceLicensesSubtitle => 'Licentievermeldingen bekijken';
 	@override String get openLinkError => 'Kan link niet openen in browser.';
+	@override String get checkForUpdates => 'Controleren op updates';
+	@override String get checkingForUpdates => 'GitHub Releases controleren...';
+	@override String get upToDate => 'Je gebruikt al de nieuwste versie.';
+	@override String get updateCheckFailed => 'Kan momenteel niet op updates controleren.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$nl extends Translations$productDetails$en {
 	@override String get checkNow => 'Nu controleren';
 	@override String get clearLog => 'Log wissen';
 	@override String get watchLogCleared => 'Controlelog gewist.';
+}
+
+// Path: update
+class _Translations$update$nl extends Translations$update$en {
+	_Translations$update$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Update beschikbaar';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Wat is er nieuw';
+	@override String get noReleaseNotes => 'Bugfixes en prestatieverbeteringen.';
+	@override String get updateNow => 'Nu bijwerken';
+	@override String get downloadApk => 'APK downloaden';
+	@override String downloading({required Object percent}) => 'APK downloaden... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256-controlesom verifiëren...';
+	@override String get startingInstaller => 'Android-installatieprogramma openen...';
+	@override String savedToDownloads({required Object path}) => 'Opgeslagen in ${path}';
+	@override String get installPermissionNeeded => 'Geef TrackUp toestemming om updates te installeren in de Android-instellingen en tik daarna opnieuw op Nu bijwerken.';
+	@override String get openSettings => 'Instellingen openen';
+	@override String get skipVersion => 'Deze versie overslaan';
+	@override String get viewOnGithub => 'Bekijken op GitHub';
+	@override String get cancelDownload => 'Annuleren';
+	@override String downloadFailed({required Object error}) => 'Update mislukt: ${error}';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -387,6 +419,8 @@ extension on TranslationsNl {
 			'settings.recentlyDeleted' => 'Onlangs verwijderd',
 			'settings.permissions' => 'Machtigingen',
 			'settings.aboutTrackUp' => 'Over TrackUp',
+			'settings.autoCheckUpdates' => 'Automatisch controleren op updates',
+			'settings.autoCheckUpdatesSubtitle' => 'Controleer GitHub Releases bij het openen van de app',
 			'permissions.title' => 'Machtigingen',
 			'permissions.refreshStatus' => 'Status vernieuwen',
 			'permissions.priceDropNotifications' => 'Prijsdaling-meldingen',
@@ -415,6 +449,10 @@ extension on TranslationsNl {
 			'about.openSourceLicenses' => 'Open-source licenties',
 			'about.openSourceLicensesSubtitle' => 'Licentievermeldingen bekijken',
 			'about.openLinkError' => 'Kan link niet openen in browser.',
+			'about.checkForUpdates' => 'Controleren op updates',
+			'about.checkingForUpdates' => 'GitHub Releases controleren...',
+			'about.upToDate' => 'Je gebruikt al de nieuwste versie.',
+			'about.updateCheckFailed' => 'Kan momenteel niet op updates controleren.',
 			'productDetails.current' => 'Huidig',
 			'productDetails.target' => 'Doel',
 			'productDetails.notSet' => 'Niet ingesteld',
@@ -425,6 +463,22 @@ extension on TranslationsNl {
 			'productDetails.checkNow' => 'Nu controleren',
 			'productDetails.clearLog' => 'Log wissen',
 			'productDetails.watchLogCleared' => 'Controlelog gewist.',
+			'update.title' => 'Update beschikbaar',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Wat is er nieuw',
+			'update.noReleaseNotes' => 'Bugfixes en prestatieverbeteringen.',
+			'update.updateNow' => 'Nu bijwerken',
+			'update.downloadApk' => 'APK downloaden',
+			'update.downloading' => ({required Object percent}) => 'APK downloaden... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256-controlesom verifiëren...',
+			'update.startingInstaller' => 'Android-installatieprogramma openen...',
+			'update.savedToDownloads' => ({required Object path}) => 'Opgeslagen in ${path}',
+			'update.installPermissionNeeded' => 'Geef TrackUp toestemming om updates te installeren in de Android-instellingen en tik daarna opnieuw op Nu bijwerken.',
+			'update.openSettings' => 'Instellingen openen',
+			'update.skipVersion' => 'Deze versie overslaan',
+			'update.viewOnGithub' => 'Bekijken op GitHub',
+			'update.cancelDownload' => 'Annuleren',
+			'update.downloadFailed' => ({required Object error}) => 'Update mislukt: ${error}',
 			_ => null,
 		};
 	}

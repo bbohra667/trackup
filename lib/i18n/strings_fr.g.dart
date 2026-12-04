@@ -48,6 +48,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$fr permissions = _Translations$permissions$fr._(_root);
 	@override late final _Translations$about$fr about = _Translations$about$fr._(_root);
 	@override late final _Translations$productDetails$fr productDetails = _Translations$productDetails$fr._(_root);
+	@override late final _Translations$update$fr update = _Translations$update$fr._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Supprimés récemment';
 	@override String get permissions => 'Autorisations';
 	@override String get aboutTrackUp => 'À propos de TrackUp';
+	@override String get autoCheckUpdates => 'Vérifier automatiquement les mises à jour';
+	@override String get autoCheckUpdatesSubtitle => 'Consulter GitHub Releases à l\'ouverture de l\'app';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$fr extends Translations$about$en {
 	@override String get openSourceLicenses => 'Licences open source';
 	@override String get openSourceLicensesSubtitle => 'Voir les mentions des paquets tiers';
 	@override String get openLinkError => 'Impossible d\'ouvrir le lien dans le navigateur.';
+	@override String get checkForUpdates => 'Rechercher des mises à jour';
+	@override String get checkingForUpdates => 'Vérification de GitHub Releases...';
+	@override String get upToDate => 'Vous utilisez déjà la dernière version.';
+	@override String get updateCheckFailed => 'Impossible de vérifier les mises à jour pour le moment.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$fr extends Translations$productDetails$en {
 	@override String get checkNow => 'Vérifier';
 	@override String get clearLog => 'Vider le journal';
 	@override String get watchLogCleared => 'Journal de suivi vidé.';
+}
+
+// Path: update
+class _Translations$update$fr extends Translations$update$en {
+	_Translations$update$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mise à jour disponible';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Nouveautés';
+	@override String get noReleaseNotes => 'Corrections de bogues et améliorations des performances.';
+	@override String get updateNow => 'Mettre à jour';
+	@override String get downloadApk => 'Télécharger l\'APK';
+	@override String downloading({required Object percent}) => 'Téléchargement de l\'APK... ${percent}%';
+	@override String get verifyingSha256 => 'Vérification de la somme SHA-256...';
+	@override String get startingInstaller => 'Ouverture de l\'installateur Android...';
+	@override String savedToDownloads({required Object path}) => 'Enregistré dans ${path}';
+	@override String get installPermissionNeeded => 'Autorisez TrackUp à installer des mises à jour dans les paramètres Android, puis appuyez à nouveau sur Mettre à jour.';
+	@override String get openSettings => 'Ouvrir les paramètres';
+	@override String get skipVersion => 'Ignorer cette version';
+	@override String get viewOnGithub => 'Voir sur GitHub';
+	@override String get cancelDownload => 'Annuler';
+	@override String downloadFailed({required Object error}) => 'Échec de la mise à jour : ${error}';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -387,6 +419,8 @@ extension on TranslationsFr {
 			'settings.recentlyDeleted' => 'Supprimés récemment',
 			'settings.permissions' => 'Autorisations',
 			'settings.aboutTrackUp' => 'À propos de TrackUp',
+			'settings.autoCheckUpdates' => 'Vérifier automatiquement les mises à jour',
+			'settings.autoCheckUpdatesSubtitle' => 'Consulter GitHub Releases à l\'ouverture de l\'app',
 			'permissions.title' => 'Autorisations',
 			'permissions.refreshStatus' => 'Actualiser',
 			'permissions.priceDropNotifications' => 'Notifications de baisse de prix',
@@ -415,6 +449,10 @@ extension on TranslationsFr {
 			'about.openSourceLicenses' => 'Licences open source',
 			'about.openSourceLicensesSubtitle' => 'Voir les mentions des paquets tiers',
 			'about.openLinkError' => 'Impossible d\'ouvrir le lien dans le navigateur.',
+			'about.checkForUpdates' => 'Rechercher des mises à jour',
+			'about.checkingForUpdates' => 'Vérification de GitHub Releases...',
+			'about.upToDate' => 'Vous utilisez déjà la dernière version.',
+			'about.updateCheckFailed' => 'Impossible de vérifier les mises à jour pour le moment.',
 			'productDetails.current' => 'Actuel',
 			'productDetails.target' => 'Cible',
 			'productDetails.notSet' => 'Non définie',
@@ -425,6 +463,22 @@ extension on TranslationsFr {
 			'productDetails.checkNow' => 'Vérifier',
 			'productDetails.clearLog' => 'Vider le journal',
 			'productDetails.watchLogCleared' => 'Journal de suivi vidé.',
+			'update.title' => 'Mise à jour disponible',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Nouveautés',
+			'update.noReleaseNotes' => 'Corrections de bogues et améliorations des performances.',
+			'update.updateNow' => 'Mettre à jour',
+			'update.downloadApk' => 'Télécharger l\'APK',
+			'update.downloading' => ({required Object percent}) => 'Téléchargement de l\'APK... ${percent}%',
+			'update.verifyingSha256' => 'Vérification de la somme SHA-256...',
+			'update.startingInstaller' => 'Ouverture de l\'installateur Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Enregistré dans ${path}',
+			'update.installPermissionNeeded' => 'Autorisez TrackUp à installer des mises à jour dans les paramètres Android, puis appuyez à nouveau sur Mettre à jour.',
+			'update.openSettings' => 'Ouvrir les paramètres',
+			'update.skipVersion' => 'Ignorer cette version',
+			'update.viewOnGithub' => 'Voir sur GitHub',
+			'update.cancelDownload' => 'Annuler',
+			'update.downloadFailed' => ({required Object error}) => 'Échec de la mise à jour : ${error}',
 			_ => null,
 		};
 	}

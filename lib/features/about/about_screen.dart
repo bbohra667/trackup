@@ -8,6 +8,7 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../i18n/supported_languages.dart';
+import '../shared/app_update_sheet.dart';
 
 /// Displays TrackUp's open-source mission, GitHub & license links, app version,
 /// and a 5-tap version shortcut to unlock Developer Options ([DebugScreen]).
@@ -26,6 +27,7 @@ class AboutScreen extends ConsumerStatefulWidget {
 class _AboutScreenState extends ConsumerState<AboutScreen> {
   String _versionLabel = 'v1.0.0';
   int _tapCount = 0;
+  bool _checkingForUpdates = false;
 
   @override
   void initState() {
@@ -81,6 +83,34 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     }
   }
 
+  Future<void> _checkForUpdates() async {
+    if (_checkingForUpdates) return;
+    final strings = tr(context);
+    setState(() => _checkingForUpdates = true);
+    try {
+      final update = await ref
+          .read(appUpdateServiceProvider)
+          .checkForUpdate(ignoreSkipped: true);
+      if (!mounted) return;
+      if (update != null) {
+        await showAppUpdateSheet(context, update);
+      } else {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.about.upToDate)));
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.about.updateCheckFailed)),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _checkingForUpdates = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = tr(context);
@@ -129,6 +159,22 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     style: context.expressiveText.priceSmall,
                   ),
                   onTap: () => _onVersionTap(devEnabled),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.system_update_rounded),
+                  title: Text(strings.about.checkForUpdates),
+                  subtitle: _checkingForUpdates
+                      ? Text(strings.about.checkingForUpdates)
+                      : null,
+                  trailing: _checkingForUpdates
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.chevron_right_rounded),
+                  onTap: _checkingForUpdates ? null : _checkForUpdates,
                 ),
                 if (devEnabled) ...[
                   const Divider(height: 1),

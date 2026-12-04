@@ -114,7 +114,9 @@
     "backupRestore": "Sao lưu & Khôi phục",
     "recentlyDeleted": "Đã xóa gần đây",
     "permissions": "Quyền",
-    "aboutTrackUp": "Giới thiệu TrackUp"
+    "aboutTrackUp": "Giới thiệu TrackUp",
+    "autoCheckUpdates": "Tự động kiểm tra cập nhật",
+    "autoCheckUpdatesSubtitle": "Kiểm tra GitHub Releases khi mở ứng dụng"
   },
   "permissions": {
     "title": "Quyền",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Giấy phép mã nguồn mở",
     "openSourceLicensesSubtitle": "Xem thông báo các gói bên thứ ba",
-    "openLinkError": "Không thể mở liên kết trong trình duyệt."
+    "openLinkError": "Không thể mở liên kết trong trình duyệt.",
+    "checkForUpdates": "Kiểm tra cập nhật",
+    "checkingForUpdates": "Đang kiểm tra GitHub Releases...",
+    "upToDate": "Bạn đang dùng phiên bản mới nhất.",
+    "updateCheckFailed": "Hiện không thể kiểm tra cập nhật."
   },
   "productDetails": {
     "current": "Hiện tại",
@@ -159,5 +165,23 @@
     "checkNow": "Kiểm tra ngay",
     "clearLog": "Xóa nhật ký",
     "watchLogCleared": "Đã xóa nhật ký theo dõi."
+  },
+  "update": {
+    "title": "Có bản cập nhật mới",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Điểm mới",
+    "noReleaseNotes": "Sửa lỗi và cải thiện hiệu năng.",
+    "updateNow": "Cập nhật ngay",
+    "downloadApk": "Tải APK",
+    "downloading": "Đang tải APK... $percent%",
+    "verifyingSha256": "Đang xác minh mã SHA-256...",
+    "startingInstaller": "Đang mở trình cài đặt Android...",
+    "savedToDownloads": "Đã lưu vào $path",
+    "installPermissionNeeded": "Cho phép TrackUp cài đặt bản cập nhật trong cài đặt Android, rồi chạm lại Cập nhật ngay.",
+    "openSettings": "Mở cài đặt",
+    "skipVersion": "Bỏ qua phiên bản này",
+    "viewOnGithub": "Xem trên GitHub",
+    "cancelDownload": "Hủy",
+    "downloadFailed": "Cập nhật thất bại: $error"
   }
 }

@@ -48,6 +48,7 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$th permissions = _Translations$permissions$th._(_root);
 	@override late final _Translations$about$th about = _Translations$about$th._(_root);
 	@override late final _Translations$productDetails$th productDetails = _Translations$productDetails$th._(_root);
+	@override late final _Translations$update$th update = _Translations$update$th._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$th extends Translations$settings$en {
 	@override String get recentlyDeleted => 'ที่เพิ่งลบ';
 	@override String get permissions => 'สิทธิ์การใช้งาน';
 	@override String get aboutTrackUp => 'เกี่ยวกับ TrackUp';
+	@override String get autoCheckUpdates => 'ตรวจสอบอัปเดตอัตโนมัติ';
+	@override String get autoCheckUpdatesSubtitle => 'ตรวจสอบ GitHub Releases เมื่อเปิดแอป';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$th extends Translations$about$en {
 	@override String get openSourceLicenses => 'สัญญาอนุญาตโอเพ่นซอร์ส';
 	@override String get openSourceLicensesSubtitle => 'ดูรายละเอียดแพ็กเกจภายนอก';
 	@override String get openLinkError => 'ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้';
+	@override String get checkForUpdates => 'ตรวจสอบการอัปเดต';
+	@override String get checkingForUpdates => 'กำลังตรวจสอบ GitHub Releases...';
+	@override String get upToDate => 'คุณใช้เวอร์ชันล่าสุดอยู่แล้ว';
+	@override String get updateCheckFailed => 'ไม่สามารถตรวจสอบการอัปเดตได้ในขณะนี้';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$th extends Translations$productDetails$en {
 	@override String get checkNow => 'ตรวจตอนนี้';
 	@override String get clearLog => 'ล้างบันทึก';
 	@override String get watchLogCleared => 'ล้างบันทึกการตรวจแล้ว';
+}
+
+// Path: update
+class _Translations$update$th extends Translations$update$en {
+	_Translations$update$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'มีอัปเดตใหม่';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'มีอะไรใหม่';
+	@override String get noReleaseNotes => 'แก้ไขข้อบกพร่องและปรับปรุงประสิทธิภาพ';
+	@override String get updateNow => 'อัปเดตทันที';
+	@override String get downloadApk => 'ดาวน์โหลด APK';
+	@override String downloading({required Object percent}) => 'กำลังดาวน์โหลด APK... ${percent}%';
+	@override String get verifyingSha256 => 'กำลังตรวจสอบค่า SHA-256...';
+	@override String get startingInstaller => 'กำลังเปิดตัวติดตั้ง Android...';
+	@override String savedToDownloads({required Object path}) => 'บันทึกไปยัง ${path} แล้ว';
+	@override String get installPermissionNeeded => 'อนุญาตให้ TrackUp ติดตั้งอัปเดตในการตั้งค่า Android จากนั้นแตะอัปเดตทันทีอีกครั้ง';
+	@override String get openSettings => 'เปิดการตั้งค่า';
+	@override String get skipVersion => 'ข้ามเวอร์ชันนี้';
+	@override String get viewOnGithub => 'ดูบน GitHub';
+	@override String get cancelDownload => 'ยกเลิก';
+	@override String downloadFailed({required Object error}) => 'อัปเดตไม่สำเร็จ: ${error}';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -387,6 +419,8 @@ extension on TranslationsTh {
 			'settings.recentlyDeleted' => 'ที่เพิ่งลบ',
 			'settings.permissions' => 'สิทธิ์การใช้งาน',
 			'settings.aboutTrackUp' => 'เกี่ยวกับ TrackUp',
+			'settings.autoCheckUpdates' => 'ตรวจสอบอัปเดตอัตโนมัติ',
+			'settings.autoCheckUpdatesSubtitle' => 'ตรวจสอบ GitHub Releases เมื่อเปิดแอป',
 			'permissions.title' => 'สิทธิ์การใช้งาน',
 			'permissions.refreshStatus' => 'รีเฟรชสถานะ',
 			'permissions.priceDropNotifications' => 'การแจ้งเตือนราคาลดลง',
@@ -415,6 +449,10 @@ extension on TranslationsTh {
 			'about.openSourceLicenses' => 'สัญญาอนุญาตโอเพ่นซอร์ส',
 			'about.openSourceLicensesSubtitle' => 'ดูรายละเอียดแพ็กเกจภายนอก',
 			'about.openLinkError' => 'ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้',
+			'about.checkForUpdates' => 'ตรวจสอบการอัปเดต',
+			'about.checkingForUpdates' => 'กำลังตรวจสอบ GitHub Releases...',
+			'about.upToDate' => 'คุณใช้เวอร์ชันล่าสุดอยู่แล้ว',
+			'about.updateCheckFailed' => 'ไม่สามารถตรวจสอบการอัปเดตได้ในขณะนี้',
 			'productDetails.current' => 'ปัจจุบัน',
 			'productDetails.target' => 'เป้าหมาย',
 			'productDetails.notSet' => 'ยังไม่ตั้งค่า',
@@ -425,6 +463,22 @@ extension on TranslationsTh {
 			'productDetails.checkNow' => 'ตรวจตอนนี้',
 			'productDetails.clearLog' => 'ล้างบันทึก',
 			'productDetails.watchLogCleared' => 'ล้างบันทึกการตรวจแล้ว',
+			'update.title' => 'มีอัปเดตใหม่',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'มีอะไรใหม่',
+			'update.noReleaseNotes' => 'แก้ไขข้อบกพร่องและปรับปรุงประสิทธิภาพ',
+			'update.updateNow' => 'อัปเดตทันที',
+			'update.downloadApk' => 'ดาวน์โหลด APK',
+			'update.downloading' => ({required Object percent}) => 'กำลังดาวน์โหลด APK... ${percent}%',
+			'update.verifyingSha256' => 'กำลังตรวจสอบค่า SHA-256...',
+			'update.startingInstaller' => 'กำลังเปิดตัวติดตั้ง Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'บันทึกไปยัง ${path} แล้ว',
+			'update.installPermissionNeeded' => 'อนุญาตให้ TrackUp ติดตั้งอัปเดตในการตั้งค่า Android จากนั้นแตะอัปเดตทันทีอีกครั้ง',
+			'update.openSettings' => 'เปิดการตั้งค่า',
+			'update.skipVersion' => 'ข้ามเวอร์ชันนี้',
+			'update.viewOnGithub' => 'ดูบน GitHub',
+			'update.cancelDownload' => 'ยกเลิก',
+			'update.downloadFailed' => ({required Object error}) => 'อัปเดตไม่สำเร็จ: ${error}',
 			_ => null,
 		};
 	}

@@ -114,7 +114,9 @@
     "backupRestore": "پشتیبان‌گیری و بازیابی",
     "recentlyDeleted": "حذف‌شده‌های اخیر",
     "permissions": "مجوزها",
-    "aboutTrackUp": "درباره TrackUp"
+    "aboutTrackUp": "درباره TrackUp",
+    "autoCheckUpdates": "بررسی خودکار به‌روزرسانی‌ها",
+    "autoCheckUpdatesSubtitle": "بررسی GitHub Releases هنگام باز کردن برنامه"
   },
   "permissions": {
     "title": "مجوزها",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "مجوز Apache 2.0",
     "openSourceLicenses": "مجوزهای متن‌باز",
     "openSourceLicensesSubtitle": "مشاهده اطلاعیه‌های بسته‌های جانبی",
-    "openLinkError": "باز کردن لینک در مرورگر ممکن نشد."
+    "openLinkError": "باز کردن لینک در مرورگر ممکن نشد.",
+    "checkForUpdates": "بررسی به‌روزرسانی‌ها",
+    "checkingForUpdates": "در حال بررسی GitHub Releases...",
+    "upToDate": "شما در حال حاضر از آخرین نسخه استفاده می‌کنید.",
+    "updateCheckFailed": "امکان بررسی به‌روزرسانی‌ها در حال حاضر وجود ندارد."
   },
   "productDetails": {
     "current": "فعلی",
@@ -159,5 +165,23 @@
     "checkNow": "بررسی اکنون",
     "clearLog": "پاک کردن گزارش",
     "watchLogCleared": "گزارش پایش پاک شد."
+  },
+  "update": {
+    "title": "به‌روزرسانی موجود است",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "تغییرات جدید",
+    "noReleaseNotes": "رفع اشکالات و بهبود عملکرد.",
+    "updateNow": "به‌روزرسانی اکنون",
+    "downloadApk": "دانلود APK",
+    "downloading": "در حال دانلود APK... $percent%",
+    "verifyingSha256": "در حال تأیید چک‌سام SHA-256...",
+    "startingInstaller": "در حال باز کردن نصب‌کننده اندروید...",
+    "savedToDownloads": "در $path ذخیره شد",
+    "installPermissionNeeded": "در تنظیمات اندروید به TrackUp اجازه نصب به‌روزرسانی‌ها را بدهید، سپس دوباره «به‌روزرسانی اکنون» را بزنید.",
+    "openSettings": "باز کردن تنظیمات",
+    "skipVersion": "رد کردن این نسخه",
+    "viewOnGithub": "مشاهده در GitHub",
+    "cancelDownload": "لغو",
+    "downloadFailed": "به‌روزرسانی ناموفق بود: $error"
   }
 }

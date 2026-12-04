@@ -114,7 +114,9 @@
     "backupRestore": "Backup & Wiederherstellung",
     "recentlyDeleted": "Zuletzt gelöscht",
     "permissions": "Berechtigungen",
-    "aboutTrackUp": "Über TrackUp"
+    "aboutTrackUp": "Über TrackUp",
+    "autoCheckUpdates": "Automatisch nach Updates suchen",
+    "autoCheckUpdatesSubtitle": "Beim App-Start auf GitHub Releases prüfen"
   },
   "permissions": {
     "title": "Berechtigungen",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache-Lizenz 2.0",
     "openSourceLicenses": "Open-Source-Lizenzen",
     "openSourceLicensesSubtitle": "Hinweise zu Drittanbieter-Paketen ansehen",
-    "openLinkError": "Link konnte nicht im Browser geöffnet werden."
+    "openLinkError": "Link konnte nicht im Browser geöffnet werden.",
+    "checkForUpdates": "Nach Updates suchen",
+    "checkingForUpdates": "GitHub Releases werden geprüft...",
+    "upToDate": "Du nutzt bereits die neueste Version.",
+    "updateCheckFailed": "Updates konnten derzeit nicht geprüft werden."
   },
   "productDetails": {
     "current": "Aktuell",
@@ -159,5 +165,23 @@
     "checkNow": "Jetzt prüfen",
     "clearLog": "Protokoll leeren",
     "watchLogCleared": "Prüfprotokoll geleert."
+  },
+  "update": {
+    "title": "Update verfügbar",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Neuigkeiten",
+    "noReleaseNotes": "Fehlerbehebungen und Leistungsverbesserungen.",
+    "updateNow": "Jetzt aktualisieren",
+    "downloadApk": "APK herunterladen",
+    "downloading": "APK wird heruntergeladen... $percent%",
+    "verifyingSha256": "SHA-256-Prüfsumme wird überprüft...",
+    "startingInstaller": "Android-Installer wird geöffnet...",
+    "savedToDownloads": "Gespeichert unter $path",
+    "installPermissionNeeded": "Erlaube TrackUp in den Android-Einstellungen die Installation von Updates und tippe dann erneut auf „Jetzt aktualisieren“.",
+    "openSettings": "Einstellungen öffnen",
+    "skipVersion": "Diese Version überspringen",
+    "viewOnGithub": "Auf GitHub ansehen",
+    "cancelDownload": "Abbrechen",
+    "downloadFailed": "Update fehlgeschlagen: $error"
   }
 }

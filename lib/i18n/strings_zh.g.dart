@@ -48,6 +48,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$zh permissions = _Translations$permissions$zh._(_root);
 	@override late final _Translations$about$zh about = _Translations$about$zh._(_root);
 	@override late final _Translations$productDetails$zh productDetails = _Translations$productDetails$zh._(_root);
+	@override late final _Translations$update$zh update = _Translations$update$zh._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$zh extends Translations$settings$en {
 	@override String get recentlyDeleted => '最近删除';
 	@override String get permissions => '权限';
 	@override String get aboutTrackUp => '关于 TrackUp';
+	@override String get autoCheckUpdates => '自动检查更新';
+	@override String get autoCheckUpdatesSubtitle => '打开应用时检查 GitHub Releases';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$zh extends Translations$about$en {
 	@override String get openSourceLicenses => '第三方开源许可';
 	@override String get openSourceLicensesSubtitle => '查看依赖包许可声明';
 	@override String get openLinkError => '无法在浏览器中打开链接。';
+	@override String get checkForUpdates => '检查更新';
+	@override String get checkingForUpdates => '正在检查 GitHub Releases...';
+	@override String get upToDate => '当前已是最新版本。';
+	@override String get updateCheckFailed => '暂时无法检查更新。';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$zh extends Translations$productDetails$en {
 	@override String get checkNow => '立即检测';
 	@override String get clearLog => '清空日志';
 	@override String get watchLogCleared => '监控日志已清空。';
+}
+
+// Path: update
+class _Translations$update$zh extends Translations$update$en {
+	_Translations$update$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '发现新版本';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => '更新内容';
+	@override String get noReleaseNotes => '问题修复与性能改进。';
+	@override String get updateNow => '立即更新';
+	@override String get downloadApk => '下载 APK';
+	@override String downloading({required Object percent}) => '正在下载 APK... ${percent}%';
+	@override String get verifyingSha256 => '正在校验 SHA-256...';
+	@override String get startingInstaller => '正在打开 Android 安装程序...';
+	@override String savedToDownloads({required Object path}) => '已保存至 ${path}';
+	@override String get installPermissionNeeded => '请在 Android 设置中允许 TrackUp 安装更新，然后再次点击「立即更新」。';
+	@override String get openSettings => '打开设置';
+	@override String get skipVersion => '跳过此版本';
+	@override String get viewOnGithub => '在 GitHub 查看';
+	@override String get cancelDownload => '取消';
+	@override String downloadFailed({required Object error}) => '更新失败：${error}';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -387,6 +419,8 @@ extension on TranslationsZh {
 			'settings.recentlyDeleted' => '最近删除',
 			'settings.permissions' => '权限',
 			'settings.aboutTrackUp' => '关于 TrackUp',
+			'settings.autoCheckUpdates' => '自动检查更新',
+			'settings.autoCheckUpdatesSubtitle' => '打开应用时检查 GitHub Releases',
 			'permissions.title' => '权限',
 			'permissions.refreshStatus' => '刷新状态',
 			'permissions.priceDropNotifications' => '降价通知权限',
@@ -415,6 +449,10 @@ extension on TranslationsZh {
 			'about.openSourceLicenses' => '第三方开源许可',
 			'about.openSourceLicensesSubtitle' => '查看依赖包许可声明',
 			'about.openLinkError' => '无法在浏览器中打开链接。',
+			'about.checkForUpdates' => '检查更新',
+			'about.checkingForUpdates' => '正在检查 GitHub Releases...',
+			'about.upToDate' => '当前已是最新版本。',
+			'about.updateCheckFailed' => '暂时无法检查更新。',
 			'productDetails.current' => '当前',
 			'productDetails.target' => '目标',
 			'productDetails.notSet' => '未设置',
@@ -425,6 +463,22 @@ extension on TranslationsZh {
 			'productDetails.checkNow' => '立即检测',
 			'productDetails.clearLog' => '清空日志',
 			'productDetails.watchLogCleared' => '监控日志已清空。',
+			'update.title' => '发现新版本',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => '更新内容',
+			'update.noReleaseNotes' => '问题修复与性能改进。',
+			'update.updateNow' => '立即更新',
+			'update.downloadApk' => '下载 APK',
+			'update.downloading' => ({required Object percent}) => '正在下载 APK... ${percent}%',
+			'update.verifyingSha256' => '正在校验 SHA-256...',
+			'update.startingInstaller' => '正在打开 Android 安装程序...',
+			'update.savedToDownloads' => ({required Object path}) => '已保存至 ${path}',
+			'update.installPermissionNeeded' => '请在 Android 设置中允许 TrackUp 安装更新，然后再次点击「立即更新」。',
+			'update.openSettings' => '打开设置',
+			'update.skipVersion' => '跳过此版本',
+			'update.viewOnGithub' => '在 GitHub 查看',
+			'update.cancelDownload' => '取消',
+			'update.downloadFailed' => ({required Object error}) => '更新失败：${error}',
 			_ => null,
 		};
 	}

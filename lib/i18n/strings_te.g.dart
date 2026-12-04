@@ -48,6 +48,7 @@ class TranslationsTe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$te permissions = _Translations$permissions$te._(_root);
 	@override late final _Translations$about$te about = _Translations$about$te._(_root);
 	@override late final _Translations$productDetails$te productDetails = _Translations$productDetails$te._(_root);
+	@override late final _Translations$update$te update = _Translations$update$te._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$te extends Translations$settings$en {
 	@override String get recentlyDeleted => 'ఇటీవల తొలగించినవి';
 	@override String get permissions => 'అనుమతులు';
 	@override String get aboutTrackUp => 'TrackUp గురించి';
+	@override String get autoCheckUpdates => 'అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి';
+	@override String get autoCheckUpdatesSubtitle => 'యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$te extends Translations$about$en {
 	@override String get openSourceLicenses => 'ఓపెన్-సోర్స్ లైసెన్సులు';
 	@override String get openSourceLicensesSubtitle => 'మూడవ పక్ష ప్యాకేజీ నోటీసులను చూడండి';
 	@override String get openLinkError => 'బ్రౌజర్‌లో లింక్‌ను తెరవలేకపోయాము.';
+	@override String get checkForUpdates => 'అప్‌డేట్‌ల కోసం తనిఖీ చేయి';
+	@override String get checkingForUpdates => 'GitHub Releases తనిఖీ చేస్తోంది...';
+	@override String get upToDate => 'మీరు ఇప్పటికే తాజా వెర్షన్‌ను ఉపయోగిస్తున్నారు.';
+	@override String get updateCheckFailed => 'ఇప్పుడు అప్‌డేట్‌లను తనిఖీ చేయడం సాధ్యం కాలేదు.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$te extends Translations$productDetails$en {
 	@override String get checkNow => 'ఇప్పుడే తనిఖీ చేయి';
 	@override String get clearLog => 'లాగ్ క్లియర్ చేయి';
 	@override String get watchLogCleared => 'వాచ్ లాగ్ క్లియర్ చేయబడింది.';
+}
+
+// Path: update
+class _Translations$update$te extends Translations$update$en {
+	_Translations$update$te._(TranslationsTe root) : this._root = root, super.internal(root);
+
+	final TranslationsTe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'అప్‌డేట్ అందుబాటులో ఉంది';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'కొత్తవి ఏమున్నాయి';
+	@override String get noReleaseNotes => 'బగ్ పరిష్కారాలు మరియు పనితీరు మెరుగుదలలు.';
+	@override String get updateNow => 'ఇప్పుడే అప్‌డేట్ చేయి';
+	@override String get downloadApk => 'APK డౌన్‌లోడ్ చేయి';
+	@override String downloading({required Object percent}) => 'APK డౌన్‌లోడ్ అవుతోంది... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 చెక్‌సమ్‌ను ధృవీకరిస్తోంది...';
+	@override String get startingInstaller => 'Android ఇన్‌స్టాలర్ తెరుస్తోంది...';
+	@override String savedToDownloads({required Object path}) => '${path} లో సేవ్ చేయబడింది';
+	@override String get installPermissionNeeded => 'Android సెట్టింగ్‌లలో TrackUp అప్‌డేట్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతి ఇచ్చి, ఆపై మళ్లీ ఇప్పుడే అప్‌డేట్ చేయి నొక్కండి.';
+	@override String get openSettings => 'సెట్టింగ్‌లు తెరువు';
+	@override String get skipVersion => 'ఈ వెర్షన్‌ను దాటవేయి';
+	@override String get viewOnGithub => 'GitHub లో చూడు';
+	@override String get cancelDownload => 'రద్దు చేయి';
+	@override String downloadFailed({required Object error}) => 'అప్‌డేట్ విఫలమైంది: ${error}';
 }
 
 /// The flat map containing all translations for locale <te>.
@@ -387,6 +419,8 @@ extension on TranslationsTe {
 			'settings.recentlyDeleted' => 'ఇటీవల తొలగించినవి',
 			'settings.permissions' => 'అనుమతులు',
 			'settings.aboutTrackUp' => 'TrackUp గురించి',
+			'settings.autoCheckUpdates' => 'అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి',
+			'settings.autoCheckUpdatesSubtitle' => 'యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది',
 			'permissions.title' => 'అనుమతులు',
 			'permissions.refreshStatus' => 'స్థితిని రిఫ్రెష్ చేయండి',
 			'permissions.priceDropNotifications' => 'ధర తగ్గుదల నోటిఫికేషన్లు',
@@ -415,6 +449,10 @@ extension on TranslationsTe {
 			'about.openSourceLicenses' => 'ఓపెన్-సోర్స్ లైసెన్సులు',
 			'about.openSourceLicensesSubtitle' => 'మూడవ పక్ష ప్యాకేజీ నోటీసులను చూడండి',
 			'about.openLinkError' => 'బ్రౌజర్‌లో లింక్‌ను తెరవలేకపోయాము.',
+			'about.checkForUpdates' => 'అప్‌డేట్‌ల కోసం తనిఖీ చేయి',
+			'about.checkingForUpdates' => 'GitHub Releases తనిఖీ చేస్తోంది...',
+			'about.upToDate' => 'మీరు ఇప్పటికే తాజా వెర్షన్‌ను ఉపయోగిస్తున్నారు.',
+			'about.updateCheckFailed' => 'ఇప్పుడు అప్‌డేట్‌లను తనిఖీ చేయడం సాధ్యం కాలేదు.',
 			'productDetails.current' => 'ప్రస్తుతం',
 			'productDetails.target' => 'లక్ష్యం',
 			'productDetails.notSet' => 'సెట్ చేయలేదు',
@@ -425,6 +463,22 @@ extension on TranslationsTe {
 			'productDetails.checkNow' => 'ఇప్పుడే తనిఖీ చేయి',
 			'productDetails.clearLog' => 'లాగ్ క్లియర్ చేయి',
 			'productDetails.watchLogCleared' => 'వాచ్ లాగ్ క్లియర్ చేయబడింది.',
+			'update.title' => 'అప్‌డేట్ అందుబాటులో ఉంది',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'కొత్తవి ఏమున్నాయి',
+			'update.noReleaseNotes' => 'బగ్ పరిష్కారాలు మరియు పనితీరు మెరుగుదలలు.',
+			'update.updateNow' => 'ఇప్పుడే అప్‌డేట్ చేయి',
+			'update.downloadApk' => 'APK డౌన్‌లోడ్ చేయి',
+			'update.downloading' => ({required Object percent}) => 'APK డౌన్‌లోడ్ అవుతోంది... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 చెక్‌సమ్‌ను ధృవీకరిస్తోంది...',
+			'update.startingInstaller' => 'Android ఇన్‌స్టాలర్ తెరుస్తోంది...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} లో సేవ్ చేయబడింది',
+			'update.installPermissionNeeded' => 'Android సెట్టింగ్‌లలో TrackUp అప్‌డేట్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతి ఇచ్చి, ఆపై మళ్లీ ఇప్పుడే అప్‌డేట్ చేయి నొక్కండి.',
+			'update.openSettings' => 'సెట్టింగ్‌లు తెరువు',
+			'update.skipVersion' => 'ఈ వెర్షన్‌ను దాటవేయి',
+			'update.viewOnGithub' => 'GitHub లో చూడు',
+			'update.cancelDownload' => 'రద్దు చేయి',
+			'update.downloadFailed' => ({required Object error}) => 'అప్‌డేట్ విఫలమైంది: ${error}',
 			_ => null,
 		};
 	}

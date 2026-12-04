@@ -48,6 +48,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$el permissions = _Translations$permissions$el._(_root);
 	@override late final _Translations$about$el about = _Translations$about$el._(_root);
 	@override late final _Translations$productDetails$el productDetails = _Translations$productDetails$el._(_root);
+	@override late final _Translations$update$el update = _Translations$update$el._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$el extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Πρόσφατα διαγραμμένα';
 	@override String get permissions => 'Δικαιώματα';
 	@override String get aboutTrackUp => 'Σχετικά με το TrackUp';
+	@override String get autoCheckUpdates => 'Αυτόματος έλεγχος ενημερώσεων';
+	@override String get autoCheckUpdatesSubtitle => 'Έλεγχος του GitHub Releases κατά το άνοιγμα της εφαρμογής';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$el extends Translations$about$en {
 	@override String get openSourceLicenses => 'Άδειες ανοιχτού κώδικα';
 	@override String get openSourceLicensesSubtitle => 'Προβολή ειδοποιήσεων πακέτων τρίτων';
 	@override String get openLinkError => 'Αδυναμία ανοίγματος συνδέσμου στον browser.';
+	@override String get checkForUpdates => 'Έλεγχος για ενημερώσεις';
+	@override String get checkingForUpdates => 'Έλεγχος στο GitHub Releases...';
+	@override String get upToDate => 'Χρησιμοποιείτε ήδη την πιο πρόσφατη έκδοση.';
+	@override String get updateCheckFailed => 'Δεν ήταν δυνατός ο έλεγχος ενημερώσεων αυτή τη στιγμή.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$el extends Translations$productDetails$en {
 	@override String get checkNow => 'Έλεγχος τώρα';
 	@override String get clearLog => 'Καθαρισμός';
 	@override String get watchLogCleared => 'Το αρχείο ελέγχων καθαρίστηκε.';
+}
+
+// Path: update
+class _Translations$update$el extends Translations$update$en {
+	_Translations$update$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Διαθέσιμη ενημέρωση';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Τι νέο υπάρχει';
+	@override String get noReleaseNotes => 'Διορθώσεις σφαλμάτων και βελτιώσεις απόδοσης.';
+	@override String get updateNow => 'Ενημέρωση τώρα';
+	@override String get downloadApk => 'Λήψη APK';
+	@override String downloading({required Object percent}) => 'Λήψη APK... ${percent}%';
+	@override String get verifyingSha256 => 'Επαλήθευση αθροίσματος ελέγχου SHA-256...';
+	@override String get startingInstaller => 'Άνοιγμα προγράμματος εγκατάστασης Android...';
+	@override String savedToDownloads({required Object path}) => 'Αποθηκεύτηκε στο ${path}';
+	@override String get installPermissionNeeded => 'Επιτρέψτε στο TrackUp να εγκαθιστά ενημερώσεις στις ρυθμίσεις Android και πατήστε ξανά Ενημέρωση τώρα.';
+	@override String get openSettings => 'Άνοιγμα ρυθμίσεων';
+	@override String get skipVersion => 'Παράλειψη αυτής της έκδοσης';
+	@override String get viewOnGithub => 'Προβολή στο GitHub';
+	@override String get cancelDownload => 'Ακύρωση';
+	@override String downloadFailed({required Object error}) => 'Η ενημέρωση απέτυχε: ${error}';
 }
 
 /// The flat map containing all translations for locale <el>.
@@ -387,6 +419,8 @@ extension on TranslationsEl {
 			'settings.recentlyDeleted' => 'Πρόσφατα διαγραμμένα',
 			'settings.permissions' => 'Δικαιώματα',
 			'settings.aboutTrackUp' => 'Σχετικά με το TrackUp',
+			'settings.autoCheckUpdates' => 'Αυτόματος έλεγχος ενημερώσεων',
+			'settings.autoCheckUpdatesSubtitle' => 'Έλεγχος του GitHub Releases κατά το άνοιγμα της εφαρμογής',
 			'permissions.title' => 'Δικαιώματα',
 			'permissions.refreshStatus' => 'Ανανέωση κατάστασης',
 			'permissions.priceDropNotifications' => 'Ειδοποιήσεις μείωσης τιμής',
@@ -415,6 +449,10 @@ extension on TranslationsEl {
 			'about.openSourceLicenses' => 'Άδειες ανοιχτού κώδικα',
 			'about.openSourceLicensesSubtitle' => 'Προβολή ειδοποιήσεων πακέτων τρίτων',
 			'about.openLinkError' => 'Αδυναμία ανοίγματος συνδέσμου στον browser.',
+			'about.checkForUpdates' => 'Έλεγχος για ενημερώσεις',
+			'about.checkingForUpdates' => 'Έλεγχος στο GitHub Releases...',
+			'about.upToDate' => 'Χρησιμοποιείτε ήδη την πιο πρόσφατη έκδοση.',
+			'about.updateCheckFailed' => 'Δεν ήταν δυνατός ο έλεγχος ενημερώσεων αυτή τη στιγμή.',
 			'productDetails.current' => 'Τρέχουσα',
 			'productDetails.target' => 'Στόχος',
 			'productDetails.notSet' => 'Μη ορισμένος',
@@ -425,6 +463,22 @@ extension on TranslationsEl {
 			'productDetails.checkNow' => 'Έλεγχος τώρα',
 			'productDetails.clearLog' => 'Καθαρισμός',
 			'productDetails.watchLogCleared' => 'Το αρχείο ελέγχων καθαρίστηκε.',
+			'update.title' => 'Διαθέσιμη ενημέρωση',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Τι νέο υπάρχει',
+			'update.noReleaseNotes' => 'Διορθώσεις σφαλμάτων και βελτιώσεις απόδοσης.',
+			'update.updateNow' => 'Ενημέρωση τώρα',
+			'update.downloadApk' => 'Λήψη APK',
+			'update.downloading' => ({required Object percent}) => 'Λήψη APK... ${percent}%',
+			'update.verifyingSha256' => 'Επαλήθευση αθροίσματος ελέγχου SHA-256...',
+			'update.startingInstaller' => 'Άνοιγμα προγράμματος εγκατάστασης Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Αποθηκεύτηκε στο ${path}',
+			'update.installPermissionNeeded' => 'Επιτρέψτε στο TrackUp να εγκαθιστά ενημερώσεις στις ρυθμίσεις Android και πατήστε ξανά Ενημέρωση τώρα.',
+			'update.openSettings' => 'Άνοιγμα ρυθμίσεων',
+			'update.skipVersion' => 'Παράλειψη αυτής της έκδοσης',
+			'update.viewOnGithub' => 'Προβολή στο GitHub',
+			'update.cancelDownload' => 'Ακύρωση',
+			'update.downloadFailed' => ({required Object error}) => 'Η ενημέρωση απέτυχε: ${error}',
 			_ => null,
 		};
 	}

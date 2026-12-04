@@ -48,6 +48,7 @@ class TranslationsFil extends Translations with BaseTranslations<AppLocale, Tran
 	@override late final _Translations$permissions$fil permissions = _Translations$permissions$fil._(_root);
 	@override late final _Translations$about$fil about = _Translations$about$fil._(_root);
 	@override late final _Translations$productDetails$fil productDetails = _Translations$productDetails$fil._(_root);
+	@override late final _Translations$update$fil update = _Translations$update$fil._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$fil extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Kamakailang Binura';
 	@override String get permissions => 'Mga Pahintulot';
 	@override String get aboutTrackUp => 'Tungkol sa TrackUp';
+	@override String get autoCheckUpdates => 'Awtomatikong suriin ang mga update';
+	@override String get autoCheckUpdatesSubtitle => 'Tingnan ang GitHub Releases kapag binuksan ang app';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$fil extends Translations$about$en {
 	@override String get openSourceLicenses => 'Mga Open-Source License';
 	@override String get openSourceLicensesSubtitle => 'Tingnan ang mga abiso ng third-party packages';
 	@override String get openLinkError => 'Hindi mabuksan ang link sa browser.';
+	@override String get checkForUpdates => 'Maghanap ng mga Update';
+	@override String get checkingForUpdates => 'Sinusuri ang GitHub Releases...';
+	@override String get upToDate => 'Ginagamit mo na ang pinakabagong bersyon.';
+	@override String get updateCheckFailed => 'Hindi masuri ang mga update sa ngayon.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$fil extends Translations$productDetails$en {
 	@override String get checkNow => 'I-check Ngayon';
 	@override String get clearLog => 'I-clear ang Log';
 	@override String get watchLogCleared => 'Na-clear na ang watch log.';
+}
+
+// Path: update
+class _Translations$update$fil extends Translations$update$en {
+	_Translations$update$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'May Bagong Update';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Ano ang Bago';
+	@override String get noReleaseNotes => 'Mga pag-aayos ng bug at pagpapabuti ng bilis.';
+	@override String get updateNow => 'I-update Ngayon';
+	@override String get downloadApk => 'I-download ang APK';
+	@override String downloading({required Object percent}) => 'Dina-download ang APK... ${percent}%';
+	@override String get verifyingSha256 => 'Bine-verify ang SHA-256 checksum...';
+	@override String get startingInstaller => 'Binubuksan ang Android installer...';
+	@override String savedToDownloads({required Object path}) => 'Nai-save sa ${path}';
+	@override String get installPermissionNeeded => 'Payagan ang TrackUp na mag-install ng mga update sa mga setting ng Android, pagkatapos ay i-tap muli ang I-update Ngayon.';
+	@override String get openSettings => 'Buksan ang Mga Setting';
+	@override String get skipVersion => 'Laktawan ang bersyong ito';
+	@override String get viewOnGithub => 'Tingnan sa GitHub';
+	@override String get cancelDownload => 'Kanselahin';
+	@override String downloadFailed({required Object error}) => 'Nabigo ang update: ${error}';
 }
 
 /// The flat map containing all translations for locale <fil>.
@@ -387,6 +419,8 @@ extension on TranslationsFil {
 			'settings.recentlyDeleted' => 'Kamakailang Binura',
 			'settings.permissions' => 'Mga Pahintulot',
 			'settings.aboutTrackUp' => 'Tungkol sa TrackUp',
+			'settings.autoCheckUpdates' => 'Awtomatikong suriin ang mga update',
+			'settings.autoCheckUpdatesSubtitle' => 'Tingnan ang GitHub Releases kapag binuksan ang app',
 			'permissions.title' => 'Mga Pahintulot',
 			'permissions.refreshStatus' => 'I-refresh ang Status',
 			'permissions.priceDropNotifications' => 'Price Drop Notifications',
@@ -415,6 +449,10 @@ extension on TranslationsFil {
 			'about.openSourceLicenses' => 'Mga Open-Source License',
 			'about.openSourceLicensesSubtitle' => 'Tingnan ang mga abiso ng third-party packages',
 			'about.openLinkError' => 'Hindi mabuksan ang link sa browser.',
+			'about.checkForUpdates' => 'Maghanap ng mga Update',
+			'about.checkingForUpdates' => 'Sinusuri ang GitHub Releases...',
+			'about.upToDate' => 'Ginagamit mo na ang pinakabagong bersyon.',
+			'about.updateCheckFailed' => 'Hindi masuri ang mga update sa ngayon.',
 			'productDetails.current' => 'Kasalukuyan',
 			'productDetails.target' => 'Target',
 			'productDetails.notSet' => 'Hindi naka-set',
@@ -425,6 +463,22 @@ extension on TranslationsFil {
 			'productDetails.checkNow' => 'I-check Ngayon',
 			'productDetails.clearLog' => 'I-clear ang Log',
 			'productDetails.watchLogCleared' => 'Na-clear na ang watch log.',
+			'update.title' => 'May Bagong Update',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Ano ang Bago',
+			'update.noReleaseNotes' => 'Mga pag-aayos ng bug at pagpapabuti ng bilis.',
+			'update.updateNow' => 'I-update Ngayon',
+			'update.downloadApk' => 'I-download ang APK',
+			'update.downloading' => ({required Object percent}) => 'Dina-download ang APK... ${percent}%',
+			'update.verifyingSha256' => 'Bine-verify ang SHA-256 checksum...',
+			'update.startingInstaller' => 'Binubuksan ang Android installer...',
+			'update.savedToDownloads' => ({required Object path}) => 'Nai-save sa ${path}',
+			'update.installPermissionNeeded' => 'Payagan ang TrackUp na mag-install ng mga update sa mga setting ng Android, pagkatapos ay i-tap muli ang I-update Ngayon.',
+			'update.openSettings' => 'Buksan ang Mga Setting',
+			'update.skipVersion' => 'Laktawan ang bersyong ito',
+			'update.viewOnGithub' => 'Tingnan sa GitHub',
+			'update.cancelDownload' => 'Kanselahin',
+			'update.downloadFailed' => ({required Object error}) => 'Nabigo ang update: ${error}',
 			_ => null,
 		};
 	}

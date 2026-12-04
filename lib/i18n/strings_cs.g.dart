@@ -48,6 +48,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$cs permissions = _Translations$permissions$cs._(_root);
 	@override late final _Translations$about$cs about = _Translations$about$cs._(_root);
 	@override late final _Translations$productDetails$cs productDetails = _Translations$productDetails$cs._(_root);
+	@override late final _Translations$update$cs update = _Translations$update$cs._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$cs extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Nedávno smazané';
 	@override String get permissions => 'Oprávnění';
 	@override String get aboutTrackUp => 'O aplikaci TrackUp';
+	@override String get autoCheckUpdates => 'Automaticky kontrolovat aktualizace';
+	@override String get autoCheckUpdatesSubtitle => 'Při otevření aplikace kontrolovat GitHub Releases';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$cs extends Translations$about$en {
 	@override String get openSourceLicenses => 'Open-source licence';
 	@override String get openSourceLicensesSubtitle => 'Zobrazit upozornění balíčků třetích stran';
 	@override String get openLinkError => 'Odkaz se nepodařilo otevřít v prohlížeči.';
+	@override String get checkForUpdates => 'Zkontrolovat aktualizace';
+	@override String get checkingForUpdates => 'Kontrola GitHub Releases...';
+	@override String get upToDate => 'Již používáte nejnovější verzi.';
+	@override String get updateCheckFailed => 'Aktualizace se nyní nepodařilo zkontrolovat.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$cs extends Translations$productDetails$en {
 	@override String get checkNow => 'Zkontrolovat';
 	@override String get clearLog => 'Vymazat záznam';
 	@override String get watchLogCleared => 'Záznam sledování vymazán.';
+}
+
+// Path: update
+class _Translations$update$cs extends Translations$update$en {
+	_Translations$update$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Je dostupná aktualizace';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Co je nového';
+	@override String get noReleaseNotes => 'Opravy chyb a vylepšení výkonu.';
+	@override String get updateNow => 'Aktualizovat nyní';
+	@override String get downloadApk => 'Stáhnout APK';
+	@override String downloading({required Object percent}) => 'Stahování APK... ${percent}%';
+	@override String get verifyingSha256 => 'Ověřování kontrolního součtu SHA-256...';
+	@override String get startingInstaller => 'Otevírání instalátoru Android...';
+	@override String savedToDownloads({required Object path}) => 'Uloženo do ${path}';
+	@override String get installPermissionNeeded => 'Povolte aplikaci TrackUp instalovat aktualizace v nastavení Androidu a poté klepněte znovu na Aktualizovat nyní.';
+	@override String get openSettings => 'Otevřít nastavení';
+	@override String get skipVersion => 'Přeskočit tuto verzi';
+	@override String get viewOnGithub => 'Zobrazit na GitHubu';
+	@override String get cancelDownload => 'Zrušit';
+	@override String downloadFailed({required Object error}) => 'Aktualizace selhala: ${error}';
 }
 
 /// The flat map containing all translations for locale <cs>.
@@ -387,6 +419,8 @@ extension on TranslationsCs {
 			'settings.recentlyDeleted' => 'Nedávno smazané',
 			'settings.permissions' => 'Oprávnění',
 			'settings.aboutTrackUp' => 'O aplikaci TrackUp',
+			'settings.autoCheckUpdates' => 'Automaticky kontrolovat aktualizace',
+			'settings.autoCheckUpdatesSubtitle' => 'Při otevření aplikace kontrolovat GitHub Releases',
 			'permissions.title' => 'Oprávnění',
 			'permissions.refreshStatus' => 'Obnovit stav',
 			'permissions.priceDropNotifications' => 'Oznámení o poklesu ceny',
@@ -415,6 +449,10 @@ extension on TranslationsCs {
 			'about.openSourceLicenses' => 'Open-source licence',
 			'about.openSourceLicensesSubtitle' => 'Zobrazit upozornění balíčků třetích stran',
 			'about.openLinkError' => 'Odkaz se nepodařilo otevřít v prohlížeči.',
+			'about.checkForUpdates' => 'Zkontrolovat aktualizace',
+			'about.checkingForUpdates' => 'Kontrola GitHub Releases...',
+			'about.upToDate' => 'Již používáte nejnovější verzi.',
+			'about.updateCheckFailed' => 'Aktualizace se nyní nepodařilo zkontrolovat.',
 			'productDetails.current' => 'Aktuální',
 			'productDetails.target' => 'Cíl',
 			'productDetails.notSet' => 'Nenastaveno',
@@ -425,6 +463,22 @@ extension on TranslationsCs {
 			'productDetails.checkNow' => 'Zkontrolovat',
 			'productDetails.clearLog' => 'Vymazat záznam',
 			'productDetails.watchLogCleared' => 'Záznam sledování vymazán.',
+			'update.title' => 'Je dostupná aktualizace',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Co je nového',
+			'update.noReleaseNotes' => 'Opravy chyb a vylepšení výkonu.',
+			'update.updateNow' => 'Aktualizovat nyní',
+			'update.downloadApk' => 'Stáhnout APK',
+			'update.downloading' => ({required Object percent}) => 'Stahování APK... ${percent}%',
+			'update.verifyingSha256' => 'Ověřování kontrolního součtu SHA-256...',
+			'update.startingInstaller' => 'Otevírání instalátoru Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Uloženo do ${path}',
+			'update.installPermissionNeeded' => 'Povolte aplikaci TrackUp instalovat aktualizace v nastavení Androidu a poté klepněte znovu na Aktualizovat nyní.',
+			'update.openSettings' => 'Otevřít nastavení',
+			'update.skipVersion' => 'Přeskočit tuto verzi',
+			'update.viewOnGithub' => 'Zobrazit na GitHubu',
+			'update.cancelDownload' => 'Zrušit',
+			'update.downloadFailed' => ({required Object error}) => 'Aktualizace selhala: ${error}',
 			_ => null,
 		};
 	}

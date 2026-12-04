@@ -114,7 +114,9 @@
     "backupRestore": "Nakili na Rejesha",
     "recentlyDeleted": "Zilizofutwa Hivi Karibuni",
     "permissions": "Ruhusa",
-    "aboutTrackUp": "Kuhusu TrackUp"
+    "aboutTrackUp": "Kuhusu TrackUp",
+    "autoCheckUpdates": "Kagua Masasisho Kiotomatiki",
+    "autoCheckUpdatesSubtitle": "Angalia GitHub Releases unapofungua programu"
   },
   "permissions": {
     "title": "Ruhusa",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Leseni ya Apache 2.0",
     "openSourceLicenses": "Leseni za Open-Source",
     "openSourceLicensesSubtitle": "Tazama taarifa za vifurushi vya wahusika wengine",
-    "openLinkError": "Imeshindwa kufungua kiungo kwenye kivinjari."
+    "openLinkError": "Imeshindwa kufungua kiungo kwenye kivinjari.",
+    "checkForUpdates": "Tafuta Masasisho",
+    "checkingForUpdates": "Inakagua GitHub Releases...",
+    "upToDate": "Tayari unatumia toleo jipya zaidi.",
+    "updateCheckFailed": "Imeshindikana kukagua masasisho sasa hivi."
   },
   "productDetails": {
     "current": "Sasa",
@@ -159,5 +165,23 @@
     "checkNow": "Kagua Sasa",
     "clearLog": "Futa Kumbukumbu",
     "watchLogCleared": "Kumbukumbu imefutwa."
+  },
+  "update": {
+    "title": "Sasisho Linapatikana",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Mambo Mapya",
+    "noReleaseNotes": "Marekebisho ya hitilafu na uboreshaji wa utendaji.",
+    "updateNow": "Sasisha Sasa",
+    "downloadApk": "Pakua APK",
+    "downloading": "Inapakua APK... $percent%",
+    "verifyingSha256": "Inathibitisha SHA-256...",
+    "startingInstaller": "Inafungua kisakinishi cha Android...",
+    "savedToDownloads": "Imehifadhiwa katika $path",
+    "installPermissionNeeded": "Ruhusu TrackUp kusakinisha masasisho katika mipangilio ya Android, kisha gusa Sasisha Sasa tena.",
+    "openSettings": "Fungua Mipangilio",
+    "skipVersion": "Ruka toleo hili",
+    "viewOnGithub": "Tazama kwenye GitHub",
+    "cancelDownload": "Ghairi",
+    "downloadFailed": "Usasishaji umeshindwa: $error"
   }
 }

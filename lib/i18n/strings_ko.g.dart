@@ -48,6 +48,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ko permissions = _Translations$permissions$ko._(_root);
 	@override late final _Translations$about$ko about = _Translations$about$ko._(_root);
 	@override late final _Translations$productDetails$ko productDetails = _Translations$productDetails$ko._(_root);
+	@override late final _Translations$update$ko update = _Translations$update$ko._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get recentlyDeleted => '최근 삭제됨';
 	@override String get permissions => '권한';
 	@override String get aboutTrackUp => 'TrackUp 정보';
+	@override String get autoCheckUpdates => '업데이트 자동 확인';
+	@override String get autoCheckUpdatesSubtitle => '앱을 열 때 GitHub Releases 확인';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ko extends Translations$about$en {
 	@override String get openSourceLicenses => '오픈소스 라이선스';
 	@override String get openSourceLicensesSubtitle => '타사 패키지 고지 보기';
 	@override String get openLinkError => '브라우저에서 링크를 열 수 없습니다.';
+	@override String get checkForUpdates => '업데이트 확인';
+	@override String get checkingForUpdates => 'GitHub Releases 확인 중...';
+	@override String get upToDate => '이미 최신 버전을 사용 중입니다.';
+	@override String get updateCheckFailed => '지금은 업데이트를 확인할 수 없습니다.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ko extends Translations$productDetails$en {
 	@override String get checkNow => '지금 확인';
 	@override String get clearLog => '로그 지우기';
 	@override String get watchLogCleared => '추적 로그가 지워졌습니다.';
+}
+
+// Path: update
+class _Translations$update$ko extends Translations$update$en {
+	_Translations$update$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '업데이트 사용 가능';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => '새로운 기능';
+	@override String get noReleaseNotes => '버그 수정 및 성능 개선.';
+	@override String get updateNow => '지금 업데이트';
+	@override String get downloadApk => 'APK 다운로드';
+	@override String downloading({required Object percent}) => 'APK 다운로드 중... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 체크섬 확인 중...';
+	@override String get startingInstaller => 'Android 설치 관리자 여는 중...';
+	@override String savedToDownloads({required Object path}) => '${path}에 저장됨';
+	@override String get installPermissionNeeded => 'Android 설정에서 TrackUp의 업데이트 설치 권한을 허용한 뒤 \'지금 업데이트\'를 다시 탭하세요.';
+	@override String get openSettings => '설정 열기';
+	@override String get skipVersion => '이 버전 건너뛰기';
+	@override String get viewOnGithub => 'GitHub에서 보기';
+	@override String get cancelDownload => '취소';
+	@override String downloadFailed({required Object error}) => '업데이트 실패: ${error}';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -387,6 +419,8 @@ extension on TranslationsKo {
 			'settings.recentlyDeleted' => '최근 삭제됨',
 			'settings.permissions' => '권한',
 			'settings.aboutTrackUp' => 'TrackUp 정보',
+			'settings.autoCheckUpdates' => '업데이트 자동 확인',
+			'settings.autoCheckUpdatesSubtitle' => '앱을 열 때 GitHub Releases 확인',
 			'permissions.title' => '권한',
 			'permissions.refreshStatus' => '상태 새로고침',
 			'permissions.priceDropNotifications' => '가격 하락 알림',
@@ -415,6 +449,10 @@ extension on TranslationsKo {
 			'about.openSourceLicenses' => '오픈소스 라이선스',
 			'about.openSourceLicensesSubtitle' => '타사 패키지 고지 보기',
 			'about.openLinkError' => '브라우저에서 링크를 열 수 없습니다.',
+			'about.checkForUpdates' => '업데이트 확인',
+			'about.checkingForUpdates' => 'GitHub Releases 확인 중...',
+			'about.upToDate' => '이미 최신 버전을 사용 중입니다.',
+			'about.updateCheckFailed' => '지금은 업데이트를 확인할 수 없습니다.',
 			'productDetails.current' => '현재가',
 			'productDetails.target' => '목표가',
 			'productDetails.notSet' => '미설정',
@@ -425,6 +463,22 @@ extension on TranslationsKo {
 			'productDetails.checkNow' => '지금 확인',
 			'productDetails.clearLog' => '로그 지우기',
 			'productDetails.watchLogCleared' => '추적 로그가 지워졌습니다.',
+			'update.title' => '업데이트 사용 가능',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => '새로운 기능',
+			'update.noReleaseNotes' => '버그 수정 및 성능 개선.',
+			'update.updateNow' => '지금 업데이트',
+			'update.downloadApk' => 'APK 다운로드',
+			'update.downloading' => ({required Object percent}) => 'APK 다운로드 중... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 체크섬 확인 중...',
+			'update.startingInstaller' => 'Android 설치 관리자 여는 중...',
+			'update.savedToDownloads' => ({required Object path}) => '${path}에 저장됨',
+			'update.installPermissionNeeded' => 'Android 설정에서 TrackUp의 업데이트 설치 권한을 허용한 뒤 \'지금 업데이트\'를 다시 탭하세요.',
+			'update.openSettings' => '설정 열기',
+			'update.skipVersion' => '이 버전 건너뛰기',
+			'update.viewOnGithub' => 'GitHub에서 보기',
+			'update.cancelDownload' => '취소',
+			'update.downloadFailed' => ({required Object error}) => '업데이트 실패: ${error}',
 			_ => null,
 		};
 	}

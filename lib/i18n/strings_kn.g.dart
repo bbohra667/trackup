@@ -48,6 +48,7 @@ class TranslationsKn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$kn permissions = _Translations$permissions$kn._(_root);
 	@override late final _Translations$about$kn about = _Translations$about$kn._(_root);
 	@override late final _Translations$productDetails$kn productDetails = _Translations$productDetails$kn._(_root);
+	@override late final _Translations$update$kn update = _Translations$update$kn._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$kn extends Translations$settings$en {
 	@override String get recentlyDeleted => 'ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾದವು';
 	@override String get permissions => 'ಅನುಮತಿಗಳು';
 	@override String get aboutTrackUp => 'TrackUp ಬಗ್ಗೆ';
+	@override String get autoCheckUpdates => 'ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ';
+	@override String get autoCheckUpdatesSubtitle => 'ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$kn extends Translations$about$en {
 	@override String get openSourceLicenses => 'ಓಪನ್-ಸೋರ್ಸ್ ಪರವಾನಗಿಗಳು';
 	@override String get openSourceLicensesSubtitle => 'ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪ್ಯಾಕೇಜ್ ಸೂಚನೆಗಳನ್ನು ನೋಡಿ';
 	@override String get openLinkError => 'ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.';
+	@override String get checkForUpdates => 'ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ';
+	@override String get checkingForUpdates => 'GitHub Releases ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...';
+	@override String get upToDate => 'ನೀವು ಈಗಾಗಲೇ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ.';
+	@override String get updateCheckFailed => 'ಈಗ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$kn extends Translations$productDetails$en {
 	@override String get checkNow => 'ಈಗ ಪರಿಶೀಲಿಸಿ';
 	@override String get clearLog => 'ಲಾಗ್ ತೆರವುಗೊಳಿಸಿ';
 	@override String get watchLogCleared => 'ವೀಕ್ಷಣಾ ಲಾಗ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.';
+}
+
+// Path: update
+class _Translations$update$kn extends Translations$update$en {
+	_Translations$update$kn._(TranslationsKn root) : this._root = root, super.internal(root);
+
+	final TranslationsKn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'ಹೊಸದೇನಿದೆ';
+	@override String get noReleaseNotes => 'ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಸುಧಾರಣೆಗಳು.';
+	@override String get updateNow => 'ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ';
+	@override String get downloadApk => 'APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ';
+	@override String downloading({required Object percent}) => 'APK ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 ಚೆಕ್‌ಸಮ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...';
+	@override String get startingInstaller => 'Android ಇನ್‌ಸ್ಟಾಲರ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ...';
+	@override String savedToDownloads({required Object path}) => '${path} ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ';
+	@override String get installPermissionNeeded => 'Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ TrackUp ಗೆ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ.';
+	@override String get openSettings => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
+	@override String get skipVersion => 'ಈ ಆವೃತ್ತಿಯನ್ನು ಬಿಟ್ಟುಬಿಡಿ';
+	@override String get viewOnGithub => 'GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ';
+	@override String get cancelDownload => 'ರದ್ದುಮಾಡಿ';
+	@override String downloadFailed({required Object error}) => 'ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: ${error}';
 }
 
 /// The flat map containing all translations for locale <kn>.
@@ -387,6 +419,8 @@ extension on TranslationsKn {
 			'settings.recentlyDeleted' => 'ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾದವು',
 			'settings.permissions' => 'ಅನುಮತಿಗಳು',
 			'settings.aboutTrackUp' => 'TrackUp ಬಗ್ಗೆ',
+			'settings.autoCheckUpdates' => 'ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ',
+			'settings.autoCheckUpdatesSubtitle' => 'ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ',
 			'permissions.title' => 'ಅನುಮತಿಗಳು',
 			'permissions.refreshStatus' => 'ಸ್ಥಿತಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ',
 			'permissions.priceDropNotifications' => 'ಬೆಲೆ ಇಳಿಕೆ ಅಧಿಸೂಚನೆಗಳು',
@@ -415,6 +449,10 @@ extension on TranslationsKn {
 			'about.openSourceLicenses' => 'ಓಪನ್-ಸೋರ್ಸ್ ಪರವಾನಗಿಗಳು',
 			'about.openSourceLicensesSubtitle' => 'ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪ್ಯಾಕೇಜ್ ಸೂಚನೆಗಳನ್ನು ನೋಡಿ',
 			'about.openLinkError' => 'ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+			'about.checkForUpdates' => 'ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ',
+			'about.checkingForUpdates' => 'GitHub Releases ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...',
+			'about.upToDate' => 'ನೀವು ಈಗಾಗಲೇ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ.',
+			'about.updateCheckFailed' => 'ಈಗ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
 			'productDetails.current' => 'ಪ್ರಸ್ತುತ',
 			'productDetails.target' => 'ಗುರಿ',
 			'productDetails.notSet' => 'ಹೊಂದಿಸಿಲ್ಲ',
@@ -425,6 +463,22 @@ extension on TranslationsKn {
 			'productDetails.checkNow' => 'ಈಗ ಪರಿಶೀಲಿಸಿ',
 			'productDetails.clearLog' => 'ಲಾಗ್ ತೆರವುಗೊಳಿಸಿ',
 			'productDetails.watchLogCleared' => 'ವೀಕ್ಷಣಾ ಲಾಗ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.',
+			'update.title' => 'ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'ಹೊಸದೇನಿದೆ',
+			'update.noReleaseNotes' => 'ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಸುಧಾರಣೆಗಳು.',
+			'update.updateNow' => 'ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ',
+			'update.downloadApk' => 'APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+			'update.downloading' => ({required Object percent}) => 'APK ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 ಚೆಕ್‌ಸಮ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...',
+			'update.startingInstaller' => 'Android ಇನ್‌ಸ್ಟಾಲರ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ',
+			'update.installPermissionNeeded' => 'Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ TrackUp ಗೆ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ.',
+			'update.openSettings' => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
+			'update.skipVersion' => 'ಈ ಆವೃತ್ತಿಯನ್ನು ಬಿಟ್ಟುಬಿಡಿ',
+			'update.viewOnGithub' => 'GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ',
+			'update.cancelDownload' => 'ರದ್ದುಮಾಡಿ',
+			'update.downloadFailed' => ({required Object error}) => 'ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: ${error}',
 			_ => null,
 		};
 	}

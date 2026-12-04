@@ -48,6 +48,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ro permissions = _Translations$permissions$ro._(_root);
 	@override late final _Translations$about$ro about = _Translations$about$ro._(_root);
 	@override late final _Translations$productDetails$ro productDetails = _Translations$productDetails$ro._(_root);
+	@override late final _Translations$update$ro update = _Translations$update$ro._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ro extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Șterse recent';
 	@override String get permissions => 'Permisiuni';
 	@override String get aboutTrackUp => 'Despre TrackUp';
+	@override String get autoCheckUpdates => 'Verificare automată a actualizărilor';
+	@override String get autoCheckUpdatesSubtitle => 'Verifică GitHub Releases la deschiderea aplicației';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ro extends Translations$about$en {
 	@override String get openSourceLicenses => 'Licențe open-source';
 	@override String get openSourceLicensesSubtitle => 'Vezi notificările pachetelor terțe';
 	@override String get openLinkError => 'Nu s-a putut deschide linkul în browser.';
+	@override String get checkForUpdates => 'Caută actualizări';
+	@override String get checkingForUpdates => 'Se verifică GitHub Releases...';
+	@override String get upToDate => 'Folosești deja cea mai recentă versiune.';
+	@override String get updateCheckFailed => 'Nu s-au putut verifica actualizările acum.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ro extends Translations$productDetails$en {
 	@override String get checkNow => 'Verifică acum';
 	@override String get clearLog => 'Șterge jurnalul';
 	@override String get watchLogCleared => 'Jurnalul a fost șters.';
+}
+
+// Path: update
+class _Translations$update$ro extends Translations$update$en {
+	_Translations$update$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Actualizare disponibilă';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Noutăți';
+	@override String get noReleaseNotes => 'Remedieri de erori și îmbunătățiri de performanță.';
+	@override String get updateNow => 'Actualizează acum';
+	@override String get downloadApk => 'Descarcă APK';
+	@override String downloading({required Object percent}) => 'Se descarcă APK... ${percent}%';
+	@override String get verifyingSha256 => 'Se verifică suma SHA-256...';
+	@override String get startingInstaller => 'Se deschide programul de instalare Android...';
+	@override String savedToDownloads({required Object path}) => 'Salvat în ${path}';
+	@override String get installPermissionNeeded => 'Permite aplicației TrackUp să instaleze actualizări din setările Android, apoi atinge din nou Actualizează acum.';
+	@override String get openSettings => 'Deschide setările';
+	@override String get skipVersion => 'Omite această versiune';
+	@override String get viewOnGithub => 'Vezi pe GitHub';
+	@override String get cancelDownload => 'Anulează';
+	@override String downloadFailed({required Object error}) => 'Actualizarea a eșuat: ${error}';
 }
 
 /// The flat map containing all translations for locale <ro>.
@@ -387,6 +419,8 @@ extension on TranslationsRo {
 			'settings.recentlyDeleted' => 'Șterse recent',
 			'settings.permissions' => 'Permisiuni',
 			'settings.aboutTrackUp' => 'Despre TrackUp',
+			'settings.autoCheckUpdates' => 'Verificare automată a actualizărilor',
+			'settings.autoCheckUpdatesSubtitle' => 'Verifică GitHub Releases la deschiderea aplicației',
 			'permissions.title' => 'Permisiuni',
 			'permissions.refreshStatus' => 'Reîmprospătează starea',
 			'permissions.priceDropNotifications' => 'Notificări de scădere a prețului',
@@ -415,6 +449,10 @@ extension on TranslationsRo {
 			'about.openSourceLicenses' => 'Licențe open-source',
 			'about.openSourceLicensesSubtitle' => 'Vezi notificările pachetelor terțe',
 			'about.openLinkError' => 'Nu s-a putut deschide linkul în browser.',
+			'about.checkForUpdates' => 'Caută actualizări',
+			'about.checkingForUpdates' => 'Se verifică GitHub Releases...',
+			'about.upToDate' => 'Folosești deja cea mai recentă versiune.',
+			'about.updateCheckFailed' => 'Nu s-au putut verifica actualizările acum.',
 			'productDetails.current' => 'Curent',
 			'productDetails.target' => 'Țintă',
 			'productDetails.notSet' => 'Nesetată',
@@ -425,6 +463,22 @@ extension on TranslationsRo {
 			'productDetails.checkNow' => 'Verifică acum',
 			'productDetails.clearLog' => 'Șterge jurnalul',
 			'productDetails.watchLogCleared' => 'Jurnalul a fost șters.',
+			'update.title' => 'Actualizare disponibilă',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Noutăți',
+			'update.noReleaseNotes' => 'Remedieri de erori și îmbunătățiri de performanță.',
+			'update.updateNow' => 'Actualizează acum',
+			'update.downloadApk' => 'Descarcă APK',
+			'update.downloading' => ({required Object percent}) => 'Se descarcă APK... ${percent}%',
+			'update.verifyingSha256' => 'Se verifică suma SHA-256...',
+			'update.startingInstaller' => 'Se deschide programul de instalare Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Salvat în ${path}',
+			'update.installPermissionNeeded' => 'Permite aplicației TrackUp să instaleze actualizări din setările Android, apoi atinge din nou Actualizează acum.',
+			'update.openSettings' => 'Deschide setările',
+			'update.skipVersion' => 'Omite această versiune',
+			'update.viewOnGithub' => 'Vezi pe GitHub',
+			'update.cancelDownload' => 'Anulează',
+			'update.downloadFailed' => ({required Object error}) => 'Actualizarea a eșuat: ${error}',
 			_ => null,
 		};
 	}

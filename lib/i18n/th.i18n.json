@@ -114,7 +114,9 @@
     "backupRestore": "สำรองและกู้คืนข้อมูล",
     "recentlyDeleted": "ที่เพิ่งลบ",
     "permissions": "สิทธิ์การใช้งาน",
-    "aboutTrackUp": "เกี่ยวกับ TrackUp"
+    "aboutTrackUp": "เกี่ยวกับ TrackUp",
+    "autoCheckUpdates": "ตรวจสอบอัปเดตอัตโนมัติ",
+    "autoCheckUpdatesSubtitle": "ตรวจสอบ GitHub Releases เมื่อเปิดแอป"
   },
   "permissions": {
     "title": "สิทธิ์การใช้งาน",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "สัญญาอนุญาตโอเพ่นซอร์ส",
     "openSourceLicensesSubtitle": "ดูรายละเอียดแพ็กเกจภายนอก",
-    "openLinkError": "ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้"
+    "openLinkError": "ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้",
+    "checkForUpdates": "ตรวจสอบการอัปเดต",
+    "checkingForUpdates": "กำลังตรวจสอบ GitHub Releases...",
+    "upToDate": "คุณใช้เวอร์ชันล่าสุดอยู่แล้ว",
+    "updateCheckFailed": "ไม่สามารถตรวจสอบการอัปเดตได้ในขณะนี้"
   },
   "productDetails": {
     "current": "ปัจจุบัน",
@@ -159,5 +165,23 @@
     "checkNow": "ตรวจตอนนี้",
     "clearLog": "ล้างบันทึก",
     "watchLogCleared": "ล้างบันทึกการตรวจแล้ว"
+  },
+  "update": {
+    "title": "มีอัปเดตใหม่",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "มีอะไรใหม่",
+    "noReleaseNotes": "แก้ไขข้อบกพร่องและปรับปรุงประสิทธิภาพ",
+    "updateNow": "อัปเดตทันที",
+    "downloadApk": "ดาวน์โหลด APK",
+    "downloading": "กำลังดาวน์โหลด APK... $percent%",
+    "verifyingSha256": "กำลังตรวจสอบค่า SHA-256...",
+    "startingInstaller": "กำลังเปิดตัวติดตั้ง Android...",
+    "savedToDownloads": "บันทึกไปยัง $path แล้ว",
+    "installPermissionNeeded": "อนุญาตให้ TrackUp ติดตั้งอัปเดตในการตั้งค่า Android จากนั้นแตะอัปเดตทันทีอีกครั้ง",
+    "openSettings": "เปิดการตั้งค่า",
+    "skipVersion": "ข้ามเวอร์ชันนี้",
+    "viewOnGithub": "ดูบน GitHub",
+    "cancelDownload": "ยกเลิก",
+    "downloadFailed": "อัปเดตไม่สำเร็จ: $error"
   }
 }

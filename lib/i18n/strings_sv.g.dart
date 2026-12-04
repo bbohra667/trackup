@@ -48,6 +48,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$sv permissions = _Translations$permissions$sv._(_root);
 	@override late final _Translations$about$sv about = _Translations$about$sv._(_root);
 	@override late final _Translations$productDetails$sv productDetails = _Translations$productDetails$sv._(_root);
+	@override late final _Translations$update$sv update = _Translations$update$sv._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Nyligen borttagna';
 	@override String get permissions => 'Behörigheter';
 	@override String get aboutTrackUp => 'Om TrackUp';
+	@override String get autoCheckUpdates => 'Sök efter uppdateringar automatiskt';
+	@override String get autoCheckUpdatesSubtitle => 'Kontrollera GitHub Releases när appen öppnas';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$sv extends Translations$about$en {
 	@override String get openSourceLicenses => 'Öppen källkodslicenser';
 	@override String get openSourceLicensesSubtitle => 'Visa tredjepartspakets notiser';
 	@override String get openLinkError => 'Kunde inte öppna länken i webbläsaren.';
+	@override String get checkForUpdates => 'Sök efter uppdateringar';
+	@override String get checkingForUpdates => 'Kontrollerar GitHub Releases...';
+	@override String get upToDate => 'Du har redan den senaste versionen.';
+	@override String get updateCheckFailed => 'Kunde inte söka efter uppdateringar just nu.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$sv extends Translations$productDetails$en {
 	@override String get checkNow => 'Kontrollera nu';
 	@override String get clearLog => 'Rensa logg';
 	@override String get watchLogCleared => 'Bevakningsloggen rensad.';
+}
+
+// Path: update
+class _Translations$update$sv extends Translations$update$en {
+	_Translations$update$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Uppdatering tillgänglig';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Nyheter';
+	@override String get noReleaseNotes => 'Buggfixar och prestandaförbättringar.';
+	@override String get updateNow => 'Uppdatera nu';
+	@override String get downloadApk => 'Ladda ner APK';
+	@override String downloading({required Object percent}) => 'Laddar ner APK... ${percent}%';
+	@override String get verifyingSha256 => 'Verifierar SHA-256-kontrollsumma...';
+	@override String get startingInstaller => 'Öppnar Android-installeraren...';
+	@override String savedToDownloads({required Object path}) => 'Sparad i ${path}';
+	@override String get installPermissionNeeded => 'Tillåt TrackUp att installera uppdateringar i Android-inställningarna och tryck sedan på Uppdatera nu igen.';
+	@override String get openSettings => 'Öppna inställningar';
+	@override String get skipVersion => 'Hoppa över den här versionen';
+	@override String get viewOnGithub => 'Visa på GitHub';
+	@override String get cancelDownload => 'Avbryt';
+	@override String downloadFailed({required Object error}) => 'Uppdateringen misslyckades: ${error}';
 }
 
 /// The flat map containing all translations for locale <sv>.
@@ -387,6 +419,8 @@ extension on TranslationsSv {
 			'settings.recentlyDeleted' => 'Nyligen borttagna',
 			'settings.permissions' => 'Behörigheter',
 			'settings.aboutTrackUp' => 'Om TrackUp',
+			'settings.autoCheckUpdates' => 'Sök efter uppdateringar automatiskt',
+			'settings.autoCheckUpdatesSubtitle' => 'Kontrollera GitHub Releases när appen öppnas',
 			'permissions.title' => 'Behörigheter',
 			'permissions.refreshStatus' => 'Uppdatera status',
 			'permissions.priceDropNotifications' => 'Prissänkningsnotiser',
@@ -415,6 +449,10 @@ extension on TranslationsSv {
 			'about.openSourceLicenses' => 'Öppen källkodslicenser',
 			'about.openSourceLicensesSubtitle' => 'Visa tredjepartspakets notiser',
 			'about.openLinkError' => 'Kunde inte öppna länken i webbläsaren.',
+			'about.checkForUpdates' => 'Sök efter uppdateringar',
+			'about.checkingForUpdates' => 'Kontrollerar GitHub Releases...',
+			'about.upToDate' => 'Du har redan den senaste versionen.',
+			'about.updateCheckFailed' => 'Kunde inte söka efter uppdateringar just nu.',
 			'productDetails.current' => 'Aktuellt',
 			'productDetails.target' => 'Mål',
 			'productDetails.notSet' => 'Ej angett',
@@ -425,6 +463,22 @@ extension on TranslationsSv {
 			'productDetails.checkNow' => 'Kontrollera nu',
 			'productDetails.clearLog' => 'Rensa logg',
 			'productDetails.watchLogCleared' => 'Bevakningsloggen rensad.',
+			'update.title' => 'Uppdatering tillgänglig',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Nyheter',
+			'update.noReleaseNotes' => 'Buggfixar och prestandaförbättringar.',
+			'update.updateNow' => 'Uppdatera nu',
+			'update.downloadApk' => 'Ladda ner APK',
+			'update.downloading' => ({required Object percent}) => 'Laddar ner APK... ${percent}%',
+			'update.verifyingSha256' => 'Verifierar SHA-256-kontrollsumma...',
+			'update.startingInstaller' => 'Öppnar Android-installeraren...',
+			'update.savedToDownloads' => ({required Object path}) => 'Sparad i ${path}',
+			'update.installPermissionNeeded' => 'Tillåt TrackUp att installera uppdateringar i Android-inställningarna och tryck sedan på Uppdatera nu igen.',
+			'update.openSettings' => 'Öppna inställningar',
+			'update.skipVersion' => 'Hoppa över den här versionen',
+			'update.viewOnGithub' => 'Visa på GitHub',
+			'update.cancelDownload' => 'Avbryt',
+			'update.downloadFailed' => ({required Object error}) => 'Uppdateringen misslyckades: ${error}',
 			_ => null,
 		};
 	}

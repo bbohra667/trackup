@@ -114,7 +114,9 @@
     "backupRestore": "Kopia zapasowa i przywracanie",
     "recentlyDeleted": "Ostatnio usunięte",
     "permissions": "Uprawnienia",
-    "aboutTrackUp": "O TrackUp"
+    "aboutTrackUp": "O TrackUp",
+    "autoCheckUpdates": "Automatycznie sprawdzaj aktualizacje",
+    "autoCheckUpdatesSubtitle": "Sprawdzaj GitHub Releases przy otwarciu aplikacji"
   },
   "permissions": {
     "title": "Uprawnienia",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licencja Apache 2.0",
     "openSourceLicenses": "Licencje open-source",
     "openSourceLicensesSubtitle": "Zobacz informacje o bibliotekach",
-    "openLinkError": "Nie można otworzyć linku w przeglądarce."
+    "openLinkError": "Nie można otworzyć linku w przeglądarce.",
+    "checkForUpdates": "Sprawdź aktualizacje",
+    "checkingForUpdates": "Sprawdzanie GitHub Releases...",
+    "upToDate": "Korzystasz już z najnowszej wersji.",
+    "updateCheckFailed": "Nie udało się teraz sprawdzić aktualizacji."
   },
   "productDetails": {
     "current": "Obecna",
@@ -159,5 +165,23 @@
     "checkNow": "Sprawdź teraz",
     "clearLog": "Wyczyść dziennik",
     "watchLogCleared": "Dziennik sprawdzeń wyczyszczony."
+  },
+  "update": {
+    "title": "Dostępna aktualizacja",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Co nowego",
+    "noReleaseNotes": "Poprawki błędów i usprawnienia wydajności.",
+    "updateNow": "Aktualizuj teraz",
+    "downloadApk": "Pobierz APK",
+    "downloading": "Pobieranie APK... $percent%",
+    "verifyingSha256": "Weryfikacja sumy kontrolnej SHA-256...",
+    "startingInstaller": "Otwieranie instalatora Androida...",
+    "savedToDownloads": "Zapisano w $path",
+    "installPermissionNeeded": "Zezwól TrackUp na instalowanie aktualizacji w ustawieniach Androida, a następnie stuknij ponownie Aktualizuj teraz.",
+    "openSettings": "Otwórz ustawienia",
+    "skipVersion": "Pomiń tę wersję",
+    "viewOnGithub": "Zobacz na GitHubie",
+    "cancelDownload": "Anuluj",
+    "downloadFailed": "Aktualizacja nie powiodła się: $error"
   }
 }

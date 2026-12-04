@@ -114,7 +114,9 @@
     "backupRestore": "Backup at Restore",
     "recentlyDeleted": "Kamakailang Binura",
     "permissions": "Mga Pahintulot",
-    "aboutTrackUp": "Tungkol sa TrackUp"
+    "aboutTrackUp": "Tungkol sa TrackUp",
+    "autoCheckUpdates": "Awtomatikong suriin ang mga update",
+    "autoCheckUpdatesSubtitle": "Tingnan ang GitHub Releases kapag binuksan ang app"
   },
   "permissions": {
     "title": "Mga Pahintulot",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Mga Open-Source License",
     "openSourceLicensesSubtitle": "Tingnan ang mga abiso ng third-party packages",
-    "openLinkError": "Hindi mabuksan ang link sa browser."
+    "openLinkError": "Hindi mabuksan ang link sa browser.",
+    "checkForUpdates": "Maghanap ng mga Update",
+    "checkingForUpdates": "Sinusuri ang GitHub Releases...",
+    "upToDate": "Ginagamit mo na ang pinakabagong bersyon.",
+    "updateCheckFailed": "Hindi masuri ang mga update sa ngayon."
   },
   "productDetails": {
     "current": "Kasalukuyan",
@@ -159,5 +165,23 @@
     "checkNow": "I-check Ngayon",
     "clearLog": "I-clear ang Log",
     "watchLogCleared": "Na-clear na ang watch log."
+  },
+  "update": {
+    "title": "May Bagong Update",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Ano ang Bago",
+    "noReleaseNotes": "Mga pag-aayos ng bug at pagpapabuti ng bilis.",
+    "updateNow": "I-update Ngayon",
+    "downloadApk": "I-download ang APK",
+    "downloading": "Dina-download ang APK... $percent%",
+    "verifyingSha256": "Bine-verify ang SHA-256 checksum...",
+    "startingInstaller": "Binubuksan ang Android installer...",
+    "savedToDownloads": "Nai-save sa $path",
+    "installPermissionNeeded": "Payagan ang TrackUp na mag-install ng mga update sa mga setting ng Android, pagkatapos ay i-tap muli ang I-update Ngayon.",
+    "openSettings": "Buksan ang Mga Setting",
+    "skipVersion": "Laktawan ang bersyong ito",
+    "viewOnGithub": "Tingnan sa GitHub",
+    "cancelDownload": "Kanselahin",
+    "downloadFailed": "Nabigo ang update: $error"
   }
 }

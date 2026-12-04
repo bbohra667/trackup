@@ -114,7 +114,9 @@
     "backupRestore": "بیک اپ اور بحالی",
     "recentlyDeleted": "حال ہی میں حذف شدہ",
     "permissions": "اجازتیں",
-    "aboutTrackUp": "TrackUp کے بارے میں"
+    "aboutTrackUp": "TrackUp کے بارے میں",
+    "autoCheckUpdates": "خودکار اپ ڈیٹ چیک",
+    "autoCheckUpdatesSubtitle": "ایپ کھولنے پر GitHub Releases چیک کریں"
   },
   "permissions": {
     "title": "اجازتیں",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "اوپن سورس لائسنسز",
     "openSourceLicensesSubtitle": "تھرڈ پارٹی پیکج نوٹس دیکھیں",
-    "openLinkError": "براؤزر میں لنک نہیں کھل سکا۔"
+    "openLinkError": "براؤزر میں لنک نہیں کھل سکا۔",
+    "checkForUpdates": "اپ ڈیٹس چیک کریں",
+    "checkingForUpdates": "GitHub Releases چیک ہو رہا ہے...",
+    "upToDate": "آپ پہلے ہی تازہ ترین ورژن استعمال کر رہے ہیں۔",
+    "updateCheckFailed": "فی الحال اپ ڈیٹس چیک نہیں کیے جا سکے۔"
   },
   "productDetails": {
     "current": "موجودہ",
@@ -159,5 +165,23 @@
     "checkNow": "ابھی چیک کریں",
     "clearLog": "لاگ صاف کریں",
     "watchLogCleared": "نگرانی لاگ صاف کر دیا گیا۔"
+  },
+  "update": {
+    "title": "نیا اپ ڈیٹ دستیاب ہے",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "نیا کیا ہے",
+    "noReleaseNotes": "بگ فکسز اور کارکردگی میں بہتری۔",
+    "updateNow": "ابھی اپ ڈیٹ کریں",
+    "downloadApk": "APK ڈاؤن لوڈ کریں",
+    "downloading": "APK ڈاؤن لوڈ ہو رہا ہے... $percent%",
+    "verifyingSha256": "SHA-256 چیک سم کی تصدیق ہو رہی ہے...",
+    "startingInstaller": "Android انسٹالر کھل رہا ہے...",
+    "savedToDownloads": "$path میں محفوظ ہو گیا",
+    "installPermissionNeeded": "Android سیٹنگز میں TrackUp کو اپ ڈیٹس انسٹال کرنے کی اجازت دیں، پھر دوبارہ ابھی اپ ڈیٹ کریں پر ٹیپ کریں۔",
+    "openSettings": "سیٹنگز کھولیں",
+    "skipVersion": "اس ورژن کو چھوڑیں",
+    "viewOnGithub": "GitHub پر دیکھیں",
+    "cancelDownload": "منسوخ کریں",
+    "downloadFailed": "اپ ڈیٹ ناکام ہوگیا: $error"
   }
 }

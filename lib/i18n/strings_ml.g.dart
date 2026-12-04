@@ -48,6 +48,7 @@ class TranslationsMl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ml permissions = _Translations$permissions$ml._(_root);
 	@override late final _Translations$about$ml about = _Translations$about$ml._(_root);
 	@override late final _Translations$productDetails$ml productDetails = _Translations$productDetails$ml._(_root);
+	@override late final _Translations$update$ml update = _Translations$update$ml._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ml extends Translations$settings$en {
 	@override String get recentlyDeleted => 'അടുത്തിടെ നീക്കം ചെയ്തവ';
 	@override String get permissions => 'അനുമതികൾ';
 	@override String get aboutTrackUp => 'TrackUp-നെ കുറിച്ച്';
+	@override String get autoCheckUpdates => 'സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക';
+	@override String get autoCheckUpdatesSubtitle => 'ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ml extends Translations$about$en {
 	@override String get openSourceLicenses => 'ഓപ്പൺ-സോഴ്സ് ലൈസൻസുകൾ';
 	@override String get openSourceLicensesSubtitle => 'തേർഡ്-പാർട്ടി പാക്കേജ് അറിയിപ്പുകൾ കാണുക';
 	@override String get openLinkError => 'ബ്രൗസറിൽ ലിങ്ക് തുറക്കാൻ കഴിഞ്ഞില്ല.';
+	@override String get checkForUpdates => 'അപ്ഡേറ്റുകൾക്കായി പരിശോധിക്കുക';
+	@override String get checkingForUpdates => 'GitHub Releases പരിശോധിക്കുന്നു...';
+	@override String get upToDate => 'നിങ്ങൾ ഇതിനകം ഏറ്റവും പുതിയ പതിപ്പാണ് ഉപയോഗിക്കുന്നത്.';
+	@override String get updateCheckFailed => 'ഇപ്പോൾ അപ്ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിഞ്ഞില്ല.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ml extends Translations$productDetails$en {
 	@override String get checkNow => 'ഇപ്പോൾ പരിശോധിക്കുക';
 	@override String get clearLog => 'ലോഗ് മായ്ക്കുക';
 	@override String get watchLogCleared => 'നിരീക്ഷണ ലോഗ് മായ്ച്ചു.';
+}
+
+// Path: update
+class _Translations$update$ml extends Translations$update$en {
+	_Translations$update$ml._(TranslationsMl root) : this._root = root, super.internal(root);
+
+	final TranslationsMl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'അപ്ഡേറ്റ് ലഭ്യമാണ്';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'പുതിയവ എന്തെല്ലാം';
+	@override String get noReleaseNotes => 'ബഗ് പരിഹാരങ്ങളും പ്രകടന മെച്ചപ്പെടുത്തലുകളും.';
+	@override String get updateNow => 'ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക';
+	@override String get downloadApk => 'APK ഡൗൺലോഡ് ചെയ്യുക';
+	@override String downloading({required Object percent}) => 'APK ഡൗൺലോഡ് ചെയ്യുന്നു... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 ചെക്ക്‌സം പരിശോധിക്കുന്നു...';
+	@override String get startingInstaller => 'Android ഇൻസ്റ്റാളർ തുറക്കുന്നു...';
+	@override String savedToDownloads({required Object path}) => '${path}-ൽ സംരക്ഷിച്ചു';
+	@override String get installPermissionNeeded => 'Android ക്രമീകരണങ്ങളിൽ TrackUp-ന് അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുമതി നൽകിയ ശേഷം വീണ്ടും ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക ടാപ്പ് ചെയ്യുക.';
+	@override String get openSettings => 'ക്രമീകരണങ്ങൾ തുറക്കുക';
+	@override String get skipVersion => 'ഈ പതിപ്പ് ഒഴിവാക്കുക';
+	@override String get viewOnGithub => 'GitHub-ൽ കാണുക';
+	@override String get cancelDownload => 'റദ്ദാക്കുക';
+	@override String downloadFailed({required Object error}) => 'അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: ${error}';
 }
 
 /// The flat map containing all translations for locale <ml>.
@@ -387,6 +419,8 @@ extension on TranslationsMl {
 			'settings.recentlyDeleted' => 'അടുത്തിടെ നീക്കം ചെയ്തവ',
 			'settings.permissions' => 'അനുമതികൾ',
 			'settings.aboutTrackUp' => 'TrackUp-നെ കുറിച്ച്',
+			'settings.autoCheckUpdates' => 'സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക',
+			'settings.autoCheckUpdatesSubtitle' => 'ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക',
 			'permissions.title' => 'അനുമതികൾ',
 			'permissions.refreshStatus' => 'സ്റ്റാറ്റസ് പുതുക്കുക',
 			'permissions.priceDropNotifications' => 'വിലക്കുറവ് അറിയിപ്പുകൾ',
@@ -415,6 +449,10 @@ extension on TranslationsMl {
 			'about.openSourceLicenses' => 'ഓപ്പൺ-സോഴ്സ് ലൈസൻസുകൾ',
 			'about.openSourceLicensesSubtitle' => 'തേർഡ്-പാർട്ടി പാക്കേജ് അറിയിപ്പുകൾ കാണുക',
 			'about.openLinkError' => 'ബ്രൗസറിൽ ലിങ്ക് തുറക്കാൻ കഴിഞ്ഞില്ല.',
+			'about.checkForUpdates' => 'അപ്ഡേറ്റുകൾക്കായി പരിശോധിക്കുക',
+			'about.checkingForUpdates' => 'GitHub Releases പരിശോധിക്കുന്നു...',
+			'about.upToDate' => 'നിങ്ങൾ ഇതിനകം ഏറ്റവും പുതിയ പതിപ്പാണ് ഉപയോഗിക്കുന്നത്.',
+			'about.updateCheckFailed' => 'ഇപ്പോൾ അപ്ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിഞ്ഞില്ല.',
 			'productDetails.current' => 'നിലവിൽ',
 			'productDetails.target' => 'ലക്ഷ്യം',
 			'productDetails.notSet' => 'സെറ്റ് ചെയ്തിട്ടില്ല',
@@ -425,6 +463,22 @@ extension on TranslationsMl {
 			'productDetails.checkNow' => 'ഇപ്പോൾ പരിശോധിക്കുക',
 			'productDetails.clearLog' => 'ലോഗ് മായ്ക്കുക',
 			'productDetails.watchLogCleared' => 'നിരീക്ഷണ ലോഗ് മായ്ച്ചു.',
+			'update.title' => 'അപ്ഡേറ്റ് ലഭ്യമാണ്',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'പുതിയവ എന്തെല്ലാം',
+			'update.noReleaseNotes' => 'ബഗ് പരിഹാരങ്ങളും പ്രകടന മെച്ചപ്പെടുത്തലുകളും.',
+			'update.updateNow' => 'ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക',
+			'update.downloadApk' => 'APK ഡൗൺലോഡ് ചെയ്യുക',
+			'update.downloading' => ({required Object percent}) => 'APK ഡൗൺലോഡ് ചെയ്യുന്നു... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 ചെക്ക്‌സം പരിശോധിക്കുന്നു...',
+			'update.startingInstaller' => 'Android ഇൻസ്റ്റാളർ തുറക്കുന്നു...',
+			'update.savedToDownloads' => ({required Object path}) => '${path}-ൽ സംരക്ഷിച്ചു',
+			'update.installPermissionNeeded' => 'Android ക്രമീകരണങ്ങളിൽ TrackUp-ന് അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുമതി നൽകിയ ശേഷം വീണ്ടും ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക ടാപ്പ് ചെയ്യുക.',
+			'update.openSettings' => 'ക്രമീകരണങ്ങൾ തുറക്കുക',
+			'update.skipVersion' => 'ഈ പതിപ്പ് ഒഴിവാക്കുക',
+			'update.viewOnGithub' => 'GitHub-ൽ കാണുക',
+			'update.cancelDownload' => 'റദ്ദാക്കുക',
+			'update.downloadFailed' => ({required Object error}) => 'അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: ${error}',
 			_ => null,
 		};
 	}

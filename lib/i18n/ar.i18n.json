@@ -114,7 +114,9 @@
     "backupRestore": "النسخ الاحتياطي والاستعادة",
     "recentlyDeleted": "المحذوفات مؤخراً",
     "permissions": "الأذونات",
-    "aboutTrackUp": "حول TrackUp"
+    "aboutTrackUp": "حول TrackUp",
+    "autoCheckUpdates": "التحقق التلقائي من التحديثات",
+    "autoCheckUpdatesSubtitle": "التحقق من إصدارات GitHub عند فتح التطبيق"
   },
   "permissions": {
     "title": "الأذونات",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "ترخيص Apache 2.0",
     "openSourceLicenses": "تراخيص المصادر المفتوحة",
     "openSourceLicensesSubtitle": "عرض إشعارات الحزم الخارجية",
-    "openLinkError": "تعذّر فتح الرابط في المتصفح."
+    "openLinkError": "تعذّر فتح الرابط في المتصفح.",
+    "checkForUpdates": "التحقق من التحديثات",
+    "checkingForUpdates": "جارٍ التحقق من إصدارات GitHub...",
+    "upToDate": "أنت تستخدم أحدث إصدار بالفعل.",
+    "updateCheckFailed": "تعذر التحقق من التحديثات حاليًا."
   },
   "productDetails": {
     "current": "الحالي",
@@ -159,5 +165,23 @@
     "checkNow": "فحص الآن",
     "clearLog": "مسح السجل",
     "watchLogCleared": "تم مسح سجل المراقبة."
+  },
+  "update": {
+    "title": "يتوفر تحديث",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "ما الجديد",
+    "noReleaseNotes": "إصلاحات للأخطاء وتحسينات في الأداء.",
+    "updateNow": "التحديث الآن",
+    "downloadApk": "تنزيل APK",
+    "downloading": "جارٍ تنزيل APK... $percent%",
+    "verifyingSha256": "جارٍ التحقق من بصمة SHA-256...",
+    "startingInstaller": "جارٍ فتح مثبّت أندرويد...",
+    "savedToDownloads": "تم الحفظ في $path",
+    "installPermissionNeeded": "اسمح لتطبيق TrackUp بتثبيت التحديثات من إعدادات أندرويد، ثم اضغط «التحديث الآن» مجددًا.",
+    "openSettings": "فتح الإعدادات",
+    "skipVersion": "تخطي هذا الإصدار",
+    "viewOnGithub": "عرض على GitHub",
+    "cancelDownload": "إلغاء",
+    "downloadFailed": "فشل التحديث: $error"
   }
 }

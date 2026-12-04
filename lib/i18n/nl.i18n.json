@@ -114,7 +114,9 @@
     "backupRestore": "Back-up & herstel",
     "recentlyDeleted": "Onlangs verwijderd",
     "permissions": "Machtigingen",
-    "aboutTrackUp": "Over TrackUp"
+    "aboutTrackUp": "Over TrackUp",
+    "autoCheckUpdates": "Automatisch controleren op updates",
+    "autoCheckUpdatesSubtitle": "Controleer GitHub Releases bij het openen van de app"
   },
   "permissions": {
     "title": "Machtigingen",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Open-source licenties",
     "openSourceLicensesSubtitle": "Licentievermeldingen bekijken",
-    "openLinkError": "Kan link niet openen in browser."
+    "openLinkError": "Kan link niet openen in browser.",
+    "checkForUpdates": "Controleren op updates",
+    "checkingForUpdates": "GitHub Releases controleren...",
+    "upToDate": "Je gebruikt al de nieuwste versie.",
+    "updateCheckFailed": "Kan momenteel niet op updates controleren."
   },
   "productDetails": {
     "current": "Huidig",
@@ -159,5 +165,23 @@
     "checkNow": "Nu controleren",
     "clearLog": "Log wissen",
     "watchLogCleared": "Controlelog gewist."
+  },
+  "update": {
+    "title": "Update beschikbaar",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Wat is er nieuw",
+    "noReleaseNotes": "Bugfixes en prestatieverbeteringen.",
+    "updateNow": "Nu bijwerken",
+    "downloadApk": "APK downloaden",
+    "downloading": "APK downloaden... $percent%",
+    "verifyingSha256": "SHA-256-controlesom verifiëren...",
+    "startingInstaller": "Android-installatieprogramma openen...",
+    "savedToDownloads": "Opgeslagen in $path",
+    "installPermissionNeeded": "Geef TrackUp toestemming om updates te installeren in de Android-instellingen en tik daarna opnieuw op Nu bijwerken.",
+    "openSettings": "Instellingen openen",
+    "skipVersion": "Deze versie overslaan",
+    "viewOnGithub": "Bekijken op GitHub",
+    "cancelDownload": "Annuleren",
+    "downloadFailed": "Update mislukt: $error"
   }
 }

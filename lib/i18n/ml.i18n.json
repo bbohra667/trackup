@@ -114,7 +114,9 @@
     "backupRestore": "ബാക്കപ്പും റീസ്റ്റോറും",
     "recentlyDeleted": "അടുത്തിടെ നീക്കം ചെയ്തവ",
     "permissions": "അനുമതികൾ",
-    "aboutTrackUp": "TrackUp-നെ കുറിച്ച്"
+    "aboutTrackUp": "TrackUp-നെ കുറിച്ച്",
+    "autoCheckUpdates": "സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക",
+    "autoCheckUpdatesSubtitle": "ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക"
   },
   "permissions": {
     "title": "അനുമതികൾ",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ഓപ്പൺ-സോഴ്സ് ലൈസൻസുകൾ",
     "openSourceLicensesSubtitle": "തേർഡ്-പാർട്ടി പാക്കേജ് അറിയിപ്പുകൾ കാണുക",
-    "openLinkError": "ബ്രൗസറിൽ ലിങ്ക് തുറക്കാൻ കഴിഞ്ഞില്ല."
+    "openLinkError": "ബ്രൗസറിൽ ലിങ്ക് തുറക്കാൻ കഴിഞ്ഞില്ല.",
+    "checkForUpdates": "അപ്ഡേറ്റുകൾക്കായി പരിശോധിക്കുക",
+    "checkingForUpdates": "GitHub Releases പരിശോധിക്കുന്നു...",
+    "upToDate": "നിങ്ങൾ ഇതിനകം ഏറ്റവും പുതിയ പതിപ്പാണ് ഉപയോഗിക്കുന്നത്.",
+    "updateCheckFailed": "ഇപ്പോൾ അപ്ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിഞ്ഞില്ല."
   },
   "productDetails": {
     "current": "നിലവിൽ",
@@ -159,5 +165,23 @@
     "checkNow": "ഇപ്പോൾ പരിശോധിക്കുക",
     "clearLog": "ലോഗ് മായ്ക്കുക",
     "watchLogCleared": "നിരീക്ഷണ ലോഗ് മായ്ച്ചു."
+  },
+  "update": {
+    "title": "അപ്ഡേറ്റ് ലഭ്യമാണ്",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "പുതിയവ എന്തെല്ലാം",
+    "noReleaseNotes": "ബഗ് പരിഹാരങ്ങളും പ്രകടന മെച്ചപ്പെടുത്തലുകളും.",
+    "updateNow": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക",
+    "downloadApk": "APK ഡൗൺലോഡ് ചെയ്യുക",
+    "downloading": "APK ഡൗൺലോഡ് ചെയ്യുന്നു... $percent%",
+    "verifyingSha256": "SHA-256 ചെക്ക്‌സം പരിശോധിക്കുന്നു...",
+    "startingInstaller": "Android ഇൻസ്റ്റാളർ തുറക്കുന്നു...",
+    "savedToDownloads": "$path-ൽ സംരക്ഷിച്ചു",
+    "installPermissionNeeded": "Android ക്രമീകരണങ്ങളിൽ TrackUp-ന് അപ്ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുമതി നൽകിയ ശേഷം വീണ്ടും ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക ടാപ്പ് ചെയ്യുക.",
+    "openSettings": "ക്രമീകരണങ്ങൾ തുറക്കുക",
+    "skipVersion": "ഈ പതിപ്പ് ഒഴിവാക്കുക",
+    "viewOnGithub": "GitHub-ൽ കാണുക",
+    "cancelDownload": "റദ്ദാക്കുക",
+    "downloadFailed": "അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: $error"
   }
 }

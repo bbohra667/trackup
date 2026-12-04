@@ -1,5 +1,8 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -16,6 +19,7 @@ import '../../data/database/app_database.dart';
 import '../../data/preferences/product_image_style_store.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../../i18n/supported_languages.dart';
+import '../shared/app_update_sheet.dart';
 import '../shared/product_thumbnail.dart';
 import 'track_url_bottom_sheet.dart';
 
@@ -52,6 +56,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const int _untaggedFolderId = -1;
+  static bool _checkedUpdatesThisSession = false;
 
   WatchlistFilter _selectedFilter = WatchlistFilter.all;
   int? _selectedTagId;
@@ -60,6 +65,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _checkingAll = false;
   int _checkAllCompleted = 0;
   int _checkAllTotal = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybeCheckForAppUpdate();
+    });
+  }
+
+  Future<void> _maybeCheckForAppUpdate() async {
+    if (_checkedUpdatesThisSession) return;
+    if (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')) {
+      return;
+    }
+    _checkedUpdatesThisSession = true;
+    final updateService = ref.read(appUpdateServiceProvider);
+    unawaited(updateService.clearCachedApks().catchError((_) {}));
+    try {
+      final enabled = await ref
+          .read(backgroundStatusStoreProvider)
+          .getAutoCheckUpdates();
+      if (!enabled || !mounted) return;
+      final update = await updateService.checkForUpdate(ignoreSkipped: false);
+      if (update != null && mounted) {
+        await showAppUpdateSheet(context, update);
+      }
+    } catch (_) {
+      // Silent failure on automatic background check; manual check reports errors.
+    }
+  }
 
   bool get _inSelectionMode => _selectedIds.isNotEmpty;
 

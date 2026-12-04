@@ -114,7 +114,9 @@
     "backupRestore": "Sauvegarde et restauration",
     "recentlyDeleted": "Supprimés récemment",
     "permissions": "Autorisations",
-    "aboutTrackUp": "À propos de TrackUp"
+    "aboutTrackUp": "À propos de TrackUp",
+    "autoCheckUpdates": "Vérifier automatiquement les mises à jour",
+    "autoCheckUpdatesSubtitle": "Consulter GitHub Releases à l'ouverture de l'app"
   },
   "permissions": {
     "title": "Autorisations",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licence Apache 2.0",
     "openSourceLicenses": "Licences open source",
     "openSourceLicensesSubtitle": "Voir les mentions des paquets tiers",
-    "openLinkError": "Impossible d'ouvrir le lien dans le navigateur."
+    "openLinkError": "Impossible d'ouvrir le lien dans le navigateur.",
+    "checkForUpdates": "Rechercher des mises à jour",
+    "checkingForUpdates": "Vérification de GitHub Releases...",
+    "upToDate": "Vous utilisez déjà la dernière version.",
+    "updateCheckFailed": "Impossible de vérifier les mises à jour pour le moment."
   },
   "productDetails": {
     "current": "Actuel",
@@ -159,5 +165,23 @@
     "checkNow": "Vérifier",
     "clearLog": "Vider le journal",
     "watchLogCleared": "Journal de suivi vidé."
+  },
+  "update": {
+    "title": "Mise à jour disponible",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Nouveautés",
+    "noReleaseNotes": "Corrections de bogues et améliorations des performances.",
+    "updateNow": "Mettre à jour",
+    "downloadApk": "Télécharger l'APK",
+    "downloading": "Téléchargement de l'APK... $percent%",
+    "verifyingSha256": "Vérification de la somme SHA-256...",
+    "startingInstaller": "Ouverture de l'installateur Android...",
+    "savedToDownloads": "Enregistré dans $path",
+    "installPermissionNeeded": "Autorisez TrackUp à installer des mises à jour dans les paramètres Android, puis appuyez à nouveau sur Mettre à jour.",
+    "openSettings": "Ouvrir les paramètres",
+    "skipVersion": "Ignorer cette version",
+    "viewOnGithub": "Voir sur GitHub",
+    "cancelDownload": "Annuler",
+    "downloadFailed": "Échec de la mise à jour : $error"
   }
 }

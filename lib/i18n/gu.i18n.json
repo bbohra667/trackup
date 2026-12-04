@@ -114,7 +114,9 @@
     "backupRestore": "બેકઅપ અને રિસ્ટોર",
     "recentlyDeleted": "તાજેતરમાં કાઢી નાખેલ",
     "permissions": "પરવાનગીઓ",
-    "aboutTrackUp": "TrackUp વિશે"
+    "aboutTrackUp": "TrackUp વિશે",
+    "autoCheckUpdates": "આપમેળે અપડેટ્સ તપાસો",
+    "autoCheckUpdatesSubtitle": "એપ ખોલતી વખતે GitHub Releases તપાસો"
   },
   "permissions": {
     "title": "પરવાનગીઓ",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ઓપન-સોર્સ લાઇસન્સ",
     "openSourceLicensesSubtitle": "થર્ડ-પાર્ટી પેકેજ નોટિસ જુઓ",
-    "openLinkError": "બ્રાઉઝરમાં લિંક ખોલી શકાઈ નહીં."
+    "openLinkError": "બ્રાઉઝરમાં લિંક ખોલી શકાઈ નહીં.",
+    "checkForUpdates": "અપડેટ્સ તપાસો",
+    "checkingForUpdates": "GitHub Releases તપાસી રહ્યું છે...",
+    "upToDate": "તમે પહેલેથી જ નવીનતમ આવૃત્તિ વાપરી રહ્યા છો.",
+    "updateCheckFailed": "હાલમાં અપડેટ્સ તપાસી શકાયા નથી."
   },
   "productDetails": {
     "current": "વર્તમાન",
@@ -159,5 +165,23 @@
     "checkNow": "હમણાં તપાસો",
     "clearLog": "લોગ સાફ કરો",
     "watchLogCleared": "વોચ લોગ સાફ થઈ ગયો."
+  },
+  "update": {
+    "title": "નવું અપડેટ ઉપલબ્ધ છે",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "નવું શું છે",
+    "noReleaseNotes": "બગ ફિક્સ અને પ્રદર્શનમાં સુધારા.",
+    "updateNow": "હમણાં અપડેટ કરો",
+    "downloadApk": "APK ડાઉનલોડ કરો",
+    "downloading": "APK ડાઉનલોડ થઈ રહ્યું છે... $percent%",
+    "verifyingSha256": "SHA-256 ચેકસમ ચકાસી રહ્યું છે...",
+    "startingInstaller": "Android ઇન્સ્ટોલર ખોલી રહ્યું છે...",
+    "savedToDownloads": "$path માં સાચવેલ છે",
+    "installPermissionNeeded": "Android સેટિંગ્સમાં TrackUp ને અપડેટ્સ ઇન્સ્ટોલ કરવાની મંજૂરી આપો, પછી ફરીથી હમણાં અપડેટ કરો પર ટૅપ કરો.",
+    "openSettings": "સેટિંગ્સ ખોલો",
+    "skipVersion": "આ આવૃત્તિ છોડી દો",
+    "viewOnGithub": "GitHub પર જુઓ",
+    "cancelDownload": "રદ કરો",
+    "downloadFailed": "અપડેટ નિષ્ફળ ગયું: $error"
   }
 }

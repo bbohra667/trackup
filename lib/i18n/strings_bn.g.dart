@@ -48,6 +48,7 @@ class TranslationsBn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$bn permissions = _Translations$permissions$bn._(_root);
 	@override late final _Translations$about$bn about = _Translations$about$bn._(_root);
 	@override late final _Translations$productDetails$bn productDetails = _Translations$productDetails$bn._(_root);
+	@override late final _Translations$update$bn update = _Translations$update$bn._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$bn extends Translations$settings$en {
 	@override String get recentlyDeleted => 'সম্প্রতি মুছে ফেলা';
 	@override String get permissions => 'অনুমতি';
 	@override String get aboutTrackUp => 'TrackUp সম্পর্কে';
+	@override String get autoCheckUpdates => 'স্বয়ংক্রিয় আপডেট যাচাই';
+	@override String get autoCheckUpdatesSubtitle => 'অ্যাপ খোলার সময় GitHub Releases যাচাই করুন';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$bn extends Translations$about$en {
 	@override String get openSourceLicenses => 'ওপেন-সোর্স লাইসেন্স';
 	@override String get openSourceLicensesSubtitle => 'থার্ড-পার্টি প্যাকেজ নোটিশ দেখুন';
 	@override String get openLinkError => 'ব্রাউজারে লিঙ্ক খোলা যায়নি।';
+	@override String get checkForUpdates => 'আপডেট যাচাই করুন';
+	@override String get checkingForUpdates => 'GitHub Releases যাচাই করা হচ্ছে...';
+	@override String get upToDate => 'আপনি ইতিমধ্যেই সর্বশেষ সংস্করণ ব্যবহার করছেন।';
+	@override String get updateCheckFailed => 'এই মুহূর্তে আপডেট যাচাই করা যায়নি।';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$bn extends Translations$productDetails$en {
 	@override String get checkNow => 'এখনই দেখুন';
 	@override String get clearLog => 'লগ মুছুন';
 	@override String get watchLogCleared => 'পর্যবেক্ষণ লগ মুছে ফেলা হয়েছে।';
+}
+
+// Path: update
+class _Translations$update$bn extends Translations$update$en {
+	_Translations$update$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'আপডেট উপলব্ধ';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'নতুন কী আছে';
+	@override String get noReleaseNotes => 'বাগ ফিক্স এবং পারফরম্যান্স উন্নতি।';
+	@override String get updateNow => 'এখনই আপডেট করুন';
+	@override String get downloadApk => 'APK ডাউনলোড করুন';
+	@override String downloading({required Object percent}) => 'APK ডাউনলোড হচ্ছে... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 চেকসাম যাচাই করা হচ্ছে...';
+	@override String get startingInstaller => 'Android ইনস্টলার খোলা হচ্ছে...';
+	@override String savedToDownloads({required Object path}) => '${path}-এ সংরক্ষিত হয়েছে';
+	@override String get installPermissionNeeded => 'Android সেটিংস থেকে TrackUp-কে আপডেট ইনস্টল করার অনুমতি দিন, তারপর আবার «এখনই আপডেট করুন» ট্যাপ করুন।';
+	@override String get openSettings => 'সেটিংস খুলুন';
+	@override String get skipVersion => 'এই সংস্করণ এড়িয়ে যান';
+	@override String get viewOnGithub => 'GitHub-এ দেখুন';
+	@override String get cancelDownload => 'বাতিল';
+	@override String downloadFailed({required Object error}) => 'আপডেট ব্যর্থ হয়েছে: ${error}';
 }
 
 /// The flat map containing all translations for locale <bn>.
@@ -387,6 +419,8 @@ extension on TranslationsBn {
 			'settings.recentlyDeleted' => 'সম্প্রতি মুছে ফেলা',
 			'settings.permissions' => 'অনুমতি',
 			'settings.aboutTrackUp' => 'TrackUp সম্পর্কে',
+			'settings.autoCheckUpdates' => 'স্বয়ংক্রিয় আপডেট যাচাই',
+			'settings.autoCheckUpdatesSubtitle' => 'অ্যাপ খোলার সময় GitHub Releases যাচাই করুন',
 			'permissions.title' => 'অনুমতি',
 			'permissions.refreshStatus' => 'অবস্থা রিফ্রেশ করুন',
 			'permissions.priceDropNotifications' => 'দাম কমার নোটিফিকেশন',
@@ -415,6 +449,10 @@ extension on TranslationsBn {
 			'about.openSourceLicenses' => 'ওপেন-সোর্স লাইসেন্স',
 			'about.openSourceLicensesSubtitle' => 'থার্ড-পার্টি প্যাকেজ নোটিশ দেখুন',
 			'about.openLinkError' => 'ব্রাউজারে লিঙ্ক খোলা যায়নি।',
+			'about.checkForUpdates' => 'আপডেট যাচাই করুন',
+			'about.checkingForUpdates' => 'GitHub Releases যাচাই করা হচ্ছে...',
+			'about.upToDate' => 'আপনি ইতিমধ্যেই সর্বশেষ সংস্করণ ব্যবহার করছেন।',
+			'about.updateCheckFailed' => 'এই মুহূর্তে আপডেট যাচাই করা যায়নি।',
 			'productDetails.current' => 'বর্তমান',
 			'productDetails.target' => 'লক্ষ্য',
 			'productDetails.notSet' => 'সেট করা হয়নি',
@@ -425,6 +463,22 @@ extension on TranslationsBn {
 			'productDetails.checkNow' => 'এখনই দেখুন',
 			'productDetails.clearLog' => 'লগ মুছুন',
 			'productDetails.watchLogCleared' => 'পর্যবেক্ষণ লগ মুছে ফেলা হয়েছে।',
+			'update.title' => 'আপডেট উপলব্ধ',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'নতুন কী আছে',
+			'update.noReleaseNotes' => 'বাগ ফিক্স এবং পারফরম্যান্স উন্নতি।',
+			'update.updateNow' => 'এখনই আপডেট করুন',
+			'update.downloadApk' => 'APK ডাউনলোড করুন',
+			'update.downloading' => ({required Object percent}) => 'APK ডাউনলোড হচ্ছে... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 চেকসাম যাচাই করা হচ্ছে...',
+			'update.startingInstaller' => 'Android ইনস্টলার খোলা হচ্ছে...',
+			'update.savedToDownloads' => ({required Object path}) => '${path}-এ সংরক্ষিত হয়েছে',
+			'update.installPermissionNeeded' => 'Android সেটিংস থেকে TrackUp-কে আপডেট ইনস্টল করার অনুমতি দিন, তারপর আবার «এখনই আপডেট করুন» ট্যাপ করুন।',
+			'update.openSettings' => 'সেটিংস খুলুন',
+			'update.skipVersion' => 'এই সংস্করণ এড়িয়ে যান',
+			'update.viewOnGithub' => 'GitHub-এ দেখুন',
+			'update.cancelDownload' => 'বাতিল',
+			'update.downloadFailed' => ({required Object error}) => 'আপডেট ব্যর্থ হয়েছে: ${error}',
 			_ => null,
 		};
 	}

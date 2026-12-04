@@ -48,6 +48,7 @@ class TranslationsGu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$gu permissions = _Translations$permissions$gu._(_root);
 	@override late final _Translations$about$gu about = _Translations$about$gu._(_root);
 	@override late final _Translations$productDetails$gu productDetails = _Translations$productDetails$gu._(_root);
+	@override late final _Translations$update$gu update = _Translations$update$gu._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$gu extends Translations$settings$en {
 	@override String get recentlyDeleted => 'તાજેતરમાં કાઢી નાખેલ';
 	@override String get permissions => 'પરવાનગીઓ';
 	@override String get aboutTrackUp => 'TrackUp વિશે';
+	@override String get autoCheckUpdates => 'આપમેળે અપડેટ્સ તપાસો';
+	@override String get autoCheckUpdatesSubtitle => 'એપ ખોલતી વખતે GitHub Releases તપાસો';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$gu extends Translations$about$en {
 	@override String get openSourceLicenses => 'ઓપન-સોર્સ લાઇસન્સ';
 	@override String get openSourceLicensesSubtitle => 'થર્ડ-પાર્ટી પેકેજ નોટિસ જુઓ';
 	@override String get openLinkError => 'બ્રાઉઝરમાં લિંક ખોલી શકાઈ નહીં.';
+	@override String get checkForUpdates => 'અપડેટ્સ તપાસો';
+	@override String get checkingForUpdates => 'GitHub Releases તપાસી રહ્યું છે...';
+	@override String get upToDate => 'તમે પહેલેથી જ નવીનતમ આવૃત્તિ વાપરી રહ્યા છો.';
+	@override String get updateCheckFailed => 'હાલમાં અપડેટ્સ તપાસી શકાયા નથી.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$gu extends Translations$productDetails$en {
 	@override String get checkNow => 'હમણાં તપાસો';
 	@override String get clearLog => 'લોગ સાફ કરો';
 	@override String get watchLogCleared => 'વોચ લોગ સાફ થઈ ગયો.';
+}
+
+// Path: update
+class _Translations$update$gu extends Translations$update$en {
+	_Translations$update$gu._(TranslationsGu root) : this._root = root, super.internal(root);
+
+	final TranslationsGu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'નવું અપડેટ ઉપલબ્ધ છે';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'નવું શું છે';
+	@override String get noReleaseNotes => 'બગ ફિક્સ અને પ્રદર્શનમાં સુધારા.';
+	@override String get updateNow => 'હમણાં અપડેટ કરો';
+	@override String get downloadApk => 'APK ડાઉનલોડ કરો';
+	@override String downloading({required Object percent}) => 'APK ડાઉનલોડ થઈ રહ્યું છે... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 ચેકસમ ચકાસી રહ્યું છે...';
+	@override String get startingInstaller => 'Android ઇન્સ્ટોલર ખોલી રહ્યું છે...';
+	@override String savedToDownloads({required Object path}) => '${path} માં સાચવેલ છે';
+	@override String get installPermissionNeeded => 'Android સેટિંગ્સમાં TrackUp ને અપડેટ્સ ઇન્સ્ટોલ કરવાની મંજૂરી આપો, પછી ફરીથી હમણાં અપડેટ કરો પર ટૅપ કરો.';
+	@override String get openSettings => 'સેટિંગ્સ ખોલો';
+	@override String get skipVersion => 'આ આવૃત્તિ છોડી દો';
+	@override String get viewOnGithub => 'GitHub પર જુઓ';
+	@override String get cancelDownload => 'રદ કરો';
+	@override String downloadFailed({required Object error}) => 'અપડેટ નિષ્ફળ ગયું: ${error}';
 }
 
 /// The flat map containing all translations for locale <gu>.
@@ -387,6 +419,8 @@ extension on TranslationsGu {
 			'settings.recentlyDeleted' => 'તાજેતરમાં કાઢી નાખેલ',
 			'settings.permissions' => 'પરવાનગીઓ',
 			'settings.aboutTrackUp' => 'TrackUp વિશે',
+			'settings.autoCheckUpdates' => 'આપમેળે અપડેટ્સ તપાસો',
+			'settings.autoCheckUpdatesSubtitle' => 'એપ ખોલતી વખતે GitHub Releases તપાસો',
 			'permissions.title' => 'પરવાનગીઓ',
 			'permissions.refreshStatus' => 'સ્થિતિ તાજી કરો',
 			'permissions.priceDropNotifications' => 'ભાવ ઘટાડા સૂચનાઓ',
@@ -415,6 +449,10 @@ extension on TranslationsGu {
 			'about.openSourceLicenses' => 'ઓપન-સોર્સ લાઇસન્સ',
 			'about.openSourceLicensesSubtitle' => 'થર્ડ-પાર્ટી પેકેજ નોટિસ જુઓ',
 			'about.openLinkError' => 'બ્રાઉઝરમાં લિંક ખોલી શકાઈ નહીં.',
+			'about.checkForUpdates' => 'અપડેટ્સ તપાસો',
+			'about.checkingForUpdates' => 'GitHub Releases તપાસી રહ્યું છે...',
+			'about.upToDate' => 'તમે પહેલેથી જ નવીનતમ આવૃત્તિ વાપરી રહ્યા છો.',
+			'about.updateCheckFailed' => 'હાલમાં અપડેટ્સ તપાસી શકાયા નથી.',
 			'productDetails.current' => 'વર્તમાન',
 			'productDetails.target' => 'લક્ષ્ય',
 			'productDetails.notSet' => 'સેટ નથી',
@@ -425,6 +463,22 @@ extension on TranslationsGu {
 			'productDetails.checkNow' => 'હમણાં તપાસો',
 			'productDetails.clearLog' => 'લોગ સાફ કરો',
 			'productDetails.watchLogCleared' => 'વોચ લોગ સાફ થઈ ગયો.',
+			'update.title' => 'નવું અપડેટ ઉપલબ્ધ છે',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'નવું શું છે',
+			'update.noReleaseNotes' => 'બગ ફિક્સ અને પ્રદર્શનમાં સુધારા.',
+			'update.updateNow' => 'હમણાં અપડેટ કરો',
+			'update.downloadApk' => 'APK ડાઉનલોડ કરો',
+			'update.downloading' => ({required Object percent}) => 'APK ડાઉનલોડ થઈ રહ્યું છે... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 ચેકસમ ચકાસી રહ્યું છે...',
+			'update.startingInstaller' => 'Android ઇન્સ્ટોલર ખોલી રહ્યું છે...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} માં સાચવેલ છે',
+			'update.installPermissionNeeded' => 'Android સેટિંગ્સમાં TrackUp ને અપડેટ્સ ઇન્સ્ટોલ કરવાની મંજૂરી આપો, પછી ફરીથી હમણાં અપડેટ કરો પર ટૅપ કરો.',
+			'update.openSettings' => 'સેટિંગ્સ ખોલો',
+			'update.skipVersion' => 'આ આવૃત્તિ છોડી દો',
+			'update.viewOnGithub' => 'GitHub પર જુઓ',
+			'update.cancelDownload' => 'રદ કરો',
+			'update.downloadFailed' => ({required Object error}) => 'અપડેટ નિષ્ફળ ગયું: ${error}',
 			_ => null,
 		};
 	}

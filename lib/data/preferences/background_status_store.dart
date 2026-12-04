@@ -21,6 +21,8 @@ class BackgroundStatusStore {
   static const String adFilterUpdatedAtKey = 'ad_filter_updated_at';
   static const String adFilterDomainCountKey = 'ad_filter_domain_count';
   static const String appLanguageKey = 'app_language_code';
+  static const String autoCheckUpdatesKey = 'auto_check_updates';
+  static const String skippedUpdateVersionKey = 'skipped_update_version';
 
   static const double minUiScale = 0.85;
   static const double maxUiScale = 1.15;
@@ -133,5 +135,27 @@ class BackgroundStatusStore {
 
   Future<void> setAppLanguage(String code) async {
     await _prefs.setString(appLanguageKey, code.trim().toLowerCase());
+  }
+
+  Future<bool> getAutoCheckUpdates() async {
+    return (await _prefs.getBool(autoCheckUpdatesKey)) ?? true;
+  }
+
+  Future<void> setAutoCheckUpdates(bool enabled) async {
+    await _prefs.setBool(autoCheckUpdatesKey, enabled);
+  }
+
+  Future<String?> getSkippedUpdateVersion() async {
+    final stored = await _prefs.getString(skippedUpdateVersionKey);
+    if (stored == null || stored.trim().isEmpty) return null;
+    return stored.trim();
+  }
+
+  Future<void> setSkippedUpdateVersion(String? version) async {
+    if (version == null || version.trim().isEmpty) {
+      await _prefs.remove(skippedUpdateVersionKey);
+    } else {
+      await _prefs.setString(skippedUpdateVersionKey, version.trim());
+    }
   }
 }

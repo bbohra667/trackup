@@ -48,6 +48,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ru permissions = _Translations$permissions$ru._(_root);
 	@override late final _Translations$about$ru about = _Translations$about$ru._(_root);
 	@override late final _Translations$productDetails$ru productDetails = _Translations$productDetails$ru._(_root);
+	@override late final _Translations$update$ru update = _Translations$update$ru._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Недавно удалённые';
 	@override String get permissions => 'Разрешения';
 	@override String get aboutTrackUp => 'О TrackUp';
+	@override String get autoCheckUpdates => 'Автоматическая проверка обновлений';
+	@override String get autoCheckUpdatesSubtitle => 'Проверять GitHub Releases при запуске приложения';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ru extends Translations$about$en {
 	@override String get openSourceLicenses => 'Лицензии открытого ПО';
 	@override String get openSourceLicensesSubtitle => 'Сведения о сторонних пакетах';
 	@override String get openLinkError => 'Не удалось открыть ссылку в браузере.';
+	@override String get checkForUpdates => 'Проверить обновления';
+	@override String get checkingForUpdates => 'Проверка GitHub Releases...';
+	@override String get upToDate => 'У вас уже установлена последняя версия.';
+	@override String get updateCheckFailed => 'Не удалось проверить обновления прямо сейчас.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ru extends Translations$productDetails$en {
 	@override String get checkNow => 'Проверить';
 	@override String get clearLog => 'Очистить журнал';
 	@override String get watchLogCleared => 'Журнал проверок очищен.';
+}
+
+// Path: update
+class _Translations$update$ru extends Translations$update$en {
+	_Translations$update$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Доступно обновление';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Что нового';
+	@override String get noReleaseNotes => 'Исправления ошибок и повышение производительности.';
+	@override String get updateNow => 'Обновить сейчас';
+	@override String get downloadApk => 'Скачать APK';
+	@override String downloading({required Object percent}) => 'Загрузка APK... ${percent}%';
+	@override String get verifyingSha256 => 'Проверка контрольной суммы SHA-256...';
+	@override String get startingInstaller => 'Открытие установщика Android...';
+	@override String savedToDownloads({required Object path}) => 'Сохранено в ${path}';
+	@override String get installPermissionNeeded => 'Разрешите TrackUp установку обновлений в настройках Android, затем нажмите «Обновить сейчас» ещё раз.';
+	@override String get openSettings => 'Открыть настройки';
+	@override String get skipVersion => 'Пропустить эту версию';
+	@override String get viewOnGithub => 'Открыть на GitHub';
+	@override String get cancelDownload => 'Отмена';
+	@override String downloadFailed({required Object error}) => 'Ошибка обновления: ${error}';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -387,6 +419,8 @@ extension on TranslationsRu {
 			'settings.recentlyDeleted' => 'Недавно удалённые',
 			'settings.permissions' => 'Разрешения',
 			'settings.aboutTrackUp' => 'О TrackUp',
+			'settings.autoCheckUpdates' => 'Автоматическая проверка обновлений',
+			'settings.autoCheckUpdatesSubtitle' => 'Проверять GitHub Releases при запуске приложения',
 			'permissions.title' => 'Разрешения',
 			'permissions.refreshStatus' => 'Обновить статус',
 			'permissions.priceDropNotifications' => 'Уведомления о снижении цены',
@@ -415,6 +449,10 @@ extension on TranslationsRu {
 			'about.openSourceLicenses' => 'Лицензии открытого ПО',
 			'about.openSourceLicensesSubtitle' => 'Сведения о сторонних пакетах',
 			'about.openLinkError' => 'Не удалось открыть ссылку в браузере.',
+			'about.checkForUpdates' => 'Проверить обновления',
+			'about.checkingForUpdates' => 'Проверка GitHub Releases...',
+			'about.upToDate' => 'У вас уже установлена последняя версия.',
+			'about.updateCheckFailed' => 'Не удалось проверить обновления прямо сейчас.',
 			'productDetails.current' => 'Текущая',
 			'productDetails.target' => 'Цель',
 			'productDetails.notSet' => 'Не задана',
@@ -425,6 +463,22 @@ extension on TranslationsRu {
 			'productDetails.checkNow' => 'Проверить',
 			'productDetails.clearLog' => 'Очистить журнал',
 			'productDetails.watchLogCleared' => 'Журнал проверок очищен.',
+			'update.title' => 'Доступно обновление',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Что нового',
+			'update.noReleaseNotes' => 'Исправления ошибок и повышение производительности.',
+			'update.updateNow' => 'Обновить сейчас',
+			'update.downloadApk' => 'Скачать APK',
+			'update.downloading' => ({required Object percent}) => 'Загрузка APK... ${percent}%',
+			'update.verifyingSha256' => 'Проверка контрольной суммы SHA-256...',
+			'update.startingInstaller' => 'Открытие установщика Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Сохранено в ${path}',
+			'update.installPermissionNeeded' => 'Разрешите TrackUp установку обновлений в настройках Android, затем нажмите «Обновить сейчас» ещё раз.',
+			'update.openSettings' => 'Открыть настройки',
+			'update.skipVersion' => 'Пропустить эту версию',
+			'update.viewOnGithub' => 'Открыть на GitHub',
+			'update.cancelDownload' => 'Отмена',
+			'update.downloadFailed' => ({required Object error}) => 'Ошибка обновления: ${error}',
 			_ => null,
 		};
 	}

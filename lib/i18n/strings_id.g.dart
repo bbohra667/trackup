@@ -48,6 +48,7 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$id permissions = _Translations$permissions$id._(_root);
 	@override late final _Translations$about$id about = _Translations$about$id._(_root);
 	@override late final _Translations$productDetails$id productDetails = _Translations$productDetails$id._(_root);
+	@override late final _Translations$update$id update = _Translations$update$id._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$id extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Baru Dihapus';
 	@override String get permissions => 'Izin';
 	@override String get aboutTrackUp => 'Tentang TrackUp';
+	@override String get autoCheckUpdates => 'Periksa Pembaruan Otomatis';
+	@override String get autoCheckUpdatesSubtitle => 'Periksa GitHub Releases saat membuka aplikasi';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$id extends Translations$about$en {
 	@override String get openSourceLicenses => 'Lisensi Open-Source';
 	@override String get openSourceLicensesSubtitle => 'Lihat pemberitahuan paket pihak ketiga';
 	@override String get openLinkError => 'Tidak dapat membuka tautan di browser.';
+	@override String get checkForUpdates => 'Periksa Pembaruan';
+	@override String get checkingForUpdates => 'Memeriksa GitHub Releases...';
+	@override String get upToDate => 'Anda sudah menggunakan versi terbaru.';
+	@override String get updateCheckFailed => 'Tidak dapat memeriksa pembaruan saat ini.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$id extends Translations$productDetails$en {
 	@override String get checkNow => 'Cek Sekarang';
 	@override String get clearLog => 'Hapus Log';
 	@override String get watchLogCleared => 'Log pantauan dihapus.';
+}
+
+// Path: update
+class _Translations$update$id extends Translations$update$en {
+	_Translations$update$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pembaruan Tersedia';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Yang Baru';
+	@override String get noReleaseNotes => 'Perbaikan bug dan peningkatan performa.';
+	@override String get updateNow => 'Perbarui Sekarang';
+	@override String get downloadApk => 'Unduh APK';
+	@override String downloading({required Object percent}) => 'Mengunduh APK... ${percent}%';
+	@override String get verifyingSha256 => 'Memverifikasi checksum SHA-256...';
+	@override String get startingInstaller => 'Membuka pemasang Android...';
+	@override String savedToDownloads({required Object path}) => 'Disimpan ke ${path}';
+	@override String get installPermissionNeeded => 'Izinkan TrackUp memasang pembaruan di setelan Android, lalu ketuk Perbarui Sekarang lagi.';
+	@override String get openSettings => 'Buka Setelan';
+	@override String get skipVersion => 'Lewati versi ini';
+	@override String get viewOnGithub => 'Lihat di GitHub';
+	@override String get cancelDownload => 'Batal';
+	@override String downloadFailed({required Object error}) => 'Pembaruan gagal: ${error}';
 }
 
 /// The flat map containing all translations for locale <id>.
@@ -387,6 +419,8 @@ extension on TranslationsId {
 			'settings.recentlyDeleted' => 'Baru Dihapus',
 			'settings.permissions' => 'Izin',
 			'settings.aboutTrackUp' => 'Tentang TrackUp',
+			'settings.autoCheckUpdates' => 'Periksa Pembaruan Otomatis',
+			'settings.autoCheckUpdatesSubtitle' => 'Periksa GitHub Releases saat membuka aplikasi',
 			'permissions.title' => 'Izin',
 			'permissions.refreshStatus' => 'Segarkan Status',
 			'permissions.priceDropNotifications' => 'Notifikasi Penurunan Harga',
@@ -415,6 +449,10 @@ extension on TranslationsId {
 			'about.openSourceLicenses' => 'Lisensi Open-Source',
 			'about.openSourceLicensesSubtitle' => 'Lihat pemberitahuan paket pihak ketiga',
 			'about.openLinkError' => 'Tidak dapat membuka tautan di browser.',
+			'about.checkForUpdates' => 'Periksa Pembaruan',
+			'about.checkingForUpdates' => 'Memeriksa GitHub Releases...',
+			'about.upToDate' => 'Anda sudah menggunakan versi terbaru.',
+			'about.updateCheckFailed' => 'Tidak dapat memeriksa pembaruan saat ini.',
 			'productDetails.current' => 'Saat Ini',
 			'productDetails.target' => 'Target',
 			'productDetails.notSet' => 'Belum diatur',
@@ -425,6 +463,22 @@ extension on TranslationsId {
 			'productDetails.checkNow' => 'Cek Sekarang',
 			'productDetails.clearLog' => 'Hapus Log',
 			'productDetails.watchLogCleared' => 'Log pantauan dihapus.',
+			'update.title' => 'Pembaruan Tersedia',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Yang Baru',
+			'update.noReleaseNotes' => 'Perbaikan bug dan peningkatan performa.',
+			'update.updateNow' => 'Perbarui Sekarang',
+			'update.downloadApk' => 'Unduh APK',
+			'update.downloading' => ({required Object percent}) => 'Mengunduh APK... ${percent}%',
+			'update.verifyingSha256' => 'Memverifikasi checksum SHA-256...',
+			'update.startingInstaller' => 'Membuka pemasang Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Disimpan ke ${path}',
+			'update.installPermissionNeeded' => 'Izinkan TrackUp memasang pembaruan di setelan Android, lalu ketuk Perbarui Sekarang lagi.',
+			'update.openSettings' => 'Buka Setelan',
+			'update.skipVersion' => 'Lewati versi ini',
+			'update.viewOnGithub' => 'Lihat di GitHub',
+			'update.cancelDownload' => 'Batal',
+			'update.downloadFailed' => ({required Object error}) => 'Pembaruan gagal: ${error}',
 			_ => null,
 		};
 	}

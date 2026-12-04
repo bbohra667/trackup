@@ -48,6 +48,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$uk permissions = _Translations$permissions$uk._(_root);
 	@override late final _Translations$about$uk about = _Translations$about$uk._(_root);
 	@override late final _Translations$productDetails$uk productDetails = _Translations$productDetails$uk._(_root);
+	@override late final _Translations$update$uk update = _Translations$update$uk._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$uk extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Нещодавно видалені';
 	@override String get permissions => 'Дозволи';
 	@override String get aboutTrackUp => 'Про TrackUp';
+	@override String get autoCheckUpdates => 'Автоперевірка оновлень';
+	@override String get autoCheckUpdatesSubtitle => 'Перевіряти GitHub Releases під час відкриття застосунку';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$uk extends Translations$about$en {
 	@override String get openSourceLicenses => 'Ліцензії відкритого ПЗ';
 	@override String get openSourceLicensesSubtitle => 'Переглянути відомості сторонніх пакетів';
 	@override String get openLinkError => 'Не вдалося відкрити посилання в браузері.';
+	@override String get checkForUpdates => 'Перевірити оновлення';
+	@override String get checkingForUpdates => 'Перевірка GitHub Releases...';
+	@override String get upToDate => 'У вас уже встановлена остання версія.';
+	@override String get updateCheckFailed => 'Не вдалося перевірити оновлення зараз.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$uk extends Translations$productDetails$en {
 	@override String get checkNow => 'Перевірити';
 	@override String get clearLog => 'Очистити журнал';
 	@override String get watchLogCleared => 'Журнал перевірок очищено.';
+}
+
+// Path: update
+class _Translations$update$uk extends Translations$update$en {
+	_Translations$update$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Доступне оновлення';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Що нового';
+	@override String get noReleaseNotes => 'Виправлення помилок та покращення продуктивності.';
+	@override String get updateNow => 'Оновити зараз';
+	@override String get downloadApk => 'Завантажити APK';
+	@override String downloading({required Object percent}) => 'Завантаження APK... ${percent}%';
+	@override String get verifyingSha256 => 'Перевірка контрольної суми SHA-256...';
+	@override String get startingInstaller => 'Відкриття інсталятора Android...';
+	@override String savedToDownloads({required Object path}) => 'Збережено в ${path}';
+	@override String get installPermissionNeeded => 'Дозвольте TrackUp встановлювати оновлення в налаштуваннях Android, а потім знову натисніть «Оновити зараз».';
+	@override String get openSettings => 'Відкрити налаштування';
+	@override String get skipVersion => 'Пропустити цю версію';
+	@override String get viewOnGithub => 'Переглянути на GitHub';
+	@override String get cancelDownload => 'Скасувати';
+	@override String downloadFailed({required Object error}) => 'Помилка оновлення: ${error}';
 }
 
 /// The flat map containing all translations for locale <uk>.
@@ -387,6 +419,8 @@ extension on TranslationsUk {
 			'settings.recentlyDeleted' => 'Нещодавно видалені',
 			'settings.permissions' => 'Дозволи',
 			'settings.aboutTrackUp' => 'Про TrackUp',
+			'settings.autoCheckUpdates' => 'Автоперевірка оновлень',
+			'settings.autoCheckUpdatesSubtitle' => 'Перевіряти GitHub Releases під час відкриття застосунку',
 			'permissions.title' => 'Дозволи',
 			'permissions.refreshStatus' => 'Оновити статус',
 			'permissions.priceDropNotifications' => 'Сповіщення про зниження ціни',
@@ -415,6 +449,10 @@ extension on TranslationsUk {
 			'about.openSourceLicenses' => 'Ліцензії відкритого ПЗ',
 			'about.openSourceLicensesSubtitle' => 'Переглянути відомості сторонніх пакетів',
 			'about.openLinkError' => 'Не вдалося відкрити посилання в браузері.',
+			'about.checkForUpdates' => 'Перевірити оновлення',
+			'about.checkingForUpdates' => 'Перевірка GitHub Releases...',
+			'about.upToDate' => 'У вас уже встановлена остання версія.',
+			'about.updateCheckFailed' => 'Не вдалося перевірити оновлення зараз.',
 			'productDetails.current' => 'Поточна',
 			'productDetails.target' => 'Ціль',
 			'productDetails.notSet' => 'Не задано',
@@ -425,6 +463,22 @@ extension on TranslationsUk {
 			'productDetails.checkNow' => 'Перевірити',
 			'productDetails.clearLog' => 'Очистити журнал',
 			'productDetails.watchLogCleared' => 'Журнал перевірок очищено.',
+			'update.title' => 'Доступне оновлення',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Що нового',
+			'update.noReleaseNotes' => 'Виправлення помилок та покращення продуктивності.',
+			'update.updateNow' => 'Оновити зараз',
+			'update.downloadApk' => 'Завантажити APK',
+			'update.downloading' => ({required Object percent}) => 'Завантаження APK... ${percent}%',
+			'update.verifyingSha256' => 'Перевірка контрольної суми SHA-256...',
+			'update.startingInstaller' => 'Відкриття інсталятора Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Збережено в ${path}',
+			'update.installPermissionNeeded' => 'Дозвольте TrackUp встановлювати оновлення в налаштуваннях Android, а потім знову натисніть «Оновити зараз».',
+			'update.openSettings' => 'Відкрити налаштування',
+			'update.skipVersion' => 'Пропустити цю версію',
+			'update.viewOnGithub' => 'Переглянути на GitHub',
+			'update.cancelDownload' => 'Скасувати',
+			'update.downloadFailed' => ({required Object error}) => 'Помилка оновлення: ${error}',
 			_ => null,
 		};
 	}

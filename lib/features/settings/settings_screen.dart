@@ -47,6 +47,7 @@ class SettingsScreen extends ConsumerWidget {
         (updatedAtMs: null, domainCount: 0);
     final activeLocale =
         ref.watch(appLocaleProvider).value ?? LocaleSettings.currentLocale;
+    final autoCheckUpdates = ref.watch(autoCheckUpdatesProvider).value ?? true;
     final activeLanguage = SupportedLanguages.byLocale(activeLocale);
     final strings = tr(context);
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
@@ -385,6 +386,15 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(strings.settings.permissions),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.permissions),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: Text(strings.settings.autoCheckUpdates),
+                  subtitle: Text(strings.settings.autoCheckUpdatesSubtitle),
+                  value: autoCheckUpdates,
+                  onChanged: (enabled) => ref
+                      .read(autoCheckUpdatesProvider.notifier)
+                      .setEnabled(enabled),
                 ),
                 const Divider(height: 1),
                 ListTile(

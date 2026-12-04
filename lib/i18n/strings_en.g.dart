@@ -50,6 +50,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$permissions$en permissions = Translations$permissions$en.internal(_root);
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$productDetails$en productDetails = Translations$productDetails$en.internal(_root);
+	late final Translations$update$en update = Translations$update$en.internal(_root);
 }
 
 // Path: common
@@ -419,6 +420,12 @@ class Translations$settings$en {
 
 	/// en: 'About TrackUp'
 	String get aboutTrackUp => 'About TrackUp';
+
+	/// en: 'Auto-Check for Updates'
+	String get autoCheckUpdates => 'Auto-Check for Updates';
+
+	/// en: 'Check GitHub Releases when opening the app'
+	String get autoCheckUpdatesSubtitle => 'Check GitHub Releases when opening the app';
 }
 
 // Path: permissions
@@ -521,6 +528,18 @@ class Translations$about$en {
 
 	/// en: 'Could not open link in browser.'
 	String get openLinkError => 'Could not open link in browser.';
+
+	/// en: 'Check for Updates'
+	String get checkForUpdates => 'Check for Updates';
+
+	/// en: 'Checking GitHub Releases...'
+	String get checkingForUpdates => 'Checking GitHub Releases...';
+
+	/// en: 'You're already on the latest version.'
+	String get upToDate => 'You\'re already on the latest version.';
+
+	/// en: 'Could not check for updates right now.'
+	String get updateCheckFailed => 'Could not check for updates right now.';
 }
 
 // Path: productDetails
@@ -560,6 +579,63 @@ class Translations$productDetails$en {
 
 	/// en: 'Watch log cleared.'
 	String get watchLogCleared => 'Watch log cleared.';
+}
+
+// Path: update
+class Translations$update$en {
+	Translations$update$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Update Available'
+	String get title => 'Update Available';
+
+	/// en: 'v$current → v$latest'
+	String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+
+	/// en: 'What's New'
+	String get whatsNew => 'What\'s New';
+
+	/// en: 'Bug fixes and performance improvements.'
+	String get noReleaseNotes => 'Bug fixes and performance improvements.';
+
+	/// en: 'Update Now'
+	String get updateNow => 'Update Now';
+
+	/// en: 'Download APK'
+	String get downloadApk => 'Download APK';
+
+	/// en: 'Downloading APK... $percent%'
+	String downloading({required Object percent}) => 'Downloading APK... ${percent}%';
+
+	/// en: 'Verifying SHA-256 checksum...'
+	String get verifyingSha256 => 'Verifying SHA-256 checksum...';
+
+	/// en: 'Opening Android installer...'
+	String get startingInstaller => 'Opening Android installer...';
+
+	/// en: 'Saved to $path'
+	String savedToDownloads({required Object path}) => 'Saved to ${path}';
+
+	/// en: 'Allow TrackUp to install updates in Android settings, then tap Update Now again.'
+	String get installPermissionNeeded => 'Allow TrackUp to install updates in Android settings, then tap Update Now again.';
+
+	/// en: 'Open Settings'
+	String get openSettings => 'Open Settings';
+
+	/// en: 'Skip this version'
+	String get skipVersion => 'Skip this version';
+
+	/// en: 'View on GitHub'
+	String get viewOnGithub => 'View on GitHub';
+
+	/// en: 'Cancel'
+	String get cancelDownload => 'Cancel';
+
+	/// en: 'Update failed: $error'
+	String downloadFailed({required Object error}) => 'Update failed: ${error}';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -675,6 +751,8 @@ extension on Translations {
 			'settings.recentlyDeleted' => 'Recently Deleted',
 			'settings.permissions' => 'Permissions',
 			'settings.aboutTrackUp' => 'About TrackUp',
+			'settings.autoCheckUpdates' => 'Auto-Check for Updates',
+			'settings.autoCheckUpdatesSubtitle' => 'Check GitHub Releases when opening the app',
 			'permissions.title' => 'Permissions',
 			'permissions.refreshStatus' => 'Refresh Status',
 			'permissions.priceDropNotifications' => 'Price Drop Notifications',
@@ -703,6 +781,10 @@ extension on Translations {
 			'about.openSourceLicenses' => 'Open-Source Licenses',
 			'about.openSourceLicensesSubtitle' => 'View third-party package notices',
 			'about.openLinkError' => 'Could not open link in browser.',
+			'about.checkForUpdates' => 'Check for Updates',
+			'about.checkingForUpdates' => 'Checking GitHub Releases...',
+			'about.upToDate' => 'You\'re already on the latest version.',
+			'about.updateCheckFailed' => 'Could not check for updates right now.',
 			'productDetails.current' => 'Current',
 			'productDetails.target' => 'Target',
 			'productDetails.notSet' => 'Not set',
@@ -713,6 +795,22 @@ extension on Translations {
 			'productDetails.checkNow' => 'Check Now',
 			'productDetails.clearLog' => 'Clear Log',
 			'productDetails.watchLogCleared' => 'Watch log cleared.',
+			'update.title' => 'Update Available',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'What\'s New',
+			'update.noReleaseNotes' => 'Bug fixes and performance improvements.',
+			'update.updateNow' => 'Update Now',
+			'update.downloadApk' => 'Download APK',
+			'update.downloading' => ({required Object percent}) => 'Downloading APK... ${percent}%',
+			'update.verifyingSha256' => 'Verifying SHA-256 checksum...',
+			'update.startingInstaller' => 'Opening Android installer...',
+			'update.savedToDownloads' => ({required Object path}) => 'Saved to ${path}',
+			'update.installPermissionNeeded' => 'Allow TrackUp to install updates in Android settings, then tap Update Now again.',
+			'update.openSettings' => 'Open Settings',
+			'update.skipVersion' => 'Skip this version',
+			'update.viewOnGithub' => 'View on GitHub',
+			'update.cancelDownload' => 'Cancel',
+			'update.downloadFailed' => ({required Object error}) => 'Update failed: ${error}',
 			_ => null,
 		};
 	}

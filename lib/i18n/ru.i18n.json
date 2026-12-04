@@ -114,7 +114,9 @@
     "backupRestore": "Резервная копия и восстановление",
     "recentlyDeleted": "Недавно удалённые",
     "permissions": "Разрешения",
-    "aboutTrackUp": "О TrackUp"
+    "aboutTrackUp": "О TrackUp",
+    "autoCheckUpdates": "Автоматическая проверка обновлений",
+    "autoCheckUpdatesSubtitle": "Проверять GitHub Releases при запуске приложения"
   },
   "permissions": {
     "title": "Разрешения",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Лицензии открытого ПО",
     "openSourceLicensesSubtitle": "Сведения о сторонних пакетах",
-    "openLinkError": "Не удалось открыть ссылку в браузере."
+    "openLinkError": "Не удалось открыть ссылку в браузере.",
+    "checkForUpdates": "Проверить обновления",
+    "checkingForUpdates": "Проверка GitHub Releases...",
+    "upToDate": "У вас уже установлена последняя версия.",
+    "updateCheckFailed": "Не удалось проверить обновления прямо сейчас."
   },
   "productDetails": {
     "current": "Текущая",
@@ -159,5 +165,23 @@
     "checkNow": "Проверить",
     "clearLog": "Очистить журнал",
     "watchLogCleared": "Журнал проверок очищен."
+  },
+  "update": {
+    "title": "Доступно обновление",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Что нового",
+    "noReleaseNotes": "Исправления ошибок и повышение производительности.",
+    "updateNow": "Обновить сейчас",
+    "downloadApk": "Скачать APK",
+    "downloading": "Загрузка APK... $percent%",
+    "verifyingSha256": "Проверка контрольной суммы SHA-256...",
+    "startingInstaller": "Открытие установщика Android...",
+    "savedToDownloads": "Сохранено в $path",
+    "installPermissionNeeded": "Разрешите TrackUp установку обновлений в настройках Android, затем нажмите «Обновить сейчас» ещё раз.",
+    "openSettings": "Открыть настройки",
+    "skipVersion": "Пропустить эту версию",
+    "viewOnGithub": "Открыть на GitHub",
+    "cancelDownload": "Отмена",
+    "downloadFailed": "Ошибка обновления: $error"
   }
 }

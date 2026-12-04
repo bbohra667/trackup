@@ -23,8 +23,19 @@ Track product prices across stores with on-device scraping, tap-to-select price 
 - **Tap-to-Pick WebView + Share Integration**: Share a product link directly from Amazon or any shopping app — or paste messy store text containing a title and URL — to load the page directly in the in-app WebView and tap any price.
 - **Built-In Ad Blocker**: AdGuard & OISD filter lists with cosmetic CSS rules and in-app filter updates.
 - **Material 3 Expressive UI**: Light/Dark espresso & warm cream themes, Dynamic Color support, 10 built-in accent presets plus a custom HSL/Hex accent picker, and in-app Display Size (DPI) scaling.
+- **Multi-Language Support (36 Languages)**: Choose your preferred language during first-run setup or anytime in Settings, with full right-to-left (RTL) layout support.
+- **Guided First-Run Onboarding**: Illustrated walkthrough for language selection, notification alerts, and Android unrestricted battery optimization.
+- **Automatic Updates**: Detects new GitHub Releases on launch with formatted release notes, letting you update directly in-app or download the verified APK to your Downloads folder.
 - **Smart Price Alerts & Quarantine**: Price drop/rise/target-hit notifications, anomaly quarantine protection, interactive price history charts (`1D`, `1W`, `1M`, `1Y`), and 54 supported currencies.
 - **Home Screen Widget & Encrypted-Checksum Backups**: Glanceable watchlist widget and portable JSON export/import with SHA-256 verification.
+
+---
+
+## Supported Languages
+
+TrackUp is available in **36 languages** (English by default):
+
+Arabic, Bengali, Chinese (Simplified), Czech, Dutch, English, Filipino, French, German, Greek, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese.
 
 ---
 
@@ -50,6 +61,7 @@ Pre-built signed APKs are published automatically on [GitHub Releases](https://g
 git clone https://github.com/bbohra667/trackup.git
 cd trackup
 flutter pub get
+dart run slang
 dart run build_runner build --delete-conflicting-outputs
 flutter analyze
 flutter test

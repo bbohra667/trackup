@@ -48,6 +48,7 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$sw permissions = _Translations$permissions$sw._(_root);
 	@override late final _Translations$about$sw about = _Translations$about$sw._(_root);
 	@override late final _Translations$productDetails$sw productDetails = _Translations$productDetails$sw._(_root);
+	@override late final _Translations$update$sw update = _Translations$update$sw._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$sw extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Zilizofutwa Hivi Karibuni';
 	@override String get permissions => 'Ruhusa';
 	@override String get aboutTrackUp => 'Kuhusu TrackUp';
+	@override String get autoCheckUpdates => 'Kagua Masasisho Kiotomatiki';
+	@override String get autoCheckUpdatesSubtitle => 'Angalia GitHub Releases unapofungua programu';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$sw extends Translations$about$en {
 	@override String get openSourceLicenses => 'Leseni za Open-Source';
 	@override String get openSourceLicensesSubtitle => 'Tazama taarifa za vifurushi vya wahusika wengine';
 	@override String get openLinkError => 'Imeshindwa kufungua kiungo kwenye kivinjari.';
+	@override String get checkForUpdates => 'Tafuta Masasisho';
+	@override String get checkingForUpdates => 'Inakagua GitHub Releases...';
+	@override String get upToDate => 'Tayari unatumia toleo jipya zaidi.';
+	@override String get updateCheckFailed => 'Imeshindikana kukagua masasisho sasa hivi.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$sw extends Translations$productDetails$en {
 	@override String get checkNow => 'Kagua Sasa';
 	@override String get clearLog => 'Futa Kumbukumbu';
 	@override String get watchLogCleared => 'Kumbukumbu imefutwa.';
+}
+
+// Path: update
+class _Translations$update$sw extends Translations$update$en {
+	_Translations$update$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sasisho Linapatikana';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Mambo Mapya';
+	@override String get noReleaseNotes => 'Marekebisho ya hitilafu na uboreshaji wa utendaji.';
+	@override String get updateNow => 'Sasisha Sasa';
+	@override String get downloadApk => 'Pakua APK';
+	@override String downloading({required Object percent}) => 'Inapakua APK... ${percent}%';
+	@override String get verifyingSha256 => 'Inathibitisha SHA-256...';
+	@override String get startingInstaller => 'Inafungua kisakinishi cha Android...';
+	@override String savedToDownloads({required Object path}) => 'Imehifadhiwa katika ${path}';
+	@override String get installPermissionNeeded => 'Ruhusu TrackUp kusakinisha masasisho katika mipangilio ya Android, kisha gusa Sasisha Sasa tena.';
+	@override String get openSettings => 'Fungua Mipangilio';
+	@override String get skipVersion => 'Ruka toleo hili';
+	@override String get viewOnGithub => 'Tazama kwenye GitHub';
+	@override String get cancelDownload => 'Ghairi';
+	@override String downloadFailed({required Object error}) => 'Usasishaji umeshindwa: ${error}';
 }
 
 /// The flat map containing all translations for locale <sw>.
@@ -387,6 +419,8 @@ extension on TranslationsSw {
 			'settings.recentlyDeleted' => 'Zilizofutwa Hivi Karibuni',
 			'settings.permissions' => 'Ruhusa',
 			'settings.aboutTrackUp' => 'Kuhusu TrackUp',
+			'settings.autoCheckUpdates' => 'Kagua Masasisho Kiotomatiki',
+			'settings.autoCheckUpdatesSubtitle' => 'Angalia GitHub Releases unapofungua programu',
 			'permissions.title' => 'Ruhusa',
 			'permissions.refreshStatus' => 'Onyesha Upya Hali',
 			'permissions.priceDropNotifications' => 'Arifa za Kushuka kwa Bei',
@@ -415,6 +449,10 @@ extension on TranslationsSw {
 			'about.openSourceLicenses' => 'Leseni za Open-Source',
 			'about.openSourceLicensesSubtitle' => 'Tazama taarifa za vifurushi vya wahusika wengine',
 			'about.openLinkError' => 'Imeshindwa kufungua kiungo kwenye kivinjari.',
+			'about.checkForUpdates' => 'Tafuta Masasisho',
+			'about.checkingForUpdates' => 'Inakagua GitHub Releases...',
+			'about.upToDate' => 'Tayari unatumia toleo jipya zaidi.',
+			'about.updateCheckFailed' => 'Imeshindikana kukagua masasisho sasa hivi.',
 			'productDetails.current' => 'Sasa',
 			'productDetails.target' => 'Lengo',
 			'productDetails.notSet' => 'Haijawekwa',
@@ -425,6 +463,22 @@ extension on TranslationsSw {
 			'productDetails.checkNow' => 'Kagua Sasa',
 			'productDetails.clearLog' => 'Futa Kumbukumbu',
 			'productDetails.watchLogCleared' => 'Kumbukumbu imefutwa.',
+			'update.title' => 'Sasisho Linapatikana',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Mambo Mapya',
+			'update.noReleaseNotes' => 'Marekebisho ya hitilafu na uboreshaji wa utendaji.',
+			'update.updateNow' => 'Sasisha Sasa',
+			'update.downloadApk' => 'Pakua APK',
+			'update.downloading' => ({required Object percent}) => 'Inapakua APK... ${percent}%',
+			'update.verifyingSha256' => 'Inathibitisha SHA-256...',
+			'update.startingInstaller' => 'Inafungua kisakinishi cha Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Imehifadhiwa katika ${path}',
+			'update.installPermissionNeeded' => 'Ruhusu TrackUp kusakinisha masasisho katika mipangilio ya Android, kisha gusa Sasisha Sasa tena.',
+			'update.openSettings' => 'Fungua Mipangilio',
+			'update.skipVersion' => 'Ruka toleo hili',
+			'update.viewOnGithub' => 'Tazama kwenye GitHub',
+			'update.cancelDownload' => 'Ghairi',
+			'update.downloadFailed' => ({required Object error}) => 'Usasishaji umeshindwa: ${error}',
 			_ => null,
 		};
 	}

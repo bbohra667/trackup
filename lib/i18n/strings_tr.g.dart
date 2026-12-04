@@ -48,6 +48,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$tr permissions = _Translations$permissions$tr._(_root);
 	@override late final _Translations$about$tr about = _Translations$about$tr._(_root);
 	@override late final _Translations$productDetails$tr productDetails = _Translations$productDetails$tr._(_root);
+	@override late final _Translations$update$tr update = _Translations$update$tr._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Son Silinenler';
 	@override String get permissions => 'İzinler';
 	@override String get aboutTrackUp => 'TrackUp Hakkında';
+	@override String get autoCheckUpdates => 'Güncellemeleri Otomatik Denetle';
+	@override String get autoCheckUpdatesSubtitle => 'Uygulama açılırken GitHub Releases\'ı denetle';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$tr extends Translations$about$en {
 	@override String get openSourceLicenses => 'Açık Kaynak Lisansları';
 	@override String get openSourceLicensesSubtitle => 'Üçüncü taraf paket bildirimlerini görüntüle';
 	@override String get openLinkError => 'Bağlantı tarayıcıda açılamadı.';
+	@override String get checkForUpdates => 'Güncellemeleri Denetle';
+	@override String get checkingForUpdates => 'GitHub Releases denetleniyor...';
+	@override String get upToDate => 'Zaten en güncel sürümü kullanıyorsunuz.';
+	@override String get updateCheckFailed => 'Şu anda güncellemeler denetlenemedi.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$tr extends Translations$productDetails$en {
 	@override String get checkNow => 'Şimdi Kontrol Et';
 	@override String get clearLog => 'Günlüğü Temizle';
 	@override String get watchLogCleared => 'Takip günlüğü temizlendi.';
+}
+
+// Path: update
+class _Translations$update$tr extends Translations$update$en {
+	_Translations$update$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Güncelleme Mevcut';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Yenilikler';
+	@override String get noReleaseNotes => 'Hata düzeltmeleri ve performans iyileştirmeleri.';
+	@override String get updateNow => 'Şimdi Güncelle';
+	@override String get downloadApk => 'APK İndir';
+	@override String downloading({required Object percent}) => 'APK indiriliyor... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 sağlama toplamı doğrulanıyor...';
+	@override String get startingInstaller => 'Android yükleyicisi açılıyor...';
+	@override String savedToDownloads({required Object path}) => '${path} konumuna kaydedildi';
+	@override String get installPermissionNeeded => 'Android ayarlarından TrackUp\'ın güncelleme yüklemesine izin verin, ardından Şimdi Güncelle\'ye tekrar dokunun.';
+	@override String get openSettings => 'Ayarları Aç';
+	@override String get skipVersion => 'Bu sürümü atla';
+	@override String get viewOnGithub => 'GitHub\'da Görüntüle';
+	@override String get cancelDownload => 'İptal';
+	@override String downloadFailed({required Object error}) => 'Güncelleme başarısız oldu: ${error}';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -387,6 +419,8 @@ extension on TranslationsTr {
 			'settings.recentlyDeleted' => 'Son Silinenler',
 			'settings.permissions' => 'İzinler',
 			'settings.aboutTrackUp' => 'TrackUp Hakkında',
+			'settings.autoCheckUpdates' => 'Güncellemeleri Otomatik Denetle',
+			'settings.autoCheckUpdatesSubtitle' => 'Uygulama açılırken GitHub Releases\'ı denetle',
 			'permissions.title' => 'İzinler',
 			'permissions.refreshStatus' => 'Durumu Yenile',
 			'permissions.priceDropNotifications' => 'Fiyat Düşüşü Bildirimleri',
@@ -415,6 +449,10 @@ extension on TranslationsTr {
 			'about.openSourceLicenses' => 'Açık Kaynak Lisansları',
 			'about.openSourceLicensesSubtitle' => 'Üçüncü taraf paket bildirimlerini görüntüle',
 			'about.openLinkError' => 'Bağlantı tarayıcıda açılamadı.',
+			'about.checkForUpdates' => 'Güncellemeleri Denetle',
+			'about.checkingForUpdates' => 'GitHub Releases denetleniyor...',
+			'about.upToDate' => 'Zaten en güncel sürümü kullanıyorsunuz.',
+			'about.updateCheckFailed' => 'Şu anda güncellemeler denetlenemedi.',
 			'productDetails.current' => 'Güncel',
 			'productDetails.target' => 'Hedef',
 			'productDetails.notSet' => 'Ayarlanmadı',
@@ -425,6 +463,22 @@ extension on TranslationsTr {
 			'productDetails.checkNow' => 'Şimdi Kontrol Et',
 			'productDetails.clearLog' => 'Günlüğü Temizle',
 			'productDetails.watchLogCleared' => 'Takip günlüğü temizlendi.',
+			'update.title' => 'Güncelleme Mevcut',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Yenilikler',
+			'update.noReleaseNotes' => 'Hata düzeltmeleri ve performans iyileştirmeleri.',
+			'update.updateNow' => 'Şimdi Güncelle',
+			'update.downloadApk' => 'APK İndir',
+			'update.downloading' => ({required Object percent}) => 'APK indiriliyor... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 sağlama toplamı doğrulanıyor...',
+			'update.startingInstaller' => 'Android yükleyicisi açılıyor...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} konumuna kaydedildi',
+			'update.installPermissionNeeded' => 'Android ayarlarından TrackUp\'ın güncelleme yüklemesine izin verin, ardından Şimdi Güncelle\'ye tekrar dokunun.',
+			'update.openSettings' => 'Ayarları Aç',
+			'update.skipVersion' => 'Bu sürümü atla',
+			'update.viewOnGithub' => 'GitHub\'da Görüntüle',
+			'update.cancelDownload' => 'İptal',
+			'update.downloadFailed' => ({required Object error}) => 'Güncelleme başarısız oldu: ${error}',
 			_ => null,
 		};
 	}

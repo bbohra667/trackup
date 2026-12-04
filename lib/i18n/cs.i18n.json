@@ -114,7 +114,9 @@
     "backupRestore": "Záloha a obnova",
     "recentlyDeleted": "Nedávno smazané",
     "permissions": "Oprávnění",
-    "aboutTrackUp": "O aplikaci TrackUp"
+    "aboutTrackUp": "O aplikaci TrackUp",
+    "autoCheckUpdates": "Automaticky kontrolovat aktualizace",
+    "autoCheckUpdatesSubtitle": "Při otevření aplikace kontrolovat GitHub Releases"
   },
   "permissions": {
     "title": "Oprávnění",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Open-source licence",
     "openSourceLicensesSubtitle": "Zobrazit upozornění balíčků třetích stran",
-    "openLinkError": "Odkaz se nepodařilo otevřít v prohlížeči."
+    "openLinkError": "Odkaz se nepodařilo otevřít v prohlížeči.",
+    "checkForUpdates": "Zkontrolovat aktualizace",
+    "checkingForUpdates": "Kontrola GitHub Releases...",
+    "upToDate": "Již používáte nejnovější verzi.",
+    "updateCheckFailed": "Aktualizace se nyní nepodařilo zkontrolovat."
   },
   "productDetails": {
     "current": "Aktuální",
@@ -159,5 +165,23 @@
     "checkNow": "Zkontrolovat",
     "clearLog": "Vymazat záznam",
     "watchLogCleared": "Záznam sledování vymazán."
+  },
+  "update": {
+    "title": "Je dostupná aktualizace",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Co je nového",
+    "noReleaseNotes": "Opravy chyb a vylepšení výkonu.",
+    "updateNow": "Aktualizovat nyní",
+    "downloadApk": "Stáhnout APK",
+    "downloading": "Stahování APK... $percent%",
+    "verifyingSha256": "Ověřování kontrolního součtu SHA-256...",
+    "startingInstaller": "Otevírání instalátoru Android...",
+    "savedToDownloads": "Uloženo do $path",
+    "installPermissionNeeded": "Povolte aplikaci TrackUp instalovat aktualizace v nastavení Androidu a poté klepněte znovu na Aktualizovat nyní.",
+    "openSettings": "Otevřít nastavení",
+    "skipVersion": "Přeskočit tuto verzi",
+    "viewOnGithub": "Zobrazit na GitHubu",
+    "cancelDownload": "Zrušit",
+    "downloadFailed": "Aktualizace selhala: $error"
   }
 }

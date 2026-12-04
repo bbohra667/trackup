@@ -1,18 +1,28 @@
 package com.trackup.app
 
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.PowerManager
+import android.provider.MediaStore
 import android.provider.Settings
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.io.FileInputStream
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     private val shareChannelName = "com.trackup.app/share_intent"
     private val platformChannelName = "com.trackup.app/platform_settings"
+    private val updaterChannelName = "com.trackup.app/app_updater"
+    private val ioExecutor = Executors.newSingleThreadExecutor()
     private var shareChannel: MethodChannel? = null
     private var initialSharedText: String? = null
 
@@ -71,6 +81,139 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, updaterChannelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getSupportedAbis" -> {
+                        result.success(Build.SUPPORTED_ABIS.toList())
+                    }
+                    "canRequestPackageInstalls" -> {
+                        val allowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            packageManager.canRequestPackageInstalls()
+                        } else {
+                            true
+                        }
+                        result.success(allowed)
+                    }
+                    "openInstallPermissionSettings" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            val intent = Intent(
+                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:$packageName"),
+                            ).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            if (intent.resolveActivity(packageManager) != null) {
+                                startActivity(intent)
+                            } else {
+                                startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.fromParts("package", packageName, null),
+                                    ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) },
+                                )
+                            }
+                        }
+                        result.success(true)
+                    }
+                    "installApk" -> {
+                        val filePath = call.argument<String>("filePath")
+                        if (filePath.isNullOrBlank()) {
+                            result.error("INVALID_ARGS", "Missing filePath", null)
+                            return@setMethodCallHandler
+                        }
+                        val apkFile = File(filePath)
+                        if (!apkFile.exists()) {
+                            result.error("FILE_NOT_FOUND", "APK file not found", null)
+                            return@setMethodCallHandler
+                        }
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                            !packageManager.canRequestPackageInstalls()
+                        ) {
+                            result.success("permission_required")
+                            return@setMethodCallHandler
+                        }
+                        try {
+                            val contentUri = FileProvider.getUriForFile(
+                                this,
+                                "$packageName.update_fileprovider",
+                                apkFile,
+                            )
+                            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                                setDataAndType(
+                                    contentUri,
+                                    "application/vnd.android.package-archive",
+                                )
+                                addFlags(
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                        Intent.FLAG_ACTIVITY_NEW_TASK,
+                                )
+                            }
+                            startActivity(installIntent)
+                            result.success("started")
+                        } catch (e: Exception) {
+                            result.error("INSTALL_FAILED", e.message, null)
+                        }
+                    }
+                    "saveToDownloads" -> {
+                        val sourcePath = call.argument<String>("sourcePath")
+                        val fileName = call.argument<String>("fileName")
+                        if (sourcePath.isNullOrBlank() || fileName.isNullOrBlank()) {
+                            result.error("INVALID_ARGS", "Missing sourcePath or fileName", null)
+                            return@setMethodCallHandler
+                        }
+                        val sourceFile = File(sourcePath)
+                        if (!sourceFile.exists()) {
+                            result.error("FILE_NOT_FOUND", "Downloaded APK not found", null)
+                            return@setMethodCallHandler
+                        }
+                        ioExecutor.execute {
+                            try {
+                                val savedLocation = saveApkToDownloads(sourceFile, fileName)
+                                runOnUiThread { result.success(savedLocation) }
+                            } catch (e: Exception) {
+                                runOnUiThread {
+                                    result.error("DOWNLOAD_SAVE_FAILED", e.message, null)
+                                }
+                            }
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun saveApkToDownloads(sourceFile: File, fileName: String): String? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val resolver = contentResolver
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                put(MediaStore.MediaColumns.MIME_TYPE, "application/vnd.android.package-archive")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                put(MediaStore.MediaColumns.IS_PENDING, 1)
+            }
+            val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+            val itemUri = resolver.insert(collection, values)
+                ?: throw IllegalStateException("Could not create Downloads entry")
+            try {
+                resolver.openOutputStream(itemUri)?.use { output ->
+                    FileInputStream(sourceFile).use { input ->
+                        input.copyTo(output)
+                    }
+                } ?: throw IllegalStateException("Could not open Downloads output stream")
+                values.clear()
+                values.put(MediaStore.MediaColumns.IS_PENDING, 0)
+                resolver.update(itemUri, values, null, null)
+            } catch (e: Exception) {
+                resolver.delete(itemUri, null, null)
+                throw e
+            }
+            return "Downloads/$fileName"
+        }
+
+        // Pre-Android 10 falls back to SAF (FilePicker.saveFile) with zero storage permissions.
+        return null
     }
 
     override fun onNewIntent(intent: Intent) {

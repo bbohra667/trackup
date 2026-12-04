@@ -48,6 +48,7 @@ class TranslationsTa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ta permissions = _Translations$permissions$ta._(_root);
 	@override late final _Translations$about$ta about = _Translations$about$ta._(_root);
 	@override late final _Translations$productDetails$ta productDetails = _Translations$productDetails$ta._(_root);
+	@override late final _Translations$update$ta update = _Translations$update$ta._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ta extends Translations$settings$en {
 	@override String get recentlyDeleted => 'சமீபத்தில் நீக்கப்பட்டவை';
 	@override String get permissions => 'அனுமதிகள்';
 	@override String get aboutTrackUp => 'TrackUp பற்றி';
+	@override String get autoCheckUpdates => 'புதுப்பிப்புகளைத் தானாகச் சரிபார்';
+	@override String get autoCheckUpdatesSubtitle => 'செயலியைத் திறக்கும்போது GitHub Releases ஐச் சரிபார்க்கவும்';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ta extends Translations$about$en {
 	@override String get openSourceLicenses => 'ஓப்பன்-சோர்ஸ் உரிமங்கள்';
 	@override String get openSourceLicensesSubtitle => 'மூன்றாம் தரப்பு தொகுப்பு அறிவிப்புகளைப் பார்';
 	@override String get openLinkError => 'உலாவியில் இணைப்பைத் திறக்க முடியவில்லை.';
+	@override String get checkForUpdates => 'புதுப்பிப்புகளைச் சரிபார்க்கவும்';
+	@override String get checkingForUpdates => 'GitHub Releases சரிபார்க்கப்படுகிறது...';
+	@override String get upToDate => 'நீங்கள் ஏற்கனவே சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள்.';
+	@override String get updateCheckFailed => 'இப்போது புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ta extends Translations$productDetails$en {
 	@override String get checkNow => 'இப்போது சரிபார்';
 	@override String get clearLog => 'பதிவை அழி';
 	@override String get watchLogCleared => 'கண்காணிப்பு பதிவு அழிக்கப்பட்டது.';
+}
+
+// Path: update
+class _Translations$update$ta extends Translations$update$en {
+	_Translations$update$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'புதுப்பிப்பு கிடைக்கிறது';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'புதியவை';
+	@override String get noReleaseNotes => 'பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள்.';
+	@override String get updateNow => 'இப்போது புதுப்பிக்கவும்';
+	@override String get downloadApk => 'APK பதிவிறக்கவும்';
+	@override String downloading({required Object percent}) => 'APK பதிவிறக்கப்படுகிறது... ${percent}%';
+	@override String get verifyingSha256 => 'SHA-256 சரிபார்ப்புத் தொகை உறுதிப்படுத்தப்படுகிறது...';
+	@override String get startingInstaller => 'Android நிறுவி திறக்கப்படுகிறது...';
+	@override String savedToDownloads({required Object path}) => '${path} இல் சேமிக்கப்பட்டது';
+	@override String get installPermissionNeeded => 'Android அமைப்புகளில் TrackUp புதுப்பிப்புகளை நிறுவ அனுமதி அளித்து, பின்னர் மீண்டும் இப்போது புதுப்பிக்கவும் என்பதைத் தட்டவும்.';
+	@override String get openSettings => 'அமைப்புகளைத் திற';
+	@override String get skipVersion => 'இந்தப் பதிப்பைத் தவிர்';
+	@override String get viewOnGithub => 'GitHub இல் காண்க';
+	@override String get cancelDownload => 'ரத்து செய்';
+	@override String downloadFailed({required Object error}) => 'புதுப்பிப்பு தோல்வியடைந்தது: ${error}';
 }
 
 /// The flat map containing all translations for locale <ta>.
@@ -387,6 +419,8 @@ extension on TranslationsTa {
 			'settings.recentlyDeleted' => 'சமீபத்தில் நீக்கப்பட்டவை',
 			'settings.permissions' => 'அனுமதிகள்',
 			'settings.aboutTrackUp' => 'TrackUp பற்றி',
+			'settings.autoCheckUpdates' => 'புதுப்பிப்புகளைத் தானாகச் சரிபார்',
+			'settings.autoCheckUpdatesSubtitle' => 'செயலியைத் திறக்கும்போது GitHub Releases ஐச் சரிபார்க்கவும்',
 			'permissions.title' => 'அனுமதிகள்',
 			'permissions.refreshStatus' => 'நிலையைப் புதுப்பி',
 			'permissions.priceDropNotifications' => 'விலை குறைப்பு அறிவிப்புகள்',
@@ -415,6 +449,10 @@ extension on TranslationsTa {
 			'about.openSourceLicenses' => 'ஓப்பன்-சோர்ஸ் உரிமங்கள்',
 			'about.openSourceLicensesSubtitle' => 'மூன்றாம் தரப்பு தொகுப்பு அறிவிப்புகளைப் பார்',
 			'about.openLinkError' => 'உலாவியில் இணைப்பைத் திறக்க முடியவில்லை.',
+			'about.checkForUpdates' => 'புதுப்பிப்புகளைச் சரிபார்க்கவும்',
+			'about.checkingForUpdates' => 'GitHub Releases சரிபார்க்கப்படுகிறது...',
+			'about.upToDate' => 'நீங்கள் ஏற்கனவே சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள்.',
+			'about.updateCheckFailed' => 'இப்போது புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.',
 			'productDetails.current' => 'தற்போது',
 			'productDetails.target' => 'இலக்கு',
 			'productDetails.notSet' => 'அமைக்கவில்லை',
@@ -425,6 +463,22 @@ extension on TranslationsTa {
 			'productDetails.checkNow' => 'இப்போது சரிபார்',
 			'productDetails.clearLog' => 'பதிவை அழி',
 			'productDetails.watchLogCleared' => 'கண்காணிப்பு பதிவு அழிக்கப்பட்டது.',
+			'update.title' => 'புதுப்பிப்பு கிடைக்கிறது',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'புதியவை',
+			'update.noReleaseNotes' => 'பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள்.',
+			'update.updateNow' => 'இப்போது புதுப்பிக்கவும்',
+			'update.downloadApk' => 'APK பதிவிறக்கவும்',
+			'update.downloading' => ({required Object percent}) => 'APK பதிவிறக்கப்படுகிறது... ${percent}%',
+			'update.verifyingSha256' => 'SHA-256 சரிபார்ப்புத் தொகை உறுதிப்படுத்தப்படுகிறது...',
+			'update.startingInstaller' => 'Android நிறுவி திறக்கப்படுகிறது...',
+			'update.savedToDownloads' => ({required Object path}) => '${path} இல் சேமிக்கப்பட்டது',
+			'update.installPermissionNeeded' => 'Android அமைப்புகளில் TrackUp புதுப்பிப்புகளை நிறுவ அனுமதி அளித்து, பின்னர் மீண்டும் இப்போது புதுப்பிக்கவும் என்பதைத் தட்டவும்.',
+			'update.openSettings' => 'அமைப்புகளைத் திற',
+			'update.skipVersion' => 'இந்தப் பதிப்பைத் தவிர்',
+			'update.viewOnGithub' => 'GitHub இல் காண்க',
+			'update.cancelDownload' => 'ரத்து செய்',
+			'update.downloadFailed' => ({required Object error}) => 'புதுப்பிப்பு தோல்வியடைந்தது: ${error}',
 			_ => null,
 		};
 	}

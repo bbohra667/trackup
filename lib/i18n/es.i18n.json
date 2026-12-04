@@ -114,7 +114,9 @@
     "backupRestore": "Copia y restauración",
     "recentlyDeleted": "Eliminados recientemente",
     "permissions": "Permisos",
-    "aboutTrackUp": "Acerca de TrackUp"
+    "aboutTrackUp": "Acerca de TrackUp",
+    "autoCheckUpdates": "Buscar actualizaciones automáticamente",
+    "autoCheckUpdatesSubtitle": "Comprobar GitHub Releases al abrir la app"
   },
   "permissions": {
     "title": "Permisos",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licencia Apache 2.0",
     "openSourceLicenses": "Licencias de código abierto",
     "openSourceLicensesSubtitle": "Ver avisos de paquetes de terceros",
-    "openLinkError": "No se pudo abrir el enlace en el navegador."
+    "openLinkError": "No se pudo abrir el enlace en el navegador.",
+    "checkForUpdates": "Buscar actualizaciones",
+    "checkingForUpdates": "Consultando GitHub Releases...",
+    "upToDate": "Ya tienes la última versión instalada.",
+    "updateCheckFailed": "No se pudieron comprobar las actualizaciones ahora."
   },
   "productDetails": {
     "current": "Actual",
@@ -159,5 +165,23 @@
     "checkNow": "Comprobar",
     "clearLog": "Limpiar registro",
     "watchLogCleared": "Registro de vigilancia limpiado."
+  },
+  "update": {
+    "title": "Actualización disponible",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Novedades",
+    "noReleaseNotes": "Correcciones de errores y mejoras de rendimiento.",
+    "updateNow": "Actualizar ahora",
+    "downloadApk": "Descargar APK",
+    "downloading": "Descargando APK... $percent%",
+    "verifyingSha256": "Verificando suma SHA-256...",
+    "startingInstaller": "Abriendo el instalador de Android...",
+    "savedToDownloads": "Guardado en $path",
+    "installPermissionNeeded": "Permite que TrackUp instale actualizaciones en los ajustes de Android y vuelve a tocar Actualizar ahora.",
+    "openSettings": "Abrir ajustes",
+    "skipVersion": "Omitir esta versión",
+    "viewOnGithub": "Ver en GitHub",
+    "cancelDownload": "Cancelar",
+    "downloadFailed": "Error al actualizar: $error"
   }
 }

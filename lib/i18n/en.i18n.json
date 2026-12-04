@@ -114,7 +114,9 @@
     "backupRestore": "Backup & Restore",
     "recentlyDeleted": "Recently Deleted",
     "permissions": "Permissions",
-    "aboutTrackUp": "About TrackUp"
+    "aboutTrackUp": "About TrackUp",
+    "autoCheckUpdates": "Auto-Check for Updates",
+    "autoCheckUpdatesSubtitle": "Check GitHub Releases when opening the app"
   },
   "permissions": {
     "title": "Permissions",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Open-Source Licenses",
     "openSourceLicensesSubtitle": "View third-party package notices",
-    "openLinkError": "Could not open link in browser."
+    "openLinkError": "Could not open link in browser.",
+    "checkForUpdates": "Check for Updates",
+    "checkingForUpdates": "Checking GitHub Releases...",
+    "upToDate": "You're already on the latest version.",
+    "updateCheckFailed": "Could not check for updates right now."
   },
   "productDetails": {
     "current": "Current",
@@ -159,5 +165,23 @@
     "checkNow": "Check Now",
     "clearLog": "Clear Log",
     "watchLogCleared": "Watch log cleared."
+  },
+  "update": {
+    "title": "Update Available",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "What's New",
+    "noReleaseNotes": "Bug fixes and performance improvements.",
+    "updateNow": "Update Now",
+    "downloadApk": "Download APK",
+    "downloading": "Downloading APK... $percent%",
+    "verifyingSha256": "Verifying SHA-256 checksum...",
+    "startingInstaller": "Opening Android installer...",
+    "savedToDownloads": "Saved to $path",
+    "installPermissionNeeded": "Allow TrackUp to install updates in Android settings, then tap Update Now again.",
+    "openSettings": "Open Settings",
+    "skipVersion": "Skip this version",
+    "viewOnGithub": "View on GitHub",
+    "cancelDownload": "Cancel",
+    "downloadFailed": "Update failed: $error"
   }
 }

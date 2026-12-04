@@ -21,6 +21,7 @@ import '../services/backup/backup_restore_service.dart';
 import '../services/notifications/notification_service.dart';
 import '../services/share/deal_card_renderer.dart';
 import '../services/share/share_intent_service.dart';
+import '../services/update/app_update_service.dart';
 import '../services/widget/watchlist_widget_sync.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
@@ -177,6 +178,27 @@ class AppLocaleNotifier extends AsyncNotifier<AppLocale> {
 final appLocaleProvider = AsyncNotifierProvider<AppLocaleNotifier, AppLocale>(
   AppLocaleNotifier.new,
 );
+
+class AutoCheckUpdatesNotifier extends AsyncNotifier<bool> {
+  @override
+  Future<bool> build() {
+    return ref.read(backgroundStatusStoreProvider).getAutoCheckUpdates();
+  }
+
+  Future<void> setEnabled(bool enabled) async {
+    state = AsyncData(enabled);
+    await ref.read(backgroundStatusStoreProvider).setAutoCheckUpdates(enabled);
+  }
+}
+
+final autoCheckUpdatesProvider =
+    AsyncNotifierProvider<AutoCheckUpdatesNotifier, bool>(
+      AutoCheckUpdatesNotifier.new,
+    );
+
+final appUpdateServiceProvider = Provider<AppUpdateService>((ref) {
+  return AppUpdateService(statusStore: ref.read(backgroundStatusStoreProvider));
+});
 
 final diagnosticLoggerProvider = Provider<DiagnosticLogger>(
   (ref) => DiagnosticLogger(),

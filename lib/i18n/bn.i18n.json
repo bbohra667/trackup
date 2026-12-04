@@ -114,7 +114,9 @@
     "backupRestore": "ব্যাকআপ ও পুনরুদ্ধার",
     "recentlyDeleted": "সম্প্রতি মুছে ফেলা",
     "permissions": "অনুমতি",
-    "aboutTrackUp": "TrackUp সম্পর্কে"
+    "aboutTrackUp": "TrackUp সম্পর্কে",
+    "autoCheckUpdates": "স্বয়ংক্রিয় আপডেট যাচাই",
+    "autoCheckUpdatesSubtitle": "অ্যাপ খোলার সময় GitHub Releases যাচাই করুন"
   },
   "permissions": {
     "title": "অনুমতি",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ওপেন-সোর্স লাইসেন্স",
     "openSourceLicensesSubtitle": "থার্ড-পার্টি প্যাকেজ নোটিশ দেখুন",
-    "openLinkError": "ব্রাউজারে লিঙ্ক খোলা যায়নি।"
+    "openLinkError": "ব্রাউজারে লিঙ্ক খোলা যায়নি।",
+    "checkForUpdates": "আপডেট যাচাই করুন",
+    "checkingForUpdates": "GitHub Releases যাচাই করা হচ্ছে...",
+    "upToDate": "আপনি ইতিমধ্যেই সর্বশেষ সংস্করণ ব্যবহার করছেন।",
+    "updateCheckFailed": "এই মুহূর্তে আপডেট যাচাই করা যায়নি।"
   },
   "productDetails": {
     "current": "বর্তমান",
@@ -159,5 +165,23 @@
     "checkNow": "এখনই দেখুন",
     "clearLog": "লগ মুছুন",
     "watchLogCleared": "পর্যবেক্ষণ লগ মুছে ফেলা হয়েছে।"
+  },
+  "update": {
+    "title": "আপডেট উপলব্ধ",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "নতুন কী আছে",
+    "noReleaseNotes": "বাগ ফিক্স এবং পারফরম্যান্স উন্নতি।",
+    "updateNow": "এখনই আপডেট করুন",
+    "downloadApk": "APK ডাউনলোড করুন",
+    "downloading": "APK ডাউনলোড হচ্ছে... $percent%",
+    "verifyingSha256": "SHA-256 চেকসাম যাচাই করা হচ্ছে...",
+    "startingInstaller": "Android ইনস্টলার খোলা হচ্ছে...",
+    "savedToDownloads": "$path-এ সংরক্ষিত হয়েছে",
+    "installPermissionNeeded": "Android সেটিংস থেকে TrackUp-কে আপডেট ইনস্টল করার অনুমতি দিন, তারপর আবার «এখনই আপডেট করুন» ট্যাপ করুন।",
+    "openSettings": "সেটিংস খুলুন",
+    "skipVersion": "এই সংস্করণ এড়িয়ে যান",
+    "viewOnGithub": "GitHub-এ দেখুন",
+    "cancelDownload": "বাতিল",
+    "downloadFailed": "আপডেট ব্যর্থ হয়েছে: $error"
   }
 }

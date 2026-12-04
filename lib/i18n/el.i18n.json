@@ -114,7 +114,9 @@
     "backupRestore": "Αντίγραφο ασφαλείας & επαναφορά",
     "recentlyDeleted": "Πρόσφατα διαγραμμένα",
     "permissions": "Δικαιώματα",
-    "aboutTrackUp": "Σχετικά με το TrackUp"
+    "aboutTrackUp": "Σχετικά με το TrackUp",
+    "autoCheckUpdates": "Αυτόματος έλεγχος ενημερώσεων",
+    "autoCheckUpdatesSubtitle": "Έλεγχος του GitHub Releases κατά το άνοιγμα της εφαρμογής"
   },
   "permissions": {
     "title": "Δικαιώματα",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Άδειες ανοιχτού κώδικα",
     "openSourceLicensesSubtitle": "Προβολή ειδοποιήσεων πακέτων τρίτων",
-    "openLinkError": "Αδυναμία ανοίγματος συνδέσμου στον browser."
+    "openLinkError": "Αδυναμία ανοίγματος συνδέσμου στον browser.",
+    "checkForUpdates": "Έλεγχος για ενημερώσεις",
+    "checkingForUpdates": "Έλεγχος στο GitHub Releases...",
+    "upToDate": "Χρησιμοποιείτε ήδη την πιο πρόσφατη έκδοση.",
+    "updateCheckFailed": "Δεν ήταν δυνατός ο έλεγχος ενημερώσεων αυτή τη στιγμή."
   },
   "productDetails": {
     "current": "Τρέχουσα",
@@ -159,5 +165,23 @@
     "checkNow": "Έλεγχος τώρα",
     "clearLog": "Καθαρισμός",
     "watchLogCleared": "Το αρχείο ελέγχων καθαρίστηκε."
+  },
+  "update": {
+    "title": "Διαθέσιμη ενημέρωση",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Τι νέο υπάρχει",
+    "noReleaseNotes": "Διορθώσεις σφαλμάτων και βελτιώσεις απόδοσης.",
+    "updateNow": "Ενημέρωση τώρα",
+    "downloadApk": "Λήψη APK",
+    "downloading": "Λήψη APK... $percent%",
+    "verifyingSha256": "Επαλήθευση αθροίσματος ελέγχου SHA-256...",
+    "startingInstaller": "Άνοιγμα προγράμματος εγκατάστασης Android...",
+    "savedToDownloads": "Αποθηκεύτηκε στο $path",
+    "installPermissionNeeded": "Επιτρέψτε στο TrackUp να εγκαθιστά ενημερώσεις στις ρυθμίσεις Android και πατήστε ξανά Ενημέρωση τώρα.",
+    "openSettings": "Άνοιγμα ρυθμίσεων",
+    "skipVersion": "Παράλειψη αυτής της έκδοσης",
+    "viewOnGithub": "Προβολή στο GitHub",
+    "cancelDownload": "Ακύρωση",
+    "downloadFailed": "Η ενημέρωση απέτυχε: $error"
   }
 }

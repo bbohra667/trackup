@@ -48,6 +48,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$es permissions = _Translations$permissions$es._(_root);
 	@override late final _Translations$about$es about = _Translations$about$es._(_root);
 	@override late final _Translations$productDetails$es productDetails = _Translations$productDetails$es._(_root);
+	@override late final _Translations$update$es update = _Translations$update$es._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Eliminados recientemente';
 	@override String get permissions => 'Permisos';
 	@override String get aboutTrackUp => 'Acerca de TrackUp';
+	@override String get autoCheckUpdates => 'Buscar actualizaciones automáticamente';
+	@override String get autoCheckUpdatesSubtitle => 'Comprobar GitHub Releases al abrir la app';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$es extends Translations$about$en {
 	@override String get openSourceLicenses => 'Licencias de código abierto';
 	@override String get openSourceLicensesSubtitle => 'Ver avisos de paquetes de terceros';
 	@override String get openLinkError => 'No se pudo abrir el enlace en el navegador.';
+	@override String get checkForUpdates => 'Buscar actualizaciones';
+	@override String get checkingForUpdates => 'Consultando GitHub Releases...';
+	@override String get upToDate => 'Ya tienes la última versión instalada.';
+	@override String get updateCheckFailed => 'No se pudieron comprobar las actualizaciones ahora.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$es extends Translations$productDetails$en {
 	@override String get checkNow => 'Comprobar';
 	@override String get clearLog => 'Limpiar registro';
 	@override String get watchLogCleared => 'Registro de vigilancia limpiado.';
+}
+
+// Path: update
+class _Translations$update$es extends Translations$update$en {
+	_Translations$update$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Actualización disponible';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Novedades';
+	@override String get noReleaseNotes => 'Correcciones de errores y mejoras de rendimiento.';
+	@override String get updateNow => 'Actualizar ahora';
+	@override String get downloadApk => 'Descargar APK';
+	@override String downloading({required Object percent}) => 'Descargando APK... ${percent}%';
+	@override String get verifyingSha256 => 'Verificando suma SHA-256...';
+	@override String get startingInstaller => 'Abriendo el instalador de Android...';
+	@override String savedToDownloads({required Object path}) => 'Guardado en ${path}';
+	@override String get installPermissionNeeded => 'Permite que TrackUp instale actualizaciones en los ajustes de Android y vuelve a tocar Actualizar ahora.';
+	@override String get openSettings => 'Abrir ajustes';
+	@override String get skipVersion => 'Omitir esta versión';
+	@override String get viewOnGithub => 'Ver en GitHub';
+	@override String get cancelDownload => 'Cancelar';
+	@override String downloadFailed({required Object error}) => 'Error al actualizar: ${error}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -387,6 +419,8 @@ extension on TranslationsEs {
 			'settings.recentlyDeleted' => 'Eliminados recientemente',
 			'settings.permissions' => 'Permisos',
 			'settings.aboutTrackUp' => 'Acerca de TrackUp',
+			'settings.autoCheckUpdates' => 'Buscar actualizaciones automáticamente',
+			'settings.autoCheckUpdatesSubtitle' => 'Comprobar GitHub Releases al abrir la app',
 			'permissions.title' => 'Permisos',
 			'permissions.refreshStatus' => 'Actualizar estado',
 			'permissions.priceDropNotifications' => 'Notificaciones de bajada',
@@ -415,6 +449,10 @@ extension on TranslationsEs {
 			'about.openSourceLicenses' => 'Licencias de código abierto',
 			'about.openSourceLicensesSubtitle' => 'Ver avisos de paquetes de terceros',
 			'about.openLinkError' => 'No se pudo abrir el enlace en el navegador.',
+			'about.checkForUpdates' => 'Buscar actualizaciones',
+			'about.checkingForUpdates' => 'Consultando GitHub Releases...',
+			'about.upToDate' => 'Ya tienes la última versión instalada.',
+			'about.updateCheckFailed' => 'No se pudieron comprobar las actualizaciones ahora.',
 			'productDetails.current' => 'Actual',
 			'productDetails.target' => 'Objetivo',
 			'productDetails.notSet' => 'Sin definir',
@@ -425,6 +463,22 @@ extension on TranslationsEs {
 			'productDetails.checkNow' => 'Comprobar',
 			'productDetails.clearLog' => 'Limpiar registro',
 			'productDetails.watchLogCleared' => 'Registro de vigilancia limpiado.',
+			'update.title' => 'Actualización disponible',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Novedades',
+			'update.noReleaseNotes' => 'Correcciones de errores y mejoras de rendimiento.',
+			'update.updateNow' => 'Actualizar ahora',
+			'update.downloadApk' => 'Descargar APK',
+			'update.downloading' => ({required Object percent}) => 'Descargando APK... ${percent}%',
+			'update.verifyingSha256' => 'Verificando suma SHA-256...',
+			'update.startingInstaller' => 'Abriendo el instalador de Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Guardado en ${path}',
+			'update.installPermissionNeeded' => 'Permite que TrackUp instale actualizaciones en los ajustes de Android y vuelve a tocar Actualizar ahora.',
+			'update.openSettings' => 'Abrir ajustes',
+			'update.skipVersion' => 'Omitir esta versión',
+			'update.viewOnGithub' => 'Ver en GitHub',
+			'update.cancelDownload' => 'Cancelar',
+			'update.downloadFailed' => ({required Object error}) => 'Error al actualizar: ${error}',
 			_ => null,
 		};
 	}

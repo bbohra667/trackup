@@ -114,7 +114,9 @@
     "backupRestore": "காப்புப்பிரதி & மீட்டெடுப்பு",
     "recentlyDeleted": "சமீபத்தில் நீக்கப்பட்டவை",
     "permissions": "அனுமதிகள்",
-    "aboutTrackUp": "TrackUp பற்றி"
+    "aboutTrackUp": "TrackUp பற்றி",
+    "autoCheckUpdates": "புதுப்பிப்புகளைத் தானாகச் சரிபார்",
+    "autoCheckUpdatesSubtitle": "செயலியைத் திறக்கும்போது GitHub Releases ஐச் சரிபார்க்கவும்"
   },
   "permissions": {
     "title": "அனுமதிகள்",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ஓப்பன்-சோர்ஸ் உரிமங்கள்",
     "openSourceLicensesSubtitle": "மூன்றாம் தரப்பு தொகுப்பு அறிவிப்புகளைப் பார்",
-    "openLinkError": "உலாவியில் இணைப்பைத் திறக்க முடியவில்லை."
+    "openLinkError": "உலாவியில் இணைப்பைத் திறக்க முடியவில்லை.",
+    "checkForUpdates": "புதுப்பிப்புகளைச் சரிபார்க்கவும்",
+    "checkingForUpdates": "GitHub Releases சரிபார்க்கப்படுகிறது...",
+    "upToDate": "நீங்கள் ஏற்கனவே சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள்.",
+    "updateCheckFailed": "இப்போது புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை."
   },
   "productDetails": {
     "current": "தற்போது",
@@ -159,5 +165,23 @@
     "checkNow": "இப்போது சரிபார்",
     "clearLog": "பதிவை அழி",
     "watchLogCleared": "கண்காணிப்பு பதிவு அழிக்கப்பட்டது."
+  },
+  "update": {
+    "title": "புதுப்பிப்பு கிடைக்கிறது",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "புதியவை",
+    "noReleaseNotes": "பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள்.",
+    "updateNow": "இப்போது புதுப்பிக்கவும்",
+    "downloadApk": "APK பதிவிறக்கவும்",
+    "downloading": "APK பதிவிறக்கப்படுகிறது... $percent%",
+    "verifyingSha256": "SHA-256 சரிபார்ப்புத் தொகை உறுதிப்படுத்தப்படுகிறது...",
+    "startingInstaller": "Android நிறுவி திறக்கப்படுகிறது...",
+    "savedToDownloads": "$path இல் சேமிக்கப்பட்டது",
+    "installPermissionNeeded": "Android அமைப்புகளில் TrackUp புதுப்பிப்புகளை நிறுவ அனுமதி அளித்து, பின்னர் மீண்டும் இப்போது புதுப்பிக்கவும் என்பதைத் தட்டவும்.",
+    "openSettings": "அமைப்புகளைத் திற",
+    "skipVersion": "இந்தப் பதிப்பைத் தவிர்",
+    "viewOnGithub": "GitHub இல் காண்க",
+    "cancelDownload": "ரத்து செய்",
+    "downloadFailed": "புதுப்பிப்பு தோல்வியடைந்தது: $error"
   }
 }

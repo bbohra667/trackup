@@ -48,6 +48,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$it permissions = _Translations$permissions$it._(_root);
 	@override late final _Translations$about$it about = _Translations$about$it._(_root);
 	@override late final _Translations$productDetails$it productDetails = _Translations$productDetails$it._(_root);
+	@override late final _Translations$update$it update = _Translations$update$it._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Eliminati di recente';
 	@override String get permissions => 'Autorizzazioni';
 	@override String get aboutTrackUp => 'Informazioni su TrackUp';
+	@override String get autoCheckUpdates => 'Controllo automatico aggiornamenti';
+	@override String get autoCheckUpdatesSubtitle => 'Controlla GitHub Releases all\'apertura dell\'app';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$it extends Translations$about$en {
 	@override String get openSourceLicenses => 'Licenze open source';
 	@override String get openSourceLicensesSubtitle => 'Vedi note dei pacchetti di terze parti';
 	@override String get openLinkError => 'Impossibile aprire il link nel browser.';
+	@override String get checkForUpdates => 'Controlla aggiornamenti';
+	@override String get checkingForUpdates => 'Controllo di GitHub Releases...';
+	@override String get upToDate => 'Stai già usando la versione più recente.';
+	@override String get updateCheckFailed => 'Impossibile controllare gli aggiornamenti ora.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$it extends Translations$productDetails$en {
 	@override String get checkNow => 'Controlla ora';
 	@override String get clearLog => 'Pulisci registro';
 	@override String get watchLogCleared => 'Registro controlli svuotato.';
+}
+
+// Path: update
+class _Translations$update$it extends Translations$update$en {
+	_Translations$update$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aggiornamento disponibile';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Novità';
+	@override String get noReleaseNotes => 'Correzioni di bug e miglioramenti delle prestazioni.';
+	@override String get updateNow => 'Aggiorna ora';
+	@override String get downloadApk => 'Scarica APK';
+	@override String downloading({required Object percent}) => 'Download APK... ${percent}%';
+	@override String get verifyingSha256 => 'Verifica checksum SHA-256...';
+	@override String get startingInstaller => 'Apertura programma di installazione Android...';
+	@override String savedToDownloads({required Object path}) => 'Salvato in ${path}';
+	@override String get installPermissionNeeded => 'Consenti a TrackUp di installare aggiornamenti nelle impostazioni Android, quindi tocca di nuovo Aggiorna ora.';
+	@override String get openSettings => 'Apri impostazioni';
+	@override String get skipVersion => 'Salta questa versione';
+	@override String get viewOnGithub => 'Vedi su GitHub';
+	@override String get cancelDownload => 'Annulla';
+	@override String downloadFailed({required Object error}) => 'Aggiornamento non riuscito: ${error}';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -387,6 +419,8 @@ extension on TranslationsIt {
 			'settings.recentlyDeleted' => 'Eliminati di recente',
 			'settings.permissions' => 'Autorizzazioni',
 			'settings.aboutTrackUp' => 'Informazioni su TrackUp',
+			'settings.autoCheckUpdates' => 'Controllo automatico aggiornamenti',
+			'settings.autoCheckUpdatesSubtitle' => 'Controlla GitHub Releases all\'apertura dell\'app',
 			'permissions.title' => 'Autorizzazioni',
 			'permissions.refreshStatus' => 'Aggiorna stato',
 			'permissions.priceDropNotifications' => 'Notifiche di ribasso',
@@ -415,6 +449,10 @@ extension on TranslationsIt {
 			'about.openSourceLicenses' => 'Licenze open source',
 			'about.openSourceLicensesSubtitle' => 'Vedi note dei pacchetti di terze parti',
 			'about.openLinkError' => 'Impossibile aprire il link nel browser.',
+			'about.checkForUpdates' => 'Controlla aggiornamenti',
+			'about.checkingForUpdates' => 'Controllo di GitHub Releases...',
+			'about.upToDate' => 'Stai già usando la versione più recente.',
+			'about.updateCheckFailed' => 'Impossibile controllare gli aggiornamenti ora.',
 			'productDetails.current' => 'Attuale',
 			'productDetails.target' => 'Obiettivo',
 			'productDetails.notSet' => 'Non impostato',
@@ -425,6 +463,22 @@ extension on TranslationsIt {
 			'productDetails.checkNow' => 'Controlla ora',
 			'productDetails.clearLog' => 'Pulisci registro',
 			'productDetails.watchLogCleared' => 'Registro controlli svuotato.',
+			'update.title' => 'Aggiornamento disponibile',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Novità',
+			'update.noReleaseNotes' => 'Correzioni di bug e miglioramenti delle prestazioni.',
+			'update.updateNow' => 'Aggiorna ora',
+			'update.downloadApk' => 'Scarica APK',
+			'update.downloading' => ({required Object percent}) => 'Download APK... ${percent}%',
+			'update.verifyingSha256' => 'Verifica checksum SHA-256...',
+			'update.startingInstaller' => 'Apertura programma di installazione Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Salvato in ${path}',
+			'update.installPermissionNeeded' => 'Consenti a TrackUp di installare aggiornamenti nelle impostazioni Android, quindi tocca di nuovo Aggiorna ora.',
+			'update.openSettings' => 'Apri impostazioni',
+			'update.skipVersion' => 'Salta questa versione',
+			'update.viewOnGithub' => 'Vedi su GitHub',
+			'update.cancelDownload' => 'Annulla',
+			'update.downloadFailed' => ({required Object error}) => 'Aggiornamento non riuscito: ${error}',
 			_ => null,
 		};
 	}

@@ -114,7 +114,9 @@
     "backupRestore": "ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರುಸ್ಥಾಪನೆ",
     "recentlyDeleted": "ಇತ್ತೀಚೆಗೆ ಅಳಿಸಲಾದವು",
     "permissions": "ಅನುಮತಿಗಳು",
-    "aboutTrackUp": "TrackUp ಬಗ್ಗೆ"
+    "aboutTrackUp": "TrackUp ಬಗ್ಗೆ",
+    "autoCheckUpdates": "ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ",
+    "autoCheckUpdatesSubtitle": "ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ"
   },
   "permissions": {
     "title": "ಅನುಮತಿಗಳು",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ಓಪನ್-ಸೋರ್ಸ್ ಪರವಾನಗಿಗಳು",
     "openSourceLicensesSubtitle": "ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪ್ಯಾಕೇಜ್ ಸೂಚನೆಗಳನ್ನು ನೋಡಿ",
-    "openLinkError": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+    "openLinkError": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಿಂಕ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "checkForUpdates": "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "checkingForUpdates": "GitHub Releases ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+    "upToDate": "ನೀವು ಈಗಾಗಲೇ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ.",
+    "updateCheckFailed": "ಈಗ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
   },
   "productDetails": {
     "current": "ಪ್ರಸ್ತುತ",
@@ -159,5 +165,23 @@
     "checkNow": "ಈಗ ಪರಿಶೀಲಿಸಿ",
     "clearLog": "ಲಾಗ್ ತೆರವುಗೊಳಿಸಿ",
     "watchLogCleared": "ವೀಕ್ಷಣಾ ಲಾಗ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ."
+  },
+  "update": {
+    "title": "ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "ಹೊಸದೇನಿದೆ",
+    "noReleaseNotes": "ದೋಷ ಪರಿಹಾರಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಸುಧಾರಣೆಗಳು.",
+    "updateNow": "ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
+    "downloadApk": "APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "downloading": "APK ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ... $percent%",
+    "verifyingSha256": "SHA-256 ಚೆಕ್‌ಸಮ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+    "startingInstaller": "Android ಇನ್‌ಸ್ಟಾಲರ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ...",
+    "savedToDownloads": "$path ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+    "installPermissionNeeded": "Android ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ TrackUp ಗೆ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "openSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "skipVersion": "ಈ ಆವೃತ್ತಿಯನ್ನು ಬಿಟ್ಟುಬಿಡಿ",
+    "viewOnGithub": "GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+    "cancelDownload": "ರದ್ದುಮಾಡಿ",
+    "downloadFailed": "ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: $error"
   }
 }

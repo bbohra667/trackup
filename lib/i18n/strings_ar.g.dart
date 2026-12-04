@@ -48,6 +48,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$ar permissions = _Translations$permissions$ar._(_root);
 	@override late final _Translations$about$ar about = _Translations$about$ar._(_root);
 	@override late final _Translations$productDetails$ar productDetails = _Translations$productDetails$ar._(_root);
+	@override late final _Translations$update$ar update = _Translations$update$ar._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$ar extends Translations$settings$en {
 	@override String get recentlyDeleted => 'المحذوفات مؤخراً';
 	@override String get permissions => 'الأذونات';
 	@override String get aboutTrackUp => 'حول TrackUp';
+	@override String get autoCheckUpdates => 'التحقق التلقائي من التحديثات';
+	@override String get autoCheckUpdatesSubtitle => 'التحقق من إصدارات GitHub عند فتح التطبيق';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$ar extends Translations$about$en {
 	@override String get openSourceLicenses => 'تراخيص المصادر المفتوحة';
 	@override String get openSourceLicensesSubtitle => 'عرض إشعارات الحزم الخارجية';
 	@override String get openLinkError => 'تعذّر فتح الرابط في المتصفح.';
+	@override String get checkForUpdates => 'التحقق من التحديثات';
+	@override String get checkingForUpdates => 'جارٍ التحقق من إصدارات GitHub...';
+	@override String get upToDate => 'أنت تستخدم أحدث إصدار بالفعل.';
+	@override String get updateCheckFailed => 'تعذر التحقق من التحديثات حاليًا.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$ar extends Translations$productDetails$en {
 	@override String get checkNow => 'فحص الآن';
 	@override String get clearLog => 'مسح السجل';
 	@override String get watchLogCleared => 'تم مسح سجل المراقبة.';
+}
+
+// Path: update
+class _Translations$update$ar extends Translations$update$en {
+	_Translations$update$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'يتوفر تحديث';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'ما الجديد';
+	@override String get noReleaseNotes => 'إصلاحات للأخطاء وتحسينات في الأداء.';
+	@override String get updateNow => 'التحديث الآن';
+	@override String get downloadApk => 'تنزيل APK';
+	@override String downloading({required Object percent}) => 'جارٍ تنزيل APK... ${percent}%';
+	@override String get verifyingSha256 => 'جارٍ التحقق من بصمة SHA-256...';
+	@override String get startingInstaller => 'جارٍ فتح مثبّت أندرويد...';
+	@override String savedToDownloads({required Object path}) => 'تم الحفظ في ${path}';
+	@override String get installPermissionNeeded => 'اسمح لتطبيق TrackUp بتثبيت التحديثات من إعدادات أندرويد، ثم اضغط «التحديث الآن» مجددًا.';
+	@override String get openSettings => 'فتح الإعدادات';
+	@override String get skipVersion => 'تخطي هذا الإصدار';
+	@override String get viewOnGithub => 'عرض على GitHub';
+	@override String get cancelDownload => 'إلغاء';
+	@override String downloadFailed({required Object error}) => 'فشل التحديث: ${error}';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -387,6 +419,8 @@ extension on TranslationsAr {
 			'settings.recentlyDeleted' => 'المحذوفات مؤخراً',
 			'settings.permissions' => 'الأذونات',
 			'settings.aboutTrackUp' => 'حول TrackUp',
+			'settings.autoCheckUpdates' => 'التحقق التلقائي من التحديثات',
+			'settings.autoCheckUpdatesSubtitle' => 'التحقق من إصدارات GitHub عند فتح التطبيق',
 			'permissions.title' => 'الأذونات',
 			'permissions.refreshStatus' => 'تحديث الحالة',
 			'permissions.priceDropNotifications' => 'إشعارات انخفاض الأسعار',
@@ -415,6 +449,10 @@ extension on TranslationsAr {
 			'about.openSourceLicenses' => 'تراخيص المصادر المفتوحة',
 			'about.openSourceLicensesSubtitle' => 'عرض إشعارات الحزم الخارجية',
 			'about.openLinkError' => 'تعذّر فتح الرابط في المتصفح.',
+			'about.checkForUpdates' => 'التحقق من التحديثات',
+			'about.checkingForUpdates' => 'جارٍ التحقق من إصدارات GitHub...',
+			'about.upToDate' => 'أنت تستخدم أحدث إصدار بالفعل.',
+			'about.updateCheckFailed' => 'تعذر التحقق من التحديثات حاليًا.',
 			'productDetails.current' => 'الحالي',
 			'productDetails.target' => 'المستهدف',
 			'productDetails.notSet' => 'غير محدد',
@@ -425,6 +463,22 @@ extension on TranslationsAr {
 			'productDetails.checkNow' => 'فحص الآن',
 			'productDetails.clearLog' => 'مسح السجل',
 			'productDetails.watchLogCleared' => 'تم مسح سجل المراقبة.',
+			'update.title' => 'يتوفر تحديث',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'ما الجديد',
+			'update.noReleaseNotes' => 'إصلاحات للأخطاء وتحسينات في الأداء.',
+			'update.updateNow' => 'التحديث الآن',
+			'update.downloadApk' => 'تنزيل APK',
+			'update.downloading' => ({required Object percent}) => 'جارٍ تنزيل APK... ${percent}%',
+			'update.verifyingSha256' => 'جارٍ التحقق من بصمة SHA-256...',
+			'update.startingInstaller' => 'جارٍ فتح مثبّت أندرويد...',
+			'update.savedToDownloads' => ({required Object path}) => 'تم الحفظ في ${path}',
+			'update.installPermissionNeeded' => 'اسمح لتطبيق TrackUp بتثبيت التحديثات من إعدادات أندرويد، ثم اضغط «التحديث الآن» مجددًا.',
+			'update.openSettings' => 'فتح الإعدادات',
+			'update.skipVersion' => 'تخطي هذا الإصدار',
+			'update.viewOnGithub' => 'عرض على GitHub',
+			'update.cancelDownload' => 'إلغاء',
+			'update.downloadFailed' => ({required Object error}) => 'فشل التحديث: ${error}',
 			_ => null,
 		};
 	}

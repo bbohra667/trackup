@@ -114,7 +114,9 @@
     "backupRestore": "Cadangkan & Pulihkan",
     "recentlyDeleted": "Baru Dihapus",
     "permissions": "Izin",
-    "aboutTrackUp": "Tentang TrackUp"
+    "aboutTrackUp": "Tentang TrackUp",
+    "autoCheckUpdates": "Periksa Pembaruan Otomatis",
+    "autoCheckUpdatesSubtitle": "Periksa GitHub Releases saat membuka aplikasi"
   },
   "permissions": {
     "title": "Izin",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "Lisensi Open-Source",
     "openSourceLicensesSubtitle": "Lihat pemberitahuan paket pihak ketiga",
-    "openLinkError": "Tidak dapat membuka tautan di browser."
+    "openLinkError": "Tidak dapat membuka tautan di browser.",
+    "checkForUpdates": "Periksa Pembaruan",
+    "checkingForUpdates": "Memeriksa GitHub Releases...",
+    "upToDate": "Anda sudah menggunakan versi terbaru.",
+    "updateCheckFailed": "Tidak dapat memeriksa pembaruan saat ini."
   },
   "productDetails": {
     "current": "Saat Ini",
@@ -159,5 +165,23 @@
     "checkNow": "Cek Sekarang",
     "clearLog": "Hapus Log",
     "watchLogCleared": "Log pantauan dihapus."
+  },
+  "update": {
+    "title": "Pembaruan Tersedia",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Yang Baru",
+    "noReleaseNotes": "Perbaikan bug dan peningkatan performa.",
+    "updateNow": "Perbarui Sekarang",
+    "downloadApk": "Unduh APK",
+    "downloading": "Mengunduh APK... $percent%",
+    "verifyingSha256": "Memverifikasi checksum SHA-256...",
+    "startingInstaller": "Membuka pemasang Android...",
+    "savedToDownloads": "Disimpan ke $path",
+    "installPermissionNeeded": "Izinkan TrackUp memasang pembaruan di setelan Android, lalu ketuk Perbarui Sekarang lagi.",
+    "openSettings": "Buka Setelan",
+    "skipVersion": "Lewati versi ini",
+    "viewOnGithub": "Lihat di GitHub",
+    "cancelDownload": "Batal",
+    "downloadFailed": "Pembaruan gagal: $error"
   }
 }

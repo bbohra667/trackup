@@ -114,7 +114,9 @@
     "backupRestore": "Backup e ripristino",
     "recentlyDeleted": "Eliminati di recente",
     "permissions": "Autorizzazioni",
-    "aboutTrackUp": "Informazioni su TrackUp"
+    "aboutTrackUp": "Informazioni su TrackUp",
+    "autoCheckUpdates": "Controllo automatico aggiornamenti",
+    "autoCheckUpdatesSubtitle": "Controlla GitHub Releases all'apertura dell'app"
   },
   "permissions": {
     "title": "Autorizzazioni",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licenza Apache 2.0",
     "openSourceLicenses": "Licenze open source",
     "openSourceLicensesSubtitle": "Vedi note dei pacchetti di terze parti",
-    "openLinkError": "Impossibile aprire il link nel browser."
+    "openLinkError": "Impossibile aprire il link nel browser.",
+    "checkForUpdates": "Controlla aggiornamenti",
+    "checkingForUpdates": "Controllo di GitHub Releases...",
+    "upToDate": "Stai già usando la versione più recente.",
+    "updateCheckFailed": "Impossibile controllare gli aggiornamenti ora."
   },
   "productDetails": {
     "current": "Attuale",
@@ -159,5 +165,23 @@
     "checkNow": "Controlla ora",
     "clearLog": "Pulisci registro",
     "watchLogCleared": "Registro controlli svuotato."
+  },
+  "update": {
+    "title": "Aggiornamento disponibile",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Novità",
+    "noReleaseNotes": "Correzioni di bug e miglioramenti delle prestazioni.",
+    "updateNow": "Aggiorna ora",
+    "downloadApk": "Scarica APK",
+    "downloading": "Download APK... $percent%",
+    "verifyingSha256": "Verifica checksum SHA-256...",
+    "startingInstaller": "Apertura programma di installazione Android...",
+    "savedToDownloads": "Salvato in $path",
+    "installPermissionNeeded": "Consenti a TrackUp di installare aggiornamenti nelle impostazioni Android, quindi tocca di nuovo Aggiorna ora.",
+    "openSettings": "Apri impostazioni",
+    "skipVersion": "Salta questa versione",
+    "viewOnGithub": "Vedi su GitHub",
+    "cancelDownload": "Annulla",
+    "downloadFailed": "Aggiornamento non riuscito: $error"
   }
 }

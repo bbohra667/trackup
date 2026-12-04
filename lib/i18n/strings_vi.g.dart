@@ -48,6 +48,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$vi permissions = _Translations$permissions$vi._(_root);
 	@override late final _Translations$about$vi about = _Translations$about$vi._(_root);
 	@override late final _Translations$productDetails$vi productDetails = _Translations$productDetails$vi._(_root);
+	@override late final _Translations$update$vi update = _Translations$update$vi._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$vi extends Translations$settings$en {
 	@override String get recentlyDeleted => 'Đã xóa gần đây';
 	@override String get permissions => 'Quyền';
 	@override String get aboutTrackUp => 'Giới thiệu TrackUp';
+	@override String get autoCheckUpdates => 'Tự động kiểm tra cập nhật';
+	@override String get autoCheckUpdatesSubtitle => 'Kiểm tra GitHub Releases khi mở ứng dụng';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$vi extends Translations$about$en {
 	@override String get openSourceLicenses => 'Giấy phép mã nguồn mở';
 	@override String get openSourceLicensesSubtitle => 'Xem thông báo các gói bên thứ ba';
 	@override String get openLinkError => 'Không thể mở liên kết trong trình duyệt.';
+	@override String get checkForUpdates => 'Kiểm tra cập nhật';
+	@override String get checkingForUpdates => 'Đang kiểm tra GitHub Releases...';
+	@override String get upToDate => 'Bạn đang dùng phiên bản mới nhất.';
+	@override String get updateCheckFailed => 'Hiện không thể kiểm tra cập nhật.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$vi extends Translations$productDetails$en {
 	@override String get checkNow => 'Kiểm tra ngay';
 	@override String get clearLog => 'Xóa nhật ký';
 	@override String get watchLogCleared => 'Đã xóa nhật ký theo dõi.';
+}
+
+// Path: update
+class _Translations$update$vi extends Translations$update$en {
+	_Translations$update$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Có bản cập nhật mới';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'Điểm mới';
+	@override String get noReleaseNotes => 'Sửa lỗi và cải thiện hiệu năng.';
+	@override String get updateNow => 'Cập nhật ngay';
+	@override String get downloadApk => 'Tải APK';
+	@override String downloading({required Object percent}) => 'Đang tải APK... ${percent}%';
+	@override String get verifyingSha256 => 'Đang xác minh mã SHA-256...';
+	@override String get startingInstaller => 'Đang mở trình cài đặt Android...';
+	@override String savedToDownloads({required Object path}) => 'Đã lưu vào ${path}';
+	@override String get installPermissionNeeded => 'Cho phép TrackUp cài đặt bản cập nhật trong cài đặt Android, rồi chạm lại Cập nhật ngay.';
+	@override String get openSettings => 'Mở cài đặt';
+	@override String get skipVersion => 'Bỏ qua phiên bản này';
+	@override String get viewOnGithub => 'Xem trên GitHub';
+	@override String get cancelDownload => 'Hủy';
+	@override String downloadFailed({required Object error}) => 'Cập nhật thất bại: ${error}';
 }
 
 /// The flat map containing all translations for locale <vi>.
@@ -387,6 +419,8 @@ extension on TranslationsVi {
 			'settings.recentlyDeleted' => 'Đã xóa gần đây',
 			'settings.permissions' => 'Quyền',
 			'settings.aboutTrackUp' => 'Giới thiệu TrackUp',
+			'settings.autoCheckUpdates' => 'Tự động kiểm tra cập nhật',
+			'settings.autoCheckUpdatesSubtitle' => 'Kiểm tra GitHub Releases khi mở ứng dụng',
 			'permissions.title' => 'Quyền',
 			'permissions.refreshStatus' => 'Làm mới trạng thái',
 			'permissions.priceDropNotifications' => 'Thông báo giảm giá',
@@ -415,6 +449,10 @@ extension on TranslationsVi {
 			'about.openSourceLicenses' => 'Giấy phép mã nguồn mở',
 			'about.openSourceLicensesSubtitle' => 'Xem thông báo các gói bên thứ ba',
 			'about.openLinkError' => 'Không thể mở liên kết trong trình duyệt.',
+			'about.checkForUpdates' => 'Kiểm tra cập nhật',
+			'about.checkingForUpdates' => 'Đang kiểm tra GitHub Releases...',
+			'about.upToDate' => 'Bạn đang dùng phiên bản mới nhất.',
+			'about.updateCheckFailed' => 'Hiện không thể kiểm tra cập nhật.',
 			'productDetails.current' => 'Hiện tại',
 			'productDetails.target' => 'Mục tiêu',
 			'productDetails.notSet' => 'Chưa đặt',
@@ -425,6 +463,22 @@ extension on TranslationsVi {
 			'productDetails.checkNow' => 'Kiểm tra ngay',
 			'productDetails.clearLog' => 'Xóa nhật ký',
 			'productDetails.watchLogCleared' => 'Đã xóa nhật ký theo dõi.',
+			'update.title' => 'Có bản cập nhật mới',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'Điểm mới',
+			'update.noReleaseNotes' => 'Sửa lỗi và cải thiện hiệu năng.',
+			'update.updateNow' => 'Cập nhật ngay',
+			'update.downloadApk' => 'Tải APK',
+			'update.downloading' => ({required Object percent}) => 'Đang tải APK... ${percent}%',
+			'update.verifyingSha256' => 'Đang xác minh mã SHA-256...',
+			'update.startingInstaller' => 'Đang mở trình cài đặt Android...',
+			'update.savedToDownloads' => ({required Object path}) => 'Đã lưu vào ${path}',
+			'update.installPermissionNeeded' => 'Cho phép TrackUp cài đặt bản cập nhật trong cài đặt Android, rồi chạm lại Cập nhật ngay.',
+			'update.openSettings' => 'Mở cài đặt',
+			'update.skipVersion' => 'Bỏ qua phiên bản này',
+			'update.viewOnGithub' => 'Xem trên GitHub',
+			'update.cancelDownload' => 'Hủy',
+			'update.downloadFailed' => ({required Object error}) => 'Cập nhật thất bại: ${error}',
 			_ => null,
 		};
 	}

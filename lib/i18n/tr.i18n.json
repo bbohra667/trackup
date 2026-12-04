@@ -114,7 +114,9 @@
     "backupRestore": "Yedekle ve Geri Yükle",
     "recentlyDeleted": "Son Silinenler",
     "permissions": "İzinler",
-    "aboutTrackUp": "TrackUp Hakkında"
+    "aboutTrackUp": "TrackUp Hakkında",
+    "autoCheckUpdates": "Güncellemeleri Otomatik Denetle",
+    "autoCheckUpdatesSubtitle": "Uygulama açılırken GitHub Releases'ı denetle"
   },
   "permissions": {
     "title": "İzinler",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache Lisansı 2.0",
     "openSourceLicenses": "Açık Kaynak Lisansları",
     "openSourceLicensesSubtitle": "Üçüncü taraf paket bildirimlerini görüntüle",
-    "openLinkError": "Bağlantı tarayıcıda açılamadı."
+    "openLinkError": "Bağlantı tarayıcıda açılamadı.",
+    "checkForUpdates": "Güncellemeleri Denetle",
+    "checkingForUpdates": "GitHub Releases denetleniyor...",
+    "upToDate": "Zaten en güncel sürümü kullanıyorsunuz.",
+    "updateCheckFailed": "Şu anda güncellemeler denetlenemedi."
   },
   "productDetails": {
     "current": "Güncel",
@@ -159,5 +165,23 @@
     "checkNow": "Şimdi Kontrol Et",
     "clearLog": "Günlüğü Temizle",
     "watchLogCleared": "Takip günlüğü temizlendi."
+  },
+  "update": {
+    "title": "Güncelleme Mevcut",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Yenilikler",
+    "noReleaseNotes": "Hata düzeltmeleri ve performans iyileştirmeleri.",
+    "updateNow": "Şimdi Güncelle",
+    "downloadApk": "APK İndir",
+    "downloading": "APK indiriliyor... $percent%",
+    "verifyingSha256": "SHA-256 sağlama toplamı doğrulanıyor...",
+    "startingInstaller": "Android yükleyicisi açılıyor...",
+    "savedToDownloads": "$path konumuna kaydedildi",
+    "installPermissionNeeded": "Android ayarlarından TrackUp'ın güncelleme yüklemesine izin verin, ardından Şimdi Güncelle'ye tekrar dokunun.",
+    "openSettings": "Ayarları Aç",
+    "skipVersion": "Bu sürümü atla",
+    "viewOnGithub": "GitHub'da Görüntüle",
+    "cancelDownload": "İptal",
+    "downloadFailed": "Güncelleme başarısız oldu: $error"
   }
 }

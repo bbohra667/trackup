@@ -114,7 +114,9 @@
     "backupRestore": "बैकअप और रीस्टोर",
     "recentlyDeleted": "हाल ही में हटाया गया",
     "permissions": "अनुमतियां",
-    "aboutTrackUp": "TrackUp के बारे में"
+    "aboutTrackUp": "TrackUp के बारे में",
+    "autoCheckUpdates": "ऑटो-अपडेट जांचें",
+    "autoCheckUpdatesSubtitle": "ऐप खोलने पर GitHub Releases जांचें"
   },
   "permissions": {
     "title": "अनुमतियां",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ओपन-सोर्स लाइसेंस",
     "openSourceLicensesSubtitle": "थर्ड-पार्टी पैकेज नोटिस देखें",
-    "openLinkError": "ब्राउज़र में लिंक नहीं खुल सका।"
+    "openLinkError": "ब्राउज़र में लिंक नहीं खुल सका।",
+    "checkForUpdates": "अपडेट जांचें",
+    "checkingForUpdates": "GitHub Releases जांचा जा रहा है...",
+    "upToDate": "आप पहले से ही नवीनतम संस्करण उपयोग कर रहे हैं।",
+    "updateCheckFailed": "अभी अपडेट की जांच नहीं हो सकी।"
   },
   "productDetails": {
     "current": "वर्तमान",
@@ -159,5 +165,23 @@
     "checkNow": "अभी जांचें",
     "clearLog": "लॉग साफ़ करें",
     "watchLogCleared": "वॉच लॉग साफ़ हो गया।"
+  },
+  "update": {
+    "title": "नया अपडेट उपलब्ध है",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "नया क्या है",
+    "noReleaseNotes": "बग सुधार और प्रदर्शन में बेहतरी।",
+    "updateNow": "अभी अपडेट करें",
+    "downloadApk": "APK डाउनलोड करें",
+    "downloading": "APK डाउनलोड हो रहा है... $percent%",
+    "verifyingSha256": "SHA-256 चेकसम सत्यापित हो रहा है...",
+    "startingInstaller": "Android इंस्टॉलर खोला जा रहा है...",
+    "savedToDownloads": "$path में सहेजा गया",
+    "installPermissionNeeded": "Android सेटिंग्स में TrackUp को अपडेट इंस्टॉल करने की अनुमति दें, फिर दोबारा अभी अपडेट करें पर टैप करें।",
+    "openSettings": "सेटिंग्स खोलें",
+    "skipVersion": "यह संस्करण छोड़ें",
+    "viewOnGithub": "GitHub पर देखें",
+    "cancelDownload": "रद्द करें",
+    "downloadFailed": "अपडेट विफल रहा: $error"
   }
 }

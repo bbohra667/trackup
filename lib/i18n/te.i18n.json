@@ -114,7 +114,9 @@
     "backupRestore": "బ్యాకప్ & రీస్టోర్",
     "recentlyDeleted": "ఇటీవల తొలగించినవి",
     "permissions": "అనుమతులు",
-    "aboutTrackUp": "TrackUp గురించి"
+    "aboutTrackUp": "TrackUp గురించి",
+    "autoCheckUpdates": "అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి",
+    "autoCheckUpdatesSubtitle": "యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది"
   },
   "permissions": {
     "title": "అనుమతులు",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Apache License 2.0",
     "openSourceLicenses": "ఓపెన్-సోర్స్ లైసెన్సులు",
     "openSourceLicensesSubtitle": "మూడవ పక్ష ప్యాకేజీ నోటీసులను చూడండి",
-    "openLinkError": "బ్రౌజర్‌లో లింక్‌ను తెరవలేకపోయాము."
+    "openLinkError": "బ్రౌజర్‌లో లింక్‌ను తెరవలేకపోయాము.",
+    "checkForUpdates": "అప్‌డేట్‌ల కోసం తనిఖీ చేయి",
+    "checkingForUpdates": "GitHub Releases తనిఖీ చేస్తోంది...",
+    "upToDate": "మీరు ఇప్పటికే తాజా వెర్షన్‌ను ఉపయోగిస్తున్నారు.",
+    "updateCheckFailed": "ఇప్పుడు అప్‌డేట్‌లను తనిఖీ చేయడం సాధ్యం కాలేదు."
   },
   "productDetails": {
     "current": "ప్రస్తుతం",
@@ -159,5 +165,23 @@
     "checkNow": "ఇప్పుడే తనిఖీ చేయి",
     "clearLog": "లాగ్ క్లియర్ చేయి",
     "watchLogCleared": "వాచ్ లాగ్ క్లియర్ చేయబడింది."
+  },
+  "update": {
+    "title": "అప్‌డేట్ అందుబాటులో ఉంది",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "కొత్తవి ఏమున్నాయి",
+    "noReleaseNotes": "బగ్ పరిష్కారాలు మరియు పనితీరు మెరుగుదలలు.",
+    "updateNow": "ఇప్పుడే అప్‌డేట్ చేయి",
+    "downloadApk": "APK డౌన్‌లోడ్ చేయి",
+    "downloading": "APK డౌన్‌లోడ్ అవుతోంది... $percent%",
+    "verifyingSha256": "SHA-256 చెక్‌సమ్‌ను ధృవీకరిస్తోంది...",
+    "startingInstaller": "Android ఇన్‌స్టాలర్ తెరుస్తోంది...",
+    "savedToDownloads": "$path లో సేవ్ చేయబడింది",
+    "installPermissionNeeded": "Android సెట్టింగ్‌లలో TrackUp అప్‌డేట్‌లను ఇన్‌స్టాల్ చేయడానికి అనుమతి ఇచ్చి, ఆపై మళ్లీ ఇప్పుడే అప్‌డేట్ చేయి నొక్కండి.",
+    "openSettings": "సెట్టింగ్‌లు తెరువు",
+    "skipVersion": "ఈ వెర్షన్‌ను దాటవేయి",
+    "viewOnGithub": "GitHub లో చూడు",
+    "cancelDownload": "రద్దు చేయి",
+    "downloadFailed": "అప్‌డేట్ విఫలమైంది: $error"
   }
 }

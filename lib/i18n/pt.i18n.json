@@ -114,7 +114,9 @@
     "backupRestore": "Backup e restauração",
     "recentlyDeleted": "Excluídos recentemente",
     "permissions": "Permissões",
-    "aboutTrackUp": "Sobre o TrackUp"
+    "aboutTrackUp": "Sobre o TrackUp",
+    "autoCheckUpdates": "Verificar atualizações automaticamente",
+    "autoCheckUpdatesSubtitle": "Verificar GitHub Releases ao abrir o app"
   },
   "permissions": {
     "title": "Permissões",
@@ -146,7 +148,11 @@
     "licenseSubtitle": "Licença Apache 2.0",
     "openSourceLicenses": "Licenças open-source",
     "openSourceLicensesSubtitle": "Ver avisos de pacotes de terceiros",
-    "openLinkError": "Não foi possível abrir o link no navegador."
+    "openLinkError": "Não foi possível abrir o link no navegador.",
+    "checkForUpdates": "Verificar atualizações",
+    "checkingForUpdates": "Verificando GitHub Releases...",
+    "upToDate": "Você já está usando a versão mais recente.",
+    "updateCheckFailed": "Não foi possível verificar atualizações agora."
   },
   "productDetails": {
     "current": "Atual",
@@ -159,5 +165,23 @@
     "checkNow": "Verificar agora",
     "clearLog": "Limpar registro",
     "watchLogCleared": "Registro de verificações limpo."
+  },
+  "update": {
+    "title": "Atualização disponível",
+    "versionTransition": "v$current → v$latest",
+    "whatsNew": "Novidades",
+    "noReleaseNotes": "Correções de bugs e melhorias de desempenho.",
+    "updateNow": "Atualizar agora",
+    "downloadApk": "Baixar APK",
+    "downloading": "Baixando APK... $percent%",
+    "verifyingSha256": "Verificando soma SHA-256...",
+    "startingInstaller": "Abrindo instalador do Android...",
+    "savedToDownloads": "Salvo em $path",
+    "installPermissionNeeded": "Permita que o TrackUp instale atualizações nas configurações do Android e toque em Atualizar agora novamente.",
+    "openSettings": "Abrir configurações",
+    "skipVersion": "Pular esta versão",
+    "viewOnGithub": "Ver no GitHub",
+    "cancelDownload": "Cancelar",
+    "downloadFailed": "Falha na atualização: $error"
   }
 }

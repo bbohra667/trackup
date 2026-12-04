@@ -48,6 +48,7 @@ class TranslationsFa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$permissions$fa permissions = _Translations$permissions$fa._(_root);
 	@override late final _Translations$about$fa about = _Translations$about$fa._(_root);
 	@override late final _Translations$productDetails$fa productDetails = _Translations$productDetails$fa._(_root);
+	@override late final _Translations$update$fa update = _Translations$update$fa._(_root);
 }
 
 // Path: common
@@ -207,6 +208,8 @@ class _Translations$settings$fa extends Translations$settings$en {
 	@override String get recentlyDeleted => 'حذف‌شده‌های اخیر';
 	@override String get permissions => 'مجوزها';
 	@override String get aboutTrackUp => 'درباره TrackUp';
+	@override String get autoCheckUpdates => 'بررسی خودکار به‌روزرسانی‌ها';
+	@override String get autoCheckUpdatesSubtitle => 'بررسی GitHub Releases هنگام باز کردن برنامه';
 }
 
 // Path: permissions
@@ -253,6 +256,10 @@ class _Translations$about$fa extends Translations$about$en {
 	@override String get openSourceLicenses => 'مجوزهای متن‌باز';
 	@override String get openSourceLicensesSubtitle => 'مشاهده اطلاعیه‌های بسته‌های جانبی';
 	@override String get openLinkError => 'باز کردن لینک در مرورگر ممکن نشد.';
+	@override String get checkForUpdates => 'بررسی به‌روزرسانی‌ها';
+	@override String get checkingForUpdates => 'در حال بررسی GitHub Releases...';
+	@override String get upToDate => 'شما در حال حاضر از آخرین نسخه استفاده می‌کنید.';
+	@override String get updateCheckFailed => 'امکان بررسی به‌روزرسانی‌ها در حال حاضر وجود ندارد.';
 }
 
 // Path: productDetails
@@ -272,6 +279,31 @@ class _Translations$productDetails$fa extends Translations$productDetails$en {
 	@override String get checkNow => 'بررسی اکنون';
 	@override String get clearLog => 'پاک کردن گزارش';
 	@override String get watchLogCleared => 'گزارش پایش پاک شد.';
+}
+
+// Path: update
+class _Translations$update$fa extends Translations$update$en {
+	_Translations$update$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'به‌روزرسانی موجود است';
+	@override String versionTransition({required Object current, required Object latest}) => 'v${current} → v${latest}';
+	@override String get whatsNew => 'تغییرات جدید';
+	@override String get noReleaseNotes => 'رفع اشکالات و بهبود عملکرد.';
+	@override String get updateNow => 'به‌روزرسانی اکنون';
+	@override String get downloadApk => 'دانلود APK';
+	@override String downloading({required Object percent}) => 'در حال دانلود APK... ${percent}%';
+	@override String get verifyingSha256 => 'در حال تأیید چک‌سام SHA-256...';
+	@override String get startingInstaller => 'در حال باز کردن نصب‌کننده اندروید...';
+	@override String savedToDownloads({required Object path}) => 'در ${path} ذخیره شد';
+	@override String get installPermissionNeeded => 'در تنظیمات اندروید به TrackUp اجازه نصب به‌روزرسانی‌ها را بدهید، سپس دوباره «به‌روزرسانی اکنون» را بزنید.';
+	@override String get openSettings => 'باز کردن تنظیمات';
+	@override String get skipVersion => 'رد کردن این نسخه';
+	@override String get viewOnGithub => 'مشاهده در GitHub';
+	@override String get cancelDownload => 'لغو';
+	@override String downloadFailed({required Object error}) => 'به‌روزرسانی ناموفق بود: ${error}';
 }
 
 /// The flat map containing all translations for locale <fa>.
@@ -387,6 +419,8 @@ extension on TranslationsFa {
 			'settings.recentlyDeleted' => 'حذف‌شده‌های اخیر',
 			'settings.permissions' => 'مجوزها',
 			'settings.aboutTrackUp' => 'درباره TrackUp',
+			'settings.autoCheckUpdates' => 'بررسی خودکار به‌روزرسانی‌ها',
+			'settings.autoCheckUpdatesSubtitle' => 'بررسی GitHub Releases هنگام باز کردن برنامه',
 			'permissions.title' => 'مجوزها',
 			'permissions.refreshStatus' => 'بروزرسانی وضعیت',
 			'permissions.priceDropNotifications' => 'اعلان‌های کاهش قیمت',
@@ -415,6 +449,10 @@ extension on TranslationsFa {
 			'about.openSourceLicenses' => 'مجوزهای متن‌باز',
 			'about.openSourceLicensesSubtitle' => 'مشاهده اطلاعیه‌های بسته‌های جانبی',
 			'about.openLinkError' => 'باز کردن لینک در مرورگر ممکن نشد.',
+			'about.checkForUpdates' => 'بررسی به‌روزرسانی‌ها',
+			'about.checkingForUpdates' => 'در حال بررسی GitHub Releases...',
+			'about.upToDate' => 'شما در حال حاضر از آخرین نسخه استفاده می‌کنید.',
+			'about.updateCheckFailed' => 'امکان بررسی به‌روزرسانی‌ها در حال حاضر وجود ندارد.',
 			'productDetails.current' => 'فعلی',
 			'productDetails.target' => 'هدف',
 			'productDetails.notSet' => 'تنظیم نشده',
@@ -425,6 +463,22 @@ extension on TranslationsFa {
 			'productDetails.checkNow' => 'بررسی اکنون',
 			'productDetails.clearLog' => 'پاک کردن گزارش',
 			'productDetails.watchLogCleared' => 'گزارش پایش پاک شد.',
+			'update.title' => 'به‌روزرسانی موجود است',
+			'update.versionTransition' => ({required Object current, required Object latest}) => 'v${current} → v${latest}',
+			'update.whatsNew' => 'تغییرات جدید',
+			'update.noReleaseNotes' => 'رفع اشکالات و بهبود عملکرد.',
+			'update.updateNow' => 'به‌روزرسانی اکنون',
+			'update.downloadApk' => 'دانلود APK',
+			'update.downloading' => ({required Object percent}) => 'در حال دانلود APK... ${percent}%',
+			'update.verifyingSha256' => 'در حال تأیید چک‌سام SHA-256...',
+			'update.startingInstaller' => 'در حال باز کردن نصب‌کننده اندروید...',
+			'update.savedToDownloads' => ({required Object path}) => 'در ${path} ذخیره شد',
+			'update.installPermissionNeeded' => 'در تنظیمات اندروید به TrackUp اجازه نصب به‌روزرسانی‌ها را بدهید، سپس دوباره «به‌روزرسانی اکنون» را بزنید.',
+			'update.openSettings' => 'باز کردن تنظیمات',
+			'update.skipVersion' => 'رد کردن این نسخه',
+			'update.viewOnGithub' => 'مشاهده در GitHub',
+			'update.cancelDownload' => 'لغو',
+			'update.downloadFailed' => ({required Object error}) => 'به‌روزرسانی ناموفق بود: ${error}',
 			_ => null,
 		};
 	}
