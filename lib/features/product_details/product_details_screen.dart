@@ -15,6 +15,7 @@ import '../../core/currency/supported_currencies.dart';
 import '../../core/tracking/headless_price_checker.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../../i18n/supported_languages.dart';
 
 typedef _CheckFeedback = ({String message, bool isError, bool isPositive});
 
@@ -236,7 +237,9 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                                     )
                                   : const Icon(Icons.sync_rounded),
                               label: Text(
-                                _checkingNow ? 'Checking...' : 'Check Now',
+                                _checkingNow
+                                    ? tr(context).home.checking
+                                    : tr(context).productDetails.checkNow,
                               ),
                             ),
                           ),
@@ -498,7 +501,7 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   _MetricCard(
-                    label: 'Current',
+                    label: tr(context).productDetails.current,
                     value: SupportedCurrencies.formatPrice(
                       product.currentPrice,
                       product.currency,
@@ -506,23 +509,25 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                     highlight: true,
                   ),
                   _MetricCard(
-                    label: 'Target',
+                    label: tr(context).productDetails.target,
                     value: product.targetPrice != null
                         ? SupportedCurrencies.formatPrice(
                             product.targetPrice!,
                             product.currency,
                           )
-                        : 'Not set',
+                        : tr(context).productDetails.notSet,
                   ),
                   _MetricCard(
-                    label: 'Lowest ($_chartRange)',
+                    label: tr(context).productDetails
+                        .lowest(range: _chartRange),
                     value: SupportedCurrencies.formatPrice(
                       lowPrice,
                       product.currency,
                     ),
                   ),
                   _MetricCard(
-                    label: 'Highest ($_chartRange)',
+                    label: tr(context).productDetails
+                        .highest(range: _chartRange),
                     value: SupportedCurrencies.formatPrice(
                       highPrice,
                       product.currency,
@@ -534,16 +539,16 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<String>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: 'history',
-                      icon: Icon(Icons.show_chart_rounded),
-                      label: Text('Price History'),
+                      icon: const Icon(Icons.show_chart_rounded),
+                      label: Text(tr(context).productDetails.priceHistory),
                     ),
                     ButtonSegment(
                       value: 'logs',
-                      icon: Icon(Icons.receipt_long_rounded),
-                      label: Text('Watch Log'),
+                      icon: const Icon(Icons.receipt_long_rounded),
+                      label: Text(tr(context).productDetails.watchLog),
                     ),
                   ],
                   selected: {_activeTab},
@@ -666,8 +671,10 @@ class _ProductDetailsBodyState extends ConsumerState<_ProductDetailsBody> {
                                 .clearWatchLogsForProduct(product.id);
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Watch log cleared.'),
+                                SnackBar(
+                                  content: Text(
+                                    tr(context).productDetails.watchLogCleared,
+                                  ),
                                 ),
                               );
                             }
@@ -973,7 +980,7 @@ class _WatchLogSectionState extends State<_WatchLogSection> {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
                     icon: const Icon(Icons.delete_sweep_outlined, size: 17),
-                    label: const Text('Clear Log'),
+                    label: Text(tr(context).productDetails.clearLog),
                   ),
               ],
             ),

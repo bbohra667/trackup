@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsFil extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsFil({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.fil,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <fil>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsFil _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsFil $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsFil(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$fil common = _Translations$common$fil._(_root);
+	@override late final _Translations$languagePicker$fil languagePicker = _Translations$languagePicker$fil._(_root);
+	@override late final _Translations$onboarding$fil onboarding = _Translations$onboarding$fil._(_root);
+	@override late final _Translations$home$fil home = _Translations$home$fil._(_root);
+	@override late final _Translations$trackSheet$fil trackSheet = _Translations$trackSheet$fil._(_root);
+	@override late final _Translations$settings$fil settings = _Translations$settings$fil._(_root);
+	@override late final _Translations$permissions$fil permissions = _Translations$permissions$fil._(_root);
+	@override late final _Translations$about$fil about = _Translations$about$fil._(_root);
+	@override late final _Translations$productDetails$fil productDetails = _Translations$productDetails$fil._(_root);
+}
+
+// Path: common
+class _Translations$common$fil extends Translations$common$en {
+	_Translations$common$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'Kanselahin';
+	@override String get save => 'I-save';
+	@override String get continueLabel => 'Magpatuloy';
+	@override String get close => 'Isara';
+	@override String get search => 'Maghanap';
+	@override String get clear => 'I-clear';
+	@override String get done => 'Tapos na';
+	@override String get reset => 'I-reset';
+	@override String get paste => 'I-paste';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$fil extends Translations$languagePicker$en {
+	_Translations$languagePicker$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pumili ng Wika';
+	@override String get searchHint => 'Maghanap ng wika o rehiyon...';
+	@override String get defaultBadge => 'Default';
+}
+
+// Path: onboarding
+class _Translations$onboarding$fil extends Translations$onboarding$en {
+	_Translations$onboarding$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'Laktawan';
+	@override String get next => 'Susunod';
+	@override String get getStarted => 'Magsimula';
+	@override String get languageTitle => 'Piliin ang Iyong Wika';
+	@override String get languageBody => 'Piliin ang gusto mong wika para sa TrackUp. Naka-set sa English bilang default at maaari mong palitan ito anumang oras sa Settings.';
+	@override String get chooseLanguage => 'Palitan ang Wika';
+	@override String get privateTitle => 'Pribado ayon sa Disenyo';
+	@override String get privateBody => 'Lahat ng pagkuha ng presyo, pagsusuri ng anomalya, at kasaysayan ng presyo ay nananatili lamang sa iyong device — walang account o server.';
+	@override String get pickerTitle => 'I-tap ang Kahit Anong Presyo';
+	@override String get pickerBody => 'Mag-browse direkta sa loob ng TrackUp, awtomatikong isara ang mga cookie popup, at i-tap ang presyo upang masubaybayan ito.';
+	@override String get chartsTitle => 'Matalinong Chart at Proteksyon';
+	@override String get chartsBody => 'Suriin ang 365-araw na trend ng presyo at target habang awtomatikong biniberipika ang mga kahina-hinalang pagbaba.';
+	@override String get alertsTitle => 'Agad na Alerto at Tahimik na Oras';
+	@override String get alertsBody => 'Maabisuhan agad kapag bumaba ang presyo, naabot ang target, o nag-restock — may tahimik na oras at deal card sharing.';
+	@override String get openSourceTitle => '100% Open Source at Walang Limit';
+	@override String get openSourceBody => 'Walang subscription, walang paywall, walang ads, at walang limit sa bilang ng produkto. Libre ang lahat sa TrackUp.';
+	@override String get notificationsTitle => 'Payagan ang mga Price Alert';
+	@override String get notificationsBody => 'I-on ang mga notification upang maabisuhan ka ng TrackUp agad kapag bumaba ang presyo o nagkaroon ulit ng stock.';
+	@override String get allowNotifications => 'Payagan ang Notifications';
+	@override String get notificationsEnabled => 'Naka-on ang Notifications';
+	@override String get batteryTitle => 'Walang Limit na Pag-check sa Background';
+	@override String get batteryBody => 'I-set ang TrackUp sa Unrestricted sa Android Battery Optimization upang tuloy-tuloy at maaasahan ang pag-check ng presyo.';
+	@override String get openBatterySettings => 'Buksan ang Battery Settings';
+	@override String get batteryUnrestricted => 'Unrestricted ang Battery';
+}
+
+// Path: home
+class _Translations$home$fil extends Translations$home$en {
+	_Translations$home$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'Folder View';
+	@override String get listView => 'List View';
+	@override String get sortWatchlist => 'Ayusin ang Watchlist';
+	@override String get notifications => 'Notifications';
+	@override String get settings => 'Settings';
+	@override String get search => 'Maghanap';
+	@override String get clearSelection => 'Alisin ang Pinili';
+	@override String get backToFolders => 'Bumalik sa Folders';
+	@override String get selectAll => 'Piliin Lahat';
+	@override String get pauseSelected => 'I-pause ang Pinili';
+	@override String get resumeSelected => 'Ipagpatuloy ang Pinili';
+	@override String get deleteSelected => 'Burahin ang Pinili';
+	@override String get totalSaved => 'Kabuuang Natipid';
+	@override String get checkAll => 'I-check Lahat';
+	@override String get tracked => 'Binabantayan';
+	@override String get priceDrops => 'Bumaba ang Presyo';
+	@override String get lastCheck => 'Huling Check';
+	@override String get filterAll => 'Lahat';
+	@override String get filterActive => 'Aktibo';
+	@override String get filterPriceDropped => 'Bumaba';
+	@override String get filterTargetHit => 'Naabot ang Target';
+	@override String get filterErrors => 'May Error';
+	@override String get filterPaused => 'Naka-pause';
+	@override String get trackProduct => 'Subaybayan ang Produkto';
+	@override String get trackFirstProduct => 'Subaybayan ang Unang Produkto';
+	@override String get resetFilters => 'I-reset ang Filters';
+	@override String get emptyTitle => 'Handa na ang iyong watchlist';
+	@override String get emptyBody => 'Magdagdag ng link ng tindahan at i-tap ang presyo sa page upang simulan ang pribadong pagbabantay sa device.';
+	@override String get noMatchTitle => 'Walang tugmang item';
+	@override String get noMatchBody => 'Subukang palitan ang filter o i-clear ang kasalukuyang pinili.';
+	@override String get checking => 'Sine-check...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$fil extends Translations$trackSheet$en {
+	_Translations$trackSheet$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Subaybayan ang Produkto';
+	@override String get subtitle => 'Ilagay o i-paste ang link ng produkto upang buksan ang page at piliin ang presyo.';
+	@override String get urlLabel => 'URL ng Produkto';
+	@override String get pasteFromClipboard => 'I-paste mula sa Clipboard';
+	@override String get continueLabel => 'Magpatuloy';
+	@override String get clearUrl => 'I-clear ang URL';
+	@override String get invalidUrl => 'Maglagay ng wastong http:// o https:// na URL';
+	@override String get emptyClipboard => 'Walang link sa clipboard.';
+}
+
+// Path: settings
+class _Translations$settings$fil extends Translations$settings$en {
+	_Translations$settings$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Settings';
+	@override String get appearance => 'Hitsura';
+	@override String get theme => 'Tema';
+	@override String get themeSystem => 'System';
+	@override String get themeLight => 'Maliwanag';
+	@override String get themeDark => 'Madilim';
+	@override String get dynamicColors => 'Dynamic Colors';
+	@override String get dynamicColorsSubtitle => 'Itugma sa kulay ng wallpaper kung suportado';
+	@override String get accentTone => 'Accent Tone';
+	@override String get language => 'Wika';
+	@override String get displaySize => 'Laki ng Display (DPI)';
+	@override String get displaySizeSubtitle => 'Baguhin ang sukat ng buong interface ng app';
+	@override String get trackingNotifications => 'Pagbabantay at Notifications';
+	@override String get checkInterval => 'Dalas ng Pag-check';
+	@override String get defaultCurrency => 'Default na Salapi';
+	@override String get lastBackgroundSweep => 'Huling Background Check';
+	@override String get noSweepYet => 'Wala pang naitalang background check';
+	@override String get headsUpPriceRises => 'Alarma kapag Tumaas ang Presyo';
+	@override String get headsUpSubtitle => 'Magpakita ng priority pop-up banners';
+	@override String get desktopWebView => 'Default na Desktop WebView';
+	@override String get desktopWebViewSubtitle => 'Gamitin ang desktop Chrome user-agent';
+	@override String get adBlocker => 'Ad Blocker';
+	@override String get quietHours => 'Tahimik na Oras';
+	@override String get organizationApp => 'Organisasyon at App';
+	@override String get manageTags => 'Pamahalaan ang Tags';
+	@override String get backupRestore => 'Backup at Restore';
+	@override String get recentlyDeleted => 'Kamakailang Binura';
+	@override String get permissions => 'Mga Pahintulot';
+	@override String get aboutTrackUp => 'Tungkol sa TrackUp';
+}
+
+// Path: permissions
+class _Translations$permissions$fil extends Translations$permissions$en {
+	_Translations$permissions$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mga Pahintulot';
+	@override String get refreshStatus => 'I-refresh ang Status';
+	@override String get priceDropNotifications => 'Price Drop Notifications';
+	@override String get priceDropNotificationsDesc => 'Pinapayagan ang TrackUp na magpakita ng alerto kapag bumaba ang presyo o naabot ang target.';
+	@override String get enableNotifications => 'I-enable ang Notifications';
+	@override String get granted => 'Pinayagan';
+	@override String get unrestrictedBackgroundChecks => 'Unrestricted Background Checks';
+	@override String get unrestrictedBackgroundChecksDesc => 'Binubuksan ang Android Battery Optimization upang mai-set ang TrackUp sa Unrestricted.';
+	@override String get openBatterySettings => 'Buksan ang Battery Settings';
+	@override String get unrestricted => 'Unrestricted';
+	@override String get lastBackgroundSweep => 'Huling Background Check';
+	@override String get openSystemSettings => 'Buksan ang System Settings';
+}
+
+// Path: about
+class _Translations$about$fil extends Translations$about$en {
+	_Translations$about$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tungkol sa TrackUp';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'Isang open-source at pribadong price tracker na tumatakbo nang 100% sa iyong device. Walang account, walang ads, at walang pangongolekta ng data.';
+	@override String get builtBy => 'Ginawa ni Burhanuddin Bohra';
+	@override String get version => 'Bersyon';
+	@override String get diagnosticsDebug => 'Diagnostics at Debug Tools';
+	@override String get sourceCode => 'Source Code';
+	@override String get releasesUpdates => 'Mga Release at Update';
+	@override String get releasesSubtitle => 'Tingnan ang GitHub Releases para sa bagong APK';
+	@override String get reportBug => 'Mag-report ng Bug o Humiling ng Feature';
+	@override String get reportBugSubtitle => 'Magbukas ng issue sa GitHub';
+	@override String get license => 'Lisensya';
+	@override String get licenseSubtitle => 'Apache License 2.0';
+	@override String get openSourceLicenses => 'Mga Open-Source License';
+	@override String get openSourceLicensesSubtitle => 'Tingnan ang mga abiso ng third-party packages';
+	@override String get openLinkError => 'Hindi mabuksan ang link sa browser.';
+}
+
+// Path: productDetails
+class _Translations$productDetails$fil extends Translations$productDetails$en {
+	_Translations$productDetails$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'Kasalukuyan';
+	@override String get target => 'Target';
+	@override String get notSet => 'Hindi naka-set';
+	@override String lowest({required Object range}) => 'Pinakamababa (${range})';
+	@override String highest({required Object range}) => 'Pinakamataas (${range})';
+	@override String get priceHistory => 'Kasaysayan ng Presyo';
+	@override String get watchLog => 'Watch Log';
+	@override String get checkNow => 'I-check Ngayon';
+	@override String get clearLog => 'I-clear ang Log';
+	@override String get watchLogCleared => 'Na-clear na ang watch log.';
+}
+
+/// The flat map containing all translations for locale <fil>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsFil {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'Kanselahin',
+			'common.save' => 'I-save',
+			'common.continueLabel' => 'Magpatuloy',
+			'common.close' => 'Isara',
+			'common.search' => 'Maghanap',
+			'common.clear' => 'I-clear',
+			'common.done' => 'Tapos na',
+			'common.reset' => 'I-reset',
+			'common.paste' => 'I-paste',
+			'languagePicker.title' => 'Pumili ng Wika',
+			'languagePicker.searchHint' => 'Maghanap ng wika o rehiyon...',
+			'languagePicker.defaultBadge' => 'Default',
+			'onboarding.skip' => 'Laktawan',
+			'onboarding.next' => 'Susunod',
+			'onboarding.getStarted' => 'Magsimula',
+			'onboarding.languageTitle' => 'Piliin ang Iyong Wika',
+			'onboarding.languageBody' => 'Piliin ang gusto mong wika para sa TrackUp. Naka-set sa English bilang default at maaari mong palitan ito anumang oras sa Settings.',
+			'onboarding.chooseLanguage' => 'Palitan ang Wika',
+			'onboarding.privateTitle' => 'Pribado ayon sa Disenyo',
+			'onboarding.privateBody' => 'Lahat ng pagkuha ng presyo, pagsusuri ng anomalya, at kasaysayan ng presyo ay nananatili lamang sa iyong device — walang account o server.',
+			'onboarding.pickerTitle' => 'I-tap ang Kahit Anong Presyo',
+			'onboarding.pickerBody' => 'Mag-browse direkta sa loob ng TrackUp, awtomatikong isara ang mga cookie popup, at i-tap ang presyo upang masubaybayan ito.',
+			'onboarding.chartsTitle' => 'Matalinong Chart at Proteksyon',
+			'onboarding.chartsBody' => 'Suriin ang 365-araw na trend ng presyo at target habang awtomatikong biniberipika ang mga kahina-hinalang pagbaba.',
+			'onboarding.alertsTitle' => 'Agad na Alerto at Tahimik na Oras',
+			'onboarding.alertsBody' => 'Maabisuhan agad kapag bumaba ang presyo, naabot ang target, o nag-restock — may tahimik na oras at deal card sharing.',
+			'onboarding.openSourceTitle' => '100% Open Source at Walang Limit',
+			'onboarding.openSourceBody' => 'Walang subscription, walang paywall, walang ads, at walang limit sa bilang ng produkto. Libre ang lahat sa TrackUp.',
+			'onboarding.notificationsTitle' => 'Payagan ang mga Price Alert',
+			'onboarding.notificationsBody' => 'I-on ang mga notification upang maabisuhan ka ng TrackUp agad kapag bumaba ang presyo o nagkaroon ulit ng stock.',
+			'onboarding.allowNotifications' => 'Payagan ang Notifications',
+			'onboarding.notificationsEnabled' => 'Naka-on ang Notifications',
+			'onboarding.batteryTitle' => 'Walang Limit na Pag-check sa Background',
+			'onboarding.batteryBody' => 'I-set ang TrackUp sa Unrestricted sa Android Battery Optimization upang tuloy-tuloy at maaasahan ang pag-check ng presyo.',
+			'onboarding.openBatterySettings' => 'Buksan ang Battery Settings',
+			'onboarding.batteryUnrestricted' => 'Unrestricted ang Battery',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'Folder View',
+			'home.listView' => 'List View',
+			'home.sortWatchlist' => 'Ayusin ang Watchlist',
+			'home.notifications' => 'Notifications',
+			'home.settings' => 'Settings',
+			'home.search' => 'Maghanap',
+			'home.clearSelection' => 'Alisin ang Pinili',
+			'home.backToFolders' => 'Bumalik sa Folders',
+			'home.selectAll' => 'Piliin Lahat',
+			'home.pauseSelected' => 'I-pause ang Pinili',
+			'home.resumeSelected' => 'Ipagpatuloy ang Pinili',
+			'home.deleteSelected' => 'Burahin ang Pinili',
+			'home.totalSaved' => 'Kabuuang Natipid',
+			'home.checkAll' => 'I-check Lahat',
+			'home.tracked' => 'Binabantayan',
+			'home.priceDrops' => 'Bumaba ang Presyo',
+			'home.lastCheck' => 'Huling Check',
+			'home.filterAll' => 'Lahat',
+			'home.filterActive' => 'Aktibo',
+			'home.filterPriceDropped' => 'Bumaba',
+			'home.filterTargetHit' => 'Naabot ang Target',
+			'home.filterErrors' => 'May Error',
+			'home.filterPaused' => 'Naka-pause',
+			'home.trackProduct' => 'Subaybayan ang Produkto',
+			'home.trackFirstProduct' => 'Subaybayan ang Unang Produkto',
+			'home.resetFilters' => 'I-reset ang Filters',
+			'home.emptyTitle' => 'Handa na ang iyong watchlist',
+			'home.emptyBody' => 'Magdagdag ng link ng tindahan at i-tap ang presyo sa page upang simulan ang pribadong pagbabantay sa device.',
+			'home.noMatchTitle' => 'Walang tugmang item',
+			'home.noMatchBody' => 'Subukang palitan ang filter o i-clear ang kasalukuyang pinili.',
+			'home.checking' => 'Sine-check...',
+			'trackSheet.title' => 'Subaybayan ang Produkto',
+			'trackSheet.subtitle' => 'Ilagay o i-paste ang link ng produkto upang buksan ang page at piliin ang presyo.',
+			'trackSheet.urlLabel' => 'URL ng Produkto',
+			'trackSheet.pasteFromClipboard' => 'I-paste mula sa Clipboard',
+			'trackSheet.continueLabel' => 'Magpatuloy',
+			'trackSheet.clearUrl' => 'I-clear ang URL',
+			'trackSheet.invalidUrl' => 'Maglagay ng wastong http:// o https:// na URL',
+			'trackSheet.emptyClipboard' => 'Walang link sa clipboard.',
+			'settings.title' => 'Settings',
+			'settings.appearance' => 'Hitsura',
+			'settings.theme' => 'Tema',
+			'settings.themeSystem' => 'System',
+			'settings.themeLight' => 'Maliwanag',
+			'settings.themeDark' => 'Madilim',
+			'settings.dynamicColors' => 'Dynamic Colors',
+			'settings.dynamicColorsSubtitle' => 'Itugma sa kulay ng wallpaper kung suportado',
+			'settings.accentTone' => 'Accent Tone',
+			'settings.language' => 'Wika',
+			'settings.displaySize' => 'Laki ng Display (DPI)',
+			'settings.displaySizeSubtitle' => 'Baguhin ang sukat ng buong interface ng app',
+			'settings.trackingNotifications' => 'Pagbabantay at Notifications',
+			'settings.checkInterval' => 'Dalas ng Pag-check',
+			'settings.defaultCurrency' => 'Default na Salapi',
+			'settings.lastBackgroundSweep' => 'Huling Background Check',
+			'settings.noSweepYet' => 'Wala pang naitalang background check',
+			'settings.headsUpPriceRises' => 'Alarma kapag Tumaas ang Presyo',
+			'settings.headsUpSubtitle' => 'Magpakita ng priority pop-up banners',
+			'settings.desktopWebView' => 'Default na Desktop WebView',
+			'settings.desktopWebViewSubtitle' => 'Gamitin ang desktop Chrome user-agent',
+			'settings.adBlocker' => 'Ad Blocker',
+			'settings.quietHours' => 'Tahimik na Oras',
+			'settings.organizationApp' => 'Organisasyon at App',
+			'settings.manageTags' => 'Pamahalaan ang Tags',
+			'settings.backupRestore' => 'Backup at Restore',
+			'settings.recentlyDeleted' => 'Kamakailang Binura',
+			'settings.permissions' => 'Mga Pahintulot',
+			'settings.aboutTrackUp' => 'Tungkol sa TrackUp',
+			'permissions.title' => 'Mga Pahintulot',
+			'permissions.refreshStatus' => 'I-refresh ang Status',
+			'permissions.priceDropNotifications' => 'Price Drop Notifications',
+			'permissions.priceDropNotificationsDesc' => 'Pinapayagan ang TrackUp na magpakita ng alerto kapag bumaba ang presyo o naabot ang target.',
+			'permissions.enableNotifications' => 'I-enable ang Notifications',
+			'permissions.granted' => 'Pinayagan',
+			'permissions.unrestrictedBackgroundChecks' => 'Unrestricted Background Checks',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'Binubuksan ang Android Battery Optimization upang mai-set ang TrackUp sa Unrestricted.',
+			'permissions.openBatterySettings' => 'Buksan ang Battery Settings',
+			'permissions.unrestricted' => 'Unrestricted',
+			'permissions.lastBackgroundSweep' => 'Huling Background Check',
+			'permissions.openSystemSettings' => 'Buksan ang System Settings',
+			'about.title' => 'Tungkol sa TrackUp',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'Isang open-source at pribadong price tracker na tumatakbo nang 100% sa iyong device. Walang account, walang ads, at walang pangongolekta ng data.',
+			'about.builtBy' => 'Ginawa ni Burhanuddin Bohra',
+			'about.version' => 'Bersyon',
+			'about.diagnosticsDebug' => 'Diagnostics at Debug Tools',
+			'about.sourceCode' => 'Source Code',
+			'about.releasesUpdates' => 'Mga Release at Update',
+			'about.releasesSubtitle' => 'Tingnan ang GitHub Releases para sa bagong APK',
+			'about.reportBug' => 'Mag-report ng Bug o Humiling ng Feature',
+			'about.reportBugSubtitle' => 'Magbukas ng issue sa GitHub',
+			'about.license' => 'Lisensya',
+			'about.licenseSubtitle' => 'Apache License 2.0',
+			'about.openSourceLicenses' => 'Mga Open-Source License',
+			'about.openSourceLicensesSubtitle' => 'Tingnan ang mga abiso ng third-party packages',
+			'about.openLinkError' => 'Hindi mabuksan ang link sa browser.',
+			'productDetails.current' => 'Kasalukuyan',
+			'productDetails.target' => 'Target',
+			'productDetails.notSet' => 'Hindi naka-set',
+			'productDetails.lowest' => ({required Object range}) => 'Pinakamababa (${range})',
+			'productDetails.highest' => ({required Object range}) => 'Pinakamataas (${range})',
+			'productDetails.priceHistory' => 'Kasaysayan ng Presyo',
+			'productDetails.watchLog' => 'Watch Log',
+			'productDetails.checkNow' => 'I-check Ngayon',
+			'productDetails.clearLog' => 'I-clear ang Log',
+			'productDetails.watchLogCleared' => 'Na-clear na ang watch log.',
+			_ => null,
+		};
+	}
+}

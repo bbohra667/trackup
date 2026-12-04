@@ -15,6 +15,7 @@ import 'package:trackup/features/about/about_screen.dart';
 import 'package:trackup/features/onboarding/onboarding_screen.dart';
 import 'package:trackup/features/permissions/permissions_screen.dart';
 import 'package:trackup/features/settings/settings_screen.dart';
+import 'package:trackup/i18n/strings.g.dart';
 
 void main() {
   setUpAll(() {
@@ -25,10 +26,11 @@ void main() {
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
+    LocaleSettings.setLocaleSync(AppLocale.en);
   });
 
   testWidgets(
-    'OnboardingScreen advances through all 7 slides including permission prompts to Get Started',
+    'OnboardingScreen advances through all 8 slides including language and permission prompts to Get Started',
     (tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -43,7 +45,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.text('Choose Your Language'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
       expect(find.text('Private by Design'), findsOneWidget);
+
       for (var i = 0; i < 4; i++) {
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
@@ -164,6 +172,13 @@ void main() {
             home: const SettingsScreen(),
           ),
         ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.text('Last Background Sweep'),
+        200,
+        scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
 

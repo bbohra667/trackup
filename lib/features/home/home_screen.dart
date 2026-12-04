@@ -15,6 +15,7 @@ import '../../core/tracking/page_metadata.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/product_image_style_store.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../../i18n/supported_languages.dart';
 import '../shared/product_thumbnail.dart';
 import 'track_url_bottom_sheet.dart';
 
@@ -201,10 +202,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final sortOption = WatchlistSortOption.fromKey(prefs.sortOption);
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
+    final strings = tr(context);
     final density = context.densityTokens;
     final colorScheme = Theme.of(context).colorScheme;
 
-    String appBarTitle = 'TrackUp';
+    String appBarTitle = strings.home.title;
     if (_inSelectionMode) {
       appBarTitle = '${_selectedIds.length} selected';
     } else if (folderView && _openFolderTagId != null) {
@@ -236,13 +238,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               pinned: true,
               leading: _inSelectionMode
                   ? IconButton(
-                      tooltip: 'Clear Selection',
+                      tooltip: strings.home.clearSelection,
                       onPressed: () => setState(_selectedIds.clear),
                       icon: const Icon(Icons.close_rounded),
                     )
                   : (folderView && _openFolderTagId != null)
                   ? IconButton(
-                      tooltip: 'Back to Folders',
+                      tooltip: strings.home.backToFolders,
                       onPressed: () => setState(() => _openFolderTagId = null),
                       icon: const Icon(Icons.arrow_back_rounded),
                     )
@@ -258,7 +260,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               actions: _inSelectionMode
                   ? [
                       IconButton(
-                        tooltip: 'Select All',
+                        tooltip: strings.home.selectAll,
                         onPressed: () {
                           final visible = _filterAndSort(
                             productsAsync.value ?? const [],
@@ -274,17 +276,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         icon: const Icon(Icons.select_all_rounded),
                       ),
                       IconButton(
-                        tooltip: 'Pause Selected',
+                        tooltip: strings.home.pauseSelected,
                         onPressed: () => _applyBulkActive(false),
                         icon: const Icon(Icons.pause_circle_outline_rounded),
                       ),
                       IconButton(
-                        tooltip: 'Resume Selected',
+                        tooltip: strings.home.resumeSelected,
                         onPressed: () => _applyBulkActive(true),
                         icon: const Icon(Icons.play_circle_outline_rounded),
                       ),
                       IconButton(
-                        tooltip: 'Delete Selected',
+                        tooltip: strings.home.deleteSelected,
                         onPressed: _deleteSelected,
                         icon: Icon(
                           Icons.delete_outline_rounded,
@@ -294,7 +296,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ]
                   : [
                       IconButton(
-                        tooltip: folderView ? 'List View' : 'Folder View',
+                        tooltip: folderView
+                            ? strings.home.listView
+                            : strings.home.folderView,
                         onPressed: () async {
                           setState(() => _openFolderTagId = null);
                           await ref
@@ -309,7 +313,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       PopupMenuButton<WatchlistSortOption>(
-                        tooltip: 'Sort Watchlist',
+                        tooltip: strings.home.sortWatchlist,
                         icon: const Icon(Icons.sort_rounded),
                         initialValue: sortOption,
                         onSelected: (opt) => ref
@@ -337,7 +341,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ),
                       IconButton(
-                        tooltip: 'Notifications',
+                        tooltip: strings.home.notifications,
                         onPressed: () =>
                             context.push(AppRoutes.notificationHistory),
                         icon: Badge(
@@ -354,7 +358,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Settings',
+                        tooltip: strings.home.settings,
                         onPressed: () => context.push(AppRoutes.settings),
                         icon: const Icon(Icons.settings_outlined),
                       ),
@@ -396,12 +400,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         showCheckmark: false,
                         selectedColor: accent.softContainerFor(brightness),
                         label: Text(switch (filter) {
-                          WatchlistFilter.all => 'All',
-                          WatchlistFilter.active => 'Active',
-                          WatchlistFilter.dropped => 'Price Dropped',
-                          WatchlistFilter.targetHit => 'Target Hit',
-                          WatchlistFilter.errors => 'Errors',
-                          WatchlistFilter.paused => 'Paused',
+                          WatchlistFilter.all => strings.home.filterAll,
+                          WatchlistFilter.active => strings.home.filterActive,
+                          WatchlistFilter.dropped =>
+                            strings.home.filterPriceDropped,
+                          WatchlistFilter.targetHit =>
+                            strings.home.filterTargetHit,
+                          WatchlistFilter.errors => strings.home.filterErrors,
+                          WatchlistFilter.paused => strings.home.filterPaused,
                         }),
                         onSelected: (_) {
                           setState(() => _selectedFilter = filter);
@@ -476,8 +482,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   const SizedBox(height: 16),
                                   Text(
                                     items.isEmpty
-                                        ? 'Your watchlist is ready'
-                                        : 'No matching items',
+                                        ? strings.home.emptyTitle
+                                        : strings.home.noMatchTitle,
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineSmall,
@@ -486,8 +492,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   const SizedBox(height: 8),
                                   Text(
                                     items.isEmpty
-                                        ? 'Add any store link and tap the price on the page to start private, on-device price monitoring.'
-                                        : 'Try switching filters or clearing your active selection.',
+                                        ? strings.home.emptyBody
+                                        : strings.home.noMatchBody,
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium,
@@ -499,7 +505,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                       onPressed: () =>
                                           showTrackUrlBottomSheet(context),
                                       icon: const Icon(Icons.add_rounded),
-                                      label: const Text('Track First Product'),
+                                      label: Text(
+                                        strings.home.trackFirstProduct,
+                                      ),
                                     )
                                   else
                                     FilledButton.tonal(
@@ -507,7 +515,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                         _selectedFilter = WatchlistFilter.all;
                                         _selectedTagId = null;
                                       }),
-                                      child: const Text('Reset Filters'),
+                                      child: Text(strings.home.resetFilters),
                                     ),
                                 ],
                               ),
@@ -731,12 +739,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               heroTag: 'track_product_fab',
               onPressed: () => showTrackUrlBottomSheet(context),
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Track Product'),
+              label: Text(strings.home.trackProduct),
             ),
             const SizedBox(width: 12),
             FloatingActionButton(
               heroTag: 'search_watchlist_fab',
-              tooltip: 'Search',
+              tooltip: strings.home.search,
               onPressed: () => context.push(AppRoutes.search),
               child: const Icon(Icons.search_rounded),
             ),
@@ -1139,7 +1147,7 @@ class _DashboardSummaryCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Total Saved',
+                        tr(context).home.totalSaved,
                         style: Theme.of(context).textTheme.labelMedium
                             ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
@@ -1175,8 +1183,8 @@ class _DashboardSummaryCard extends StatelessWidget {
                     checkingAll
                         ? '$checkAllCompleted/$checkAllTotal'
                         : activeCheckingCount > 0
-                        ? 'Checking...'
-                        : 'Check All',
+                        ? tr(context).home.checking
+                        : tr(context).home.checkAll,
                   ),
                 ),
               ],
@@ -1193,21 +1201,21 @@ class _DashboardSummaryCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _DashboardStatTile(
-                    label: 'Tracked',
+                    label: tr(context).home.tracked,
                     value: '${products.length}',
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: _DashboardStatTile(
-                    label: 'Price Drops',
+                    label: tr(context).home.priceDrops,
                     value: '$dropsCount',
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: _DashboardStatTile(
-                    label: 'Last Check',
+                    label: tr(context).home.lastCheck,
                     value: _formatLastChecked(latestCheckMs),
                   ),
                 ),

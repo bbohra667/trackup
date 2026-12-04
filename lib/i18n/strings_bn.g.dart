@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsBn extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsBn({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.bn,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <bn>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsBn _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsBn $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsBn(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$bn common = _Translations$common$bn._(_root);
+	@override late final _Translations$languagePicker$bn languagePicker = _Translations$languagePicker$bn._(_root);
+	@override late final _Translations$onboarding$bn onboarding = _Translations$onboarding$bn._(_root);
+	@override late final _Translations$home$bn home = _Translations$home$bn._(_root);
+	@override late final _Translations$trackSheet$bn trackSheet = _Translations$trackSheet$bn._(_root);
+	@override late final _Translations$settings$bn settings = _Translations$settings$bn._(_root);
+	@override late final _Translations$permissions$bn permissions = _Translations$permissions$bn._(_root);
+	@override late final _Translations$about$bn about = _Translations$about$bn._(_root);
+	@override late final _Translations$productDetails$bn productDetails = _Translations$productDetails$bn._(_root);
+}
+
+// Path: common
+class _Translations$common$bn extends Translations$common$en {
+	_Translations$common$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'বাতিল';
+	@override String get save => 'সংরক্ষণ';
+	@override String get continueLabel => 'চালিয়ে যান';
+	@override String get close => 'বন্ধ করুন';
+	@override String get search => 'খুঁজুন';
+	@override String get clear => 'মুছুন';
+	@override String get done => 'সম্পন্ন';
+	@override String get reset => 'রিসেট';
+	@override String get paste => 'পেস্ট করুন';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$bn extends Translations$languagePicker$en {
+	_Translations$languagePicker$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ভাষা নির্বাচন করুন';
+	@override String get searchHint => 'ভাষা বা অঞ্চল খুঁজুন...';
+	@override String get defaultBadge => 'ডিফল্ট';
+}
+
+// Path: onboarding
+class _Translations$onboarding$bn extends Translations$onboarding$en {
+	_Translations$onboarding$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'এড়িয়ে যান';
+	@override String get next => 'পরবর্তী';
+	@override String get getStarted => 'শুরু করুন';
+	@override String get languageTitle => 'আপনার ভাষা বেছে নিন';
+	@override String get languageBody => 'TrackUp-এর জন্য আপনার পছন্দের ভাষা নির্বাচন করুন। ইংরেজি ডিফল্ট হিসেবে সেট করা আছে এবং আপনি সেটিংস থেকে যেকোনো সময় পরিবর্তন করতে পারবেন।';
+	@override String get chooseLanguage => 'ভাষা পরিবর্তন করুন';
+	@override String get privateTitle => 'শুরু থেকেই গোপনীয়তা';
+	@override String get privateBody => 'সমস্ত দাম সংগ্রহ, অস্বাভাবিক পরিবর্তন শনাক্তকরণ ও ইতিহাস সম্পূর্ণভাবে আপনার ডিভাইসেই থাকে — কোনো অ্যাকাউন্ট বা সার্ভার নেই।';
+	@override String get pickerTitle => 'যেকোনো স্টোরের দামে ট্যাপ করুন';
+	@override String get pickerBody => 'সরাসরি TrackUp-এ ব্রাউজ করুন, কুকি পপআপ স্বয়ংক্রিয়ভাবে বন্ধ করুন এবং ট্র্যাক করতে দামের উপর ট্যাপ করুন।';
+	@override String get chartsTitle => 'স্মার্ট চার্ট ও সুরক্ষা';
+	@override String get chartsBody => '৩৬৫ দিনের দামের প্রবণতা ও লক্ষ্য দাম দেখুন; সন্দেহজনক দাম কমলে সতর্ক করার আগে স্বয়ংক্রিয়ভাবে যাচাই করা হয়।';
+	@override String get alertsTitle => 'তাৎক্ষণিক সতর্কতা ও নিরিবিলি সময়';
+	@override String get alertsBody => 'দাম কমলে, লক্ষ্যে পৌঁছালে বা স্টকে ফিরলে সঙ্গে সঙ্গে নোটিফিকেশন পান — নিরিবিলি সময় ও ডিল কার্ড শেয়ারসহ।';
+	@override String get openSourceTitle => '১০০% ওপেন সোর্স ও সীমাহীন';
+	@override String get openSourceBody => 'কোনো সাবস্ক্রিপশন নেই, পে-ওয়াল নেই, বিজ্ঞাপন নেই এবং পণ্যের কোনো সীমা নেই। সব সুবিধা সম্পূর্ণ বিনামূল্যে।';
+	@override String get notificationsTitle => 'দাম কমার সতর্কতা অনুমতি দিন';
+	@override String get notificationsBody => 'নোটিফিকেশন চালু করুন যাতে দাম কমলে, লক্ষ্যে পৌঁছালে বা স্টকে ফিরলে TrackUp আপনাকে সাথে সাথে জানাতে পারে।';
+	@override String get allowNotifications => 'নোটিফিকেশন অনুমতি দিন';
+	@override String get notificationsEnabled => 'নোটিফিকেশন চালু আছে';
+	@override String get batteryTitle => 'সীমাহীন ব্যাকগ্রাউন্ড পরীক্ষা';
+	@override String get batteryBody => 'Android ব্যাটারি অপ্টিমাইজেশনে TrackUp-কে Unrestricted হিসেবে সেট করুন যাতে নির্ধারিত দাম পরীক্ষা নির্ভরযোগ্যভাবে চলে।';
+	@override String get openBatterySettings => 'ব্যাটারি সেটিংস খুলুন';
+	@override String get batteryUnrestricted => 'ব্যাটারি Unrestricted আছে';
+}
+
+// Path: home
+class _Translations$home$bn extends Translations$home$en {
+	_Translations$home$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'ফোল্ডার ভিউ';
+	@override String get listView => 'লিস্ট ভিউ';
+	@override String get sortWatchlist => 'তালিকা সাজান';
+	@override String get notifications => 'নোটিফিকেশন';
+	@override String get settings => 'সেটিংস';
+	@override String get search => 'খুঁজুন';
+	@override String get clearSelection => 'নির্বাচন মুছুন';
+	@override String get backToFolders => 'ফোল্ডারে ফিরুন';
+	@override String get selectAll => 'সব নির্বাচন করুন';
+	@override String get pauseSelected => 'নির্বাচিত থামান';
+	@override String get resumeSelected => 'নির্বাচিত চালু করুন';
+	@override String get deleteSelected => 'নির্বাচিত মুছুন';
+	@override String get totalSaved => 'মোট সাশ্রয়';
+	@override String get checkAll => 'সব পরীক্ষা করুন';
+	@override String get tracked => 'ট্র্যাক করা';
+	@override String get priceDrops => 'দাম কমেছে';
+	@override String get lastCheck => 'শেষ পরীক্ষা';
+	@override String get filterAll => 'সব';
+	@override String get filterActive => 'সক্রিয়';
+	@override String get filterPriceDropped => 'দাম কমেছে';
+	@override String get filterTargetHit => 'লক্ষ্য পূরণ';
+	@override String get filterErrors => 'ত্রুটি';
+	@override String get filterPaused => 'বিরতি';
+	@override String get trackProduct => 'পণ্য ট্র্যাক করুন';
+	@override String get trackFirstProduct => 'প্রথম পণ্য ট্র্যাক করুন';
+	@override String get resetFilters => 'ফিল্টার রিসেট করুন';
+	@override String get emptyTitle => 'আপনার ওয়াচলিস্ট প্রস্তুত';
+	@override String get emptyBody => 'যেকোনো স্টোরের লিঙ্ক যোগ করুন এবং ডিভাইসে গোপনীয়তার সাথে দাম নজরদারি শুরু করতে পাতার দামে ট্যাপ করুন।';
+	@override String get noMatchTitle => 'কোনো মিল পাওয়া যায়নি';
+	@override String get noMatchBody => 'ফিল্টার পরিবর্তন করুন অথবা বর্তমান নির্বাচন মুছে দিন।';
+	@override String get checking => 'পরীক্ষা চলছে...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$bn extends Translations$trackSheet$en {
+	_Translations$trackSheet$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'পণ্য ট্র্যাক করুন';
+	@override String get subtitle => 'পাতা লোড করতে ও দাম বেছে নিতে যেকোনো স্টোরের পণ্যের লিঙ্ক লিখুন বা পেস্ট করুন।';
+	@override String get urlLabel => 'পণ্যের URL';
+	@override String get pasteFromClipboard => 'ক্লিপবোর্ড থেকে পেস্ট করুন';
+	@override String get continueLabel => 'চালিয়ে যান';
+	@override String get clearUrl => 'URL মুছুন';
+	@override String get invalidUrl => 'একটি সঠিক http:// বা https:// পণ্যের URL দিন';
+	@override String get emptyClipboard => 'ক্লিপবোর্ডে কোনো লিঙ্ক নেই।';
+}
+
+// Path: settings
+class _Translations$settings$bn extends Translations$settings$en {
+	_Translations$settings$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'সেটিংস';
+	@override String get appearance => 'চেহারা';
+	@override String get theme => 'থিম';
+	@override String get themeSystem => 'সিস্টেম';
+	@override String get themeLight => 'হালকা';
+	@override String get themeDark => 'গাঢ়';
+	@override String get dynamicColors => 'ডাইনামিক রঙ';
+	@override String get dynamicColorsSubtitle => 'সমর্থিত হলে ওয়ালপেপারের রঙের সাথে মেলান';
+	@override String get accentTone => 'অ্যাকসেন্ট রঙ';
+	@override String get language => 'ভাষা';
+	@override String get displaySize => 'ডিসপ্লে সাইজ (DPI)';
+	@override String get displaySizeSubtitle => 'পুরো অ্যাপ ইন্টারফেসের আকার পরিবর্তন করুন';
+	@override String get trackingNotifications => 'ট্র্যাকিং ও নোটিফিকেশন';
+	@override String get checkInterval => 'পরীক্ষার বিরতি';
+	@override String get defaultCurrency => 'ডিফল্ট মুদ্রা';
+	@override String get lastBackgroundSweep => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা';
+	@override String get noSweepYet => 'এখনও কোনো ব্যাকগ্রাউন্ড পরীক্ষা রেকর্ড হয়নি';
+	@override String get headsUpPriceRises => 'দাম বাড়লে হেডস-আপ সতর্কতা';
+	@override String get headsUpSubtitle => 'অগ্রাধিকার পপ-আপ ব্যানার দেখান';
+	@override String get desktopWebView => 'ডিফল্ট ডেস্কটপ WebView';
+	@override String get desktopWebViewSubtitle => 'ডেস্কটপ Chrome ইউজার-এজেন্ট ব্যবহার করুন';
+	@override String get adBlocker => 'অ্যাড ব্লকার';
+	@override String get quietHours => 'নিরিবিলি সময়';
+	@override String get organizationApp => 'সংগঠন ও অ্যাপ';
+	@override String get manageTags => 'ট্যাগ পরিচালনা';
+	@override String get backupRestore => 'ব্যাকআপ ও পুনরুদ্ধার';
+	@override String get recentlyDeleted => 'সম্প্রতি মুছে ফেলা';
+	@override String get permissions => 'অনুমতি';
+	@override String get aboutTrackUp => 'TrackUp সম্পর্কে';
+}
+
+// Path: permissions
+class _Translations$permissions$bn extends Translations$permissions$en {
+	_Translations$permissions$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'অনুমতি';
+	@override String get refreshStatus => 'অবস্থা রিফ্রেশ করুন';
+	@override String get priceDropNotifications => 'দাম কমার নোটিফিকেশন';
+	@override String get priceDropNotificationsDesc => 'দাম কমলে বা লক্ষ্যে পৌঁছালে TrackUp-কে পপ-আপ ব্যানার দেখানোর অনুমতি দেয়।';
+	@override String get enableNotifications => 'নোটিফিকেশন চালু করুন';
+	@override String get granted => 'অনুমতি প্রাপ্ত';
+	@override String get unrestrictedBackgroundChecks => 'সীমাহীন ব্যাকগ্রাউন্ড পরীক্ষা';
+	@override String get unrestrictedBackgroundChecksDesc => 'Android ব্যাটারি অপ্টিমাইজেশন সেটিংস খুলে দেয় যাতে TrackUp-কে Unrestricted করা যায়।';
+	@override String get openBatterySettings => 'ব্যাটারি সেটিংস খুলুন';
+	@override String get unrestricted => 'Unrestricted';
+	@override String get lastBackgroundSweep => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা';
+	@override String get openSystemSettings => 'সিস্টেম সেটিংস খুলুন';
+}
+
+// Path: about
+class _Translations$about$bn extends Translations$about$en {
+	_Translations$about$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp সম্পর্কে';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'সম্পূর্ণ ওপেন-সোর্স, ব্যক্তিগত প্রাইস ট্র্যাকার যা ১০০% আপনার ডিভাইসেই চলে। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ডেটা সংগ্রহ নেই।';
+	@override String get builtBy => 'নির্মাতা: বুরহানউদ্দিন বোহরা';
+	@override String get version => 'সংস্করণ';
+	@override String get diagnosticsDebug => 'ডায়াগনস্টিকস ও ডিবাগ টুল';
+	@override String get sourceCode => 'সোর্স কোড';
+	@override String get releasesUpdates => 'রিলিজ ও আপডেট';
+	@override String get releasesSubtitle => 'নতুন APK-র জন্য GitHub Releases দেখুন';
+	@override String get reportBug => 'বাগ রিপোর্ট বা ফিচার অনুরোধ করুন';
+	@override String get reportBugSubtitle => 'GitHub-এ একটি ইস্যু খুলুন';
+	@override String get license => 'লাইসেন্স';
+	@override String get licenseSubtitle => 'Apache License 2.0';
+	@override String get openSourceLicenses => 'ওপেন-সোর্স লাইসেন্স';
+	@override String get openSourceLicensesSubtitle => 'থার্ড-পার্টি প্যাকেজ নোটিশ দেখুন';
+	@override String get openLinkError => 'ব্রাউজারে লিঙ্ক খোলা যায়নি।';
+}
+
+// Path: productDetails
+class _Translations$productDetails$bn extends Translations$productDetails$en {
+	_Translations$productDetails$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'বর্তমান';
+	@override String get target => 'লক্ষ্য';
+	@override String get notSet => 'সেট করা হয়নি';
+	@override String lowest({required Object range}) => 'সর্বনিম্ন (${range})';
+	@override String highest({required Object range}) => 'সর্বোচ্চ (${range})';
+	@override String get priceHistory => 'দামের ইতিহাস';
+	@override String get watchLog => 'পর্যবেক্ষণ লগ';
+	@override String get checkNow => 'এখনই দেখুন';
+	@override String get clearLog => 'লগ মুছুন';
+	@override String get watchLogCleared => 'পর্যবেক্ষণ লগ মুছে ফেলা হয়েছে।';
+}
+
+/// The flat map containing all translations for locale <bn>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsBn {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'বাতিল',
+			'common.save' => 'সংরক্ষণ',
+			'common.continueLabel' => 'চালিয়ে যান',
+			'common.close' => 'বন্ধ করুন',
+			'common.search' => 'খুঁজুন',
+			'common.clear' => 'মুছুন',
+			'common.done' => 'সম্পন্ন',
+			'common.reset' => 'রিসেট',
+			'common.paste' => 'পেস্ট করুন',
+			'languagePicker.title' => 'ভাষা নির্বাচন করুন',
+			'languagePicker.searchHint' => 'ভাষা বা অঞ্চল খুঁজুন...',
+			'languagePicker.defaultBadge' => 'ডিফল্ট',
+			'onboarding.skip' => 'এড়িয়ে যান',
+			'onboarding.next' => 'পরবর্তী',
+			'onboarding.getStarted' => 'শুরু করুন',
+			'onboarding.languageTitle' => 'আপনার ভাষা বেছে নিন',
+			'onboarding.languageBody' => 'TrackUp-এর জন্য আপনার পছন্দের ভাষা নির্বাচন করুন। ইংরেজি ডিফল্ট হিসেবে সেট করা আছে এবং আপনি সেটিংস থেকে যেকোনো সময় পরিবর্তন করতে পারবেন।',
+			'onboarding.chooseLanguage' => 'ভাষা পরিবর্তন করুন',
+			'onboarding.privateTitle' => 'শুরু থেকেই গোপনীয়তা',
+			'onboarding.privateBody' => 'সমস্ত দাম সংগ্রহ, অস্বাভাবিক পরিবর্তন শনাক্তকরণ ও ইতিহাস সম্পূর্ণভাবে আপনার ডিভাইসেই থাকে — কোনো অ্যাকাউন্ট বা সার্ভার নেই।',
+			'onboarding.pickerTitle' => 'যেকোনো স্টোরের দামে ট্যাপ করুন',
+			'onboarding.pickerBody' => 'সরাসরি TrackUp-এ ব্রাউজ করুন, কুকি পপআপ স্বয়ংক্রিয়ভাবে বন্ধ করুন এবং ট্র্যাক করতে দামের উপর ট্যাপ করুন।',
+			'onboarding.chartsTitle' => 'স্মার্ট চার্ট ও সুরক্ষা',
+			'onboarding.chartsBody' => '৩৬৫ দিনের দামের প্রবণতা ও লক্ষ্য দাম দেখুন; সন্দেহজনক দাম কমলে সতর্ক করার আগে স্বয়ংক্রিয়ভাবে যাচাই করা হয়।',
+			'onboarding.alertsTitle' => 'তাৎক্ষণিক সতর্কতা ও নিরিবিলি সময়',
+			'onboarding.alertsBody' => 'দাম কমলে, লক্ষ্যে পৌঁছালে বা স্টকে ফিরলে সঙ্গে সঙ্গে নোটিফিকেশন পান — নিরিবিলি সময় ও ডিল কার্ড শেয়ারসহ।',
+			'onboarding.openSourceTitle' => '১০০% ওপেন সোর্স ও সীমাহীন',
+			'onboarding.openSourceBody' => 'কোনো সাবস্ক্রিপশন নেই, পে-ওয়াল নেই, বিজ্ঞাপন নেই এবং পণ্যের কোনো সীমা নেই। সব সুবিধা সম্পূর্ণ বিনামূল্যে।',
+			'onboarding.notificationsTitle' => 'দাম কমার সতর্কতা অনুমতি দিন',
+			'onboarding.notificationsBody' => 'নোটিফিকেশন চালু করুন যাতে দাম কমলে, লক্ষ্যে পৌঁছালে বা স্টকে ফিরলে TrackUp আপনাকে সাথে সাথে জানাতে পারে।',
+			'onboarding.allowNotifications' => 'নোটিফিকেশন অনুমতি দিন',
+			'onboarding.notificationsEnabled' => 'নোটিফিকেশন চালু আছে',
+			'onboarding.batteryTitle' => 'সীমাহীন ব্যাকগ্রাউন্ড পরীক্ষা',
+			'onboarding.batteryBody' => 'Android ব্যাটারি অপ্টিমাইজেশনে TrackUp-কে Unrestricted হিসেবে সেট করুন যাতে নির্ধারিত দাম পরীক্ষা নির্ভরযোগ্যভাবে চলে।',
+			'onboarding.openBatterySettings' => 'ব্যাটারি সেটিংস খুলুন',
+			'onboarding.batteryUnrestricted' => 'ব্যাটারি Unrestricted আছে',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'ফোল্ডার ভিউ',
+			'home.listView' => 'লিস্ট ভিউ',
+			'home.sortWatchlist' => 'তালিকা সাজান',
+			'home.notifications' => 'নোটিফিকেশন',
+			'home.settings' => 'সেটিংস',
+			'home.search' => 'খুঁজুন',
+			'home.clearSelection' => 'নির্বাচন মুছুন',
+			'home.backToFolders' => 'ফোল্ডারে ফিরুন',
+			'home.selectAll' => 'সব নির্বাচন করুন',
+			'home.pauseSelected' => 'নির্বাচিত থামান',
+			'home.resumeSelected' => 'নির্বাচিত চালু করুন',
+			'home.deleteSelected' => 'নির্বাচিত মুছুন',
+			'home.totalSaved' => 'মোট সাশ্রয়',
+			'home.checkAll' => 'সব পরীক্ষা করুন',
+			'home.tracked' => 'ট্র্যাক করা',
+			'home.priceDrops' => 'দাম কমেছে',
+			'home.lastCheck' => 'শেষ পরীক্ষা',
+			'home.filterAll' => 'সব',
+			'home.filterActive' => 'সক্রিয়',
+			'home.filterPriceDropped' => 'দাম কমেছে',
+			'home.filterTargetHit' => 'লক্ষ্য পূরণ',
+			'home.filterErrors' => 'ত্রুটি',
+			'home.filterPaused' => 'বিরতি',
+			'home.trackProduct' => 'পণ্য ট্র্যাক করুন',
+			'home.trackFirstProduct' => 'প্রথম পণ্য ট্র্যাক করুন',
+			'home.resetFilters' => 'ফিল্টার রিসেট করুন',
+			'home.emptyTitle' => 'আপনার ওয়াচলিস্ট প্রস্তুত',
+			'home.emptyBody' => 'যেকোনো স্টোরের লিঙ্ক যোগ করুন এবং ডিভাইসে গোপনীয়তার সাথে দাম নজরদারি শুরু করতে পাতার দামে ট্যাপ করুন।',
+			'home.noMatchTitle' => 'কোনো মিল পাওয়া যায়নি',
+			'home.noMatchBody' => 'ফিল্টার পরিবর্তন করুন অথবা বর্তমান নির্বাচন মুছে দিন।',
+			'home.checking' => 'পরীক্ষা চলছে...',
+			'trackSheet.title' => 'পণ্য ট্র্যাক করুন',
+			'trackSheet.subtitle' => 'পাতা লোড করতে ও দাম বেছে নিতে যেকোনো স্টোরের পণ্যের লিঙ্ক লিখুন বা পেস্ট করুন।',
+			'trackSheet.urlLabel' => 'পণ্যের URL',
+			'trackSheet.pasteFromClipboard' => 'ক্লিপবোর্ড থেকে পেস্ট করুন',
+			'trackSheet.continueLabel' => 'চালিয়ে যান',
+			'trackSheet.clearUrl' => 'URL মুছুন',
+			'trackSheet.invalidUrl' => 'একটি সঠিক http:// বা https:// পণ্যের URL দিন',
+			'trackSheet.emptyClipboard' => 'ক্লিপবোর্ডে কোনো লিঙ্ক নেই।',
+			'settings.title' => 'সেটিংস',
+			'settings.appearance' => 'চেহারা',
+			'settings.theme' => 'থিম',
+			'settings.themeSystem' => 'সিস্টেম',
+			'settings.themeLight' => 'হালকা',
+			'settings.themeDark' => 'গাঢ়',
+			'settings.dynamicColors' => 'ডাইনামিক রঙ',
+			'settings.dynamicColorsSubtitle' => 'সমর্থিত হলে ওয়ালপেপারের রঙের সাথে মেলান',
+			'settings.accentTone' => 'অ্যাকসেন্ট রঙ',
+			'settings.language' => 'ভাষা',
+			'settings.displaySize' => 'ডিসপ্লে সাইজ (DPI)',
+			'settings.displaySizeSubtitle' => 'পুরো অ্যাপ ইন্টারফেসের আকার পরিবর্তন করুন',
+			'settings.trackingNotifications' => 'ট্র্যাকিং ও নোটিফিকেশন',
+			'settings.checkInterval' => 'পরীক্ষার বিরতি',
+			'settings.defaultCurrency' => 'ডিফল্ট মুদ্রা',
+			'settings.lastBackgroundSweep' => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা',
+			'settings.noSweepYet' => 'এখনও কোনো ব্যাকগ্রাউন্ড পরীক্ষা রেকর্ড হয়নি',
+			'settings.headsUpPriceRises' => 'দাম বাড়লে হেডস-আপ সতর্কতা',
+			'settings.headsUpSubtitle' => 'অগ্রাধিকার পপ-আপ ব্যানার দেখান',
+			'settings.desktopWebView' => 'ডিফল্ট ডেস্কটপ WebView',
+			'settings.desktopWebViewSubtitle' => 'ডেস্কটপ Chrome ইউজার-এজেন্ট ব্যবহার করুন',
+			'settings.adBlocker' => 'অ্যাড ব্লকার',
+			'settings.quietHours' => 'নিরিবিলি সময়',
+			'settings.organizationApp' => 'সংগঠন ও অ্যাপ',
+			'settings.manageTags' => 'ট্যাগ পরিচালনা',
+			'settings.backupRestore' => 'ব্যাকআপ ও পুনরুদ্ধার',
+			'settings.recentlyDeleted' => 'সম্প্রতি মুছে ফেলা',
+			'settings.permissions' => 'অনুমতি',
+			'settings.aboutTrackUp' => 'TrackUp সম্পর্কে',
+			'permissions.title' => 'অনুমতি',
+			'permissions.refreshStatus' => 'অবস্থা রিফ্রেশ করুন',
+			'permissions.priceDropNotifications' => 'দাম কমার নোটিফিকেশন',
+			'permissions.priceDropNotificationsDesc' => 'দাম কমলে বা লক্ষ্যে পৌঁছালে TrackUp-কে পপ-আপ ব্যানার দেখানোর অনুমতি দেয়।',
+			'permissions.enableNotifications' => 'নোটিফিকেশন চালু করুন',
+			'permissions.granted' => 'অনুমতি প্রাপ্ত',
+			'permissions.unrestrictedBackgroundChecks' => 'সীমাহীন ব্যাকগ্রাউন্ড পরীক্ষা',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'Android ব্যাটারি অপ্টিমাইজেশন সেটিংস খুলে দেয় যাতে TrackUp-কে Unrestricted করা যায়।',
+			'permissions.openBatterySettings' => 'ব্যাটারি সেটিংস খুলুন',
+			'permissions.unrestricted' => 'Unrestricted',
+			'permissions.lastBackgroundSweep' => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা',
+			'permissions.openSystemSettings' => 'সিস্টেম সেটিংস খুলুন',
+			'about.title' => 'TrackUp সম্পর্কে',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'সম্পূর্ণ ওপেন-সোর্স, ব্যক্তিগত প্রাইস ট্র্যাকার যা ১০০% আপনার ডিভাইসেই চলে। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ডেটা সংগ্রহ নেই।',
+			'about.builtBy' => 'নির্মাতা: বুরহানউদ্দিন বোহরা',
+			'about.version' => 'সংস্করণ',
+			'about.diagnosticsDebug' => 'ডায়াগনস্টিকস ও ডিবাগ টুল',
+			'about.sourceCode' => 'সোর্স কোড',
+			'about.releasesUpdates' => 'রিলিজ ও আপডেট',
+			'about.releasesSubtitle' => 'নতুন APK-র জন্য GitHub Releases দেখুন',
+			'about.reportBug' => 'বাগ রিপোর্ট বা ফিচার অনুরোধ করুন',
+			'about.reportBugSubtitle' => 'GitHub-এ একটি ইস্যু খুলুন',
+			'about.license' => 'লাইসেন্স',
+			'about.licenseSubtitle' => 'Apache License 2.0',
+			'about.openSourceLicenses' => 'ওপেন-সোর্স লাইসেন্স',
+			'about.openSourceLicensesSubtitle' => 'থার্ড-পার্টি প্যাকেজ নোটিশ দেখুন',
+			'about.openLinkError' => 'ব্রাউজারে লিঙ্ক খোলা যায়নি।',
+			'productDetails.current' => 'বর্তমান',
+			'productDetails.target' => 'লক্ষ্য',
+			'productDetails.notSet' => 'সেট করা হয়নি',
+			'productDetails.lowest' => ({required Object range}) => 'সর্বনিম্ন (${range})',
+			'productDetails.highest' => ({required Object range}) => 'সর্বোচ্চ (${range})',
+			'productDetails.priceHistory' => 'দামের ইতিহাস',
+			'productDetails.watchLog' => 'পর্যবেক্ষণ লগ',
+			'productDetails.checkNow' => 'এখনই দেখুন',
+			'productDetails.clearLog' => 'লগ মুছুন',
+			'productDetails.watchLogCleared' => 'পর্যবেক্ষণ লগ মুছে ফেলা হয়েছে।',
+			_ => null,
+		};
+	}
+}

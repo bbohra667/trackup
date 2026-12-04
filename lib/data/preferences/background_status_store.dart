@@ -20,10 +20,12 @@ class BackgroundStatusStore {
   static const String adFilterSourceKey = 'ad_filter_source';
   static const String adFilterUpdatedAtKey = 'ad_filter_updated_at';
   static const String adFilterDomainCountKey = 'ad_filter_domain_count';
+  static const String appLanguageKey = 'app_language_code';
 
   static const double minUiScale = 0.85;
   static const double maxUiScale = 1.15;
   static const double defaultUiScale = 1.0;
+  static const String defaultLanguageCode = 'en';
 
   final SharedPreferencesAsync _prefs;
 
@@ -123,5 +125,13 @@ class BackgroundStatusStore {
       await _prefs.setInt(adFilterUpdatedAtKey, updatedAtMs);
     }
     await _prefs.setInt(adFilterDomainCountKey, domainCount);
+  }
+
+  Future<String> getAppLanguage() async {
+    return (await _prefs.getString(appLanguageKey)) ?? defaultLanguageCode;
+  }
+
+  Future<void> setAppLanguage(String code) async {
+    await _prefs.setString(appLanguageKey, code.trim().toLowerCase());
   }
 }

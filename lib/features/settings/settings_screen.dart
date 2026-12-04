@@ -11,8 +11,11 @@ import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../../i18n/strings.g.dart';
+import '../../i18n/supported_languages.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
+import '../shared/language_picker_sheet.dart';
 import 'ad_blocker_sheet.dart';
 import 'backup_restore_sheet.dart';
 import 'custom_accent_color_sheet.dart';
@@ -42,18 +45,25 @@ class SettingsScreen extends ConsumerWidget {
     final adFilterMeta =
         ref.watch(adFilterMetaProvider).value ??
         (updatedAtMs: null, domainCount: 0);
+    final activeLocale =
+        ref.watch(appLocaleProvider).value ?? LocaleSettings.currentLocale;
+    final activeLanguage = SupportedLanguages.byLocale(activeLocale);
+    final strings = tr(context);
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
     final lastSweepLabel = lastSweep?.timestampMs == null
-        ? 'No background sweep recorded yet'
+        ? strings.settings.noSweepYet
         : '${DateFormat('MMM d, HH:mm').format(DateTime.fromMillisecondsSinceEpoch(lastSweep!.timestampMs!))} — ${lastSweep.outcome ?? 'Completed'}';
     final defaultCurrency = SupportedCurrencies.byCode(prefs.currencyCode);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(strings.settings.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            strings.settings.appearance,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 10),
           Card(
             child: Padding(
@@ -61,15 +71,27 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Theme', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    strings.settings.theme,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
                     child: SegmentedButton<String>(
-                      segments: const [
-                        ButtonSegment(value: 'SYSTEM', label: Text('System')),
-                        ButtonSegment(value: 'LIGHT', label: Text('Light')),
-                        ButtonSegment(value: 'DARK', label: Text('Dark')),
+                      segments: [
+                        ButtonSegment(
+                          value: 'SYSTEM',
+                          label: Text(strings.settings.themeSystem),
+                        ),
+                        ButtonSegment(
+                          value: 'LIGHT',
+                          label: Text(strings.settings.themeLight),
+                        ),
+                        ButtonSegment(
+                          value: 'DARK',
+                          label: Text(strings.settings.themeDark),
+                        ),
                       ],
                       selected: {prefs.themeMode.toUpperCase()},
                       onSelectionChanged: (selection) {
@@ -80,16 +102,38 @@ class SettingsScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Dynamic Colors'),
-                    subtitle: const Text(
-                      'Match wallpaper palette when supported',
-                    ),
+                    title: Text(strings.settings.dynamicColors),
+                    subtitle: Text(strings.settings.dynamicColorsSubtitle),
                     value: prefs.useDynamicColors,
                     onChanged: notifier.setUseDynamicColors,
                   ),
+                  const Divider(height: 12),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.translate_rounded),
+                    title: Text(strings.settings.language),
+                    subtitle: Text(
+                      activeLanguage.nativeName == activeLanguage.englishName
+                          ? activeLanguage.englishName
+                          : '${activeLanguage.englishName} (${activeLanguage.nativeName})',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () async {
+                      final localeNotifier = ref.read(
+                        appLocaleProvider.notifier,
+                      );
+                      final picked = await showLanguagePickerSheet(
+                        context,
+                        selectedLocale: activeLocale,
+                      );
+                      if (picked != null) {
+                        await localeNotifier.setLocale(picked);
+                      }
+                    },
+                  ),
                   const SizedBox(height: 12),
                   Text(
-                    'Accent Tone',
+                    strings.settings.accentTone,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 10),
@@ -131,7 +175,7 @@ class SettingsScreen extends ConsumerWidget {
                   Row(
                     children: [
                       Text(
-                        'Display Size (DPI)',
+                        strings.settings.displaySize,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const Spacer(),
@@ -144,7 +188,7 @@ class SettingsScreen extends ConsumerWidget {
                           onPressed: () => ref
                               .read(uiScaleProvider.notifier)
                               .setScale(BackgroundStatusStore.defaultUiScale),
-                          child: const Text('Reset'),
+                          child: Text(strings.common.reset),
                         ),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -168,7 +212,7 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Resize the entire app interface',
+                    strings.settings.displaySizeSubtitle,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   Slider(
@@ -202,7 +246,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Tracking & Notifications',
+            strings.settings.trackingNotifications,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 10),
@@ -212,7 +256,7 @@ class SettingsScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                   child: CadenceSlider(
-                    title: 'Check Interval',
+                    title: strings.settings.checkInterval,
                     minutes: prefs.checkIntervalMinutes,
                     onChanged: (val) async {
                       await notifier.setCheckIntervalMinutes(val);
@@ -223,7 +267,7 @@ class SettingsScreen extends ConsumerWidget {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.currency_exchange_rounded),
-                  title: const Text('Default Currency'),
+                  title: Text(strings.settings.defaultCurrency),
                   subtitle: Text(
                     '${defaultCurrency.symbol} ${defaultCurrency.code} — ${defaultCurrency.name}',
                   ),
@@ -241,7 +285,7 @@ class SettingsScreen extends ConsumerWidget {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.sync_rounded),
-                  title: const Text('Last Background Sweep'),
+                  title: Text(strings.settings.lastBackgroundSweep),
                   subtitle: Text(
                     lastSweepLabel,
                     maxLines: 1,
@@ -251,8 +295,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  title: const Text('Heads-Up for Price Rises'),
-                  subtitle: const Text('Show priority pop-up banners'),
+                  title: Text(strings.settings.headsUpPriceRises),
+                  subtitle: Text(strings.settings.headsUpSubtitle),
                   value: headsUpPriceRises,
                   onChanged: (enabled) async {
                     await ref
@@ -263,15 +307,15 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  title: const Text('Desktop WebView Default'),
-                  subtitle: const Text('Use desktop Chrome user-agent'),
+                  title: Text(strings.settings.desktopWebView),
+                  subtitle: Text(strings.settings.desktopWebViewSubtitle),
                   value: prefs.useDesktopMode,
                   onChanged: notifier.setUseDesktopMode,
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.shield_outlined),
-                  title: const Text('Ad Blocker'),
+                  title: Text(strings.settings.adBlocker),
                   subtitle: Text(
                     adBlockEnabled
                         ? (adFilterMeta.domainCount > 0
@@ -288,7 +332,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  title: const Text('Quiet Hours'),
+                  title: Text(strings.settings.quietHours),
                   subtitle: Text(
                     'Silence alerts from ${prefs.quietHoursStart.toString().padLeft(2, '0')}:00 to ${prefs.quietHoursEnd.toString().padLeft(2, '0')}:00',
                   ),
@@ -304,7 +348,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'Organization & App',
+            strings.settings.organizationApp,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 10),
@@ -313,14 +357,14 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: const Icon(Icons.sell_outlined),
-                  title: const Text('Manage Tags'),
+                  title: Text(strings.settings.manageTags),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.manageTags),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.backup_outlined),
-                  title: const Text('Backup & Restore'),
+                  title: Text(strings.settings.backupRestore),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => showModalBottomSheet<void>(
                     context: context,
@@ -331,21 +375,21 @@ class SettingsScreen extends ConsumerWidget {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.delete_outline_rounded),
-                  title: const Text('Recently Deleted'),
+                  title: Text(strings.settings.recentlyDeleted),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.recentlyDeleted),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.verified_user_outlined),
-                  title: const Text('Permissions'),
+                  title: Text(strings.settings.permissions),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.permissions),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.info_outline_rounded),
-                  title: const Text('About TrackUp'),
+                  title: Text(strings.settings.aboutTrackUp),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.about),
                 ),

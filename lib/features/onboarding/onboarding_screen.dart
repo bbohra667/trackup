@@ -11,72 +11,20 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
+import '../../i18n/strings.g.dart';
+import '../../i18n/supported_languages.dart';
+import '../shared/language_picker_sheet.dart';
 
-enum _OnboardingPermissionKind { none, notifications, battery }
-
-class _OnboardingSlide {
-  const _OnboardingSlide({
-    required this.title,
-    required this.body,
-    required this.assetPath,
-    required this.fallbackIcon,
-    this.permissionKind = _OnboardingPermissionKind.none,
-  });
-
-  final String title;
-  final String body;
-  final String assetPath;
-  final IconData fallbackIcon;
-  final _OnboardingPermissionKind permissionKind;
+enum _OnboardingSlideKind {
+  language,
+  privateDesign,
+  picker,
+  charts,
+  alerts,
+  openSource,
+  notifications,
+  battery,
 }
-
-const List<_OnboardingSlide> _baseSlides = [
-  _OnboardingSlide(
-    title: 'Private by Design',
-    body: 'All price extraction, anomaly detection, and price history stay strictly on your device — no accounts or external servers.',
-    assetPath: 'assets/images/onboarding/slide_1_private.png',
-    fallbackIcon: Icons.shield_outlined,
-  ),
-  _OnboardingSlide(
-    title: 'Tap Any Price on Any Store',
-    body: 'Browse directly inside TrackUp, dismiss cookie popups automatically, and tap the price tag to capture its resilient selector.',
-    assetPath: 'assets/images/onboarding/slide_2_picker.png',
-    fallbackIcon: Icons.touch_app_rounded,
-  ),
-  _OnboardingSlide(
-    title: 'Smart Charts & Quarantine Protection',
-    body: 'Explore 365-day price trends and target thresholds while suspicious drops are verified automatically before alerting you.',
-    assetPath: 'assets/images/onboarding/slide_3_charts.png',
-    fallbackIcon: Icons.show_chart_rounded,
-  ),
-  _OnboardingSlide(
-    title: 'Instant Alerts with Quiet Hours',
-    body: 'Get notified when prices drop, hit your target, or restock — with configurable quiet hours and visual PNG deal card sharing.',
-    assetPath: 'assets/images/onboarding/slide_4_alerts.png',
-    fallbackIcon: Icons.notifications_active_outlined,
-  ),
-  _OnboardingSlide(
-    title: '100% Open Source & Unlimited',
-    body: 'No subscriptions, no paywalls, no ads, and no item limits. Every feature in TrackUp is completely free for everyone.',
-    assetPath: 'assets/images/onboarding/slide_5_opensource.png',
-    fallbackIcon: Icons.favorite_outline_rounded,
-  ),
-  _OnboardingSlide(
-    title: 'Allow Price Drop Alerts',
-    body: 'Enable notifications so TrackUp can alert you the moment a tracked price drops, hits your target, or comes back in stock.',
-    assetPath: 'assets/images/onboarding/slide_6_notifications.png',
-    fallbackIcon: Icons.notifications_active_outlined,
-    permissionKind: _OnboardingPermissionKind.notifications,
-  ),
-];
-
-const _OnboardingSlide _batterySlide = _OnboardingSlide(
-  title: 'Unrestricted Background Checks',
-  body: 'Set TrackUp to Unrestricted in Android Battery Optimization so scheduled price checks keep running reliably in the background.',
-  assetPath: 'assets/images/onboarding/slide_7_battery.png',
-  fallbackIcon: Icons.battery_saver_rounded,
-  permissionKind: _OnboardingPermissionKind.battery,
-);
 
 /// Full Material 3 Expressive onboarding walkthrough showcasing custom
 /// illustrations, spring dot indicators, notification & battery permission setup,
@@ -188,17 +136,101 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
   }
 
-  Widget? _buildPermissionAction(BuildContext context, _OnboardingSlide slide) {
+  Future<void> _pickLanguage(AppLocale activeLocale) async {
+    final picked = await showLanguagePickerSheet(
+      context,
+      selectedLocale: activeLocale,
+    );
+    if (picked != null && mounted) {
+      await ref.read(appLocaleProvider.notifier).setLocale(picked);
+    }
+  }
+
+  ({String title, String body, String assetPath, IconData fallbackIcon})
+  _slideContent(Translations strings, _OnboardingSlideKind kind) {
+    return switch (kind) {
+      _OnboardingSlideKind.language => (
+        title: strings.onboarding.languageTitle,
+        body: strings.onboarding.languageBody,
+        assetPath: 'assets/images/onboarding/slide_0_language.png',
+        fallbackIcon: Icons.translate_rounded,
+      ),
+      _OnboardingSlideKind.privateDesign => (
+        title: strings.onboarding.privateTitle,
+        body: strings.onboarding.privateBody,
+        assetPath: 'assets/images/onboarding/slide_1_private.png',
+        fallbackIcon: Icons.shield_outlined,
+      ),
+      _OnboardingSlideKind.picker => (
+        title: strings.onboarding.pickerTitle,
+        body: strings.onboarding.pickerBody,
+        assetPath: 'assets/images/onboarding/slide_2_picker.png',
+        fallbackIcon: Icons.touch_app_rounded,
+      ),
+      _OnboardingSlideKind.charts => (
+        title: strings.onboarding.chartsTitle,
+        body: strings.onboarding.chartsBody,
+        assetPath: 'assets/images/onboarding/slide_3_charts.png',
+        fallbackIcon: Icons.show_chart_rounded,
+      ),
+      _OnboardingSlideKind.alerts => (
+        title: strings.onboarding.alertsTitle,
+        body: strings.onboarding.alertsBody,
+        assetPath: 'assets/images/onboarding/slide_4_alerts.png',
+        fallbackIcon: Icons.notifications_active_outlined,
+      ),
+      _OnboardingSlideKind.openSource => (
+        title: strings.onboarding.openSourceTitle,
+        body: strings.onboarding.openSourceBody,
+        assetPath: 'assets/images/onboarding/slide_5_opensource.png',
+        fallbackIcon: Icons.favorite_outline_rounded,
+      ),
+      _OnboardingSlideKind.notifications => (
+        title: strings.onboarding.notificationsTitle,
+        body: strings.onboarding.notificationsBody,
+        assetPath: 'assets/images/onboarding/slide_6_notifications.png',
+        fallbackIcon: Icons.notifications_active_outlined,
+      ),
+      _OnboardingSlideKind.battery => (
+        title: strings.onboarding.batteryTitle,
+        body: strings.onboarding.batteryBody,
+        assetPath: 'assets/images/onboarding/slide_7_battery.png',
+        fallbackIcon: Icons.battery_saver_rounded,
+      ),
+    };
+  }
+
+  Widget? _buildSlideAction(
+    BuildContext context,
+    Translations strings,
+    _OnboardingSlideKind kind,
+    AppLocale activeLocale,
+  ) {
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
 
-    switch (slide.permissionKind) {
-      case _OnboardingPermissionKind.none:
-        return null;
-      case _OnboardingPermissionKind.notifications:
+    switch (kind) {
+      case _OnboardingSlideKind.language:
+        final lang = SupportedLanguages.byLocale(activeLocale);
+        final langLabel = lang.nativeName == lang.englishName
+            ? lang.englishName
+            : '${lang.englishName} (${lang.nativeName})';
+        return FilledButton.tonalIcon(
+          onPressed: () => _pickLanguage(activeLocale),
+          icon: const Icon(Icons.translate_rounded),
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(langLabel),
+              const SizedBox(width: 4),
+              const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
+            ],
+          ),
+        );
+      case _OnboardingSlideKind.notifications:
         if (_notificationGranted) {
           return _GrantedStatusChip(
-            label: 'Notifications Enabled',
+            label: strings.onboarding.notificationsEnabled,
             backgroundColor: accent.softContainerFor(brightness),
             foregroundColor: accent.foregroundFor(brightness),
           );
@@ -206,12 +238,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         return FilledButton.tonalIcon(
           onPressed: _requestNotification,
           icon: const Icon(Icons.notifications_active_outlined),
-          label: const Text('Allow Notifications'),
+          label: Text(strings.onboarding.allowNotifications),
         );
-      case _OnboardingPermissionKind.battery:
+      case _OnboardingSlideKind.battery:
         if (_batteryUnrestricted) {
           return _GrantedStatusChip(
-            label: 'Battery Unrestricted',
+            label: strings.onboarding.batteryUnrestricted,
             backgroundColor: accent.softContainerFor(brightness),
             foregroundColor: accent.foregroundFor(brightness),
           );
@@ -219,26 +251,47 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         return FilledButton.tonalIcon(
           onPressed: _openBatterySettings,
           icon: const Icon(Icons.battery_saver_rounded),
-          label: const Text('Open Battery Settings'),
+          label: Text(strings.onboarding.openBatterySettings),
         );
+      case _OnboardingSlideKind.privateDesign:
+      case _OnboardingSlideKind.picker:
+      case _OnboardingSlideKind.charts:
+      case _OnboardingSlideKind.alerts:
+      case _OnboardingSlideKind.openSource:
+        return null;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final activeLocale =
+        ref.watch(appLocaleProvider).value ?? LocaleSettings.currentLocale;
+    final strings = tr(context);
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
     final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-    final slides = isIOS
-        ? _baseSlides
-        : <_OnboardingSlide>[..._baseSlides, _batterySlide];
+    final slides = <_OnboardingSlideKind>[
+      _OnboardingSlideKind.language,
+      _OnboardingSlideKind.privateDesign,
+      _OnboardingSlideKind.picker,
+      _OnboardingSlideKind.charts,
+      _OnboardingSlideKind.alerts,
+      _OnboardingSlideKind.openSource,
+      _OnboardingSlideKind.notifications,
+      if (!isIOS) _OnboardingSlideKind.battery,
+    ];
     final currentIndex = _pageIndex.clamp(0, slides.length - 1);
     final isLastPage = currentIndex == slides.length - 1;
 
     return Scaffold(
       appBar: AppBar(
-        actions: [TextButton(onPressed: _complete, child: const Text('Skip'))],
+        actions: [
+          TextButton(
+            onPressed: _complete,
+            child: Text(strings.onboarding.skip),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Padding(
@@ -251,10 +304,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   itemCount: slides.length,
                   onPageChanged: (index) => setState(() => _pageIndex = index),
                   itemBuilder: (context, index) {
-                    final slide = slides[index];
-                    final permissionAction = _buildPermissionAction(
+                    final kind = slides[index];
+                    final slide = _slideContent(strings, kind);
+                    final actionWidget = _buildSlideAction(
                       context,
-                      slide,
+                      strings,
+                      kind,
+                      activeLocale,
                     );
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -303,9 +359,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               ?.copyWith(color: colorScheme.onSurfaceVariant),
                           textAlign: TextAlign.center,
                         ),
-                        if (permissionAction != null) ...[
+                        if (actionWidget != null) ...[
                           const SizedBox(height: 16),
-                          permissionAction,
+                          actionWidget,
                         ],
                       ],
                     );
@@ -343,7 +399,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           duration: TrackUpMotion.standardDuration,
                           curve: Curves.easeOutCubic,
                         ),
-                  child: Text(isLastPage ? 'Get Started' : 'Next'),
+                  child: Text(
+                    isLastPage
+                        ? strings.onboarding.getStarted
+                        : strings.onboarding.next,
+                  ),
                 ),
               ),
             ],

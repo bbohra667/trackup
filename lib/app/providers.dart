@@ -14,6 +14,8 @@ import '../data/preferences/product_image_style_store.dart';
 import '../data/preferences/timeout_store.dart';
 import '../data/preferences/user_preferences.dart';
 import '../data/preferences/user_preferences_repository.dart';
+import '../i18n/strings.g.dart';
+import '../i18n/supported_languages.dart';
 import '../services/background/background_scheduler.dart';
 import '../services/backup/backup_restore_service.dart';
 import '../services/notifications/notification_service.dart';
@@ -153,6 +155,27 @@ class UiScaleNotifier extends AsyncNotifier<double> {
 
 final uiScaleProvider = AsyncNotifierProvider<UiScaleNotifier, double>(
   UiScaleNotifier.new,
+);
+
+class AppLocaleNotifier extends AsyncNotifier<AppLocale> {
+  @override
+  Future<AppLocale> build() async {
+    final code = await ref.read(backgroundStatusStoreProvider).getAppLanguage();
+    final lang = SupportedLanguages.byCode(code);
+    LocaleSettings.setLocaleSync(lang.locale);
+    return lang.locale;
+  }
+
+  Future<void> setLocale(AppLocale locale) async {
+    final lang = SupportedLanguages.byLocale(locale);
+    LocaleSettings.setLocaleSync(lang.locale);
+    state = AsyncData(lang.locale);
+    await ref.read(backgroundStatusStoreProvider).setAppLanguage(lang.code);
+  }
+}
+
+final appLocaleProvider = AsyncNotifierProvider<AppLocaleNotifier, AppLocale>(
+  AppLocaleNotifier.new,
 );
 
 final diagnosticLoggerProvider = Provider<DiagnosticLogger>(

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/router.dart';
 import '../../core/url/url_extractor.dart';
+import '../../i18n/supported_languages.dart';
 import '../add_product/add_product_draft.dart';
 
 /// Opens the simplified "Track Product" bottom sheet containing a product URL
@@ -36,12 +37,13 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
   }
 
   Future<void> _pasteFromClipboard() async {
+    final strings = tr(context);
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final raw = data?.text?.trim() ?? '';
     if (raw.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Clipboard does not contain a link.')),
+          SnackBar(content: Text(strings.trackSheet.emptyClipboard)),
         );
       }
       return;
@@ -70,6 +72,7 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = tr(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
         20,
@@ -91,14 +94,14 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Track Product',
+                  strings.trackSheet.title,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ],
             ),
             const SizedBox(height: 6),
             Text(
-              'Enter or paste any store product link to load the page and pick the price.',
+              strings.trackSheet.subtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -112,21 +115,21 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
               onChanged: (_) => setState(() {}),
               onFieldSubmitted: (_) => _continueToPage(),
               decoration: InputDecoration(
-                labelText: 'Product URL',
+                labelText: strings.trackSheet.urlLabel,
                 hintText: 'https://www.amazon.com/dp/...',
                 prefixIcon: const Icon(Icons.public_rounded),
                 border: const OutlineInputBorder(),
                 suffixIcon: _urlController.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear URL',
+                        tooltip: strings.trackSheet.clearUrl,
                         onPressed: () => setState(() => _urlController.clear()),
                         icon: const Icon(Icons.close_rounded),
                       ),
               ),
               validator: (val) {
                 if (AddProductUrlHelper.normalizeUrlString(val ?? '') == null) {
-                  return 'Enter a valid http:// or https:// product URL';
+                  return strings.trackSheet.invalidUrl;
                 }
                 return null;
               },
@@ -137,13 +140,13 @@ class _TrackUrlBottomSheetState extends State<TrackUrlBottomSheet> {
                 OutlinedButton.icon(
                   onPressed: _pasteFromClipboard,
                   icon: const Icon(Icons.content_paste_rounded, size: 18),
-                  label: const Text('Paste from Clipboard'),
+                  label: Text(strings.trackSheet.pasteFromClipboard),
                 ),
                 const Spacer(),
                 FilledButton.icon(
                   onPressed: _continueToPage,
                   icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                  label: const Text('Continue'),
+                  label: Text(strings.trackSheet.continueLabel),
                 ),
               ],
             ),

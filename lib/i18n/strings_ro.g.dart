@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsRo extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsRo({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.ro,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <ro>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsRo _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsRo $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsRo(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$ro common = _Translations$common$ro._(_root);
+	@override late final _Translations$languagePicker$ro languagePicker = _Translations$languagePicker$ro._(_root);
+	@override late final _Translations$onboarding$ro onboarding = _Translations$onboarding$ro._(_root);
+	@override late final _Translations$home$ro home = _Translations$home$ro._(_root);
+	@override late final _Translations$trackSheet$ro trackSheet = _Translations$trackSheet$ro._(_root);
+	@override late final _Translations$settings$ro settings = _Translations$settings$ro._(_root);
+	@override late final _Translations$permissions$ro permissions = _Translations$permissions$ro._(_root);
+	@override late final _Translations$about$ro about = _Translations$about$ro._(_root);
+	@override late final _Translations$productDetails$ro productDetails = _Translations$productDetails$ro._(_root);
+}
+
+// Path: common
+class _Translations$common$ro extends Translations$common$en {
+	_Translations$common$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'Anulează';
+	@override String get save => 'Salvează';
+	@override String get continueLabel => 'Continuă';
+	@override String get close => 'Închide';
+	@override String get search => 'Caută';
+	@override String get clear => 'Șterge';
+	@override String get done => 'Gata';
+	@override String get reset => 'Resetează';
+	@override String get paste => 'Lipește';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$ro extends Translations$languagePicker$en {
+	_Translations$languagePicker$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Selectează limba';
+	@override String get searchHint => 'Caută limbă sau regiune...';
+	@override String get defaultBadge => 'Implicită';
+}
+
+// Path: onboarding
+class _Translations$onboarding$ro extends Translations$onboarding$en {
+	_Translations$onboarding$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'Omite';
+	@override String get next => 'Înainte';
+	@override String get getStarted => 'Începe';
+	@override String get languageTitle => 'Alege-ți limba';
+	@override String get languageBody => 'Selectează limba preferată pentru TrackUp. Engleza este implicită și o poți schimba oricând din Setări.';
+	@override String get chooseLanguage => 'Schimbă limba';
+	@override String get privateTitle => 'Confidențial din start';
+	@override String get privateBody => 'Extragerea prețurilor, detecția anomaliilor și istoricul rămân strict pe dispozitivul tău — fără conturi sau servere externe.';
+	@override String get pickerTitle => 'Atinge orice preț din orice magazin';
+	@override String get pickerBody => 'Navighează direct în TrackUp, închide automat ferestrele cookie și atinge prețul pentru a-l urmări.';
+	@override String get chartsTitle => 'Grafice inteligente și protecție';
+	@override String get chartsBody => 'Explorează tendințele pe 365 de zile și prețurile țintă, în timp ce scăderile suspecte sunt verificate automat.';
+	@override String get alertsTitle => 'Alerte instant și ore de liniște';
+	@override String get alertsBody => 'Primești notificări când prețurile scad, ating ținta sau revin în stoc — cu ore de liniște și carduri de oferte.';
+	@override String get openSourceTitle => '100% Open Source și nelimitat';
+	@override String get openSourceBody => 'Fără abonamente, fără plăți ascunse, fără reclame și fără limite de produse. Totul este gratuit în TrackUp.';
+	@override String get notificationsTitle => 'Permite alertele de preț';
+	@override String get notificationsBody => 'Activează notificările ca TrackUp să te anunțe imediat ce un preț urmărit scade sau atinge ținta.';
+	@override String get allowNotifications => 'Permite notificările';
+	@override String get notificationsEnabled => 'Notificări activate';
+	@override String get batteryTitle => 'Verificări în fundal fără restricții';
+	@override String get batteryBody => 'Setează TrackUp pe Fără restricții în optimizarea bateriei Android pentru ca verificările programate să ruleze sigur.';
+	@override String get openBatterySettings => 'Deschide setările bateriei';
+	@override String get batteryUnrestricted => 'Baterie fără restricții';
+}
+
+// Path: home
+class _Translations$home$ro extends Translations$home$en {
+	_Translations$home$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'Vizualizare dosare';
+	@override String get listView => 'Vizualizare listă';
+	@override String get sortWatchlist => 'Sortează lista';
+	@override String get notifications => 'Notificări';
+	@override String get settings => 'Setări';
+	@override String get search => 'Caută';
+	@override String get clearSelection => 'Anulează selecția';
+	@override String get backToFolders => 'Înapoi la dosare';
+	@override String get selectAll => 'Selectează tot';
+	@override String get pauseSelected => 'Pune pe pauză';
+	@override String get resumeSelected => 'Reia selecția';
+	@override String get deleteSelected => 'Șterge selecția';
+	@override String get totalSaved => 'Total economisit';
+	@override String get checkAll => 'Verifică tot';
+	@override String get tracked => 'Urmărite';
+	@override String get priceDrops => 'Reduceri';
+	@override String get lastCheck => 'Ultima verif.';
+	@override String get filterAll => 'Toate';
+	@override String get filterActive => 'Active';
+	@override String get filterPriceDropped => 'Preț scăzut';
+	@override String get filterTargetHit => 'Țintă atinsă';
+	@override String get filterErrors => 'Erori';
+	@override String get filterPaused => 'În pauză';
+	@override String get trackProduct => 'Urmărește produs';
+	@override String get trackFirstProduct => 'Urmărește primul produs';
+	@override String get resetFilters => 'Resetează filtrele';
+	@override String get emptyTitle => 'Lista ta este pregătită';
+	@override String get emptyBody => 'Adaugă linkul oricărui magazin și atinge prețul din pagină pentru monitorizare privată pe dispozitiv.';
+	@override String get noMatchTitle => 'Niciun rezultat';
+	@override String get noMatchBody => 'Încearcă să schimbi filtrele sau să golești selecția activă.';
+	@override String get checking => 'Se verifică...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$ro extends Translations$trackSheet$en {
+	_Translations$trackSheet$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Urmărește produs';
+	@override String get subtitle => 'Introdu sau lipește linkul oricărui produs pentru a încărca pagina și a alege prețul.';
+	@override String get urlLabel => 'URL produs';
+	@override String get pasteFromClipboard => 'Lipește din clipboard';
+	@override String get continueLabel => 'Continuă';
+	@override String get clearUrl => 'Șterge URL';
+	@override String get invalidUrl => 'Introdu un URL http:// sau https:// valid';
+	@override String get emptyClipboard => 'Clipboardul nu conține niciun link.';
+}
+
+// Path: settings
+class _Translations$settings$ro extends Translations$settings$en {
+	_Translations$settings$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Setări';
+	@override String get appearance => 'Aspect';
+	@override String get theme => 'Temă';
+	@override String get themeSystem => 'Sistem';
+	@override String get themeLight => 'Luminos';
+	@override String get themeDark => 'Întunecat';
+	@override String get dynamicColors => 'Culori dinamice';
+	@override String get dynamicColorsSubtitle => 'Potrivește cu paleta fundalului când este suportat';
+	@override String get accentTone => 'Culoare de accent';
+	@override String get language => 'Limbă';
+	@override String get displaySize => 'Dimensiune afișare (DPI)';
+	@override String get displaySizeSubtitle => 'Redimensionează întreaga interfață a aplicației';
+	@override String get trackingNotifications => 'Urmărire și notificări';
+	@override String get checkInterval => 'Interval verificare';
+	@override String get defaultCurrency => 'Monedă implicită';
+	@override String get lastBackgroundSweep => 'Ultima verificare în fundal';
+	@override String get noSweepYet => 'Nicio verificare în fundal înregistrată';
+	@override String get headsUpPriceRises => 'Alerte pop-up la scumpire';
+	@override String get headsUpSubtitle => 'Afișează bannere prioritare';
+	@override String get desktopWebView => 'WebView desktop implicit';
+	@override String get desktopWebViewSubtitle => 'Folosește user-agent Chrome desktop';
+	@override String get adBlocker => 'Blocant reclame';
+	@override String get quietHours => 'Ore de liniște';
+	@override String get organizationApp => 'Organizare și aplicație';
+	@override String get manageTags => 'Gestionează etichete';
+	@override String get backupRestore => 'Backup și restaurare';
+	@override String get recentlyDeleted => 'Șterse recent';
+	@override String get permissions => 'Permisiuni';
+	@override String get aboutTrackUp => 'Despre TrackUp';
+}
+
+// Path: permissions
+class _Translations$permissions$ro extends Translations$permissions$en {
+	_Translations$permissions$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Permisiuni';
+	@override String get refreshStatus => 'Reîmprospătează starea';
+	@override String get priceDropNotifications => 'Notificări de scădere a prețului';
+	@override String get priceDropNotificationsDesc => 'Permite TrackUp să afișeze alerte când prețurile scad sau ating ținta.';
+	@override String get enableNotifications => 'Activează notificările';
+	@override String get granted => 'Acordată';
+	@override String get unrestrictedBackgroundChecks => 'Verificări în fundal fără restricții';
+	@override String get unrestrictedBackgroundChecksDesc => 'Deschide optimizarea bateriei Android pentru a seta TrackUp pe Fără restricții.';
+	@override String get openBatterySettings => 'Deschide setările bateriei';
+	@override String get unrestricted => 'Fără restricții';
+	@override String get lastBackgroundSweep => 'Ultima verificare în fundal';
+	@override String get openSystemSettings => 'Deschide setările de sistem';
+}
+
+// Path: about
+class _Translations$about$ro extends Translations$about$en {
+	_Translations$about$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Despre TrackUp';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'Un tracker de prețuri open-source și privat care rulează 100% pe dispozitivul tău. Fără conturi, reclame sau colectare de date.';
+	@override String get builtBy => 'Creat de Burhanuddin Bohra';
+	@override String get version => 'Versiune';
+	@override String get diagnosticsDebug => 'Diagnostic și depanare';
+	@override String get sourceCode => 'Cod sursă';
+	@override String get releasesUpdates => 'Versiuni și actualizări';
+	@override String get releasesSubtitle => 'Verifică GitHub Releases pentru APK-uri noi';
+	@override String get reportBug => 'Raportează un bug sau cere o funcție';
+	@override String get reportBugSubtitle => 'Deschide un issue pe GitHub';
+	@override String get license => 'Licență';
+	@override String get licenseSubtitle => 'Licența Apache 2.0';
+	@override String get openSourceLicenses => 'Licențe open-source';
+	@override String get openSourceLicensesSubtitle => 'Vezi notificările pachetelor terțe';
+	@override String get openLinkError => 'Nu s-a putut deschide linkul în browser.';
+}
+
+// Path: productDetails
+class _Translations$productDetails$ro extends Translations$productDetails$en {
+	_Translations$productDetails$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'Curent';
+	@override String get target => 'Țintă';
+	@override String get notSet => 'Nesetată';
+	@override String lowest({required Object range}) => 'Minim (${range})';
+	@override String highest({required Object range}) => 'Maxim (${range})';
+	@override String get priceHistory => 'Istoric prețuri';
+	@override String get watchLog => 'Jurnal verificări';
+	@override String get checkNow => 'Verifică acum';
+	@override String get clearLog => 'Șterge jurnalul';
+	@override String get watchLogCleared => 'Jurnalul a fost șters.';
+}
+
+/// The flat map containing all translations for locale <ro>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsRo {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'Anulează',
+			'common.save' => 'Salvează',
+			'common.continueLabel' => 'Continuă',
+			'common.close' => 'Închide',
+			'common.search' => 'Caută',
+			'common.clear' => 'Șterge',
+			'common.done' => 'Gata',
+			'common.reset' => 'Resetează',
+			'common.paste' => 'Lipește',
+			'languagePicker.title' => 'Selectează limba',
+			'languagePicker.searchHint' => 'Caută limbă sau regiune...',
+			'languagePicker.defaultBadge' => 'Implicită',
+			'onboarding.skip' => 'Omite',
+			'onboarding.next' => 'Înainte',
+			'onboarding.getStarted' => 'Începe',
+			'onboarding.languageTitle' => 'Alege-ți limba',
+			'onboarding.languageBody' => 'Selectează limba preferată pentru TrackUp. Engleza este implicită și o poți schimba oricând din Setări.',
+			'onboarding.chooseLanguage' => 'Schimbă limba',
+			'onboarding.privateTitle' => 'Confidențial din start',
+			'onboarding.privateBody' => 'Extragerea prețurilor, detecția anomaliilor și istoricul rămân strict pe dispozitivul tău — fără conturi sau servere externe.',
+			'onboarding.pickerTitle' => 'Atinge orice preț din orice magazin',
+			'onboarding.pickerBody' => 'Navighează direct în TrackUp, închide automat ferestrele cookie și atinge prețul pentru a-l urmări.',
+			'onboarding.chartsTitle' => 'Grafice inteligente și protecție',
+			'onboarding.chartsBody' => 'Explorează tendințele pe 365 de zile și prețurile țintă, în timp ce scăderile suspecte sunt verificate automat.',
+			'onboarding.alertsTitle' => 'Alerte instant și ore de liniște',
+			'onboarding.alertsBody' => 'Primești notificări când prețurile scad, ating ținta sau revin în stoc — cu ore de liniște și carduri de oferte.',
+			'onboarding.openSourceTitle' => '100% Open Source și nelimitat',
+			'onboarding.openSourceBody' => 'Fără abonamente, fără plăți ascunse, fără reclame și fără limite de produse. Totul este gratuit în TrackUp.',
+			'onboarding.notificationsTitle' => 'Permite alertele de preț',
+			'onboarding.notificationsBody' => 'Activează notificările ca TrackUp să te anunțe imediat ce un preț urmărit scade sau atinge ținta.',
+			'onboarding.allowNotifications' => 'Permite notificările',
+			'onboarding.notificationsEnabled' => 'Notificări activate',
+			'onboarding.batteryTitle' => 'Verificări în fundal fără restricții',
+			'onboarding.batteryBody' => 'Setează TrackUp pe Fără restricții în optimizarea bateriei Android pentru ca verificările programate să ruleze sigur.',
+			'onboarding.openBatterySettings' => 'Deschide setările bateriei',
+			'onboarding.batteryUnrestricted' => 'Baterie fără restricții',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'Vizualizare dosare',
+			'home.listView' => 'Vizualizare listă',
+			'home.sortWatchlist' => 'Sortează lista',
+			'home.notifications' => 'Notificări',
+			'home.settings' => 'Setări',
+			'home.search' => 'Caută',
+			'home.clearSelection' => 'Anulează selecția',
+			'home.backToFolders' => 'Înapoi la dosare',
+			'home.selectAll' => 'Selectează tot',
+			'home.pauseSelected' => 'Pune pe pauză',
+			'home.resumeSelected' => 'Reia selecția',
+			'home.deleteSelected' => 'Șterge selecția',
+			'home.totalSaved' => 'Total economisit',
+			'home.checkAll' => 'Verifică tot',
+			'home.tracked' => 'Urmărite',
+			'home.priceDrops' => 'Reduceri',
+			'home.lastCheck' => 'Ultima verif.',
+			'home.filterAll' => 'Toate',
+			'home.filterActive' => 'Active',
+			'home.filterPriceDropped' => 'Preț scăzut',
+			'home.filterTargetHit' => 'Țintă atinsă',
+			'home.filterErrors' => 'Erori',
+			'home.filterPaused' => 'În pauză',
+			'home.trackProduct' => 'Urmărește produs',
+			'home.trackFirstProduct' => 'Urmărește primul produs',
+			'home.resetFilters' => 'Resetează filtrele',
+			'home.emptyTitle' => 'Lista ta este pregătită',
+			'home.emptyBody' => 'Adaugă linkul oricărui magazin și atinge prețul din pagină pentru monitorizare privată pe dispozitiv.',
+			'home.noMatchTitle' => 'Niciun rezultat',
+			'home.noMatchBody' => 'Încearcă să schimbi filtrele sau să golești selecția activă.',
+			'home.checking' => 'Se verifică...',
+			'trackSheet.title' => 'Urmărește produs',
+			'trackSheet.subtitle' => 'Introdu sau lipește linkul oricărui produs pentru a încărca pagina și a alege prețul.',
+			'trackSheet.urlLabel' => 'URL produs',
+			'trackSheet.pasteFromClipboard' => 'Lipește din clipboard',
+			'trackSheet.continueLabel' => 'Continuă',
+			'trackSheet.clearUrl' => 'Șterge URL',
+			'trackSheet.invalidUrl' => 'Introdu un URL http:// sau https:// valid',
+			'trackSheet.emptyClipboard' => 'Clipboardul nu conține niciun link.',
+			'settings.title' => 'Setări',
+			'settings.appearance' => 'Aspect',
+			'settings.theme' => 'Temă',
+			'settings.themeSystem' => 'Sistem',
+			'settings.themeLight' => 'Luminos',
+			'settings.themeDark' => 'Întunecat',
+			'settings.dynamicColors' => 'Culori dinamice',
+			'settings.dynamicColorsSubtitle' => 'Potrivește cu paleta fundalului când este suportat',
+			'settings.accentTone' => 'Culoare de accent',
+			'settings.language' => 'Limbă',
+			'settings.displaySize' => 'Dimensiune afișare (DPI)',
+			'settings.displaySizeSubtitle' => 'Redimensionează întreaga interfață a aplicației',
+			'settings.trackingNotifications' => 'Urmărire și notificări',
+			'settings.checkInterval' => 'Interval verificare',
+			'settings.defaultCurrency' => 'Monedă implicită',
+			'settings.lastBackgroundSweep' => 'Ultima verificare în fundal',
+			'settings.noSweepYet' => 'Nicio verificare în fundal înregistrată',
+			'settings.headsUpPriceRises' => 'Alerte pop-up la scumpire',
+			'settings.headsUpSubtitle' => 'Afișează bannere prioritare',
+			'settings.desktopWebView' => 'WebView desktop implicit',
+			'settings.desktopWebViewSubtitle' => 'Folosește user-agent Chrome desktop',
+			'settings.adBlocker' => 'Blocant reclame',
+			'settings.quietHours' => 'Ore de liniște',
+			'settings.organizationApp' => 'Organizare și aplicație',
+			'settings.manageTags' => 'Gestionează etichete',
+			'settings.backupRestore' => 'Backup și restaurare',
+			'settings.recentlyDeleted' => 'Șterse recent',
+			'settings.permissions' => 'Permisiuni',
+			'settings.aboutTrackUp' => 'Despre TrackUp',
+			'permissions.title' => 'Permisiuni',
+			'permissions.refreshStatus' => 'Reîmprospătează starea',
+			'permissions.priceDropNotifications' => 'Notificări de scădere a prețului',
+			'permissions.priceDropNotificationsDesc' => 'Permite TrackUp să afișeze alerte când prețurile scad sau ating ținta.',
+			'permissions.enableNotifications' => 'Activează notificările',
+			'permissions.granted' => 'Acordată',
+			'permissions.unrestrictedBackgroundChecks' => 'Verificări în fundal fără restricții',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'Deschide optimizarea bateriei Android pentru a seta TrackUp pe Fără restricții.',
+			'permissions.openBatterySettings' => 'Deschide setările bateriei',
+			'permissions.unrestricted' => 'Fără restricții',
+			'permissions.lastBackgroundSweep' => 'Ultima verificare în fundal',
+			'permissions.openSystemSettings' => 'Deschide setările de sistem',
+			'about.title' => 'Despre TrackUp',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'Un tracker de prețuri open-source și privat care rulează 100% pe dispozitivul tău. Fără conturi, reclame sau colectare de date.',
+			'about.builtBy' => 'Creat de Burhanuddin Bohra',
+			'about.version' => 'Versiune',
+			'about.diagnosticsDebug' => 'Diagnostic și depanare',
+			'about.sourceCode' => 'Cod sursă',
+			'about.releasesUpdates' => 'Versiuni și actualizări',
+			'about.releasesSubtitle' => 'Verifică GitHub Releases pentru APK-uri noi',
+			'about.reportBug' => 'Raportează un bug sau cere o funcție',
+			'about.reportBugSubtitle' => 'Deschide un issue pe GitHub',
+			'about.license' => 'Licență',
+			'about.licenseSubtitle' => 'Licența Apache 2.0',
+			'about.openSourceLicenses' => 'Licențe open-source',
+			'about.openSourceLicensesSubtitle' => 'Vezi notificările pachetelor terțe',
+			'about.openLinkError' => 'Nu s-a putut deschide linkul în browser.',
+			'productDetails.current' => 'Curent',
+			'productDetails.target' => 'Țintă',
+			'productDetails.notSet' => 'Nesetată',
+			'productDetails.lowest' => ({required Object range}) => 'Minim (${range})',
+			'productDetails.highest' => ({required Object range}) => 'Maxim (${range})',
+			'productDetails.priceHistory' => 'Istoric prețuri',
+			'productDetails.watchLog' => 'Jurnal verificări',
+			'productDetails.checkNow' => 'Verifică acum',
+			'productDetails.clearLog' => 'Șterge jurnalul',
+			'productDetails.watchLogCleared' => 'Jurnalul a fost șters.',
+			_ => null,
+		};
+	}
+}

@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme/trackup_theme.dart';
+import '../../i18n/supported_languages.dart';
 
 /// Displays TrackUp's open-source mission, GitHub & license links, app version,
 /// and a 5-tap version shortcut to unlock Developer Options ([DebugScreen]).
@@ -61,6 +62,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   }
 
   Future<void> _openExternalUrl(String url) async {
+    final strings = tr(context);
     final uri = Uri.parse(url);
     try {
       final launched = await launchUrl(
@@ -68,25 +70,24 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
         mode: LaunchMode.externalApplication,
       );
       if (!launched && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open link in browser.')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.about.openLinkError)));
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open link in browser.')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.about.openLinkError)));
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = tr(context);
     final devEnabled = ref.watch(developerModeEnabledProvider).value ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('About TrackUp')),
+      appBar: AppBar(title: Text(strings.about.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -97,17 +98,17 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'TrackUp',
+                    strings.about.appName,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'A completely open-source, private price tracker running 100% on your device. No accounts, no ads, no paywalls, and no data collection.',
+                    strings.about.description,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Built by Burhanuddin Bohra',
+                    strings.about.builtBy,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -122,7 +123,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.tag_rounded),
-                  title: const Text('Version'),
+                  title: Text(strings.about.version),
                   trailing: Text(
                     _versionLabel,
                     style: context.expressiveText.priceSmall,
@@ -133,7 +134,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.bug_report_outlined),
-                    title: const Text('Diagnostics & Debug Tools'),
+                    title: Text(strings.about.diagnosticsDebug),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push(AppRoutes.debug),
                   ),
@@ -147,7 +148,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.code_rounded),
-                  title: const Text('Source Code'),
+                  title: Text(strings.about.sourceCode),
                   subtitle: const Text('github.com/bbohra667/trackup'),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
                   onTap: () => _openExternalUrl(AboutScreen.repoUrl),
@@ -155,36 +156,36 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.system_update_alt_rounded),
-                  title: const Text('Releases & Updates'),
-                  subtitle: const Text('Check GitHub Releases for new APKs'),
+                  title: Text(strings.about.releasesUpdates),
+                  subtitle: Text(strings.about.releasesSubtitle),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
                   onTap: () => _openExternalUrl(AboutScreen.releasesUrl),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.feedback_outlined),
-                  title: const Text('Report a Bug or Request Feature'),
-                  subtitle: const Text('Open an issue on GitHub'),
+                  title: Text(strings.about.reportBug),
+                  subtitle: Text(strings.about.reportBugSubtitle),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
                   onTap: () => _openExternalUrl(AboutScreen.issuesUrl),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.gavel_rounded),
-                  title: const Text('License'),
-                  subtitle: const Text('Apache License 2.0'),
+                  title: Text(strings.about.license),
+                  subtitle: Text(strings.about.licenseSubtitle),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
                   onTap: () => _openExternalUrl(AboutScreen.licenseUrl),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.description_outlined),
-                  title: const Text('Open-Source Licenses'),
-                  subtitle: const Text('View third-party package notices'),
+                  title: Text(strings.about.openSourceLicenses),
+                  subtitle: Text(strings.about.openSourceLicensesSubtitle),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => showLicensePage(
                     context: context,
-                    applicationName: 'TrackUp',
+                    applicationName: strings.about.appName,
                     applicationVersion: _versionLabel,
                   ),
                 ),

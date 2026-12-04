@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsTa extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsTa({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.ta,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <ta>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsTa _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsTa $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsTa(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$ta common = _Translations$common$ta._(_root);
+	@override late final _Translations$languagePicker$ta languagePicker = _Translations$languagePicker$ta._(_root);
+	@override late final _Translations$onboarding$ta onboarding = _Translations$onboarding$ta._(_root);
+	@override late final _Translations$home$ta home = _Translations$home$ta._(_root);
+	@override late final _Translations$trackSheet$ta trackSheet = _Translations$trackSheet$ta._(_root);
+	@override late final _Translations$settings$ta settings = _Translations$settings$ta._(_root);
+	@override late final _Translations$permissions$ta permissions = _Translations$permissions$ta._(_root);
+	@override late final _Translations$about$ta about = _Translations$about$ta._(_root);
+	@override late final _Translations$productDetails$ta productDetails = _Translations$productDetails$ta._(_root);
+}
+
+// Path: common
+class _Translations$common$ta extends Translations$common$en {
+	_Translations$common$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'ரத்துசெய்';
+	@override String get save => 'சேமி';
+	@override String get continueLabel => 'தொடர்க';
+	@override String get close => 'மூடு';
+	@override String get search => 'தேடு';
+	@override String get clear => 'அழி';
+	@override String get done => 'முடிந்தது';
+	@override String get reset => 'மீட்டமை';
+	@override String get paste => 'ஒட்டு';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$ta extends Translations$languagePicker$en {
+	_Translations$languagePicker$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'மொழியைத் தேர்ந்தெடுக்கவும்';
+	@override String get searchHint => 'மொழி அல்லது நாட்டைத் தேடு...';
+	@override String get defaultBadge => 'இயல்புநிலை';
+}
+
+// Path: onboarding
+class _Translations$onboarding$ta extends Translations$onboarding$en {
+	_Translations$onboarding$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'தவிர்';
+	@override String get next => 'அடுத்து';
+	@override String get getStarted => 'தொடங்கு';
+	@override String get languageTitle => 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்';
+	@override String get languageBody => 'TrackUp-க்கு விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும். ஆங்கிலம் இயல்புநிலையாக உள்ளது; அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.';
+	@override String get chooseLanguage => 'மொழியை மாற்று';
+	@override String get privateTitle => 'தனியுரிமையுடன் வடிவமைக்கப்பட்டது';
+	@override String get privateBody => 'விலை கண்காணிப்பு, தவறான மாற்றம் கண்டறிதல் மற்றும் விலை வரலாறு அனைத்தும் உங்கள் சாதனத்தில் மட்டுமே இருக்கும் — கணக்குகள் அல்லது சர்வர்கள் இல்லை.';
+	@override String get pickerTitle => 'எந்தக் கடையிலும் விலையைத் தட்டவும்';
+	@override String get pickerBody => 'நேரடியாக TrackUp-க்குள் உலாவவும், குக்கீ பாப்-அப்களைத் தானாக மூடி, கண்காணிக்க விலையைத் தட்டவும்.';
+	@override String get chartsTitle => 'ஸ்மார்ட் வரைபடங்கள் & பாதுகாப்பு';
+	@override String get chartsBody => '365 நாள் விலை போக்குகளையும் இலக்குகளையும் பார்க்கவும்; சந்தேகத்திற்கிடமான வீழ்ச்சிகள் அறிவிப்பதற்கு முன் சரிபார்க்கப்படும்.';
+	@override String get alertsTitle => 'உடனடி எச்சரிக்கைகள் & அமைதி நேரம்';
+	@override String get alertsBody => 'விலை குறையும்போதும் இலக்கை எட்டும்போதும் கையிருப்பு வரும்போதும் உடனடி அறிவிப்பு பெறுங்கள்.';
+	@override String get openSourceTitle => '100% ஓப்பன் சோர்ஸ் & வரம்பற்றது';
+	@override String get openSourceBody => 'சந்தா இல்லை, கட்டணச் சுவர் இல்லை, விளம்பரம் இல்லை, பொருள் வரம்பு இல்லை. TrackUp-ன் அனைத்து அம்சங்களும் இலவசம்.';
+	@override String get notificationsTitle => 'விலை குறைப்பு அறிவிப்புகளை அனுமதிக்கவும்';
+	@override String get notificationsBody => 'விலை குறைந்தவுடன் அல்லது இலக்கை எட்டியவுடன் TrackUp உடனடியாக அறிவிக்க அறிவிப்புகளை இயக்கவும்.';
+	@override String get allowNotifications => 'அறிவிப்புகளை அனுமதி';
+	@override String get notificationsEnabled => 'அறிவிப்புகள் இயக்கப்பட்டன';
+	@override String get batteryTitle => 'தடையற்ற பின்னணி சோதனைகள்';
+	@override String get batteryBody => 'திட்டமிட்ட விலை சோதனைகள் நம்பகமாக இயங்க Android பேட்டரி மேம்படுத்தலில் TrackUp-ஐ Unrestricted என அமைக்கவும்.';
+	@override String get openBatterySettings => 'பேட்டரி அமைப்புகளைத் திற';
+	@override String get batteryUnrestricted => 'பேட்டரி Unrestricted';
+}
+
+// Path: home
+class _Translations$home$ta extends Translations$home$en {
+	_Translations$home$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'கோப்புறை காட்சி';
+	@override String get listView => 'பட்டியல் காட்சி';
+	@override String get sortWatchlist => 'பட்டியலை வரிசைப்படுத்து';
+	@override String get notifications => 'அறிவிப்புகள்';
+	@override String get settings => 'அமைப்புகள்';
+	@override String get search => 'தேடு';
+	@override String get clearSelection => 'தேர்வை நீக்கு';
+	@override String get backToFolders => 'கோப்புறைகளுக்குத் திரும்பு';
+	@override String get selectAll => 'அனைத்தையும் தேர்ந்தெடு';
+	@override String get pauseSelected => 'தேர்ந்தெடுத்ததை இடைநிறுத்து';
+	@override String get resumeSelected => 'தேர்ந்தெடுத்ததைத் தொடர்';
+	@override String get deleteSelected => 'தேர்ந்தெடுத்ததை நீக்கு';
+	@override String get totalSaved => 'மொத்த சேமிப்பு';
+	@override String get checkAll => 'அனைத்தையும் சரிபார்';
+	@override String get tracked => 'கண்காணிக்கப்படும்';
+	@override String get priceDrops => 'விலை குறைவு';
+	@override String get lastCheck => 'கடைசி சோதனை';
+	@override String get filterAll => 'அனைத்தும்';
+	@override String get filterActive => 'செயலில்';
+	@override String get filterPriceDropped => 'விலை குறைந்தது';
+	@override String get filterTargetHit => 'இலக்கு எட்டியது';
+	@override String get filterErrors => 'பிழைகள்';
+	@override String get filterPaused => 'இடைநிறுத்தப்பட்டது';
+	@override String get trackProduct => 'பொருளைக் கண்காணி';
+	@override String get trackFirstProduct => 'முதல் பொருளைக் கண்காணி';
+	@override String get resetFilters => 'வடிகட்டிகளை மீட்டமை';
+	@override String get emptyTitle => 'உங்கள் கண்காணிப்பு பட்டியல் தயார்';
+	@override String get emptyBody => 'கடை இணைப்பைச் சேர்த்து, உங்கள் சாதனத்தில் தனிப்பட்ட விலை கண்காணிப்பைத் தொடங்க பக்கத்தில் உள்ள விலையைத் தட்டவும்.';
+	@override String get noMatchTitle => 'பொருந்தும் உருப்படிகள் இல்லை';
+	@override String get noMatchBody => 'வடிகட்டிகளை மாற்றவும் அல்லது தேர்வை அழிக்கவும்.';
+	@override String get checking => 'சரிபார்க்கிறது...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$ta extends Translations$trackSheet$en {
+	_Translations$trackSheet$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'பொருளைக் கண்காணி';
+	@override String get subtitle => 'பக்கத்தைத் திறந்து விலையைத் தேர்ந்தெடுக்க எந்தக் கடையின் பொருள் இணைப்பையும் உள்ளிடவும் அல்லது ஒட்டவும்.';
+	@override String get urlLabel => 'பொருள் URL';
+	@override String get pasteFromClipboard => 'கிளிப்போர்டிலிருந்து ஒட்டு';
+	@override String get continueLabel => 'தொடர்க';
+	@override String get clearUrl => 'URL-ஐ அழி';
+	@override String get invalidUrl => 'சரியான http:// அல்லது https:// பொருள் URL-ஐ உள்ளிடவும்';
+	@override String get emptyClipboard => 'கிளிப்போர்டில் இணைப்பு எதுவும் இல்லை.';
+}
+
+// Path: settings
+class _Translations$settings$ta extends Translations$settings$en {
+	_Translations$settings$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'அமைப்புகள்';
+	@override String get appearance => 'தோற்றம்';
+	@override String get theme => 'தீம்';
+	@override String get themeSystem => 'கணினி';
+	@override String get themeLight => 'ஒளி';
+	@override String get themeDark => 'இருள்';
+	@override String get dynamicColors => 'டைனமிக் நிறங்கள்';
+	@override String get dynamicColorsSubtitle => 'ஆதரிக்கப்படும்போது வால்பேப்பர் நிறத்துடன் பொருத்து';
+	@override String get accentTone => 'சிறப்பு நிறம்';
+	@override String get language => 'மொழி';
+	@override String get displaySize => 'திரை அளவு (DPI)';
+	@override String get displaySizeSubtitle => 'முழு செயலி முகப்பின் அளவை மாற்று';
+	@override String get trackingNotifications => 'கண்காணிப்பு & அறிவிப்புகள்';
+	@override String get checkInterval => 'சோதனை இடைவெளி';
+	@override String get defaultCurrency => 'இயல்புநிலை நாணயம்';
+	@override String get lastBackgroundSweep => 'கடைசி பின்னணி சோதனை';
+	@override String get noSweepYet => 'இன்னும் பின்னணி சோதனை பதிவு செய்யப்படவில்லை';
+	@override String get headsUpPriceRises => 'விலை உயர்வுக்கு உடனடி எச்சரிக்கை';
+	@override String get headsUpSubtitle => 'முன்னுரிமை பாப்-அப் பேனர்களைக் காட்டு';
+	@override String get desktopWebView => 'இயல்புநிலை டெஸ்க்டாப் WebView';
+	@override String get desktopWebViewSubtitle => 'டெஸ்க்டாப் Chrome user-agent பயன்படுத்து';
+	@override String get adBlocker => 'விளம்பரத் தடுப்பான்';
+	@override String get quietHours => 'அமைதி நேரம்';
+	@override String get organizationApp => 'அமைப்பு & செயலி';
+	@override String get manageTags => 'குறிச்சொற்களை நிர்வகி';
+	@override String get backupRestore => 'காப்புப்பிரதி & மீட்டெடுப்பு';
+	@override String get recentlyDeleted => 'சமீபத்தில் நீக்கப்பட்டவை';
+	@override String get permissions => 'அனுமதிகள்';
+	@override String get aboutTrackUp => 'TrackUp பற்றி';
+}
+
+// Path: permissions
+class _Translations$permissions$ta extends Translations$permissions$en {
+	_Translations$permissions$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'அனுமதிகள்';
+	@override String get refreshStatus => 'நிலையைப் புதுப்பி';
+	@override String get priceDropNotifications => 'விலை குறைப்பு அறிவிப்புகள்';
+	@override String get priceDropNotificationsDesc => 'விலை குறையும்போதும் இலக்கை எட்டும்போதும் பேனர்களைக் காட்ட TrackUp-ஐ அனுமதிக்கிறது.';
+	@override String get enableNotifications => 'அறிவிப்புகளை இயக்கு';
+	@override String get granted => 'அனுமதிக்கப்பட்டது';
+	@override String get unrestrictedBackgroundChecks => 'வரம்பற்ற பின்னணி சோதனைகள்';
+	@override String get unrestrictedBackgroundChecksDesc => 'TrackUp-ஐ Unrestricted ஆக அமைக்க Android பேட்டரி அமைப்புகளைத் திறக்கிறது.';
+	@override String get openBatterySettings => 'பேட்டரி அமைப்புகளைத் திற';
+	@override String get unrestricted => 'Unrestricted';
+	@override String get lastBackgroundSweep => 'கடைசி பின்னணி சோதனை';
+	@override String get openSystemSettings => 'கணினி அமைப்புகளைத் திற';
+}
+
+// Path: about
+class _Translations$about$ta extends Translations$about$en {
+	_Translations$about$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp பற்றி';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'உங்கள் சாதனத்தில் 100% இயங்கும் முழுமையான ஓப்பன் சோர்ஸ், தனிப்பட்ட விலை கண்காணிப்பி. கணக்கு, விளம்பரம், தரவு சேகரிப்பு எதுவும் இல்லை.';
+	@override String get builtBy => 'உருவாக்கியவர்: புர்ஹானுதீன் போஹ்ரா';
+	@override String get version => 'பதிப்பு';
+	@override String get diagnosticsDebug => 'கண்டறிதல் & பிழைத்திருத்த கருவிகள்';
+	@override String get sourceCode => 'மூலக் குறியீடு';
+	@override String get releasesUpdates => 'வெளியீடுகள் & புதுப்பிப்புகள்';
+	@override String get releasesSubtitle => 'புதிய APK-களுக்கு GitHub Releases பார்க்கவும்';
+	@override String get reportBug => 'பிழையைப் புகாரளி அல்லது அம்சம் கேள்';
+	@override String get reportBugSubtitle => 'GitHub-இல் இஷ்யூ திற';
+	@override String get license => 'உரிமம்';
+	@override String get licenseSubtitle => 'Apache License 2.0';
+	@override String get openSourceLicenses => 'ஓப்பன்-சோர்ஸ் உரிமங்கள்';
+	@override String get openSourceLicensesSubtitle => 'மூன்றாம் தரப்பு தொகுப்பு அறிவிப்புகளைப் பார்';
+	@override String get openLinkError => 'உலாவியில் இணைப்பைத் திறக்க முடியவில்லை.';
+}
+
+// Path: productDetails
+class _Translations$productDetails$ta extends Translations$productDetails$en {
+	_Translations$productDetails$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'தற்போது';
+	@override String get target => 'இலக்கு';
+	@override String get notSet => 'அமைக்கவில்லை';
+	@override String lowest({required Object range}) => 'குறைந்தது (${range})';
+	@override String highest({required Object range}) => 'அதிகம் (${range})';
+	@override String get priceHistory => 'விலை வரலாறு';
+	@override String get watchLog => 'கண்காணிப்பு பதிவு';
+	@override String get checkNow => 'இப்போது சரிபார்';
+	@override String get clearLog => 'பதிவை அழி';
+	@override String get watchLogCleared => 'கண்காணிப்பு பதிவு அழிக்கப்பட்டது.';
+}
+
+/// The flat map containing all translations for locale <ta>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsTa {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'ரத்துசெய்',
+			'common.save' => 'சேமி',
+			'common.continueLabel' => 'தொடர்க',
+			'common.close' => 'மூடு',
+			'common.search' => 'தேடு',
+			'common.clear' => 'அழி',
+			'common.done' => 'முடிந்தது',
+			'common.reset' => 'மீட்டமை',
+			'common.paste' => 'ஒட்டு',
+			'languagePicker.title' => 'மொழியைத் தேர்ந்தெடுக்கவும்',
+			'languagePicker.searchHint' => 'மொழி அல்லது நாட்டைத் தேடு...',
+			'languagePicker.defaultBadge' => 'இயல்புநிலை',
+			'onboarding.skip' => 'தவிர்',
+			'onboarding.next' => 'அடுத்து',
+			'onboarding.getStarted' => 'தொடங்கு',
+			'onboarding.languageTitle' => 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',
+			'onboarding.languageBody' => 'TrackUp-க்கு விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும். ஆங்கிலம் இயல்புநிலையாக உள்ளது; அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.',
+			'onboarding.chooseLanguage' => 'மொழியை மாற்று',
+			'onboarding.privateTitle' => 'தனியுரிமையுடன் வடிவமைக்கப்பட்டது',
+			'onboarding.privateBody' => 'விலை கண்காணிப்பு, தவறான மாற்றம் கண்டறிதல் மற்றும் விலை வரலாறு அனைத்தும் உங்கள் சாதனத்தில் மட்டுமே இருக்கும் — கணக்குகள் அல்லது சர்வர்கள் இல்லை.',
+			'onboarding.pickerTitle' => 'எந்தக் கடையிலும் விலையைத் தட்டவும்',
+			'onboarding.pickerBody' => 'நேரடியாக TrackUp-க்குள் உலாவவும், குக்கீ பாப்-அப்களைத் தானாக மூடி, கண்காணிக்க விலையைத் தட்டவும்.',
+			'onboarding.chartsTitle' => 'ஸ்மார்ட் வரைபடங்கள் & பாதுகாப்பு',
+			'onboarding.chartsBody' => '365 நாள் விலை போக்குகளையும் இலக்குகளையும் பார்க்கவும்; சந்தேகத்திற்கிடமான வீழ்ச்சிகள் அறிவிப்பதற்கு முன் சரிபார்க்கப்படும்.',
+			'onboarding.alertsTitle' => 'உடனடி எச்சரிக்கைகள் & அமைதி நேரம்',
+			'onboarding.alertsBody' => 'விலை குறையும்போதும் இலக்கை எட்டும்போதும் கையிருப்பு வரும்போதும் உடனடி அறிவிப்பு பெறுங்கள்.',
+			'onboarding.openSourceTitle' => '100% ஓப்பன் சோர்ஸ் & வரம்பற்றது',
+			'onboarding.openSourceBody' => 'சந்தா இல்லை, கட்டணச் சுவர் இல்லை, விளம்பரம் இல்லை, பொருள் வரம்பு இல்லை. TrackUp-ன் அனைத்து அம்சங்களும் இலவசம்.',
+			'onboarding.notificationsTitle' => 'விலை குறைப்பு அறிவிப்புகளை அனுமதிக்கவும்',
+			'onboarding.notificationsBody' => 'விலை குறைந்தவுடன் அல்லது இலக்கை எட்டியவுடன் TrackUp உடனடியாக அறிவிக்க அறிவிப்புகளை இயக்கவும்.',
+			'onboarding.allowNotifications' => 'அறிவிப்புகளை அனுமதி',
+			'onboarding.notificationsEnabled' => 'அறிவிப்புகள் இயக்கப்பட்டன',
+			'onboarding.batteryTitle' => 'தடையற்ற பின்னணி சோதனைகள்',
+			'onboarding.batteryBody' => 'திட்டமிட்ட விலை சோதனைகள் நம்பகமாக இயங்க Android பேட்டரி மேம்படுத்தலில் TrackUp-ஐ Unrestricted என அமைக்கவும்.',
+			'onboarding.openBatterySettings' => 'பேட்டரி அமைப்புகளைத் திற',
+			'onboarding.batteryUnrestricted' => 'பேட்டரி Unrestricted',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'கோப்புறை காட்சி',
+			'home.listView' => 'பட்டியல் காட்சி',
+			'home.sortWatchlist' => 'பட்டியலை வரிசைப்படுத்து',
+			'home.notifications' => 'அறிவிப்புகள்',
+			'home.settings' => 'அமைப்புகள்',
+			'home.search' => 'தேடு',
+			'home.clearSelection' => 'தேர்வை நீக்கு',
+			'home.backToFolders' => 'கோப்புறைகளுக்குத் திரும்பு',
+			'home.selectAll' => 'அனைத்தையும் தேர்ந்தெடு',
+			'home.pauseSelected' => 'தேர்ந்தெடுத்ததை இடைநிறுத்து',
+			'home.resumeSelected' => 'தேர்ந்தெடுத்ததைத் தொடர்',
+			'home.deleteSelected' => 'தேர்ந்தெடுத்ததை நீக்கு',
+			'home.totalSaved' => 'மொத்த சேமிப்பு',
+			'home.checkAll' => 'அனைத்தையும் சரிபார்',
+			'home.tracked' => 'கண்காணிக்கப்படும்',
+			'home.priceDrops' => 'விலை குறைவு',
+			'home.lastCheck' => 'கடைசி சோதனை',
+			'home.filterAll' => 'அனைத்தும்',
+			'home.filterActive' => 'செயலில்',
+			'home.filterPriceDropped' => 'விலை குறைந்தது',
+			'home.filterTargetHit' => 'இலக்கு எட்டியது',
+			'home.filterErrors' => 'பிழைகள்',
+			'home.filterPaused' => 'இடைநிறுத்தப்பட்டது',
+			'home.trackProduct' => 'பொருளைக் கண்காணி',
+			'home.trackFirstProduct' => 'முதல் பொருளைக் கண்காணி',
+			'home.resetFilters' => 'வடிகட்டிகளை மீட்டமை',
+			'home.emptyTitle' => 'உங்கள் கண்காணிப்பு பட்டியல் தயார்',
+			'home.emptyBody' => 'கடை இணைப்பைச் சேர்த்து, உங்கள் சாதனத்தில் தனிப்பட்ட விலை கண்காணிப்பைத் தொடங்க பக்கத்தில் உள்ள விலையைத் தட்டவும்.',
+			'home.noMatchTitle' => 'பொருந்தும் உருப்படிகள் இல்லை',
+			'home.noMatchBody' => 'வடிகட்டிகளை மாற்றவும் அல்லது தேர்வை அழிக்கவும்.',
+			'home.checking' => 'சரிபார்க்கிறது...',
+			'trackSheet.title' => 'பொருளைக் கண்காணி',
+			'trackSheet.subtitle' => 'பக்கத்தைத் திறந்து விலையைத் தேர்ந்தெடுக்க எந்தக் கடையின் பொருள் இணைப்பையும் உள்ளிடவும் அல்லது ஒட்டவும்.',
+			'trackSheet.urlLabel' => 'பொருள் URL',
+			'trackSheet.pasteFromClipboard' => 'கிளிப்போர்டிலிருந்து ஒட்டு',
+			'trackSheet.continueLabel' => 'தொடர்க',
+			'trackSheet.clearUrl' => 'URL-ஐ அழி',
+			'trackSheet.invalidUrl' => 'சரியான http:// அல்லது https:// பொருள் URL-ஐ உள்ளிடவும்',
+			'trackSheet.emptyClipboard' => 'கிளிப்போர்டில் இணைப்பு எதுவும் இல்லை.',
+			'settings.title' => 'அமைப்புகள்',
+			'settings.appearance' => 'தோற்றம்',
+			'settings.theme' => 'தீம்',
+			'settings.themeSystem' => 'கணினி',
+			'settings.themeLight' => 'ஒளி',
+			'settings.themeDark' => 'இருள்',
+			'settings.dynamicColors' => 'டைனமிக் நிறங்கள்',
+			'settings.dynamicColorsSubtitle' => 'ஆதரிக்கப்படும்போது வால்பேப்பர் நிறத்துடன் பொருத்து',
+			'settings.accentTone' => 'சிறப்பு நிறம்',
+			'settings.language' => 'மொழி',
+			'settings.displaySize' => 'திரை அளவு (DPI)',
+			'settings.displaySizeSubtitle' => 'முழு செயலி முகப்பின் அளவை மாற்று',
+			'settings.trackingNotifications' => 'கண்காணிப்பு & அறிவிப்புகள்',
+			'settings.checkInterval' => 'சோதனை இடைவெளி',
+			'settings.defaultCurrency' => 'இயல்புநிலை நாணயம்',
+			'settings.lastBackgroundSweep' => 'கடைசி பின்னணி சோதனை',
+			'settings.noSweepYet' => 'இன்னும் பின்னணி சோதனை பதிவு செய்யப்படவில்லை',
+			'settings.headsUpPriceRises' => 'விலை உயர்வுக்கு உடனடி எச்சரிக்கை',
+			'settings.headsUpSubtitle' => 'முன்னுரிமை பாப்-அப் பேனர்களைக் காட்டு',
+			'settings.desktopWebView' => 'இயல்புநிலை டெஸ்க்டாப் WebView',
+			'settings.desktopWebViewSubtitle' => 'டெஸ்க்டாப் Chrome user-agent பயன்படுத்து',
+			'settings.adBlocker' => 'விளம்பரத் தடுப்பான்',
+			'settings.quietHours' => 'அமைதி நேரம்',
+			'settings.organizationApp' => 'அமைப்பு & செயலி',
+			'settings.manageTags' => 'குறிச்சொற்களை நிர்வகி',
+			'settings.backupRestore' => 'காப்புப்பிரதி & மீட்டெடுப்பு',
+			'settings.recentlyDeleted' => 'சமீபத்தில் நீக்கப்பட்டவை',
+			'settings.permissions' => 'அனுமதிகள்',
+			'settings.aboutTrackUp' => 'TrackUp பற்றி',
+			'permissions.title' => 'அனுமதிகள்',
+			'permissions.refreshStatus' => 'நிலையைப் புதுப்பி',
+			'permissions.priceDropNotifications' => 'விலை குறைப்பு அறிவிப்புகள்',
+			'permissions.priceDropNotificationsDesc' => 'விலை குறையும்போதும் இலக்கை எட்டும்போதும் பேனர்களைக் காட்ட TrackUp-ஐ அனுமதிக்கிறது.',
+			'permissions.enableNotifications' => 'அறிவிப்புகளை இயக்கு',
+			'permissions.granted' => 'அனுமதிக்கப்பட்டது',
+			'permissions.unrestrictedBackgroundChecks' => 'வரம்பற்ற பின்னணி சோதனைகள்',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'TrackUp-ஐ Unrestricted ஆக அமைக்க Android பேட்டரி அமைப்புகளைத் திறக்கிறது.',
+			'permissions.openBatterySettings' => 'பேட்டரி அமைப்புகளைத் திற',
+			'permissions.unrestricted' => 'Unrestricted',
+			'permissions.lastBackgroundSweep' => 'கடைசி பின்னணி சோதனை',
+			'permissions.openSystemSettings' => 'கணினி அமைப்புகளைத் திற',
+			'about.title' => 'TrackUp பற்றி',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'உங்கள் சாதனத்தில் 100% இயங்கும் முழுமையான ஓப்பன் சோர்ஸ், தனிப்பட்ட விலை கண்காணிப்பி. கணக்கு, விளம்பரம், தரவு சேகரிப்பு எதுவும் இல்லை.',
+			'about.builtBy' => 'உருவாக்கியவர்: புர்ஹானுதீன் போஹ்ரா',
+			'about.version' => 'பதிப்பு',
+			'about.diagnosticsDebug' => 'கண்டறிதல் & பிழைத்திருத்த கருவிகள்',
+			'about.sourceCode' => 'மூலக் குறியீடு',
+			'about.releasesUpdates' => 'வெளியீடுகள் & புதுப்பிப்புகள்',
+			'about.releasesSubtitle' => 'புதிய APK-களுக்கு GitHub Releases பார்க்கவும்',
+			'about.reportBug' => 'பிழையைப் புகாரளி அல்லது அம்சம் கேள்',
+			'about.reportBugSubtitle' => 'GitHub-இல் இஷ்யூ திற',
+			'about.license' => 'உரிமம்',
+			'about.licenseSubtitle' => 'Apache License 2.0',
+			'about.openSourceLicenses' => 'ஓப்பன்-சோர்ஸ் உரிமங்கள்',
+			'about.openSourceLicensesSubtitle' => 'மூன்றாம் தரப்பு தொகுப்பு அறிவிப்புகளைப் பார்',
+			'about.openLinkError' => 'உலாவியில் இணைப்பைத் திறக்க முடியவில்லை.',
+			'productDetails.current' => 'தற்போது',
+			'productDetails.target' => 'இலக்கு',
+			'productDetails.notSet' => 'அமைக்கவில்லை',
+			'productDetails.lowest' => ({required Object range}) => 'குறைந்தது (${range})',
+			'productDetails.highest' => ({required Object range}) => 'அதிகம் (${range})',
+			'productDetails.priceHistory' => 'விலை வரலாறு',
+			'productDetails.watchLog' => 'கண்காணிப்பு பதிவு',
+			'productDetails.checkNow' => 'இப்போது சரிபார்',
+			'productDetails.clearLog' => 'பதிவை அழி',
+			'productDetails.watchLogCleared' => 'கண்காணிப்பு பதிவு அழிக்கப்பட்டது.',
+			_ => null,
+		};
+	}
+}

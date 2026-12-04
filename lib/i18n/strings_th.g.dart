@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsTh extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsTh({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.th,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <th>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsTh _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsTh $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsTh(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$th common = _Translations$common$th._(_root);
+	@override late final _Translations$languagePicker$th languagePicker = _Translations$languagePicker$th._(_root);
+	@override late final _Translations$onboarding$th onboarding = _Translations$onboarding$th._(_root);
+	@override late final _Translations$home$th home = _Translations$home$th._(_root);
+	@override late final _Translations$trackSheet$th trackSheet = _Translations$trackSheet$th._(_root);
+	@override late final _Translations$settings$th settings = _Translations$settings$th._(_root);
+	@override late final _Translations$permissions$th permissions = _Translations$permissions$th._(_root);
+	@override late final _Translations$about$th about = _Translations$about$th._(_root);
+	@override late final _Translations$productDetails$th productDetails = _Translations$productDetails$th._(_root);
+}
+
+// Path: common
+class _Translations$common$th extends Translations$common$en {
+	_Translations$common$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'ยกเลิก';
+	@override String get save => 'บันทึก';
+	@override String get continueLabel => 'ดำเนินการต่อ';
+	@override String get close => 'ปิด';
+	@override String get search => 'ค้นหา';
+	@override String get clear => 'ล้าง';
+	@override String get done => 'เสร็จสิ้น';
+	@override String get reset => 'รีเซ็ต';
+	@override String get paste => 'วาง';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$th extends Translations$languagePicker$en {
+	_Translations$languagePicker$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เลือกภาษา';
+	@override String get searchHint => 'ค้นหาภาษาหรือภูมิภาค...';
+	@override String get defaultBadge => 'ค่าเริ่มต้น';
+}
+
+// Path: onboarding
+class _Translations$onboarding$th extends Translations$onboarding$en {
+	_Translations$onboarding$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'ข้าม';
+	@override String get next => 'ถัดไป';
+	@override String get getStarted => 'เริ่มต้นใช้งาน';
+	@override String get languageTitle => 'เลือกภาษาของคุณ';
+	@override String get languageBody => 'เลือกภาษาที่ต้องการสำหรับ TrackUp ค่าเริ่มต้นคือภาษาอังกฤษ และสามารถเปลี่ยนได้ทุกเมื่อในการตั้งค่า';
+	@override String get chooseLanguage => 'เปลี่ยนภาษา';
+	@override String get privateTitle => 'เป็นส่วนตัวตั้งแต่แรก';
+	@override String get privateBody => 'การดึงราคา การตรวจจับความผิดปกติ และประวัติราคาทั้งหมดอยู่บนอุปกรณ์ของคุณเท่านั้น — ไม่มีบัญชีหรือเซิร์ฟเวอร์ภายนอก';
+	@override String get pickerTitle => 'แตะราคาใดก็ได้ในทุกร้านค้า';
+	@override String get pickerBody => 'เปิดร้านค้าใน TrackUp ได้โดยตรง ปิดป๊อปอัปคุกกี้อัตโนมัติ และแตะราคาที่ต้องการติดตามได้เลย';
+	@override String get chartsTitle => 'กราฟอัจฉริยะและการป้องกัน';
+	@override String get chartsBody => 'ดูแนวโน้มราคา 365 วันและราคาเป้าหมาย โดยการลดราคาที่น่าสงสัยจะถูกตรวจสอบอัตโนมัติก่อนแจ้งเตือน';
+	@override String get alertsTitle => 'แจ้งเตือนทันทีพร้อมชั่วโมงเงียบ';
+	@override String get alertsBody => 'รับการแจ้งเตือนทันทีเมื่อราคาลดลง ถึงเป้าหมาย หรือมีสินค้ากลับเข้าสต็อก พร้อมตั้งค่าชั่วโมงเงียบ';
+	@override String get openSourceTitle => 'โอเพ่นซอร์ส 100% และไม่จำกัด';
+	@override String get openSourceBody => 'ไม่มีค่าสมัคร ไม่มีโฆษณา และไม่จำกัดจำนวนสินค้า ทุกฟีเจอร์ใน TrackUp ใช้งานได้ฟรีทั้งหมด';
+	@override String get notificationsTitle => 'อนุญาตการแจ้งเตือนราคาลดลง';
+	@override String get notificationsBody => 'เปิดการแจ้งเตือนเพื่อให้ TrackUp แจ้งคุณทันทีเมื่อสินค้าลดราคา ถึงเป้าหมาย หรือกลับมามีสินค้า';
+	@override String get allowNotifications => 'อนุญาตการแจ้งเตือน';
+	@override String get notificationsEnabled => 'เปิดการแจ้งเตือนแล้ว';
+	@override String get batteryTitle => 'ตรวจสอบเบื้องหลังแบบไม่จำกัด';
+	@override String get batteryBody => 'ตั้งค่า TrackUp เป็น «ไม่มีข้อจำกัด» ในการเพิ่มประสิทธิภาพแบตเตอรี่ Android เพื่อให้ตรวจสอบราคาได้ต่อเนื่อง';
+	@override String get openBatterySettings => 'เปิดการตั้งค่าแบตเตอรี่';
+	@override String get batteryUnrestricted => 'แบตเตอรี่ไม่มีข้อจำกัดแล้ว';
+}
+
+// Path: home
+class _Translations$home$th extends Translations$home$en {
+	_Translations$home$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'มุมมองโฟลเดอร์';
+	@override String get listView => 'มุมมองรายการ';
+	@override String get sortWatchlist => 'เรียงลำดับ';
+	@override String get notifications => 'การแจ้งเตือน';
+	@override String get settings => 'การตั้งค่า';
+	@override String get search => 'ค้นหา';
+	@override String get clearSelection => 'ล้างที่เลือก';
+	@override String get backToFolders => 'กลับไปโฟลเดอร์';
+	@override String get selectAll => 'เลือกทั้งหมด';
+	@override String get pauseSelected => 'หยุดชั่วคราวที่เลือก';
+	@override String get resumeSelected => 'ทำต่อที่เลือก';
+	@override String get deleteSelected => 'ลบที่เลือก';
+	@override String get totalSaved => 'ประหยัดรวม';
+	@override String get checkAll => 'ตรวจสอบทั้งหมด';
+	@override String get tracked => 'กำลังติดตาม';
+	@override String get priceDrops => 'ราคาลดลง';
+	@override String get lastCheck => 'ตรวจล่าสุด';
+	@override String get filterAll => 'ทั้งหมด';
+	@override String get filterActive => 'ใช้งานอยู่';
+	@override String get filterPriceDropped => 'ราคาลดลง';
+	@override String get filterTargetHit => 'ถึงเป้าหมาย';
+	@override String get filterErrors => 'ข้อผิดพลาด';
+	@override String get filterPaused => 'หยุดชั่วคราว';
+	@override String get trackProduct => 'ติดตามสินค้า';
+	@override String get trackFirstProduct => 'ติดตามสินค้าชิ้นแรก';
+	@override String get resetFilters => 'รีเซ็ตตัวกรอง';
+	@override String get emptyTitle => 'รายการติดตามของคุณพร้อมแล้ว';
+	@override String get emptyBody => 'เพิ่มลิงก์ร้านค้าแล้วแตะราคาบนหน้าเว็บเพื่อเริ่มติดตามราคาอย่างเป็นส่วนตัวบนอุปกรณ์ของคุณ';
+	@override String get noMatchTitle => 'ไม่พบรายการที่ตรงกัน';
+	@override String get noMatchBody => 'ลองเปลี่ยนตัวกรองหรือล้างรายการที่เลือก';
+	@override String get checking => 'กำลังตรวจ...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$th extends Translations$trackSheet$en {
+	_Translations$trackSheet$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ติดตามสินค้า';
+	@override String get subtitle => 'ป้อนหรือวางลิงก์สินค้าจากร้านค้าใดก็ได้เพื่อเปิดหน้าเว็บและเลือกราคา';
+	@override String get urlLabel => 'URL สินค้า';
+	@override String get pasteFromClipboard => 'วางจากคลิปบอร์ด';
+	@override String get continueLabel => 'ดำเนินการต่อ';
+	@override String get clearUrl => 'ล้าง URL';
+	@override String get invalidUrl => 'กรุณาใส่ URL http:// หรือ https:// ที่ถูกต้อง';
+	@override String get emptyClipboard => 'ไม่พบลิงก์ในคลิปบอร์ด';
+}
+
+// Path: settings
+class _Translations$settings$th extends Translations$settings$en {
+	_Translations$settings$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'การตั้งค่า';
+	@override String get appearance => 'รูปลักษณ์';
+	@override String get theme => 'ธีม';
+	@override String get themeSystem => 'ตามระบบ';
+	@override String get themeLight => 'สว่าง';
+	@override String get themeDark => 'มืด';
+	@override String get dynamicColors => 'สีไดนามิก';
+	@override String get dynamicColorsSubtitle => 'ปรับสีให้เข้ากับวอลเปเปอร์เมื่อรองรับ';
+	@override String get accentTone => 'สีเน้น';
+	@override String get language => 'ภาษา';
+	@override String get displaySize => 'ขนาดการแสดงผล (DPI)';
+	@override String get displaySizeSubtitle => 'ปรับขนาดอินเทอร์เฟซของทั้งแอป';
+	@override String get trackingNotifications => 'การติดตามและการแจ้งเตือน';
+	@override String get checkInterval => 'ความถี่ในการตรวจ';
+	@override String get defaultCurrency => 'สกุลเงินเริ่มต้น';
+	@override String get lastBackgroundSweep => 'การตรวจเบื้องหลังล่าสุด';
+	@override String get noSweepYet => 'ยังไม่มีประวัติการตรวจเบื้องหลัง';
+	@override String get headsUpPriceRises => 'แจ้งเตือนป๊อปอัปเมื่อราคาขึ้น';
+	@override String get headsUpSubtitle => 'แสดงแบนเนอร์แจ้งเตือนสำคัญ';
+	@override String get desktopWebView => 'มุมมองเดสก์ท็อปเริ่มต้น';
+	@override String get desktopWebViewSubtitle => 'ใช้ Chrome user-agent ของเดสก์ท็อป';
+	@override String get adBlocker => 'ตัวบล็อกโฆษณา';
+	@override String get quietHours => 'ชั่วโมงเงียบ';
+	@override String get organizationApp => 'การจัดระเบียบและแอป';
+	@override String get manageTags => 'จัดการแท็ก';
+	@override String get backupRestore => 'สำรองและกู้คืนข้อมูล';
+	@override String get recentlyDeleted => 'ที่เพิ่งลบ';
+	@override String get permissions => 'สิทธิ์การใช้งาน';
+	@override String get aboutTrackUp => 'เกี่ยวกับ TrackUp';
+}
+
+// Path: permissions
+class _Translations$permissions$th extends Translations$permissions$en {
+	_Translations$permissions$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'สิทธิ์การใช้งาน';
+	@override String get refreshStatus => 'รีเฟรชสถานะ';
+	@override String get priceDropNotifications => 'การแจ้งเตือนราคาลดลง';
+	@override String get priceDropNotificationsDesc => 'อนุญาตให้ TrackUp แสดงแจ้งเตือนเมื่อราคาลดลงหรือถึงเป้าหมาย';
+	@override String get enableNotifications => 'เปิดการแจ้งเตือน';
+	@override String get granted => 'อนุญาตแล้ว';
+	@override String get unrestrictedBackgroundChecks => 'การตรวจเบื้องหลังแบบไม่จำกัด';
+	@override String get unrestrictedBackgroundChecksDesc => 'เปิดการตั้งค่าแบตเตอรี่ Android เพื่อตั้ง TrackUp เป็นไม่มีข้อจำกัด';
+	@override String get openBatterySettings => 'เปิดการตั้งค่าแบตเตอรี่';
+	@override String get unrestricted => 'ไม่มีข้อจำกัด';
+	@override String get lastBackgroundSweep => 'การตรวจเบื้องหลังล่าสุด';
+	@override String get openSystemSettings => 'เปิดการตั้งค่าระบบ';
+}
+
+// Path: about
+class _Translations$about$th extends Translations$about$en {
+	_Translations$about$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เกี่ยวกับ TrackUp';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'แอปติดตามราคาแบบโอเพ่นซอร์สและเป็นส่วนตัว ทำงานบนเครื่องของคุณ 100% ไม่มีบัญชี ไม่มีโฆษณา และไม่เก็บข้อมูล';
+	@override String get builtBy => 'พัฒนาโดย Burhanuddin Bohra';
+	@override String get version => 'เวอร์ชัน';
+	@override String get diagnosticsDebug => 'เครื่องมือวินิจฉัยและดีบัก';
+	@override String get sourceCode => 'ซอร์สโค้ด';
+	@override String get releasesUpdates => 'เวอร์ชันและการอัปเดต';
+	@override String get releasesSubtitle => 'ดู APK ล่าสุดได้ใน GitHub Releases';
+	@override String get reportBug => 'แจ้งปัญหาหรือแนะนำฟีเจอร์';
+	@override String get reportBugSubtitle => 'เปิด issue บน GitHub';
+	@override String get license => 'สัญญาอนุญาต';
+	@override String get licenseSubtitle => 'Apache License 2.0';
+	@override String get openSourceLicenses => 'สัญญาอนุญาตโอเพ่นซอร์ส';
+	@override String get openSourceLicensesSubtitle => 'ดูรายละเอียดแพ็กเกจภายนอก';
+	@override String get openLinkError => 'ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้';
+}
+
+// Path: productDetails
+class _Translations$productDetails$th extends Translations$productDetails$en {
+	_Translations$productDetails$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'ปัจจุบัน';
+	@override String get target => 'เป้าหมาย';
+	@override String get notSet => 'ยังไม่ตั้งค่า';
+	@override String lowest({required Object range}) => 'ต่ำสุด (${range})';
+	@override String highest({required Object range}) => 'สูงสุด (${range})';
+	@override String get priceHistory => 'ประวัติราคา';
+	@override String get watchLog => 'บันทึกการตรวจ';
+	@override String get checkNow => 'ตรวจตอนนี้';
+	@override String get clearLog => 'ล้างบันทึก';
+	@override String get watchLogCleared => 'ล้างบันทึกการตรวจแล้ว';
+}
+
+/// The flat map containing all translations for locale <th>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsTh {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'ยกเลิก',
+			'common.save' => 'บันทึก',
+			'common.continueLabel' => 'ดำเนินการต่อ',
+			'common.close' => 'ปิด',
+			'common.search' => 'ค้นหา',
+			'common.clear' => 'ล้าง',
+			'common.done' => 'เสร็จสิ้น',
+			'common.reset' => 'รีเซ็ต',
+			'common.paste' => 'วาง',
+			'languagePicker.title' => 'เลือกภาษา',
+			'languagePicker.searchHint' => 'ค้นหาภาษาหรือภูมิภาค...',
+			'languagePicker.defaultBadge' => 'ค่าเริ่มต้น',
+			'onboarding.skip' => 'ข้าม',
+			'onboarding.next' => 'ถัดไป',
+			'onboarding.getStarted' => 'เริ่มต้นใช้งาน',
+			'onboarding.languageTitle' => 'เลือกภาษาของคุณ',
+			'onboarding.languageBody' => 'เลือกภาษาที่ต้องการสำหรับ TrackUp ค่าเริ่มต้นคือภาษาอังกฤษ และสามารถเปลี่ยนได้ทุกเมื่อในการตั้งค่า',
+			'onboarding.chooseLanguage' => 'เปลี่ยนภาษา',
+			'onboarding.privateTitle' => 'เป็นส่วนตัวตั้งแต่แรก',
+			'onboarding.privateBody' => 'การดึงราคา การตรวจจับความผิดปกติ และประวัติราคาทั้งหมดอยู่บนอุปกรณ์ของคุณเท่านั้น — ไม่มีบัญชีหรือเซิร์ฟเวอร์ภายนอก',
+			'onboarding.pickerTitle' => 'แตะราคาใดก็ได้ในทุกร้านค้า',
+			'onboarding.pickerBody' => 'เปิดร้านค้าใน TrackUp ได้โดยตรง ปิดป๊อปอัปคุกกี้อัตโนมัติ และแตะราคาที่ต้องการติดตามได้เลย',
+			'onboarding.chartsTitle' => 'กราฟอัจฉริยะและการป้องกัน',
+			'onboarding.chartsBody' => 'ดูแนวโน้มราคา 365 วันและราคาเป้าหมาย โดยการลดราคาที่น่าสงสัยจะถูกตรวจสอบอัตโนมัติก่อนแจ้งเตือน',
+			'onboarding.alertsTitle' => 'แจ้งเตือนทันทีพร้อมชั่วโมงเงียบ',
+			'onboarding.alertsBody' => 'รับการแจ้งเตือนทันทีเมื่อราคาลดลง ถึงเป้าหมาย หรือมีสินค้ากลับเข้าสต็อก พร้อมตั้งค่าชั่วโมงเงียบ',
+			'onboarding.openSourceTitle' => 'โอเพ่นซอร์ส 100% และไม่จำกัด',
+			'onboarding.openSourceBody' => 'ไม่มีค่าสมัคร ไม่มีโฆษณา และไม่จำกัดจำนวนสินค้า ทุกฟีเจอร์ใน TrackUp ใช้งานได้ฟรีทั้งหมด',
+			'onboarding.notificationsTitle' => 'อนุญาตการแจ้งเตือนราคาลดลง',
+			'onboarding.notificationsBody' => 'เปิดการแจ้งเตือนเพื่อให้ TrackUp แจ้งคุณทันทีเมื่อสินค้าลดราคา ถึงเป้าหมาย หรือกลับมามีสินค้า',
+			'onboarding.allowNotifications' => 'อนุญาตการแจ้งเตือน',
+			'onboarding.notificationsEnabled' => 'เปิดการแจ้งเตือนแล้ว',
+			'onboarding.batteryTitle' => 'ตรวจสอบเบื้องหลังแบบไม่จำกัด',
+			'onboarding.batteryBody' => 'ตั้งค่า TrackUp เป็น «ไม่มีข้อจำกัด» ในการเพิ่มประสิทธิภาพแบตเตอรี่ Android เพื่อให้ตรวจสอบราคาได้ต่อเนื่อง',
+			'onboarding.openBatterySettings' => 'เปิดการตั้งค่าแบตเตอรี่',
+			'onboarding.batteryUnrestricted' => 'แบตเตอรี่ไม่มีข้อจำกัดแล้ว',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'มุมมองโฟลเดอร์',
+			'home.listView' => 'มุมมองรายการ',
+			'home.sortWatchlist' => 'เรียงลำดับ',
+			'home.notifications' => 'การแจ้งเตือน',
+			'home.settings' => 'การตั้งค่า',
+			'home.search' => 'ค้นหา',
+			'home.clearSelection' => 'ล้างที่เลือก',
+			'home.backToFolders' => 'กลับไปโฟลเดอร์',
+			'home.selectAll' => 'เลือกทั้งหมด',
+			'home.pauseSelected' => 'หยุดชั่วคราวที่เลือก',
+			'home.resumeSelected' => 'ทำต่อที่เลือก',
+			'home.deleteSelected' => 'ลบที่เลือก',
+			'home.totalSaved' => 'ประหยัดรวม',
+			'home.checkAll' => 'ตรวจสอบทั้งหมด',
+			'home.tracked' => 'กำลังติดตาม',
+			'home.priceDrops' => 'ราคาลดลง',
+			'home.lastCheck' => 'ตรวจล่าสุด',
+			'home.filterAll' => 'ทั้งหมด',
+			'home.filterActive' => 'ใช้งานอยู่',
+			'home.filterPriceDropped' => 'ราคาลดลง',
+			'home.filterTargetHit' => 'ถึงเป้าหมาย',
+			'home.filterErrors' => 'ข้อผิดพลาด',
+			'home.filterPaused' => 'หยุดชั่วคราว',
+			'home.trackProduct' => 'ติดตามสินค้า',
+			'home.trackFirstProduct' => 'ติดตามสินค้าชิ้นแรก',
+			'home.resetFilters' => 'รีเซ็ตตัวกรอง',
+			'home.emptyTitle' => 'รายการติดตามของคุณพร้อมแล้ว',
+			'home.emptyBody' => 'เพิ่มลิงก์ร้านค้าแล้วแตะราคาบนหน้าเว็บเพื่อเริ่มติดตามราคาอย่างเป็นส่วนตัวบนอุปกรณ์ของคุณ',
+			'home.noMatchTitle' => 'ไม่พบรายการที่ตรงกัน',
+			'home.noMatchBody' => 'ลองเปลี่ยนตัวกรองหรือล้างรายการที่เลือก',
+			'home.checking' => 'กำลังตรวจ...',
+			'trackSheet.title' => 'ติดตามสินค้า',
+			'trackSheet.subtitle' => 'ป้อนหรือวางลิงก์สินค้าจากร้านค้าใดก็ได้เพื่อเปิดหน้าเว็บและเลือกราคา',
+			'trackSheet.urlLabel' => 'URL สินค้า',
+			'trackSheet.pasteFromClipboard' => 'วางจากคลิปบอร์ด',
+			'trackSheet.continueLabel' => 'ดำเนินการต่อ',
+			'trackSheet.clearUrl' => 'ล้าง URL',
+			'trackSheet.invalidUrl' => 'กรุณาใส่ URL http:// หรือ https:// ที่ถูกต้อง',
+			'trackSheet.emptyClipboard' => 'ไม่พบลิงก์ในคลิปบอร์ด',
+			'settings.title' => 'การตั้งค่า',
+			'settings.appearance' => 'รูปลักษณ์',
+			'settings.theme' => 'ธีม',
+			'settings.themeSystem' => 'ตามระบบ',
+			'settings.themeLight' => 'สว่าง',
+			'settings.themeDark' => 'มืด',
+			'settings.dynamicColors' => 'สีไดนามิก',
+			'settings.dynamicColorsSubtitle' => 'ปรับสีให้เข้ากับวอลเปเปอร์เมื่อรองรับ',
+			'settings.accentTone' => 'สีเน้น',
+			'settings.language' => 'ภาษา',
+			'settings.displaySize' => 'ขนาดการแสดงผล (DPI)',
+			'settings.displaySizeSubtitle' => 'ปรับขนาดอินเทอร์เฟซของทั้งแอป',
+			'settings.trackingNotifications' => 'การติดตามและการแจ้งเตือน',
+			'settings.checkInterval' => 'ความถี่ในการตรวจ',
+			'settings.defaultCurrency' => 'สกุลเงินเริ่มต้น',
+			'settings.lastBackgroundSweep' => 'การตรวจเบื้องหลังล่าสุด',
+			'settings.noSweepYet' => 'ยังไม่มีประวัติการตรวจเบื้องหลัง',
+			'settings.headsUpPriceRises' => 'แจ้งเตือนป๊อปอัปเมื่อราคาขึ้น',
+			'settings.headsUpSubtitle' => 'แสดงแบนเนอร์แจ้งเตือนสำคัญ',
+			'settings.desktopWebView' => 'มุมมองเดสก์ท็อปเริ่มต้น',
+			'settings.desktopWebViewSubtitle' => 'ใช้ Chrome user-agent ของเดสก์ท็อป',
+			'settings.adBlocker' => 'ตัวบล็อกโฆษณา',
+			'settings.quietHours' => 'ชั่วโมงเงียบ',
+			'settings.organizationApp' => 'การจัดระเบียบและแอป',
+			'settings.manageTags' => 'จัดการแท็ก',
+			'settings.backupRestore' => 'สำรองและกู้คืนข้อมูล',
+			'settings.recentlyDeleted' => 'ที่เพิ่งลบ',
+			'settings.permissions' => 'สิทธิ์การใช้งาน',
+			'settings.aboutTrackUp' => 'เกี่ยวกับ TrackUp',
+			'permissions.title' => 'สิทธิ์การใช้งาน',
+			'permissions.refreshStatus' => 'รีเฟรชสถานะ',
+			'permissions.priceDropNotifications' => 'การแจ้งเตือนราคาลดลง',
+			'permissions.priceDropNotificationsDesc' => 'อนุญาตให้ TrackUp แสดงแจ้งเตือนเมื่อราคาลดลงหรือถึงเป้าหมาย',
+			'permissions.enableNotifications' => 'เปิดการแจ้งเตือน',
+			'permissions.granted' => 'อนุญาตแล้ว',
+			'permissions.unrestrictedBackgroundChecks' => 'การตรวจเบื้องหลังแบบไม่จำกัด',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'เปิดการตั้งค่าแบตเตอรี่ Android เพื่อตั้ง TrackUp เป็นไม่มีข้อจำกัด',
+			'permissions.openBatterySettings' => 'เปิดการตั้งค่าแบตเตอรี่',
+			'permissions.unrestricted' => 'ไม่มีข้อจำกัด',
+			'permissions.lastBackgroundSweep' => 'การตรวจเบื้องหลังล่าสุด',
+			'permissions.openSystemSettings' => 'เปิดการตั้งค่าระบบ',
+			'about.title' => 'เกี่ยวกับ TrackUp',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'แอปติดตามราคาแบบโอเพ่นซอร์สและเป็นส่วนตัว ทำงานบนเครื่องของคุณ 100% ไม่มีบัญชี ไม่มีโฆษณา และไม่เก็บข้อมูล',
+			'about.builtBy' => 'พัฒนาโดย Burhanuddin Bohra',
+			'about.version' => 'เวอร์ชัน',
+			'about.diagnosticsDebug' => 'เครื่องมือวินิจฉัยและดีบัก',
+			'about.sourceCode' => 'ซอร์สโค้ด',
+			'about.releasesUpdates' => 'เวอร์ชันและการอัปเดต',
+			'about.releasesSubtitle' => 'ดู APK ล่าสุดได้ใน GitHub Releases',
+			'about.reportBug' => 'แจ้งปัญหาหรือแนะนำฟีเจอร์',
+			'about.reportBugSubtitle' => 'เปิด issue บน GitHub',
+			'about.license' => 'สัญญาอนุญาต',
+			'about.licenseSubtitle' => 'Apache License 2.0',
+			'about.openSourceLicenses' => 'สัญญาอนุญาตโอเพ่นซอร์ส',
+			'about.openSourceLicensesSubtitle' => 'ดูรายละเอียดแพ็กเกจภายนอก',
+			'about.openLinkError' => 'ไม่สามารถเปิดลิงก์ในเบราว์เซอร์ได้',
+			'productDetails.current' => 'ปัจจุบัน',
+			'productDetails.target' => 'เป้าหมาย',
+			'productDetails.notSet' => 'ยังไม่ตั้งค่า',
+			'productDetails.lowest' => ({required Object range}) => 'ต่ำสุด (${range})',
+			'productDetails.highest' => ({required Object range}) => 'สูงสุด (${range})',
+			'productDetails.priceHistory' => 'ประวัติราคา',
+			'productDetails.watchLog' => 'บันทึกการตรวจ',
+			'productDetails.checkNow' => 'ตรวจตอนนี้',
+			'productDetails.clearLog' => 'ล้างบันทึก',
+			'productDetails.watchLogCleared' => 'ล้างบันทึกการตรวจแล้ว',
+			_ => null,
+		};
+	}
+}

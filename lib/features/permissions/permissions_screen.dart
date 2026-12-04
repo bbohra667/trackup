@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
+import '../../i18n/supported_languages.dart';
 
 /// Diagnostic checklist guiding users through notification access, Play-safe
 /// battery optimization deep-links, and background sweep health.
@@ -105,6 +106,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = tr(context);
     final brightness = Theme.of(context).brightness;
     final accent = context.accentTones;
     final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
@@ -115,10 +117,10 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Permissions'),
+        title: Text(strings.permissions.title),
         actions: [
           IconButton(
-            tooltip: 'Refresh Status',
+            tooltip: strings.permissions.refreshStatus,
             onPressed: () {
               ref.invalidate(lastBackgroundSweepProvider);
               _refreshStatuses();
@@ -132,13 +134,13 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
         children: [
           _PermissionCard(
             icon: Icons.notifications_active_outlined,
-            title: 'Price Drop Notifications',
-            description: 'Allows TrackUp to pop heads-up banners when prices drop or reach your target.',
+            title: strings.permissions.priceDropNotifications,
+            description: strings.permissions.priceDropNotificationsDesc,
             isGranted: _notificationStatus.isGranted,
             isLoading: _loading,
             actionLabel: _notificationStatus.isGranted
-                ? 'Granted'
-                : 'Enable Notifications',
+                ? strings.permissions.granted
+                : strings.permissions.enableNotifications,
             onAction: _notificationStatus.isGranted
                 ? null
                 : _requestNotification,
@@ -147,13 +149,13 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
             const SizedBox(height: 12),
             _PermissionCard(
               icon: Icons.battery_saver_rounded,
-              title: 'Unrestricted Background Checks',
-              description: 'Opens Android Battery Optimization settings so you can set TrackUp to Unrestricted.',
+              title: strings.permissions.unrestrictedBackgroundChecks,
+              description: strings.permissions.unrestrictedBackgroundChecksDesc,
               isGranted: _batteryUnrestricted,
               isLoading: _loading,
               actionLabel: _batteryUnrestricted
-                  ? 'Unrestricted'
-                  : 'Open Battery Settings',
+                  ? strings.permissions.unrestricted
+                  : strings.permissions.openBatterySettings,
               onAction: _batteryUnrestricted ? null : _openBatterySettings,
             ),
           ],
@@ -161,7 +163,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
           Card(
             child: ListTile(
               leading: const Icon(Icons.sync_rounded),
-              title: const Text('Last Background Sweep'),
+              title: Text(strings.permissions.lastBackgroundSweep),
               subtitle: Text(sweepSummary),
             ),
           ),
@@ -183,7 +185,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
           OutlinedButton.icon(
             onPressed: _isMobilePlatform ? openAppSettings : null,
             icon: const Icon(Icons.settings_applications_outlined),
-            label: const Text('Open System Settings'),
+            label: Text(strings.permissions.openSystemSettings),
           ),
         ],
       ),

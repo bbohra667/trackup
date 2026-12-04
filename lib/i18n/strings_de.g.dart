@@ -1,0 +1,431 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TranslationsDe extends Translations with BaseTranslations<AppLocale, Translations> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [AppLocale.build] is preferred.
+	TranslationsDe({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: AppLocale.de,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <de>.
+	final TranslationMetadata<AppLocale, Translations> _meta;
+	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TranslationsDe _root = this; // ignore: unused_field
+
+	@override 
+	TranslationsDe $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsDe(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _Translations$common$de common = _Translations$common$de._(_root);
+	@override late final _Translations$languagePicker$de languagePicker = _Translations$languagePicker$de._(_root);
+	@override late final _Translations$onboarding$de onboarding = _Translations$onboarding$de._(_root);
+	@override late final _Translations$home$de home = _Translations$home$de._(_root);
+	@override late final _Translations$trackSheet$de trackSheet = _Translations$trackSheet$de._(_root);
+	@override late final _Translations$settings$de settings = _Translations$settings$de._(_root);
+	@override late final _Translations$permissions$de permissions = _Translations$permissions$de._(_root);
+	@override late final _Translations$about$de about = _Translations$about$de._(_root);
+	@override late final _Translations$productDetails$de productDetails = _Translations$productDetails$de._(_root);
+}
+
+// Path: common
+class _Translations$common$de extends Translations$common$en {
+	_Translations$common$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancel => 'Abbrechen';
+	@override String get save => 'Speichern';
+	@override String get continueLabel => 'Weiter';
+	@override String get close => 'Schließen';
+	@override String get search => 'Suchen';
+	@override String get clear => 'Leeren';
+	@override String get done => 'Fertig';
+	@override String get reset => 'Zurücksetzen';
+	@override String get paste => 'Einfügen';
+}
+
+// Path: languagePicker
+class _Translations$languagePicker$de extends Translations$languagePicker$en {
+	_Translations$languagePicker$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sprache wählen';
+	@override String get searchHint => 'Sprache oder Region suchen...';
+	@override String get defaultBadge => 'Standard';
+}
+
+// Path: onboarding
+class _Translations$onboarding$de extends Translations$onboarding$en {
+	_Translations$onboarding$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get skip => 'Überspringen';
+	@override String get next => 'Weiter';
+	@override String get getStarted => 'Los geht\'s';
+	@override String get languageTitle => 'Sprache wählen';
+	@override String get languageBody => 'Wähle deine bevorzugte Sprache für TrackUp. Englisch ist standardmäßig eingestellt und lässt sich jederzeit in den Einstellungen ändern.';
+	@override String get chooseLanguage => 'Sprache ändern';
+	@override String get privateTitle => 'Datenschutz ab Werk';
+	@override String get privateBody => 'Preisabfrage, Anomalieerkennung und Preisverlauf bleiben komplett lokal auf deinem Gerät — ohne Konten oder Server.';
+	@override String get pickerTitle => 'Jeden Preis antippen';
+	@override String get pickerBody => 'Surfe direkt in TrackUp, schließe Cookie-Banner automatisch und tippe einfach auf den Preis, um ihn zu verfolgen.';
+	@override String get chartsTitle => 'Smarte Diagramme & Schutz';
+	@override String get chartsBody => 'Analysiere 365-Tage-Preistrends und Zielpreise, während verdächtige Preissprünge automatisch geprüft werden.';
+	@override String get alertsTitle => 'Sofort-Alarme & Ruhezeiten';
+	@override String get alertsBody => 'Erhalte Benachrichtigungen bei Preissenkungen, Zielpreisen oder Verfügbarkeit — mit Ruhezeiten und Deal-Karten.';
+	@override String get openSourceTitle => '100% Open Source & Unbegrenzt';
+	@override String get openSourceBody => 'Keine Abos, keine Paywalls, keine Werbung und keine Limits. Alle Funktionen von TrackUp sind kostenlos.';
+	@override String get notificationsTitle => 'Preisalarme erlauben';
+	@override String get notificationsBody => 'Aktiviere Benachrichtigungen, damit dich TrackUp sofort informiert, wenn ein Preis fällt oder dein Ziel erreicht.';
+	@override String get allowNotifications => 'Benachrichtigungen erlauben';
+	@override String get notificationsEnabled => 'Benachrichtigungen aktiv';
+	@override String get batteryTitle => 'Uneingeschränkte Hintergrundprüfungen';
+	@override String get batteryBody => 'Stelle TrackUp in den Android-Akku-Einstellungen auf „Uneingeschränkt“, damit geplante Preischecks zuverlässig laufen.';
+	@override String get openBatterySettings => 'Akku-Einstellungen öffnen';
+	@override String get batteryUnrestricted => 'Akku uneingeschränkt';
+}
+
+// Path: home
+class _Translations$home$de extends Translations$home$en {
+	_Translations$home$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TrackUp';
+	@override String get folderView => 'Ordneransicht';
+	@override String get listView => 'Listenansicht';
+	@override String get sortWatchlist => 'Liste sortieren';
+	@override String get notifications => 'Benachrichtigungen';
+	@override String get settings => 'Einstellungen';
+	@override String get search => 'Suchen';
+	@override String get clearSelection => 'Auswahl aufheben';
+	@override String get backToFolders => 'Zurück zu Ordnern';
+	@override String get selectAll => 'Alle auswählen';
+	@override String get pauseSelected => 'Auswahl pausieren';
+	@override String get resumeSelected => 'Auswahl fortsetzen';
+	@override String get deleteSelected => 'Auswahl löschen';
+	@override String get totalSaved => 'Gesamt gespart';
+	@override String get checkAll => 'Alle prüfen';
+	@override String get tracked => 'Verfolgt';
+	@override String get priceDrops => 'Preissenkungen';
+	@override String get lastCheck => 'Letzte Prüfung';
+	@override String get filterAll => 'Alle';
+	@override String get filterActive => 'Aktiv';
+	@override String get filterPriceDropped => 'Gesunken';
+	@override String get filterTargetHit => 'Ziel erreicht';
+	@override String get filterErrors => 'Fehler';
+	@override String get filterPaused => 'Pausiert';
+	@override String get trackProduct => 'Produkt verfolgen';
+	@override String get trackFirstProduct => 'Erstes Produkt verfolgen';
+	@override String get resetFilters => 'Filter zurücksetzen';
+	@override String get emptyTitle => 'Deine Merkliste ist bereit';
+	@override String get emptyBody => 'Füge einen Shop-Link hinzu und tippe auf den Preis auf der Seite, um lokal die Überwachung zu starten.';
+	@override String get noMatchTitle => 'Keine passenden Einträge';
+	@override String get noMatchBody => 'Wechsle die Filter oder hebe deine aktive Auswahl auf.';
+	@override String get checking => 'Prüfe...';
+}
+
+// Path: trackSheet
+class _Translations$trackSheet$de extends Translations$trackSheet$en {
+	_Translations$trackSheet$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Produkt verfolgen';
+	@override String get subtitle => 'Gib einen Produktlink ein oder füge ihn ein, um die Seite zu laden und den Preis zu wählen.';
+	@override String get urlLabel => 'Produkt-URL';
+	@override String get pasteFromClipboard => 'Aus Zwischenablage einfügen';
+	@override String get continueLabel => 'Weiter';
+	@override String get clearUrl => 'URL löschen';
+	@override String get invalidUrl => 'Gültige http:// oder https:// Produkt-URL eingeben';
+	@override String get emptyClipboard => 'Zwischenablage enthält keinen Link.';
+}
+
+// Path: settings
+class _Translations$settings$de extends Translations$settings$en {
+	_Translations$settings$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Einstellungen';
+	@override String get appearance => 'Darstellung';
+	@override String get theme => 'Design';
+	@override String get themeSystem => 'System';
+	@override String get themeLight => 'Hell';
+	@override String get themeDark => 'Dunkel';
+	@override String get dynamicColors => 'Dynamische Farben';
+	@override String get dynamicColorsSubtitle => 'Hintergrundfarben übernehmen, falls unterstützt';
+	@override String get accentTone => 'Akzentfarbe';
+	@override String get language => 'Sprache';
+	@override String get displaySize => 'Anzeigegröße (DPI)';
+	@override String get displaySizeSubtitle => 'Gesamte App-Oberfläche skalieren';
+	@override String get trackingNotifications => 'Tracking & Benachrichtigungen';
+	@override String get checkInterval => 'Prüfintervall';
+	@override String get defaultCurrency => 'Standardwährung';
+	@override String get lastBackgroundSweep => 'Letzter Hintergrundlauf';
+	@override String get noSweepYet => 'Noch kein Hintergrundlauf aufgezeichnet';
+	@override String get headsUpPriceRises => 'Pop-up bei Preisanstieg';
+	@override String get headsUpSubtitle => 'Prioritätsbanner anzeigen';
+	@override String get desktopWebView => 'Desktop-WebView Standard';
+	@override String get desktopWebViewSubtitle => 'Desktop-Chrome-User-Agent verwenden';
+	@override String get adBlocker => 'Werbeblocker';
+	@override String get quietHours => 'Ruhezeiten';
+	@override String get organizationApp => 'Organisation & App';
+	@override String get manageTags => 'Tags verwalten';
+	@override String get backupRestore => 'Backup & Wiederherstellung';
+	@override String get recentlyDeleted => 'Zuletzt gelöscht';
+	@override String get permissions => 'Berechtigungen';
+	@override String get aboutTrackUp => 'Über TrackUp';
+}
+
+// Path: permissions
+class _Translations$permissions$de extends Translations$permissions$en {
+	_Translations$permissions$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Berechtigungen';
+	@override String get refreshStatus => 'Status aktualisieren';
+	@override String get priceDropNotifications => 'Preissenkungs-Benachrichtigungen';
+	@override String get priceDropNotificationsDesc => 'Erlaubt TrackUp Pop-up-Banner, wenn Preise fallen oder dein Ziel erreichen.';
+	@override String get enableNotifications => 'Benachrichtigungen aktivieren';
+	@override String get granted => 'Erteilt';
+	@override String get unrestrictedBackgroundChecks => 'Uneingeschränkte Hintergrundprüfungen';
+	@override String get unrestrictedBackgroundChecksDesc => 'Öffnet die Android-Akkuoptimierung, damit du TrackUp auf Uneingeschränkt setzen kannst.';
+	@override String get openBatterySettings => 'Akku-Einstellungen öffnen';
+	@override String get unrestricted => 'Uneingeschränkt';
+	@override String get lastBackgroundSweep => 'Letzter Hintergrundlauf';
+	@override String get openSystemSettings => 'Systemeinstellungen öffnen';
+}
+
+// Path: about
+class _Translations$about$de extends Translations$about$en {
+	_Translations$about$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Über TrackUp';
+	@override String get appName => 'TrackUp';
+	@override String get description => 'Ein vollständig quelloffener, privater Preiswächter, der zu 100 % auf deinem Gerät läuft. Keine Konten, keine Werbung, keine Datensammlung.';
+	@override String get builtBy => 'Entwickelt von Burhanuddin Bohra';
+	@override String get version => 'Version';
+	@override String get diagnosticsDebug => 'Diagnose & Debug-Tools';
+	@override String get sourceCode => 'Quellcode';
+	@override String get releasesUpdates => 'Releases & Updates';
+	@override String get releasesSubtitle => 'Neue APKs auf GitHub Releases ansehen';
+	@override String get reportBug => 'Fehler melden oder Feature vorschlagen';
+	@override String get reportBugSubtitle => 'Issue auf GitHub öffnen';
+	@override String get license => 'Lizenz';
+	@override String get licenseSubtitle => 'Apache-Lizenz 2.0';
+	@override String get openSourceLicenses => 'Open-Source-Lizenzen';
+	@override String get openSourceLicensesSubtitle => 'Hinweise zu Drittanbieter-Paketen ansehen';
+	@override String get openLinkError => 'Link konnte nicht im Browser geöffnet werden.';
+}
+
+// Path: productDetails
+class _Translations$productDetails$de extends Translations$productDetails$en {
+	_Translations$productDetails$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get current => 'Aktuell';
+	@override String get target => 'Ziel';
+	@override String get notSet => 'Nicht festgelegt';
+	@override String lowest({required Object range}) => 'Niedrigster (${range})';
+	@override String highest({required Object range}) => 'Höchster (${range})';
+	@override String get priceHistory => 'Preisverlauf';
+	@override String get watchLog => 'Prüfprotokoll';
+	@override String get checkNow => 'Jetzt prüfen';
+	@override String get clearLog => 'Protokoll leeren';
+	@override String get watchLogCleared => 'Prüfprotokoll geleert.';
+}
+
+/// The flat map containing all translations for locale <de>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TranslationsDe {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'common.cancel' => 'Abbrechen',
+			'common.save' => 'Speichern',
+			'common.continueLabel' => 'Weiter',
+			'common.close' => 'Schließen',
+			'common.search' => 'Suchen',
+			'common.clear' => 'Leeren',
+			'common.done' => 'Fertig',
+			'common.reset' => 'Zurücksetzen',
+			'common.paste' => 'Einfügen',
+			'languagePicker.title' => 'Sprache wählen',
+			'languagePicker.searchHint' => 'Sprache oder Region suchen...',
+			'languagePicker.defaultBadge' => 'Standard',
+			'onboarding.skip' => 'Überspringen',
+			'onboarding.next' => 'Weiter',
+			'onboarding.getStarted' => 'Los geht\'s',
+			'onboarding.languageTitle' => 'Sprache wählen',
+			'onboarding.languageBody' => 'Wähle deine bevorzugte Sprache für TrackUp. Englisch ist standardmäßig eingestellt und lässt sich jederzeit in den Einstellungen ändern.',
+			'onboarding.chooseLanguage' => 'Sprache ändern',
+			'onboarding.privateTitle' => 'Datenschutz ab Werk',
+			'onboarding.privateBody' => 'Preisabfrage, Anomalieerkennung und Preisverlauf bleiben komplett lokal auf deinem Gerät — ohne Konten oder Server.',
+			'onboarding.pickerTitle' => 'Jeden Preis antippen',
+			'onboarding.pickerBody' => 'Surfe direkt in TrackUp, schließe Cookie-Banner automatisch und tippe einfach auf den Preis, um ihn zu verfolgen.',
+			'onboarding.chartsTitle' => 'Smarte Diagramme & Schutz',
+			'onboarding.chartsBody' => 'Analysiere 365-Tage-Preistrends und Zielpreise, während verdächtige Preissprünge automatisch geprüft werden.',
+			'onboarding.alertsTitle' => 'Sofort-Alarme & Ruhezeiten',
+			'onboarding.alertsBody' => 'Erhalte Benachrichtigungen bei Preissenkungen, Zielpreisen oder Verfügbarkeit — mit Ruhezeiten und Deal-Karten.',
+			'onboarding.openSourceTitle' => '100% Open Source & Unbegrenzt',
+			'onboarding.openSourceBody' => 'Keine Abos, keine Paywalls, keine Werbung und keine Limits. Alle Funktionen von TrackUp sind kostenlos.',
+			'onboarding.notificationsTitle' => 'Preisalarme erlauben',
+			'onboarding.notificationsBody' => 'Aktiviere Benachrichtigungen, damit dich TrackUp sofort informiert, wenn ein Preis fällt oder dein Ziel erreicht.',
+			'onboarding.allowNotifications' => 'Benachrichtigungen erlauben',
+			'onboarding.notificationsEnabled' => 'Benachrichtigungen aktiv',
+			'onboarding.batteryTitle' => 'Uneingeschränkte Hintergrundprüfungen',
+			'onboarding.batteryBody' => 'Stelle TrackUp in den Android-Akku-Einstellungen auf „Uneingeschränkt“, damit geplante Preischecks zuverlässig laufen.',
+			'onboarding.openBatterySettings' => 'Akku-Einstellungen öffnen',
+			'onboarding.batteryUnrestricted' => 'Akku uneingeschränkt',
+			'home.title' => 'TrackUp',
+			'home.folderView' => 'Ordneransicht',
+			'home.listView' => 'Listenansicht',
+			'home.sortWatchlist' => 'Liste sortieren',
+			'home.notifications' => 'Benachrichtigungen',
+			'home.settings' => 'Einstellungen',
+			'home.search' => 'Suchen',
+			'home.clearSelection' => 'Auswahl aufheben',
+			'home.backToFolders' => 'Zurück zu Ordnern',
+			'home.selectAll' => 'Alle auswählen',
+			'home.pauseSelected' => 'Auswahl pausieren',
+			'home.resumeSelected' => 'Auswahl fortsetzen',
+			'home.deleteSelected' => 'Auswahl löschen',
+			'home.totalSaved' => 'Gesamt gespart',
+			'home.checkAll' => 'Alle prüfen',
+			'home.tracked' => 'Verfolgt',
+			'home.priceDrops' => 'Preissenkungen',
+			'home.lastCheck' => 'Letzte Prüfung',
+			'home.filterAll' => 'Alle',
+			'home.filterActive' => 'Aktiv',
+			'home.filterPriceDropped' => 'Gesunken',
+			'home.filterTargetHit' => 'Ziel erreicht',
+			'home.filterErrors' => 'Fehler',
+			'home.filterPaused' => 'Pausiert',
+			'home.trackProduct' => 'Produkt verfolgen',
+			'home.trackFirstProduct' => 'Erstes Produkt verfolgen',
+			'home.resetFilters' => 'Filter zurücksetzen',
+			'home.emptyTitle' => 'Deine Merkliste ist bereit',
+			'home.emptyBody' => 'Füge einen Shop-Link hinzu und tippe auf den Preis auf der Seite, um lokal die Überwachung zu starten.',
+			'home.noMatchTitle' => 'Keine passenden Einträge',
+			'home.noMatchBody' => 'Wechsle die Filter oder hebe deine aktive Auswahl auf.',
+			'home.checking' => 'Prüfe...',
+			'trackSheet.title' => 'Produkt verfolgen',
+			'trackSheet.subtitle' => 'Gib einen Produktlink ein oder füge ihn ein, um die Seite zu laden und den Preis zu wählen.',
+			'trackSheet.urlLabel' => 'Produkt-URL',
+			'trackSheet.pasteFromClipboard' => 'Aus Zwischenablage einfügen',
+			'trackSheet.continueLabel' => 'Weiter',
+			'trackSheet.clearUrl' => 'URL löschen',
+			'trackSheet.invalidUrl' => 'Gültige http:// oder https:// Produkt-URL eingeben',
+			'trackSheet.emptyClipboard' => 'Zwischenablage enthält keinen Link.',
+			'settings.title' => 'Einstellungen',
+			'settings.appearance' => 'Darstellung',
+			'settings.theme' => 'Design',
+			'settings.themeSystem' => 'System',
+			'settings.themeLight' => 'Hell',
+			'settings.themeDark' => 'Dunkel',
+			'settings.dynamicColors' => 'Dynamische Farben',
+			'settings.dynamicColorsSubtitle' => 'Hintergrundfarben übernehmen, falls unterstützt',
+			'settings.accentTone' => 'Akzentfarbe',
+			'settings.language' => 'Sprache',
+			'settings.displaySize' => 'Anzeigegröße (DPI)',
+			'settings.displaySizeSubtitle' => 'Gesamte App-Oberfläche skalieren',
+			'settings.trackingNotifications' => 'Tracking & Benachrichtigungen',
+			'settings.checkInterval' => 'Prüfintervall',
+			'settings.defaultCurrency' => 'Standardwährung',
+			'settings.lastBackgroundSweep' => 'Letzter Hintergrundlauf',
+			'settings.noSweepYet' => 'Noch kein Hintergrundlauf aufgezeichnet',
+			'settings.headsUpPriceRises' => 'Pop-up bei Preisanstieg',
+			'settings.headsUpSubtitle' => 'Prioritätsbanner anzeigen',
+			'settings.desktopWebView' => 'Desktop-WebView Standard',
+			'settings.desktopWebViewSubtitle' => 'Desktop-Chrome-User-Agent verwenden',
+			'settings.adBlocker' => 'Werbeblocker',
+			'settings.quietHours' => 'Ruhezeiten',
+			'settings.organizationApp' => 'Organisation & App',
+			'settings.manageTags' => 'Tags verwalten',
+			'settings.backupRestore' => 'Backup & Wiederherstellung',
+			'settings.recentlyDeleted' => 'Zuletzt gelöscht',
+			'settings.permissions' => 'Berechtigungen',
+			'settings.aboutTrackUp' => 'Über TrackUp',
+			'permissions.title' => 'Berechtigungen',
+			'permissions.refreshStatus' => 'Status aktualisieren',
+			'permissions.priceDropNotifications' => 'Preissenkungs-Benachrichtigungen',
+			'permissions.priceDropNotificationsDesc' => 'Erlaubt TrackUp Pop-up-Banner, wenn Preise fallen oder dein Ziel erreichen.',
+			'permissions.enableNotifications' => 'Benachrichtigungen aktivieren',
+			'permissions.granted' => 'Erteilt',
+			'permissions.unrestrictedBackgroundChecks' => 'Uneingeschränkte Hintergrundprüfungen',
+			'permissions.unrestrictedBackgroundChecksDesc' => 'Öffnet die Android-Akkuoptimierung, damit du TrackUp auf Uneingeschränkt setzen kannst.',
+			'permissions.openBatterySettings' => 'Akku-Einstellungen öffnen',
+			'permissions.unrestricted' => 'Uneingeschränkt',
+			'permissions.lastBackgroundSweep' => 'Letzter Hintergrundlauf',
+			'permissions.openSystemSettings' => 'Systemeinstellungen öffnen',
+			'about.title' => 'Über TrackUp',
+			'about.appName' => 'TrackUp',
+			'about.description' => 'Ein vollständig quelloffener, privater Preiswächter, der zu 100 % auf deinem Gerät läuft. Keine Konten, keine Werbung, keine Datensammlung.',
+			'about.builtBy' => 'Entwickelt von Burhanuddin Bohra',
+			'about.version' => 'Version',
+			'about.diagnosticsDebug' => 'Diagnose & Debug-Tools',
+			'about.sourceCode' => 'Quellcode',
+			'about.releasesUpdates' => 'Releases & Updates',
+			'about.releasesSubtitle' => 'Neue APKs auf GitHub Releases ansehen',
+			'about.reportBug' => 'Fehler melden oder Feature vorschlagen',
+			'about.reportBugSubtitle' => 'Issue auf GitHub öffnen',
+			'about.license' => 'Lizenz',
+			'about.licenseSubtitle' => 'Apache-Lizenz 2.0',
+			'about.openSourceLicenses' => 'Open-Source-Lizenzen',
+			'about.openSourceLicensesSubtitle' => 'Hinweise zu Drittanbieter-Paketen ansehen',
+			'about.openLinkError' => 'Link konnte nicht im Browser geöffnet werden.',
+			'productDetails.current' => 'Aktuell',
+			'productDetails.target' => 'Ziel',
+			'productDetails.notSet' => 'Nicht festgelegt',
+			'productDetails.lowest' => ({required Object range}) => 'Niedrigster (${range})',
+			'productDetails.highest' => ({required Object range}) => 'Höchster (${range})',
+			'productDetails.priceHistory' => 'Preisverlauf',
+			'productDetails.watchLog' => 'Prüfprotokoll',
+			'productDetails.checkNow' => 'Jetzt prüfen',
+			'productDetails.clearLog' => 'Protokoll leeren',
+			'productDetails.watchLogCleared' => 'Prüfprotokoll geleert.',
+			_ => null,
+		};
+	}
+}

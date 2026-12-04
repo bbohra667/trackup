@@ -173,6 +173,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(
+        find.text('Default Currency'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(find.text('Default Currency'));
       await tester.pumpAndSettle();
       expect(find.textContaining('USD — US Dollar'), findsOneWidget);
