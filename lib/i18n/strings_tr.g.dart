@@ -49,6 +49,8 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$tr about = _Translations$about$tr._(_root);
 	@override late final _Translations$productDetails$tr productDetails = _Translations$productDetails$tr._(_root);
 	@override late final _Translations$update$tr update = _Translations$update$tr._(_root);
+	@override late final _Translations$alarm$tr alarm = _Translations$alarm$tr._(_root);
+	@override late final _Translations$visual$tr visual = _Translations$visual$tr._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$tr extends Translations$permissions$en {
 	@override String get unrestricted => 'Kısıtlamasız';
 	@override String get lastBackgroundSweep => 'Son Arka Plan Taraması';
 	@override String get openSystemSettings => 'Sistem Ayarlarını Aç';
+	@override String get alarmsReminders => 'Alarmlar ve Hatırlatıcılar';
+	@override String get alarmsRemindersDesc => 'Yüksek öncelikli öğelerin Sessiz Saatler sırasında bile anında alarm tarzı uyarı vermesini sağlar.';
+	@override String get allowed => 'İzin verildi';
+	@override String get openAlarmSettings => 'Alarm Ayarlarını Aç';
+	@override String get fullScreenAlarms => 'Tam Ekran Alarmlar';
+	@override String get fullScreenAlarmsDesc => 'Yüksek öncelikli alarmların kilit ekranında ve diğer uygulamaların üzerinde tam ekran görünmesini sağlar.';
+	@override String get openFullScreenAlarmSettings => 'Tam Ekran Ayarlarını Aç';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$tr extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub\'da Görüntüle';
 	@override String get cancelDownload => 'İptal';
 	@override String downloadFailed({required Object error}) => 'Güncelleme başarısız oldu: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$tr extends Translations$alarm$en {
+	_Translations$alarm$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yüksek Öncelikli Alarm';
+	@override String get subtitleDefault => 'Alarm tarzı uyarı ver ve Sessiz Saatleri atla';
+	@override String get subtitlePrice => 'Fiyat değişiminde alarm (Sessiz Saatleri atlar)';
+	@override String get subtitleVisual => 'Belirgin görsel değişimde alarm (Sessiz Saatleri atlar)';
+	@override String get badge => 'Alarm';
+	@override String get permissionSnackBar => 'Yüksek öncelikli alarmların güvenilir çalışması için TrackUp\'a "Alarmlar ve hatırlatıcılar" izni verin.';
+}
+
+// Path: visual
+class _Translations$visual$tr extends Translations$visual$en {
+	_Translations$visual$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Fiyat Seç';
+	@override String get trackVisual => 'Görsel İzle';
+	@override String get badge => 'Görsel';
+	@override String get visualWatch => 'Görsel izleme';
+	@override String get fullView => 'Tam Görünüm';
+	@override String get cropRegion => 'Alan Kırp';
+	@override String get cropHint => 'İzlenecek alanı çerçevelemek için kutuyu veya köşeleri sürükleyin.';
+	@override String get scrollHint => 'İzlemek istediğiniz bölüme kaydırın ve yakalayın.';
+	@override String get capturing => 'Yakalanıyor...';
+	@override String get captureAndTrack => 'Yakala ve İzle';
+	@override String get captureFailed => 'Ekran görüntüsü alınamadı. Tekrar deneyin.';
+	@override String get confirmTitle => 'Görsel Değişiklikleri İzle';
+	@override String get watchName => 'İzleme Adı';
+	@override String alertThresholdTitle({required Object percent}) => 'Uyarı Eşiği: ${percent}% görsel değişim';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Yakalanan alanın en az ${percent}% kadarı değiştiğinde bildir.';
+	@override String get thresholdLabel => 'Görsel Değişim Eşiği';
+	@override String get updateBaseline => 'Temeli Güncelle';
+	@override String get saveVisualWatch => 'Görsel İzlemeyi Kaydet';
+	@override String get recaptureArea => 'Sayfayı / Alanı Yeniden Yakala';
+	@override String get recaptureShort => 'Yeniden Yakala';
+	@override String get baseline => 'Temel';
+	@override String changedStatus({required Object percent}) => 'Değişti · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Değişim yok · ${percent}%';
+	@override String get modeLabel => 'Mod';
+	@override String get lastDiffLabel => 'Son Fark';
+	@override String get thresholdMetric => 'Eşik';
+	@override String get statusLabel => 'Durum';
+	@override String get statusChanged => 'Değişti';
+	@override String get statusUnchanged => 'Değişmedi';
+	@override String get diffTab => 'Görsel Fark';
+	@override String get comparisonTitle => 'Görsel Karşılaştırma';
+	@override String get viewOriginal => 'Orijinal';
+	@override String get viewLatest => 'Son';
+	@override String get viewBefore => 'Önce';
+	@override String get viewDiff => 'Fark';
+	@override String get noScreenshotYet => 'Henüz ekran görüntüsü alınmadı.';
+	@override String get noVisualChangeYet => 'Henüz görsel değişiklik kaydedilmedi.';
+	@override String get setAsBaseline => 'Temel Olarak Ayarla';
+	@override String get baselineUpdated => 'Temel ekran görüntüsü güncellendi.';
+	@override String get logChanged => 'Görsel değişiklik algılandı';
+	@override String get logNoChangeSingle => 'Görsel değişiklik yok';
+	@override String logNoChangeMany({required Object count}) => 'Görsel değişiklik yok · ${count} kontrol';
+	@override String get notifBadge => 'GÖRSEL';
+	@override String notifDetail({required Object percent}) => 'Görsel değişiklik (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -433,6 +510,13 @@ extension on TranslationsTr {
 			'permissions.unrestricted' => 'Kısıtlamasız',
 			'permissions.lastBackgroundSweep' => 'Son Arka Plan Taraması',
 			'permissions.openSystemSettings' => 'Sistem Ayarlarını Aç',
+			'permissions.alarmsReminders' => 'Alarmlar ve Hatırlatıcılar',
+			'permissions.alarmsRemindersDesc' => 'Yüksek öncelikli öğelerin Sessiz Saatler sırasında bile anında alarm tarzı uyarı vermesini sağlar.',
+			'permissions.allowed' => 'İzin verildi',
+			'permissions.openAlarmSettings' => 'Alarm Ayarlarını Aç',
+			'permissions.fullScreenAlarms' => 'Tam Ekran Alarmlar',
+			'permissions.fullScreenAlarmsDesc' => 'Yüksek öncelikli alarmların kilit ekranında ve diğer uygulamaların üzerinde tam ekran görünmesini sağlar.',
+			'permissions.openFullScreenAlarmSettings' => 'Tam Ekran Ayarlarını Aç',
 			'about.title' => 'TrackUp Hakkında',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Cihazınızda %100 yerel çalışan, tamamen açık kaynaklı ve gizli bir fiyat takipçisi. Hesap yok, reklam yok, veri toplama yok.',
@@ -479,6 +563,56 @@ extension on TranslationsTr {
 			'update.viewOnGithub' => 'GitHub\'da Görüntüle',
 			'update.cancelDownload' => 'İptal',
 			'update.downloadFailed' => ({required Object error}) => 'Güncelleme başarısız oldu: ${error}',
+			'alarm.title' => 'Yüksek Öncelikli Alarm',
+			'alarm.subtitleDefault' => 'Alarm tarzı uyarı ver ve Sessiz Saatleri atla',
+			'alarm.subtitlePrice' => 'Fiyat değişiminde alarm (Sessiz Saatleri atlar)',
+			'alarm.subtitleVisual' => 'Belirgin görsel değişimde alarm (Sessiz Saatleri atlar)',
+			'alarm.badge' => 'Alarm',
+			'alarm.permissionSnackBar' => 'Yüksek öncelikli alarmların güvenilir çalışması için TrackUp\'a "Alarmlar ve hatırlatıcılar" izni verin.',
+			'visual.pickPrice' => 'Fiyat Seç',
+			'visual.trackVisual' => 'Görsel İzle',
+			'visual.badge' => 'Görsel',
+			'visual.visualWatch' => 'Görsel izleme',
+			'visual.fullView' => 'Tam Görünüm',
+			'visual.cropRegion' => 'Alan Kırp',
+			'visual.cropHint' => 'İzlenecek alanı çerçevelemek için kutuyu veya köşeleri sürükleyin.',
+			'visual.scrollHint' => 'İzlemek istediğiniz bölüme kaydırın ve yakalayın.',
+			'visual.capturing' => 'Yakalanıyor...',
+			'visual.captureAndTrack' => 'Yakala ve İzle',
+			'visual.captureFailed' => 'Ekran görüntüsü alınamadı. Tekrar deneyin.',
+			'visual.confirmTitle' => 'Görsel Değişiklikleri İzle',
+			'visual.watchName' => 'İzleme Adı',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Uyarı Eşiği: ${percent}% görsel değişim',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Yakalanan alanın en az ${percent}% kadarı değiştiğinde bildir.',
+			'visual.thresholdLabel' => 'Görsel Değişim Eşiği',
+			'visual.updateBaseline' => 'Temeli Güncelle',
+			'visual.saveVisualWatch' => 'Görsel İzlemeyi Kaydet',
+			'visual.recaptureArea' => 'Sayfayı / Alanı Yeniden Yakala',
+			'visual.recaptureShort' => 'Yeniden Yakala',
+			'visual.baseline' => 'Temel',
+			'visual.changedStatus' => ({required Object percent}) => 'Değişti · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Değişim yok · ${percent}%',
+			'visual.modeLabel' => 'Mod',
+			'visual.lastDiffLabel' => 'Son Fark',
+			'visual.thresholdMetric' => 'Eşik',
+			'visual.statusLabel' => 'Durum',
+			'visual.statusChanged' => 'Değişti',
+			'visual.statusUnchanged' => 'Değişmedi',
+			'visual.diffTab' => 'Görsel Fark',
+			'visual.comparisonTitle' => 'Görsel Karşılaştırma',
+			'visual.viewOriginal' => 'Orijinal',
+			'visual.viewLatest' => 'Son',
+			'visual.viewBefore' => 'Önce',
+			'visual.viewDiff' => 'Fark',
+			'visual.noScreenshotYet' => 'Henüz ekran görüntüsü alınmadı.',
+			'visual.noVisualChangeYet' => 'Henüz görsel değişiklik kaydedilmedi.',
+			'visual.setAsBaseline' => 'Temel Olarak Ayarla',
+			'visual.baselineUpdated' => 'Temel ekran görüntüsü güncellendi.',
+			'visual.logChanged' => 'Görsel değişiklik algılandı',
+			'visual.logNoChangeSingle' => 'Görsel değişiklik yok',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Görsel değişiklik yok · ${count} kontrol',
+			'visual.notifBadge' => 'GÖRSEL',
+			'visual.notifDetail' => ({required Object percent}) => 'Görsel değişiklik (+${percent}%)',
 			_ => null,
 		};
 	}

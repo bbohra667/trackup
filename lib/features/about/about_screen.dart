@@ -115,6 +115,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   Widget build(BuildContext context) {
     final strings = tr(context);
     final devEnabled = ref.watch(developerModeEnabledProvider).value ?? false;
+    final autoCheckUpdates = ref.watch(autoCheckUpdatesProvider).value ?? true;
 
     return Scaffold(
       appBar: AppBar(title: Text(strings.about.title)),
@@ -175,6 +176,16 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                         )
                       : const Icon(Icons.chevron_right_rounded),
                   onTap: _checkingForUpdates ? null : _checkForUpdates,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(Icons.update_rounded),
+                  title: Text(strings.settings.autoCheckUpdates),
+                  subtitle: Text(strings.settings.autoCheckUpdatesSubtitle),
+                  value: autoCheckUpdates,
+                  onChanged: (enabled) => ref
+                      .read(autoCheckUpdatesProvider.notifier)
+                      .setEnabled(enabled),
                 ),
                 if (devEnabled) ...[
                   const Divider(height: 1),

@@ -375,6 +375,66 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         requiredDuringInsert: false,
         defaultValue: const Constant('auto'),
       );
+  static const VerificationMeta _trackingModeMeta = const VerificationMeta(
+    'trackingMode',
+  );
+  @override
+  late final GeneratedColumn<String> trackingMode = GeneratedColumn<String>(
+    'trackingMode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('price'),
+  );
+  static const VerificationMeta _visualConfigJsonMeta = const VerificationMeta(
+    'visualConfigJson',
+  );
+  @override
+  late final GeneratedColumn<String> visualConfigJson = GeneratedColumn<String>(
+    'visualConfigJson',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _visualDiffThresholdMeta =
+      const VerificationMeta('visualDiffThreshold');
+  @override
+  late final GeneratedColumn<int> visualDiffThreshold = GeneratedColumn<int>(
+    'visualDiffThreshold',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(5),
+  );
+  static const VerificationMeta _lastVisualDiffPercentMeta =
+      const VerificationMeta('lastVisualDiffPercent');
+  @override
+  late final GeneratedColumn<double> lastVisualDiffPercent =
+      GeneratedColumn<double>(
+        'lastVisualDiffPercent',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _isHighPriorityMeta = const VerificationMeta(
+    'isHighPriority',
+  );
+  @override
+  late final GeneratedColumn<bool> isHighPriority = GeneratedColumn<bool>(
+    'isHighPriority',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("isHighPriority" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -408,6 +468,11 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     nextCheckAt,
     lastCheckStartedAt,
     preferredFetchMode,
+    trackingMode,
+    visualConfigJson,
+    visualDiffThreshold,
+    lastVisualDiffPercent,
+    isHighPriority,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -672,6 +737,51 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         ),
       );
     }
+    if (data.containsKey('trackingMode')) {
+      context.handle(
+        _trackingModeMeta,
+        trackingMode.isAcceptableOrUnknown(
+          data['trackingMode']!,
+          _trackingModeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('visualConfigJson')) {
+      context.handle(
+        _visualConfigJsonMeta,
+        visualConfigJson.isAcceptableOrUnknown(
+          data['visualConfigJson']!,
+          _visualConfigJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('visualDiffThreshold')) {
+      context.handle(
+        _visualDiffThresholdMeta,
+        visualDiffThreshold.isAcceptableOrUnknown(
+          data['visualDiffThreshold']!,
+          _visualDiffThresholdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lastVisualDiffPercent')) {
+      context.handle(
+        _lastVisualDiffPercentMeta,
+        lastVisualDiffPercent.isAcceptableOrUnknown(
+          data['lastVisualDiffPercent']!,
+          _lastVisualDiffPercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('isHighPriority')) {
+      context.handle(
+        _isHighPriorityMeta,
+        isHighPriority.isAcceptableOrUnknown(
+          data['isHighPriority']!,
+          _isHighPriorityMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -805,6 +915,26 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         DriftSqlType.string,
         data['${effectivePrefix}preferredFetchMode'],
       )!,
+      trackingMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trackingMode'],
+      )!,
+      visualConfigJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}visualConfigJson'],
+      ),
+      visualDiffThreshold: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}visualDiffThreshold'],
+      )!,
+      lastVisualDiffPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lastVisualDiffPercent'],
+      ),
+      isHighPriority: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}isHighPriority'],
+      )!,
     );
   }
 
@@ -846,6 +976,11 @@ class Product extends DataClass implements Insertable<Product> {
   final int? nextCheckAt;
   final int? lastCheckStartedAt;
   final String preferredFetchMode;
+  final String trackingMode;
+  final String? visualConfigJson;
+  final int visualDiffThreshold;
+  final double? lastVisualDiffPercent;
+  final bool isHighPriority;
   const Product({
     required this.id,
     required this.name,
@@ -878,6 +1013,11 @@ class Product extends DataClass implements Insertable<Product> {
     this.nextCheckAt,
     this.lastCheckStartedAt,
     required this.preferredFetchMode,
+    required this.trackingMode,
+    this.visualConfigJson,
+    required this.visualDiffThreshold,
+    this.lastVisualDiffPercent,
+    required this.isHighPriority,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -943,6 +1083,15 @@ class Product extends DataClass implements Insertable<Product> {
       map['lastCheckStartedAt'] = Variable<int>(lastCheckStartedAt);
     }
     map['preferredFetchMode'] = Variable<String>(preferredFetchMode);
+    map['trackingMode'] = Variable<String>(trackingMode);
+    if (!nullToAbsent || visualConfigJson != null) {
+      map['visualConfigJson'] = Variable<String>(visualConfigJson);
+    }
+    map['visualDiffThreshold'] = Variable<int>(visualDiffThreshold);
+    if (!nullToAbsent || lastVisualDiffPercent != null) {
+      map['lastVisualDiffPercent'] = Variable<double>(lastVisualDiffPercent);
+    }
+    map['isHighPriority'] = Variable<bool>(isHighPriority);
     return map;
   }
 
@@ -1006,6 +1155,15 @@ class Product extends DataClass implements Insertable<Product> {
           ? const Value.absent()
           : Value(lastCheckStartedAt),
       preferredFetchMode: Value(preferredFetchMode),
+      trackingMode: Value(trackingMode),
+      visualConfigJson: visualConfigJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(visualConfigJson),
+      visualDiffThreshold: Value(visualDiffThreshold),
+      lastVisualDiffPercent: lastVisualDiffPercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastVisualDiffPercent),
+      isHighPriority: Value(isHighPriority),
     );
   }
 
@@ -1060,6 +1218,15 @@ class Product extends DataClass implements Insertable<Product> {
       preferredFetchMode: serializer.fromJson<String>(
         json['preferredFetchMode'],
       ),
+      trackingMode: serializer.fromJson<String>(json['trackingMode']),
+      visualConfigJson: serializer.fromJson<String?>(json['visualConfigJson']),
+      visualDiffThreshold: serializer.fromJson<int>(
+        json['visualDiffThreshold'],
+      ),
+      lastVisualDiffPercent: serializer.fromJson<double?>(
+        json['lastVisualDiffPercent'],
+      ),
+      isHighPriority: serializer.fromJson<bool>(json['isHighPriority']),
     );
   }
   @override
@@ -1103,6 +1270,13 @@ class Product extends DataClass implements Insertable<Product> {
       'nextCheckAt': serializer.toJson<int?>(nextCheckAt),
       'lastCheckStartedAt': serializer.toJson<int?>(lastCheckStartedAt),
       'preferredFetchMode': serializer.toJson<String>(preferredFetchMode),
+      'trackingMode': serializer.toJson<String>(trackingMode),
+      'visualConfigJson': serializer.toJson<String?>(visualConfigJson),
+      'visualDiffThreshold': serializer.toJson<int>(visualDiffThreshold),
+      'lastVisualDiffPercent': serializer.toJson<double?>(
+        lastVisualDiffPercent,
+      ),
+      'isHighPriority': serializer.toJson<bool>(isHighPriority),
     };
   }
 
@@ -1138,6 +1312,11 @@ class Product extends DataClass implements Insertable<Product> {
     Value<int?> nextCheckAt = const Value.absent(),
     Value<int?> lastCheckStartedAt = const Value.absent(),
     String? preferredFetchMode,
+    String? trackingMode,
+    Value<String?> visualConfigJson = const Value.absent(),
+    int? visualDiffThreshold,
+    Value<double?> lastVisualDiffPercent = const Value.absent(),
+    bool? isHighPriority,
   }) => Product(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1184,6 +1363,15 @@ class Product extends DataClass implements Insertable<Product> {
         ? lastCheckStartedAt.value
         : this.lastCheckStartedAt,
     preferredFetchMode: preferredFetchMode ?? this.preferredFetchMode,
+    trackingMode: trackingMode ?? this.trackingMode,
+    visualConfigJson: visualConfigJson.present
+        ? visualConfigJson.value
+        : this.visualConfigJson,
+    visualDiffThreshold: visualDiffThreshold ?? this.visualDiffThreshold,
+    lastVisualDiffPercent: lastVisualDiffPercent.present
+        ? lastVisualDiffPercent.value
+        : this.lastVisualDiffPercent,
+    isHighPriority: isHighPriority ?? this.isHighPriority,
   );
   Product copyWithCompanion(ProductsCompanion data) {
     return Product(
@@ -1258,6 +1446,21 @@ class Product extends DataClass implements Insertable<Product> {
       preferredFetchMode: data.preferredFetchMode.present
           ? data.preferredFetchMode.value
           : this.preferredFetchMode,
+      trackingMode: data.trackingMode.present
+          ? data.trackingMode.value
+          : this.trackingMode,
+      visualConfigJson: data.visualConfigJson.present
+          ? data.visualConfigJson.value
+          : this.visualConfigJson,
+      visualDiffThreshold: data.visualDiffThreshold.present
+          ? data.visualDiffThreshold.value
+          : this.visualDiffThreshold,
+      lastVisualDiffPercent: data.lastVisualDiffPercent.present
+          ? data.lastVisualDiffPercent.value
+          : this.lastVisualDiffPercent,
+      isHighPriority: data.isHighPriority.present
+          ? data.isHighPriority.value
+          : this.isHighPriority,
     );
   }
 
@@ -1294,7 +1497,12 @@ class Product extends DataClass implements Insertable<Product> {
           ..write('pauseReason: $pauseReason, ')
           ..write('nextCheckAt: $nextCheckAt, ')
           ..write('lastCheckStartedAt: $lastCheckStartedAt, ')
-          ..write('preferredFetchMode: $preferredFetchMode')
+          ..write('preferredFetchMode: $preferredFetchMode, ')
+          ..write('trackingMode: $trackingMode, ')
+          ..write('visualConfigJson: $visualConfigJson, ')
+          ..write('visualDiffThreshold: $visualDiffThreshold, ')
+          ..write('lastVisualDiffPercent: $lastVisualDiffPercent, ')
+          ..write('isHighPriority: $isHighPriority')
           ..write(')'))
         .toString();
   }
@@ -1332,6 +1540,11 @@ class Product extends DataClass implements Insertable<Product> {
     nextCheckAt,
     lastCheckStartedAt,
     preferredFetchMode,
+    trackingMode,
+    visualConfigJson,
+    visualDiffThreshold,
+    lastVisualDiffPercent,
+    isHighPriority,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -1367,7 +1580,12 @@ class Product extends DataClass implements Insertable<Product> {
           other.pauseReason == this.pauseReason &&
           other.nextCheckAt == this.nextCheckAt &&
           other.lastCheckStartedAt == this.lastCheckStartedAt &&
-          other.preferredFetchMode == this.preferredFetchMode);
+          other.preferredFetchMode == this.preferredFetchMode &&
+          other.trackingMode == this.trackingMode &&
+          other.visualConfigJson == this.visualConfigJson &&
+          other.visualDiffThreshold == this.visualDiffThreshold &&
+          other.lastVisualDiffPercent == this.lastVisualDiffPercent &&
+          other.isHighPriority == this.isHighPriority);
 }
 
 class ProductsCompanion extends UpdateCompanion<Product> {
@@ -1402,6 +1620,11 @@ class ProductsCompanion extends UpdateCompanion<Product> {
   final Value<int?> nextCheckAt;
   final Value<int?> lastCheckStartedAt;
   final Value<String> preferredFetchMode;
+  final Value<String> trackingMode;
+  final Value<String?> visualConfigJson;
+  final Value<int> visualDiffThreshold;
+  final Value<double?> lastVisualDiffPercent;
+  final Value<bool> isHighPriority;
   const ProductsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -1434,6 +1657,11 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.nextCheckAt = const Value.absent(),
     this.lastCheckStartedAt = const Value.absent(),
     this.preferredFetchMode = const Value.absent(),
+    this.trackingMode = const Value.absent(),
+    this.visualConfigJson = const Value.absent(),
+    this.visualDiffThreshold = const Value.absent(),
+    this.lastVisualDiffPercent = const Value.absent(),
+    this.isHighPriority = const Value.absent(),
   });
   ProductsCompanion.insert({
     this.id = const Value.absent(),
@@ -1467,6 +1695,11 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.nextCheckAt = const Value.absent(),
     this.lastCheckStartedAt = const Value.absent(),
     this.preferredFetchMode = const Value.absent(),
+    this.trackingMode = const Value.absent(),
+    this.visualConfigJson = const Value.absent(),
+    this.visualDiffThreshold = const Value.absent(),
+    this.lastVisualDiffPercent = const Value.absent(),
+    this.isHighPriority = const Value.absent(),
   }) : name = Value(name),
        url = Value(url),
        currentPrice = Value(currentPrice),
@@ -1503,6 +1736,11 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Expression<int>? nextCheckAt,
     Expression<int>? lastCheckStartedAt,
     Expression<String>? preferredFetchMode,
+    Expression<String>? trackingMode,
+    Expression<String>? visualConfigJson,
+    Expression<int>? visualDiffThreshold,
+    Expression<double>? lastVisualDiffPercent,
+    Expression<bool>? isHighPriority,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1542,6 +1780,13 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       if (nextCheckAt != null) 'nextCheckAt': nextCheckAt,
       if (lastCheckStartedAt != null) 'lastCheckStartedAt': lastCheckStartedAt,
       if (preferredFetchMode != null) 'preferredFetchMode': preferredFetchMode,
+      if (trackingMode != null) 'trackingMode': trackingMode,
+      if (visualConfigJson != null) 'visualConfigJson': visualConfigJson,
+      if (visualDiffThreshold != null)
+        'visualDiffThreshold': visualDiffThreshold,
+      if (lastVisualDiffPercent != null)
+        'lastVisualDiffPercent': lastVisualDiffPercent,
+      if (isHighPriority != null) 'isHighPriority': isHighPriority,
     });
   }
 
@@ -1577,6 +1822,11 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Value<int?>? nextCheckAt,
     Value<int?>? lastCheckStartedAt,
     Value<String>? preferredFetchMode,
+    Value<String>? trackingMode,
+    Value<String?>? visualConfigJson,
+    Value<int>? visualDiffThreshold,
+    Value<double?>? lastVisualDiffPercent,
+    Value<bool>? isHighPriority,
   }) {
     return ProductsCompanion(
       id: id ?? this.id,
@@ -1615,6 +1865,12 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       nextCheckAt: nextCheckAt ?? this.nextCheckAt,
       lastCheckStartedAt: lastCheckStartedAt ?? this.lastCheckStartedAt,
       preferredFetchMode: preferredFetchMode ?? this.preferredFetchMode,
+      trackingMode: trackingMode ?? this.trackingMode,
+      visualConfigJson: visualConfigJson ?? this.visualConfigJson,
+      visualDiffThreshold: visualDiffThreshold ?? this.visualDiffThreshold,
+      lastVisualDiffPercent:
+          lastVisualDiffPercent ?? this.lastVisualDiffPercent,
+      isHighPriority: isHighPriority ?? this.isHighPriority,
     );
   }
 
@@ -1720,6 +1976,23 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     if (preferredFetchMode.present) {
       map['preferredFetchMode'] = Variable<String>(preferredFetchMode.value);
     }
+    if (trackingMode.present) {
+      map['trackingMode'] = Variable<String>(trackingMode.value);
+    }
+    if (visualConfigJson.present) {
+      map['visualConfigJson'] = Variable<String>(visualConfigJson.value);
+    }
+    if (visualDiffThreshold.present) {
+      map['visualDiffThreshold'] = Variable<int>(visualDiffThreshold.value);
+    }
+    if (lastVisualDiffPercent.present) {
+      map['lastVisualDiffPercent'] = Variable<double>(
+        lastVisualDiffPercent.value,
+      );
+    }
+    if (isHighPriority.present) {
+      map['isHighPriority'] = Variable<bool>(isHighPriority.value);
+    }
     return map;
   }
 
@@ -1756,7 +2029,12 @@ class ProductsCompanion extends UpdateCompanion<Product> {
           ..write('pauseReason: $pauseReason, ')
           ..write('nextCheckAt: $nextCheckAt, ')
           ..write('lastCheckStartedAt: $lastCheckStartedAt, ')
-          ..write('preferredFetchMode: $preferredFetchMode')
+          ..write('preferredFetchMode: $preferredFetchMode, ')
+          ..write('trackingMode: $trackingMode, ')
+          ..write('visualConfigJson: $visualConfigJson, ')
+          ..write('visualDiffThreshold: $visualDiffThreshold, ')
+          ..write('lastVisualDiffPercent: $lastVisualDiffPercent, ')
+          ..write('isHighPriority: $isHighPriority')
           ..write(')'))
         .toString();
   }
@@ -4204,6 +4482,11 @@ typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   Value<int?> nextCheckAt,
   Value<int?> lastCheckStartedAt,
   Value<String> preferredFetchMode,
+  Value<String> trackingMode,
+  Value<String?> visualConfigJson,
+  Value<int> visualDiffThreshold,
+  Value<double?> lastVisualDiffPercent,
+  Value<bool> isHighPriority,
 });
 typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int> id,
@@ -4237,6 +4520,11 @@ typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int?> nextCheckAt,
   Value<int?> lastCheckStartedAt,
   Value<String> preferredFetchMode,
+  Value<String> trackingMode,
+  Value<String?> visualConfigJson,
+  Value<int> visualDiffThreshold,
+  Value<double?> lastVisualDiffPercent,
+  Value<bool> isHighPriority,
 });
 
 final class $$ProductsTableReferences
@@ -4489,6 +4777,31 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<String> get preferredFetchMode => $composableBuilder(
     column: $table.preferredFetchMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trackingMode => $composableBuilder(
+    column: $table.trackingMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get visualConfigJson => $composableBuilder(
+    column: $table.visualConfigJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get visualDiffThreshold => $composableBuilder(
+    column: $table.visualDiffThreshold,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lastVisualDiffPercent => $composableBuilder(
+    column: $table.lastVisualDiffPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isHighPriority => $composableBuilder(
+    column: $table.isHighPriority,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4758,6 +5071,31 @@ class $$ProductsTableOrderingComposer
     column: $table.preferredFetchMode,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get trackingMode => $composableBuilder(
+    column: $table.trackingMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get visualConfigJson => $composableBuilder(
+    column: $table.visualConfigJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get visualDiffThreshold => $composableBuilder(
+    column: $table.visualDiffThreshold,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lastVisualDiffPercent => $composableBuilder(
+    column: $table.lastVisualDiffPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isHighPriority => $composableBuilder(
+    column: $table.isHighPriority,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -4899,6 +5237,31 @@ class $$ProductsTableAnnotationComposer
 
   GeneratedColumn<String> get preferredFetchMode => $composableBuilder(
     column: $table.preferredFetchMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get trackingMode => $composableBuilder(
+    column: $table.trackingMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get visualConfigJson => $composableBuilder(
+    column: $table.visualConfigJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get visualDiffThreshold => $composableBuilder(
+    column: $table.visualDiffThreshold,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get lastVisualDiffPercent => $composableBuilder(
+    column: $table.lastVisualDiffPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isHighPriority => $composableBuilder(
+    column: $table.isHighPriority,
     builder: (column) => column,
   );
 
@@ -5072,6 +5435,11 @@ class $$ProductsTableTableManager
                 Value<int?> nextCheckAt = const Value.absent(),
                 Value<int?> lastCheckStartedAt = const Value.absent(),
                 Value<String> preferredFetchMode = const Value.absent(),
+                Value<String> trackingMode = const Value.absent(),
+                Value<String?> visualConfigJson = const Value.absent(),
+                Value<int> visualDiffThreshold = const Value.absent(),
+                Value<double?> lastVisualDiffPercent = const Value.absent(),
+                Value<bool> isHighPriority = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
                 name: name,
@@ -5104,6 +5472,11 @@ class $$ProductsTableTableManager
                 nextCheckAt: nextCheckAt,
                 lastCheckStartedAt: lastCheckStartedAt,
                 preferredFetchMode: preferredFetchMode,
+                trackingMode: trackingMode,
+                visualConfigJson: visualConfigJson,
+                visualDiffThreshold: visualDiffThreshold,
+                lastVisualDiffPercent: lastVisualDiffPercent,
+                isHighPriority: isHighPriority,
               ),
           createCompanionCallback:
               ({
@@ -5138,6 +5511,11 @@ class $$ProductsTableTableManager
                 Value<int?> nextCheckAt = const Value.absent(),
                 Value<int?> lastCheckStartedAt = const Value.absent(),
                 Value<String> preferredFetchMode = const Value.absent(),
+                Value<String> trackingMode = const Value.absent(),
+                Value<String?> visualConfigJson = const Value.absent(),
+                Value<int> visualDiffThreshold = const Value.absent(),
+                Value<double?> lastVisualDiffPercent = const Value.absent(),
+                Value<bool> isHighPriority = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
                 name: name,
@@ -5170,6 +5548,11 @@ class $$ProductsTableTableManager
                 nextCheckAt: nextCheckAt,
                 lastCheckStartedAt: lastCheckStartedAt,
                 preferredFetchMode: preferredFetchMode,
+                trackingMode: trackingMode,
+                visualConfigJson: visualConfigJson,
+                visualDiffThreshold: visualDiffThreshold,
+                lastVisualDiffPercent: lastVisualDiffPercent,
+                isHighPriority: isHighPriority,
               ),
           withReferenceMapper: (p0) => p0
               .map(

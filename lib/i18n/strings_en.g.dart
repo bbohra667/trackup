@@ -51,6 +51,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$productDetails$en productDetails = Translations$productDetails$en.internal(_root);
 	late final Translations$update$en update = Translations$update$en.internal(_root);
+	late final Translations$alarm$en alarm = Translations$alarm$en.internal(_root);
+	late final Translations$visual$en visual = Translations$visual$en.internal(_root);
 }
 
 // Path: common
@@ -471,6 +473,27 @@ class Translations$permissions$en {
 
 	/// en: 'Open System Settings'
 	String get openSystemSettings => 'Open System Settings';
+
+	/// en: 'Alarms & Reminders'
+	String get alarmsReminders => 'Alarms & Reminders';
+
+	/// en: 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.'
+	String get alarmsRemindersDesc => 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.';
+
+	/// en: 'Allowed'
+	String get allowed => 'Allowed';
+
+	/// en: 'Open Alarm Settings'
+	String get openAlarmSettings => 'Open Alarm Settings';
+
+	/// en: 'Full-Screen Alarms'
+	String get fullScreenAlarms => 'Full-Screen Alarms';
+
+	/// en: 'Allows high-priority alarms to appear full-screen on the lock screen and over other open apps.'
+	String get fullScreenAlarmsDesc => 'Allows high-priority alarms to appear full-screen on the lock screen and over other open apps.';
+
+	/// en: 'Open Full-Screen Settings'
+	String get openFullScreenAlarmSettings => 'Open Full-Screen Settings';
 }
 
 // Path: about
@@ -638,6 +661,174 @@ class Translations$update$en {
 	String downloadFailed({required Object error}) => 'Update failed: ${error}';
 }
 
+// Path: alarm
+class Translations$alarm$en {
+	Translations$alarm$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'High-Priority Alarm'
+	String get title => 'High-Priority Alarm';
+
+	/// en: 'Trigger alarm-style alert & bypass Quiet Hours'
+	String get subtitleDefault => 'Trigger alarm-style alert & bypass Quiet Hours';
+
+	/// en: 'Alarm alert on price changes (bypasses Quiet Hours)'
+	String get subtitlePrice => 'Alarm alert on price changes (bypasses Quiet Hours)';
+
+	/// en: 'Alarm alert on significant visual change (bypasses Quiet Hours)'
+	String get subtitleVisual => 'Alarm alert on significant visual change (bypasses Quiet Hours)';
+
+	/// en: 'Alarm'
+	String get badge => 'Alarm';
+
+	/// en: 'Allow "Alarms and reminders" for TrackUp so high-priority alarms can ring reliably.'
+	String get permissionSnackBar => 'Allow "Alarms and reminders" for TrackUp so high-priority alarms can ring reliably.';
+}
+
+// Path: visual
+class Translations$visual$en {
+	Translations$visual$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pick Price'
+	String get pickPrice => 'Pick Price';
+
+	/// en: 'Track Visual'
+	String get trackVisual => 'Track Visual';
+
+	/// en: 'Visual'
+	String get badge => 'Visual';
+
+	/// en: 'Visual watch'
+	String get visualWatch => 'Visual watch';
+
+	/// en: 'Full View'
+	String get fullView => 'Full View';
+
+	/// en: 'Crop Region'
+	String get cropRegion => 'Crop Region';
+
+	/// en: 'Drag the box or corners to frame the area to watch.'
+	String get cropHint => 'Drag the box or corners to frame the area to watch.';
+
+	/// en: 'Scroll to the section you want to monitor, then capture.'
+	String get scrollHint => 'Scroll to the section you want to monitor, then capture.';
+
+	/// en: 'Capturing...'
+	String get capturing => 'Capturing...';
+
+	/// en: 'Capture & Track'
+	String get captureAndTrack => 'Capture & Track';
+
+	/// en: 'Could not capture screenshot. Try again.'
+	String get captureFailed => 'Could not capture screenshot. Try again.';
+
+	/// en: 'Track Visual Changes'
+	String get confirmTitle => 'Track Visual Changes';
+
+	/// en: 'Watch Name'
+	String get watchName => 'Watch Name';
+
+	/// en: 'Alert Threshold: $percent% visual change'
+	String alertThresholdTitle({required Object percent}) => 'Alert Threshold: ${percent}% visual change';
+
+	/// en: 'Notify when at least $percent% of the captured area changes.'
+	String alertThresholdSubtitle({required Object percent}) => 'Notify when at least ${percent}% of the captured area changes.';
+
+	/// en: 'Visual Change Threshold'
+	String get thresholdLabel => 'Visual Change Threshold';
+
+	/// en: 'Update Baseline'
+	String get updateBaseline => 'Update Baseline';
+
+	/// en: 'Save Visual Watch'
+	String get saveVisualWatch => 'Save Visual Watch';
+
+	/// en: 'Re-capture Page / Region'
+	String get recaptureArea => 'Re-capture Page / Region';
+
+	/// en: 'Re-capture'
+	String get recaptureShort => 'Re-capture';
+
+	/// en: 'Baseline'
+	String get baseline => 'Baseline';
+
+	/// en: 'Changed · $percent%'
+	String changedStatus({required Object percent}) => 'Changed · ${percent}%';
+
+	/// en: 'No change · $percent%'
+	String noChangeStatus({required Object percent}) => 'No change · ${percent}%';
+
+	/// en: 'Mode'
+	String get modeLabel => 'Mode';
+
+	/// en: 'Last Diff'
+	String get lastDiffLabel => 'Last Diff';
+
+	/// en: 'Threshold'
+	String get thresholdMetric => 'Threshold';
+
+	/// en: 'Status'
+	String get statusLabel => 'Status';
+
+	/// en: 'Changed'
+	String get statusChanged => 'Changed';
+
+	/// en: 'Unchanged'
+	String get statusUnchanged => 'Unchanged';
+
+	/// en: 'Visual Diff'
+	String get diffTab => 'Visual Diff';
+
+	/// en: 'Visual Comparison'
+	String get comparisonTitle => 'Visual Comparison';
+
+	/// en: 'Original'
+	String get viewOriginal => 'Original';
+
+	/// en: 'Latest'
+	String get viewLatest => 'Latest';
+
+	/// en: 'Before'
+	String get viewBefore => 'Before';
+
+	/// en: 'Diff'
+	String get viewDiff => 'Diff';
+
+	/// en: 'No screenshot captured yet.'
+	String get noScreenshotYet => 'No screenshot captured yet.';
+
+	/// en: 'No visual change recorded yet.'
+	String get noVisualChangeYet => 'No visual change recorded yet.';
+
+	/// en: 'Set as Baseline'
+	String get setAsBaseline => 'Set as Baseline';
+
+	/// en: 'Updated baseline screenshot.'
+	String get baselineUpdated => 'Updated baseline screenshot.';
+
+	/// en: 'Visual change detected'
+	String get logChanged => 'Visual change detected';
+
+	/// en: 'No visual change'
+	String get logNoChangeSingle => 'No visual change';
+
+	/// en: 'No visual change · $count checks'
+	String logNoChangeMany({required Object count}) => 'No visual change · ${count} checks';
+
+	/// en: 'VISUAL'
+	String get notifBadge => 'VISUAL';
+
+	/// en: 'Visual change (+$percent%)'
+	String notifDetail({required Object percent}) => 'Visual change (+${percent}%)';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -765,6 +956,13 @@ extension on Translations {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'Last Background Sweep',
 			'permissions.openSystemSettings' => 'Open System Settings',
+			'permissions.alarmsReminders' => 'Alarms & Reminders',
+			'permissions.alarmsRemindersDesc' => 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.',
+			'permissions.allowed' => 'Allowed',
+			'permissions.openAlarmSettings' => 'Open Alarm Settings',
+			'permissions.fullScreenAlarms' => 'Full-Screen Alarms',
+			'permissions.fullScreenAlarmsDesc' => 'Allows high-priority alarms to appear full-screen on the lock screen and over other open apps.',
+			'permissions.openFullScreenAlarmSettings' => 'Open Full-Screen Settings',
 			'about.title' => 'About TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'A completely open-source, private price tracker running 100% on your device. No accounts, no ads, no paywalls, and no data collection.',
@@ -811,6 +1009,56 @@ extension on Translations {
 			'update.viewOnGithub' => 'View on GitHub',
 			'update.cancelDownload' => 'Cancel',
 			'update.downloadFailed' => ({required Object error}) => 'Update failed: ${error}',
+			'alarm.title' => 'High-Priority Alarm',
+			'alarm.subtitleDefault' => 'Trigger alarm-style alert & bypass Quiet Hours',
+			'alarm.subtitlePrice' => 'Alarm alert on price changes (bypasses Quiet Hours)',
+			'alarm.subtitleVisual' => 'Alarm alert on significant visual change (bypasses Quiet Hours)',
+			'alarm.badge' => 'Alarm',
+			'alarm.permissionSnackBar' => 'Allow "Alarms and reminders" for TrackUp so high-priority alarms can ring reliably.',
+			'visual.pickPrice' => 'Pick Price',
+			'visual.trackVisual' => 'Track Visual',
+			'visual.badge' => 'Visual',
+			'visual.visualWatch' => 'Visual watch',
+			'visual.fullView' => 'Full View',
+			'visual.cropRegion' => 'Crop Region',
+			'visual.cropHint' => 'Drag the box or corners to frame the area to watch.',
+			'visual.scrollHint' => 'Scroll to the section you want to monitor, then capture.',
+			'visual.capturing' => 'Capturing...',
+			'visual.captureAndTrack' => 'Capture & Track',
+			'visual.captureFailed' => 'Could not capture screenshot. Try again.',
+			'visual.confirmTitle' => 'Track Visual Changes',
+			'visual.watchName' => 'Watch Name',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Alert Threshold: ${percent}% visual change',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Notify when at least ${percent}% of the captured area changes.',
+			'visual.thresholdLabel' => 'Visual Change Threshold',
+			'visual.updateBaseline' => 'Update Baseline',
+			'visual.saveVisualWatch' => 'Save Visual Watch',
+			'visual.recaptureArea' => 'Re-capture Page / Region',
+			'visual.recaptureShort' => 'Re-capture',
+			'visual.baseline' => 'Baseline',
+			'visual.changedStatus' => ({required Object percent}) => 'Changed · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'No change · ${percent}%',
+			'visual.modeLabel' => 'Mode',
+			'visual.lastDiffLabel' => 'Last Diff',
+			'visual.thresholdMetric' => 'Threshold',
+			'visual.statusLabel' => 'Status',
+			'visual.statusChanged' => 'Changed',
+			'visual.statusUnchanged' => 'Unchanged',
+			'visual.diffTab' => 'Visual Diff',
+			'visual.comparisonTitle' => 'Visual Comparison',
+			'visual.viewOriginal' => 'Original',
+			'visual.viewLatest' => 'Latest',
+			'visual.viewBefore' => 'Before',
+			'visual.viewDiff' => 'Diff',
+			'visual.noScreenshotYet' => 'No screenshot captured yet.',
+			'visual.noVisualChangeYet' => 'No visual change recorded yet.',
+			'visual.setAsBaseline' => 'Set as Baseline',
+			'visual.baselineUpdated' => 'Updated baseline screenshot.',
+			'visual.logChanged' => 'Visual change detected',
+			'visual.logNoChangeSingle' => 'No visual change',
+			'visual.logNoChangeMany' => ({required Object count}) => 'No visual change · ${count} checks',
+			'visual.notifBadge' => 'VISUAL',
+			'visual.notifDetail' => ({required Object percent}) => 'Visual change (+${percent}%)',
 			_ => null,
 		};
 	}

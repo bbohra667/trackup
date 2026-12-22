@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/foundation.dart';
 
+import '../../core/tracking/tracking_types.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
 import '../../data/preferences/user_preferences_repository.dart';
@@ -82,6 +83,11 @@ class BackupRestoreService {
         'outOfStockSince': product.outOfStockSince,
         'pauseReason': product.pauseReason,
         'preferredFetchMode': product.preferredFetchMode,
+        'trackingMode': product.trackingMode,
+        'visualConfigJson': product.visualConfigJson,
+        'visualDiffThreshold': product.visualDiffThreshold,
+        'lastVisualDiffPercent': product.lastVisualDiffPercent,
+        'isHighPriority': product.isHighPriority,
         'customIntervalMinutes': prefs.customIntervalFor(product.id),
         'tagNames': productTags.map((t) => t.name).toList(),
         'priceHistory': history
@@ -207,8 +213,11 @@ class BackupRestoreService {
       if (!validScheme || uri.host.trim().isEmpty) {
         throw FormatException('Invalid URL found in backup: $rawUrl');
       }
+      final isVisual =
+          TrackingMode.fromDbValue(p['trackingMode']?.toString()) ==
+          TrackingMode.screenshot;
       final currentPrice = (p['currentPrice'] as num?)?.toDouble() ?? 0.0;
-      if (!currentPrice.isFinite || currentPrice <= 0.0) {
+      if (!currentPrice.isFinite || (!isVisual && currentPrice <= 0.0)) {
         throw FormatException('Invalid price found for product: ${p['name']}');
       }
       historyCount += _asMapList(p['priceHistory']).length;
@@ -337,6 +346,18 @@ class BackupRestoreService {
               preferredFetchMode: Value(
                 pm['preferredFetchMode']?.toString() ?? 'auto',
               ),
+              trackingMode: Value(
+                TrackingMode.fromDbValue(pm['trackingMode']?.toString())
+                    .dbValue,
+              ),
+              visualConfigJson: Value(pm['visualConfigJson']?.toString()),
+              visualDiffThreshold: Value(
+                (pm['visualDiffThreshold'] as num?)?.toInt() ?? 5,
+              ),
+              lastVisualDiffPercent: Value(
+                (pm['lastVisualDiffPercent'] as num?)?.toDouble(),
+              ),
+              isHighPriority: Value(pm['isHighPriority'] as bool? ?? false),
             ),
           );
           productId = insertedId;

@@ -174,6 +174,11 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Open Battery Settings'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Last Background Sweep'),
+          200,
+          scrollable: find.byType(Scrollable),
+        );
         expect(find.text('Last Background Sweep'), findsOneWidget);
       },
     );

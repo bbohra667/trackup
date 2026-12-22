@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trackup/core/tracking/price_evaluation_service.dart';
 import 'package:trackup/core/tracking/scraped_price_result.dart';
+import 'package:trackup/core/tracking/tracking_types.dart';
 import 'package:trackup/data/database/app_database.dart';
 
 Product _makeProduct({
@@ -48,6 +49,9 @@ Product _makeProduct({
     nextCheckAt: null,
     lastCheckStartedAt: null,
     preferredFetchMode: 'auto',
+    trackingMode: TrackingMode.price.dbValue,
+    visualDiffThreshold: 5,
+    isHighPriority: false,
   );
 }
 

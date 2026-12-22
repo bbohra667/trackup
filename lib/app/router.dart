@@ -107,10 +107,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               extraDraft?.url ??
               'https://example.com';
           final rawId = state.uri.queryParameters['productId'];
+          final initialVisual = state.uri.queryParameters['visual'] == '1';
           return WebViewPickerScreen(
             initialUrl: rawUrl,
             productId: rawId == null ? null : int.tryParse(rawId),
             draft: extraDraft,
+            initialVisualMode: initialVisual,
           );
         },
       ),

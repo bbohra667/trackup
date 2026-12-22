@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
+import '../../core/permissions/alarm_permission_helper.dart';
 import '../../i18n/supported_languages.dart';
 
 /// Diagnostic checklist guiding users through notification access, Play-safe
@@ -25,6 +26,8 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
 
   PermissionStatus _notificationStatus = PermissionStatus.denied;
   bool _batteryUnrestricted = false;
+  bool _exactAlarmAllowed = true;
+  bool _fullScreenAlarmAllowed = true;
   bool _loading = true;
   AppLifecycleListener? _lifecycleListener;
 
@@ -55,6 +58,8 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
     try {
       final notif = await Permission.notification.status;
       var battery = true;
+      var exactAlarm = true;
+      var fullScreenAlarm = true;
       if (defaultTargetPlatform == TargetPlatform.android) {
         try {
           battery =
@@ -65,11 +70,16 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
         } catch (_) {
           battery = false;
         }
+        exactAlarm = await AlarmPermissionHelper.canScheduleExactAlarms();
+        fullScreenAlarm =
+            await AlarmPermissionHelper.hasFullScreenAlarmAccess();
       }
       if (mounted) {
         setState(() {
           _notificationStatus = notif;
           _batteryUnrestricted = battery;
+          _exactAlarmAllowed = exactAlarm;
+          _fullScreenAlarmAllowed = fullScreenAlarm;
           _loading = false;
         });
       }
@@ -157,6 +167,34 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
                   ? strings.permissions.unrestricted
                   : strings.permissions.openBatterySettings,
               onAction: _batteryUnrestricted ? null : _openBatterySettings,
+            ),
+            const SizedBox(height: 12),
+            _PermissionCard(
+              icon: Icons.alarm_rounded,
+              title: strings.permissions.alarmsReminders,
+              description: strings.permissions.alarmsRemindersDesc,
+              isGranted: _exactAlarmAllowed,
+              isLoading: _loading,
+              actionLabel: _exactAlarmAllowed
+                  ? strings.permissions.allowed
+                  : strings.permissions.openAlarmSettings,
+              onAction: _exactAlarmAllowed
+                  ? null
+                  : AlarmPermissionHelper.openExactAlarmSettings,
+            ),
+            const SizedBox(height: 12),
+            _PermissionCard(
+              icon: Icons.fullscreen_rounded,
+              title: strings.permissions.fullScreenAlarms,
+              description: strings.permissions.fullScreenAlarmsDesc,
+              isGranted: _fullScreenAlarmAllowed,
+              isLoading: _loading,
+              actionLabel: _fullScreenAlarmAllowed
+                  ? strings.permissions.allowed
+                  : strings.permissions.openFullScreenAlarmSettings,
+              onAction: _fullScreenAlarmAllowed
+                  ? null
+                  : AlarmPermissionHelper.openMissingFullScreenAlarmSettings,
             ),
           ],
           const SizedBox(height: 12),

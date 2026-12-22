@@ -49,6 +49,8 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ro about = _Translations$about$ro._(_root);
 	@override late final _Translations$productDetails$ro productDetails = _Translations$productDetails$ro._(_root);
 	@override late final _Translations$update$ro update = _Translations$update$ro._(_root);
+	@override late final _Translations$alarm$ro alarm = _Translations$alarm$ro._(_root);
+	@override late final _Translations$visual$ro visual = _Translations$visual$ro._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ro extends Translations$permissions$en {
 	@override String get unrestricted => 'Fără restricții';
 	@override String get lastBackgroundSweep => 'Ultima verificare în fundal';
 	@override String get openSystemSettings => 'Deschide setările de sistem';
+	@override String get alarmsReminders => 'Alarme și mementouri';
+	@override String get alarmsRemindersDesc => 'Permite elementelor prioritare să declanșeze imediat alerte de tip alarmă, chiar și în orele de liniște.';
+	@override String get allowed => 'Permis';
+	@override String get openAlarmSettings => 'Deschide setările alarmelor';
+	@override String get fullScreenAlarms => 'Alarme pe ecran complet';
+	@override String get fullScreenAlarmsDesc => 'Permite afișarea alarmelor de prioritate mare pe ecran complet pe ecranul de blocare și peste alte aplicații.';
+	@override String get openFullScreenAlarmSettings => 'Deschide setările ecran complet';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ro extends Translations$update$en {
 	@override String get viewOnGithub => 'Vezi pe GitHub';
 	@override String get cancelDownload => 'Anulează';
 	@override String downloadFailed({required Object error}) => 'Actualizarea a eșuat: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ro extends Translations$alarm$en {
+	_Translations$alarm$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alarmă de prioritate mare';
+	@override String get subtitleDefault => 'Alertă tip alarmă și ocolirea orelor de liniște';
+	@override String get subtitlePrice => 'Alarmă la schimbarea prețului (ignoră orele de liniște)';
+	@override String get subtitleVisual => 'Alarmă la schimbare vizuală (ignoră orele de liniște)';
+	@override String get badge => 'Alarmă';
+	@override String get permissionSnackBar => 'Permite „Alarme și mementouri” pentru TrackUp pentru ca alarmele să sune sigur.';
+}
+
+// Path: visual
+class _Translations$visual$ro extends Translations$visual$en {
+	_Translations$visual$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Alege prețul';
+	@override String get trackVisual => 'Urmărire vizuală';
+	@override String get badge => 'Vizual';
+	@override String get visualWatch => 'Monitorizare vizuală';
+	@override String get fullView => 'Vedere completă';
+	@override String get cropRegion => 'Decupează zona';
+	@override String get cropHint => 'Trage chenarul sau colțurile pentru a selecta zona.';
+	@override String get scrollHint => 'Derulează la secțiunea dorită și capturează.';
+	@override String get capturing => 'Se capturează...';
+	@override String get captureAndTrack => 'Capturează și urmărește';
+	@override String get captureFailed => 'Nu s-a putut face captura. Încearcă din nou.';
+	@override String get confirmTitle => 'Urmărește schimbări vizuale';
+	@override String get watchName => 'Nume';
+	@override String alertThresholdTitle({required Object percent}) => 'Prag alertă: ${percent}% schimbare vizuală';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Notifică când se schimbă cel puțin ${percent}% din zonă.';
+	@override String get thresholdLabel => 'Prag schimbare vizuală';
+	@override String get updateBaseline => 'Actualizează referința';
+	@override String get saveVisualWatch => 'Salvează urmărirea';
+	@override String get recaptureArea => 'Recapturează pagina / zona';
+	@override String get recaptureShort => 'Recapturează';
+	@override String get baseline => 'Referință';
+	@override String changedStatus({required Object percent}) => 'Schimbat · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Fără schimbări · ${percent}%';
+	@override String get modeLabel => 'Mod';
+	@override String get lastDiffLabel => 'Ultima dif.';
+	@override String get thresholdMetric => 'Prag';
+	@override String get statusLabel => 'Stare';
+	@override String get statusChanged => 'Schimbat';
+	@override String get statusUnchanged => 'Neschimbat';
+	@override String get diffTab => 'Dif. vizuală';
+	@override String get comparisonTitle => 'Comparație vizuală';
+	@override String get viewOriginal => 'Original';
+	@override String get viewLatest => 'Ultima';
+	@override String get viewBefore => 'Înainte';
+	@override String get viewDiff => 'Dif.';
+	@override String get noScreenshotYet => 'Nicio captură încă.';
+	@override String get noVisualChangeYet => 'Nicio schimbare vizuală încă.';
+	@override String get setAsBaseline => 'Setează ca referință';
+	@override String get baselineUpdated => 'Captura de referință a fost actualizată.';
+	@override String get logChanged => 'Schimbare vizuală detectată';
+	@override String get logNoChangeSingle => 'Fără schimbare vizuală';
+	@override String logNoChangeMany({required Object count}) => 'Fără schimbare vizuală · ${count} verificări';
+	@override String get notifBadge => 'VIZUAL';
+	@override String notifDetail({required Object percent}) => 'Schimbare vizuală (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ro>.
@@ -433,6 +510,13 @@ extension on TranslationsRo {
 			'permissions.unrestricted' => 'Fără restricții',
 			'permissions.lastBackgroundSweep' => 'Ultima verificare în fundal',
 			'permissions.openSystemSettings' => 'Deschide setările de sistem',
+			'permissions.alarmsReminders' => 'Alarme și mementouri',
+			'permissions.alarmsRemindersDesc' => 'Permite elementelor prioritare să declanșeze imediat alerte de tip alarmă, chiar și în orele de liniște.',
+			'permissions.allowed' => 'Permis',
+			'permissions.openAlarmSettings' => 'Deschide setările alarmelor',
+			'permissions.fullScreenAlarms' => 'Alarme pe ecran complet',
+			'permissions.fullScreenAlarmsDesc' => 'Permite afișarea alarmelor de prioritate mare pe ecran complet pe ecranul de blocare și peste alte aplicații.',
+			'permissions.openFullScreenAlarmSettings' => 'Deschide setările ecran complet',
 			'about.title' => 'Despre TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Un tracker de prețuri open-source și privat care rulează 100% pe dispozitivul tău. Fără conturi, reclame sau colectare de date.',
@@ -479,6 +563,56 @@ extension on TranslationsRo {
 			'update.viewOnGithub' => 'Vezi pe GitHub',
 			'update.cancelDownload' => 'Anulează',
 			'update.downloadFailed' => ({required Object error}) => 'Actualizarea a eșuat: ${error}',
+			'alarm.title' => 'Alarmă de prioritate mare',
+			'alarm.subtitleDefault' => 'Alertă tip alarmă și ocolirea orelor de liniște',
+			'alarm.subtitlePrice' => 'Alarmă la schimbarea prețului (ignoră orele de liniște)',
+			'alarm.subtitleVisual' => 'Alarmă la schimbare vizuală (ignoră orele de liniște)',
+			'alarm.badge' => 'Alarmă',
+			'alarm.permissionSnackBar' => 'Permite „Alarme și mementouri” pentru TrackUp pentru ca alarmele să sune sigur.',
+			'visual.pickPrice' => 'Alege prețul',
+			'visual.trackVisual' => 'Urmărire vizuală',
+			'visual.badge' => 'Vizual',
+			'visual.visualWatch' => 'Monitorizare vizuală',
+			'visual.fullView' => 'Vedere completă',
+			'visual.cropRegion' => 'Decupează zona',
+			'visual.cropHint' => 'Trage chenarul sau colțurile pentru a selecta zona.',
+			'visual.scrollHint' => 'Derulează la secțiunea dorită și capturează.',
+			'visual.capturing' => 'Se capturează...',
+			'visual.captureAndTrack' => 'Capturează și urmărește',
+			'visual.captureFailed' => 'Nu s-a putut face captura. Încearcă din nou.',
+			'visual.confirmTitle' => 'Urmărește schimbări vizuale',
+			'visual.watchName' => 'Nume',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Prag alertă: ${percent}% schimbare vizuală',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Notifică când se schimbă cel puțin ${percent}% din zonă.',
+			'visual.thresholdLabel' => 'Prag schimbare vizuală',
+			'visual.updateBaseline' => 'Actualizează referința',
+			'visual.saveVisualWatch' => 'Salvează urmărirea',
+			'visual.recaptureArea' => 'Recapturează pagina / zona',
+			'visual.recaptureShort' => 'Recapturează',
+			'visual.baseline' => 'Referință',
+			'visual.changedStatus' => ({required Object percent}) => 'Schimbat · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Fără schimbări · ${percent}%',
+			'visual.modeLabel' => 'Mod',
+			'visual.lastDiffLabel' => 'Ultima dif.',
+			'visual.thresholdMetric' => 'Prag',
+			'visual.statusLabel' => 'Stare',
+			'visual.statusChanged' => 'Schimbat',
+			'visual.statusUnchanged' => 'Neschimbat',
+			'visual.diffTab' => 'Dif. vizuală',
+			'visual.comparisonTitle' => 'Comparație vizuală',
+			'visual.viewOriginal' => 'Original',
+			'visual.viewLatest' => 'Ultima',
+			'visual.viewBefore' => 'Înainte',
+			'visual.viewDiff' => 'Dif.',
+			'visual.noScreenshotYet' => 'Nicio captură încă.',
+			'visual.noVisualChangeYet' => 'Nicio schimbare vizuală încă.',
+			'visual.setAsBaseline' => 'Setează ca referință',
+			'visual.baselineUpdated' => 'Captura de referință a fost actualizată.',
+			'visual.logChanged' => 'Schimbare vizuală detectată',
+			'visual.logNoChangeSingle' => 'Fără schimbare vizuală',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Fără schimbare vizuală · ${count} verificări',
+			'visual.notifBadge' => 'VIZUAL',
+			'visual.notifDetail' => ({required Object percent}) => 'Schimbare vizuală (+${percent}%)',
 			_ => null,
 		};
 	}

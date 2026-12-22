@@ -4,14 +4,19 @@ import 'dart:typed_data';
 import 'package:drift/drift.dart' show Value;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../app/router.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/permissions/alarm_permission_helper.dart';
+import '../../core/tracking/tracking_types.dart';
 import '../../core/url/url_extractor.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/product_image_style_store.dart';
+import '../../i18n/supported_languages.dart';
 import '../add_product/add_product_draft.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
@@ -48,6 +53,8 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
   bool _notifyOnSignificantChange = false;
   bool _notifyOnIncrease = false;
   int _significantChangePercent = 5;
+  int _visualDiffThreshold = 5;
+  bool _isHighPriority = false;
   int? _customIntervalMinutes;
   String _preferredFetchMode = 'auto';
   ProductImageStyle _imageStyle = ProductImageStyle.defaultStyle;
@@ -84,6 +91,8 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
     _notifyOnSignificantChange = product.notifyOnSignificantChange;
     _notifyOnIncrease = product.notifyOnIncrease;
     _significantChangePercent = product.significantChangePercent.clamp(1, 50);
+    _visualDiffThreshold = product.visualDiffThreshold.clamp(1, 50);
+    _isHighPriority = product.isHighPriority;
     _preferredFetchMode =
         const {
           'auto',
@@ -207,6 +216,8 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
         notifyOnSignificantChange: Value(_notifyOnSignificantChange),
         significantChangePercent: Value(_significantChangePercent),
         notifyOnIncrease: Value(_notifyOnIncrease),
+        visualDiffThreshold: Value(_visualDiffThreshold),
+        isHighPriority: Value(_isHighPriority),
         preferredFetchMode: Value(_preferredFetchMode),
       ),
     );
@@ -302,6 +313,7 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
             _hydrateImageStyle(imageStylesAsync.value!);
           }
           final currency = SupportedCurrencies.byCode(_currencyCode);
+          final isVisual = product.isScreenshotTracking;
           final currentImage = _imageUrlController.text.trim();
           final hasImage = currentImage.isNotEmpty;
 
@@ -431,71 +443,73 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 14),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 3,
-                              child: TextFormField(
-                                controller: _targetController,
-                                keyboardType:
-                                    const TextInputType.numberWithOptions(
-                                      decimal: true,
-                                    ),
-                                decoration: InputDecoration(
-                                  labelText: 'Target Price',
-                                  prefixText: '${currency.symbol} ',
-                                  border: const OutlineInputBorder(),
-                                ),
-                                validator: (value) {
-                                  final raw = (value ?? '').trim();
-                                  if (raw.isEmpty) return null;
-                                  final parsed = double.tryParse(raw);
-                                  if (parsed == null || parsed <= 0) {
-                                    return 'Enter > 0';
-                                  }
-                                  return null;
-                                },
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              flex: 2,
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(4),
-                                onTap: () async {
-                                  final selected =
-                                      await showCurrencyPickerSheet(
-                                        context,
-                                        selectedCode: _currencyCode,
-                                      );
-                                  if (selected != null && mounted) {
-                                    setState(() => _currencyCode = selected);
-                                  }
-                                },
-                                child: InputDecorator(
+                        if (!isVisual) ...[
+                          const SizedBox(height: 14),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: TextFormField(
+                                  controller: _targetController,
+                                  keyboardType:
+                                      const TextInputType.numberWithOptions(
+                                        decimal: true,
+                                      ),
                                   decoration: InputDecoration(
-                                    labelText: 'Currency',
+                                    labelText: 'Target Price',
                                     prefixText: '${currency.symbol} ',
                                     border: const OutlineInputBorder(),
-                                    suffixIcon: const Icon(
-                                      Icons.arrow_drop_down_rounded,
-                                    ),
                                   ),
-                                  child: Text(
-                                    currency.code,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge,
+                                  validator: (value) {
+                                    final raw = (value ?? '').trim();
+                                    if (raw.isEmpty) return null;
+                                    final parsed = double.tryParse(raw);
+                                    if (parsed == null || parsed <= 0) {
+                                      return 'Enter > 0';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                flex: 2,
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(4),
+                                  onTap: () async {
+                                    final selected =
+                                        await showCurrencyPickerSheet(
+                                          context,
+                                          selectedCode: _currencyCode,
+                                        );
+                                    if (selected != null && mounted) {
+                                      setState(() => _currencyCode = selected);
+                                    }
+                                  },
+                                  child: InputDecorator(
+                                    decoration: InputDecoration(
+                                      labelText: 'Currency',
+                                      prefixText: '${currency.symbol} ',
+                                      border: const OutlineInputBorder(),
+                                      suffixIcon: const Icon(
+                                        Icons.arrow_drop_down_rounded,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      currency.code,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
+                            ],
+                          ),
+                        ],
                         const SizedBox(height: 14),
                         TextFormField(
                           controller: _notesController,
@@ -523,43 +537,115 @@ class _EditProductScreenState extends ConsumerState<EditProductScreen> {
                       ),
                       const Divider(height: 1),
                       SwitchListTile(
-                        title: const Text('Price drops'),
-                        value: _notifyOnDecrease,
-                        onChanged: (v) => setState(() => _notifyOnDecrease = v),
-                      ),
-                      const Divider(height: 1),
-                      SwitchListTile(
-                        title: const Text('Target price hit'),
-                        value: _notifyOnTargetHit,
-                        onChanged: (v) =>
-                            setState(() => _notifyOnTargetHit = v),
-                      ),
-                      const Divider(height: 1),
-                      SwitchListTile(
-                        title: Text(
-                          'Significant change ($_significantChangePercent%)',
+                        secondary: const Icon(Icons.alarm_on_rounded),
+                        title: Text(tr(context).alarm.title),
+                        subtitle: Text(
+                          isVisual
+                              ? tr(context).alarm.subtitleVisual
+                              : tr(context).alarm.subtitlePrice,
                         ),
-                        value: _notifyOnSignificantChange,
-                        onChanged: (v) =>
-                            setState(() => _notifyOnSignificantChange = v),
+                        value: _isHighPriority,
+                        onChanged: (v) async {
+                          setState(() => _isHighPriority = v);
+                          if (v) {
+                            await AlarmPermissionHelper.ensureAlarmPermissionOnEnable(
+                              context,
+                            );
+                          }
+                        },
                       ),
-                      if (_notifyOnSignificantChange)
+                      if (isVisual) ...[
+                        const Divider(height: 1),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  tr(context).visual.thresholdLabel,
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                              ),
+                              Text(
+                                '$_visualDiffThreshold%',
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
+                            ],
+                          ),
+                        ),
                         Slider(
                           min: 1,
                           max: 50,
                           divisions: 49,
-                          value: _significantChangePercent.toDouble(),
-                          label: '$_significantChangePercent%',
-                          onChanged: (v) => setState(
-                            () => _significantChangePercent = v.round(),
+                          value: _visualDiffThreshold.toDouble(),
+                          label: '$_visualDiffThreshold%',
+                          onChanged: (v) =>
+                              setState(() => _visualDiffThreshold = v.round()),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                final uri = Uri(
+                                  path: AppRoutes.webview,
+                                  queryParameters: {
+                                    'url': product.url,
+                                    'productId': product.id.toString(),
+                                    'visual': '1',
+                                  },
+                                );
+                                context.push(uri.toString());
+                              },
+                              icon: const Icon(Icons.screenshot_rounded),
+                              label: Text(tr(context).visual.recaptureArea),
+                            ),
                           ),
                         ),
-                      const Divider(height: 1),
-                      SwitchListTile(
-                        title: const Text('Price increases'),
-                        value: _notifyOnIncrease,
-                        onChanged: (v) => setState(() => _notifyOnIncrease = v),
-                      ),
+                      ] else ...[
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          title: const Text('Price drops'),
+                          value: _notifyOnDecrease,
+                          onChanged: (v) =>
+                              setState(() => _notifyOnDecrease = v),
+                        ),
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          title: const Text('Target price hit'),
+                          value: _notifyOnTargetHit,
+                          onChanged: (v) =>
+                              setState(() => _notifyOnTargetHit = v),
+                        ),
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          title: Text(
+                            'Significant change ($_significantChangePercent%)',
+                          ),
+                          value: _notifyOnSignificantChange,
+                          onChanged: (v) =>
+                              setState(() => _notifyOnSignificantChange = v),
+                        ),
+                        if (_notifyOnSignificantChange)
+                          Slider(
+                            min: 1,
+                            max: 50,
+                            divisions: 49,
+                            value: _significantChangePercent.toDouble(),
+                            label: '$_significantChangePercent%',
+                            onChanged: (v) => setState(
+                              () => _significantChangePercent = v.round(),
+                            ),
+                          ),
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          title: const Text('Price increases'),
+                          value: _notifyOnIncrease,
+                          onChanged: (v) =>
+                              setState(() => _notifyOnIncrease = v),
+                        ),
+                      ],
                     ],
                   ),
                 ),

@@ -49,6 +49,8 @@ class TranslationsFil extends Translations with BaseTranslations<AppLocale, Tran
 	@override late final _Translations$about$fil about = _Translations$about$fil._(_root);
 	@override late final _Translations$productDetails$fil productDetails = _Translations$productDetails$fil._(_root);
 	@override late final _Translations$update$fil update = _Translations$update$fil._(_root);
+	@override late final _Translations$alarm$fil alarm = _Translations$alarm$fil._(_root);
+	@override late final _Translations$visual$fil visual = _Translations$visual$fil._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$fil extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'Huling Background Check';
 	@override String get openSystemSettings => 'Buksan ang System Settings';
+	@override String get alarmsReminders => 'Mga Alarm at Paalala';
+	@override String get alarmsRemindersDesc => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm kahit nasa Quiet Hours.';
+	@override String get allowed => 'Pinapayagan';
+	@override String get openAlarmSettings => 'Buksan ang Settings ng Alarm';
+	@override String get fullScreenAlarms => 'Mga Full-Screen na Alarm';
+	@override String get fullScreenAlarmsDesc => 'Pinapayagan ang mga high-priority na alarm na lumabas nang full-screen sa lock screen at sa ibabaw ng ibang app.';
+	@override String get openFullScreenAlarmSettings => 'Buksan ang Settings ng Full-Screen';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$fil extends Translations$update$en {
 	@override String get viewOnGithub => 'Tingnan sa GitHub';
 	@override String get cancelDownload => 'Kanselahin';
 	@override String downloadFailed({required Object error}) => 'Nabigo ang update: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$fil extends Translations$alarm$en {
+	_Translations$alarm$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'High-Priority na Alarm';
+	@override String get subtitleDefault => 'Maglabas ng alarm alert at lampasan ang Quiet Hours';
+	@override String get subtitlePrice => 'Alarm kapag nagbago ang presyo (lampas sa Quiet Hours)';
+	@override String get subtitleVisual => 'Alarm sa malaking pagbabago ng larawan (lampas sa Quiet Hours)';
+	@override String get badge => 'Alarm';
+	@override String get permissionSnackBar => 'Payagan ang "Alarms and reminders" para sa TrackUp upang tumunog nang maayos ang mga alarm.';
+}
+
+// Path: visual
+class _Translations$visual$fil extends Translations$visual$en {
+	_Translations$visual$fil._(TranslationsFil root) : this._root = root, super.internal(root);
+
+	final TranslationsFil _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Pumili ng Presyo';
+	@override String get trackVisual => 'Subaybayan ang Visual';
+	@override String get badge => 'Visual';
+	@override String get visualWatch => 'Visual watch';
+	@override String get fullView => 'Buong View';
+	@override String get cropRegion => 'Pumili ng Bahagi';
+	@override String get cropHint => 'I-drag ang kahon o mga sulok upang piliin ang babantayang bahagi.';
+	@override String get scrollHint => 'Mag-scroll sa bahaging gusto mong bantayan at i-capture.';
+	@override String get capturing => 'Kinukuha...';
+	@override String get captureAndTrack => 'I-capture at I-track';
+	@override String get captureFailed => 'Hindi makuha ang screenshot. Subukan muli.';
+	@override String get confirmTitle => 'Subaybayan ang Pagbabago ng Visual';
+	@override String get watchName => 'Pangalan';
+	@override String alertThresholdTitle({required Object percent}) => 'Threshold ng Alert: ${percent}% pagbabago';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Mag-abiso kapag nagbago nang hindi bababa sa ${percent}% ang larawan.';
+	@override String get thresholdLabel => 'Threshold ng Visual Change';
+	@override String get updateBaseline => 'I-update ang Baseline';
+	@override String get saveVisualWatch => 'I-save ang Visual Watch';
+	@override String get recaptureArea => 'I-recapture ang Pahina / Bahagi';
+	@override String get recaptureShort => 'I-recapture';
+	@override String get baseline => 'Baseline';
+	@override String changedStatus({required Object percent}) => 'Nagbago · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Walang pagbabago · ${percent}%';
+	@override String get modeLabel => 'Mode';
+	@override String get lastDiffLabel => 'Huling Diff';
+	@override String get thresholdMetric => 'Threshold';
+	@override String get statusLabel => 'Status';
+	@override String get statusChanged => 'Nagbago';
+	@override String get statusUnchanged => 'Walang pagbabago';
+	@override String get diffTab => 'Visual Diff';
+	@override String get comparisonTitle => 'Paghahambing ng Visual';
+	@override String get viewOriginal => 'Orihinal';
+	@override String get viewLatest => 'Pinakabago';
+	@override String get viewBefore => 'Dati';
+	@override String get viewDiff => 'Diff';
+	@override String get noScreenshotYet => 'Wala pang nakuhang screenshot.';
+	@override String get noVisualChangeYet => 'Wala pang naitalang pagbabago ng visual.';
+	@override String get setAsBaseline => 'Itakda bilang Baseline';
+	@override String get baselineUpdated => 'Na-update na ang baseline screenshot.';
+	@override String get logChanged => 'May nakitang pagbabago sa visual';
+	@override String get logNoChangeSingle => 'Walang pagbabago sa visual';
+	@override String logNoChangeMany({required Object count}) => 'Walang pagbabago sa visual · ${count} check';
+	@override String get notifBadge => 'VISUAL';
+	@override String notifDetail({required Object percent}) => 'Pagbabago sa visual (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <fil>.
@@ -433,6 +510,13 @@ extension on TranslationsFil {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'Huling Background Check',
 			'permissions.openSystemSettings' => 'Buksan ang System Settings',
+			'permissions.alarmsReminders' => 'Mga Alarm at Paalala',
+			'permissions.alarmsRemindersDesc' => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm kahit nasa Quiet Hours.',
+			'permissions.allowed' => 'Pinapayagan',
+			'permissions.openAlarmSettings' => 'Buksan ang Settings ng Alarm',
+			'permissions.fullScreenAlarms' => 'Mga Full-Screen na Alarm',
+			'permissions.fullScreenAlarmsDesc' => 'Pinapayagan ang mga high-priority na alarm na lumabas nang full-screen sa lock screen at sa ibabaw ng ibang app.',
+			'permissions.openFullScreenAlarmSettings' => 'Buksan ang Settings ng Full-Screen',
 			'about.title' => 'Tungkol sa TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Isang open-source at pribadong price tracker na tumatakbo nang 100% sa iyong device. Walang account, walang ads, at walang pangongolekta ng data.',
@@ -479,6 +563,56 @@ extension on TranslationsFil {
 			'update.viewOnGithub' => 'Tingnan sa GitHub',
 			'update.cancelDownload' => 'Kanselahin',
 			'update.downloadFailed' => ({required Object error}) => 'Nabigo ang update: ${error}',
+			'alarm.title' => 'High-Priority na Alarm',
+			'alarm.subtitleDefault' => 'Maglabas ng alarm alert at lampasan ang Quiet Hours',
+			'alarm.subtitlePrice' => 'Alarm kapag nagbago ang presyo (lampas sa Quiet Hours)',
+			'alarm.subtitleVisual' => 'Alarm sa malaking pagbabago ng larawan (lampas sa Quiet Hours)',
+			'alarm.badge' => 'Alarm',
+			'alarm.permissionSnackBar' => 'Payagan ang "Alarms and reminders" para sa TrackUp upang tumunog nang maayos ang mga alarm.',
+			'visual.pickPrice' => 'Pumili ng Presyo',
+			'visual.trackVisual' => 'Subaybayan ang Visual',
+			'visual.badge' => 'Visual',
+			'visual.visualWatch' => 'Visual watch',
+			'visual.fullView' => 'Buong View',
+			'visual.cropRegion' => 'Pumili ng Bahagi',
+			'visual.cropHint' => 'I-drag ang kahon o mga sulok upang piliin ang babantayang bahagi.',
+			'visual.scrollHint' => 'Mag-scroll sa bahaging gusto mong bantayan at i-capture.',
+			'visual.capturing' => 'Kinukuha...',
+			'visual.captureAndTrack' => 'I-capture at I-track',
+			'visual.captureFailed' => 'Hindi makuha ang screenshot. Subukan muli.',
+			'visual.confirmTitle' => 'Subaybayan ang Pagbabago ng Visual',
+			'visual.watchName' => 'Pangalan',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Threshold ng Alert: ${percent}% pagbabago',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Mag-abiso kapag nagbago nang hindi bababa sa ${percent}% ang larawan.',
+			'visual.thresholdLabel' => 'Threshold ng Visual Change',
+			'visual.updateBaseline' => 'I-update ang Baseline',
+			'visual.saveVisualWatch' => 'I-save ang Visual Watch',
+			'visual.recaptureArea' => 'I-recapture ang Pahina / Bahagi',
+			'visual.recaptureShort' => 'I-recapture',
+			'visual.baseline' => 'Baseline',
+			'visual.changedStatus' => ({required Object percent}) => 'Nagbago · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Walang pagbabago · ${percent}%',
+			'visual.modeLabel' => 'Mode',
+			'visual.lastDiffLabel' => 'Huling Diff',
+			'visual.thresholdMetric' => 'Threshold',
+			'visual.statusLabel' => 'Status',
+			'visual.statusChanged' => 'Nagbago',
+			'visual.statusUnchanged' => 'Walang pagbabago',
+			'visual.diffTab' => 'Visual Diff',
+			'visual.comparisonTitle' => 'Paghahambing ng Visual',
+			'visual.viewOriginal' => 'Orihinal',
+			'visual.viewLatest' => 'Pinakabago',
+			'visual.viewBefore' => 'Dati',
+			'visual.viewDiff' => 'Diff',
+			'visual.noScreenshotYet' => 'Wala pang nakuhang screenshot.',
+			'visual.noVisualChangeYet' => 'Wala pang naitalang pagbabago ng visual.',
+			'visual.setAsBaseline' => 'Itakda bilang Baseline',
+			'visual.baselineUpdated' => 'Na-update na ang baseline screenshot.',
+			'visual.logChanged' => 'May nakitang pagbabago sa visual',
+			'visual.logNoChangeSingle' => 'Walang pagbabago sa visual',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Walang pagbabago sa visual · ${count} check',
+			'visual.notifBadge' => 'VISUAL',
+			'visual.notifDetail' => ({required Object percent}) => 'Pagbabago sa visual (+${percent}%)',
 			_ => null,
 		};
 	}

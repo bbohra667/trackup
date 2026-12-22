@@ -49,6 +49,8 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$uk about = _Translations$about$uk._(_root);
 	@override late final _Translations$productDetails$uk productDetails = _Translations$productDetails$uk._(_root);
 	@override late final _Translations$update$uk update = _Translations$update$uk._(_root);
+	@override late final _Translations$alarm$uk alarm = _Translations$alarm$uk._(_root);
+	@override late final _Translations$visual$uk visual = _Translations$visual$uk._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$uk extends Translations$permissions$en {
 	@override String get unrestricted => 'Без обмежень';
 	@override String get lastBackgroundSweep => 'Остання фонова перевірка';
 	@override String get openSystemSettings => 'Системні налаштування';
+	@override String get alarmsReminders => 'Будильники та нагадування';
+	@override String get alarmsRemindersDesc => 'Дозволяє пріоритетним позиціям миттєво вмикати сигнал будильника навіть у тихі години.';
+	@override String get allowed => 'Дозволено';
+	@override String get openAlarmSettings => 'Відкрити налаштування будильників';
+	@override String get fullScreenAlarms => 'Повноекранні сповіщення';
+	@override String get fullScreenAlarmsDesc => 'Дозволяє важливим сигналам з\'являтися на весь екран поверх екрана блокування та інших додатків.';
+	@override String get openFullScreenAlarmSettings => 'Відкрити налаштування повного екрана';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$uk extends Translations$update$en {
 	@override String get viewOnGithub => 'Переглянути на GitHub';
 	@override String get cancelDownload => 'Скасувати';
 	@override String downloadFailed({required Object error}) => 'Помилка оновлення: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$uk extends Translations$alarm$en {
+	_Translations$alarm$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Будильник високого пріоритету';
+	@override String get subtitleDefault => 'Сигнал будильника в обхід тихих годин';
+	@override String get subtitlePrice => 'Будильник при зміні ціни (ігнорує тихі години)';
+	@override String get subtitleVisual => 'Будильник при візуальній зміні (ігнорує тихі години)';
+	@override String get badge => 'Будильник';
+	@override String get permissionSnackBar => 'Дозвольте «Будильники та нагадування» для TrackUp, щоб сповіщення гарантовано спрацьовували.';
+}
+
+// Path: visual
+class _Translations$visual$uk extends Translations$visual$en {
+	_Translations$visual$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Обрати ціну';
+	@override String get trackVisual => 'Візуально';
+	@override String get badge => 'Візуал';
+	@override String get visualWatch => 'Візуальне відстеження';
+	@override String get fullView => 'Увесь екран';
+	@override String get cropRegion => 'Область';
+	@override String get cropHint => 'Перетягніть рамку або кути, щоб виділити область.';
+	@override String get scrollHint => 'Прокрутіть до потрібного фрагмента та зробіть знімок.';
+	@override String get capturing => 'Збереження...';
+	@override String get captureAndTrack => 'Зняти й відстежувати';
+	@override String get captureFailed => 'Не вдалося зробити знімок. Спробуйте ще раз.';
+	@override String get confirmTitle => 'Відстежувати візуальні зміни';
+	@override String get watchName => 'Назва';
+	@override String alertThresholdTitle({required Object percent}) => 'Поріг сповіщення: ${percent}% зміни';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Сповіщати, якщо зміниться щонайменше ${percent}% області.';
+	@override String get thresholdLabel => 'Поріг візуальної зміни';
+	@override String get updateBaseline => 'Оновити еталон';
+	@override String get saveVisualWatch => 'Зберегти спостереження';
+	@override String get recaptureArea => 'Перезняти сторінку / область';
+	@override String get recaptureShort => 'Перезняти';
+	@override String get baseline => 'Еталон';
+	@override String changedStatus({required Object percent}) => 'Змінено · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Без змін · ${percent}%';
+	@override String get modeLabel => 'Режим';
+	@override String get lastDiffLabel => 'Остання різн.';
+	@override String get thresholdMetric => 'Поріг';
+	@override String get statusLabel => 'Статус';
+	@override String get statusChanged => 'Змінено';
+	@override String get statusUnchanged => 'Без змін';
+	@override String get diffTab => 'Візуальна різн.';
+	@override String get comparisonTitle => 'Візуальне порівняння';
+	@override String get viewOriginal => 'Оригінал';
+	@override String get viewLatest => 'Останнє';
+	@override String get viewBefore => 'Раніше';
+	@override String get viewDiff => 'Різниця';
+	@override String get noScreenshotYet => 'Знімків ще немає.';
+	@override String get noVisualChangeYet => 'Візуальних змін ще не зафіксовано.';
+	@override String get setAsBaseline => 'Зробити еталоном';
+	@override String get baselineUpdated => 'Еталонний знімок оновлено.';
+	@override String get logChanged => 'Виявлено візуальну зміну';
+	@override String get logNoChangeSingle => 'Без візуальних змін';
+	@override String logNoChangeMany({required Object count}) => 'Без візуальних змін · ${count} перевірок';
+	@override String get notifBadge => 'ВІЗУАЛ';
+	@override String notifDetail({required Object percent}) => 'Візуальна зміна (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <uk>.
@@ -433,6 +510,13 @@ extension on TranslationsUk {
 			'permissions.unrestricted' => 'Без обмежень',
 			'permissions.lastBackgroundSweep' => 'Остання фонова перевірка',
 			'permissions.openSystemSettings' => 'Системні налаштування',
+			'permissions.alarmsReminders' => 'Будильники та нагадування',
+			'permissions.alarmsRemindersDesc' => 'Дозволяє пріоритетним позиціям миттєво вмикати сигнал будильника навіть у тихі години.',
+			'permissions.allowed' => 'Дозволено',
+			'permissions.openAlarmSettings' => 'Відкрити налаштування будильників',
+			'permissions.fullScreenAlarms' => 'Повноекранні сповіщення',
+			'permissions.fullScreenAlarmsDesc' => 'Дозволяє важливим сигналам з\'являтися на весь екран поверх екрана блокування та інших додатків.',
+			'permissions.openFullScreenAlarmSettings' => 'Відкрити налаштування повного екрана',
 			'about.title' => 'Про TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Повністю відкритий приватний трекер цін, що працює на 100% на вашому пристрої. Без акаунтів, реклами та збору даних.',
@@ -479,6 +563,56 @@ extension on TranslationsUk {
 			'update.viewOnGithub' => 'Переглянути на GitHub',
 			'update.cancelDownload' => 'Скасувати',
 			'update.downloadFailed' => ({required Object error}) => 'Помилка оновлення: ${error}',
+			'alarm.title' => 'Будильник високого пріоритету',
+			'alarm.subtitleDefault' => 'Сигнал будильника в обхід тихих годин',
+			'alarm.subtitlePrice' => 'Будильник при зміні ціни (ігнорує тихі години)',
+			'alarm.subtitleVisual' => 'Будильник при візуальній зміні (ігнорує тихі години)',
+			'alarm.badge' => 'Будильник',
+			'alarm.permissionSnackBar' => 'Дозвольте «Будильники та нагадування» для TrackUp, щоб сповіщення гарантовано спрацьовували.',
+			'visual.pickPrice' => 'Обрати ціну',
+			'visual.trackVisual' => 'Візуально',
+			'visual.badge' => 'Візуал',
+			'visual.visualWatch' => 'Візуальне відстеження',
+			'visual.fullView' => 'Увесь екран',
+			'visual.cropRegion' => 'Область',
+			'visual.cropHint' => 'Перетягніть рамку або кути, щоб виділити область.',
+			'visual.scrollHint' => 'Прокрутіть до потрібного фрагмента та зробіть знімок.',
+			'visual.capturing' => 'Збереження...',
+			'visual.captureAndTrack' => 'Зняти й відстежувати',
+			'visual.captureFailed' => 'Не вдалося зробити знімок. Спробуйте ще раз.',
+			'visual.confirmTitle' => 'Відстежувати візуальні зміни',
+			'visual.watchName' => 'Назва',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Поріг сповіщення: ${percent}% зміни',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Сповіщати, якщо зміниться щонайменше ${percent}% області.',
+			'visual.thresholdLabel' => 'Поріг візуальної зміни',
+			'visual.updateBaseline' => 'Оновити еталон',
+			'visual.saveVisualWatch' => 'Зберегти спостереження',
+			'visual.recaptureArea' => 'Перезняти сторінку / область',
+			'visual.recaptureShort' => 'Перезняти',
+			'visual.baseline' => 'Еталон',
+			'visual.changedStatus' => ({required Object percent}) => 'Змінено · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Без змін · ${percent}%',
+			'visual.modeLabel' => 'Режим',
+			'visual.lastDiffLabel' => 'Остання різн.',
+			'visual.thresholdMetric' => 'Поріг',
+			'visual.statusLabel' => 'Статус',
+			'visual.statusChanged' => 'Змінено',
+			'visual.statusUnchanged' => 'Без змін',
+			'visual.diffTab' => 'Візуальна різн.',
+			'visual.comparisonTitle' => 'Візуальне порівняння',
+			'visual.viewOriginal' => 'Оригінал',
+			'visual.viewLatest' => 'Останнє',
+			'visual.viewBefore' => 'Раніше',
+			'visual.viewDiff' => 'Різниця',
+			'visual.noScreenshotYet' => 'Знімків ще немає.',
+			'visual.noVisualChangeYet' => 'Візуальних змін ще не зафіксовано.',
+			'visual.setAsBaseline' => 'Зробити еталоном',
+			'visual.baselineUpdated' => 'Еталонний знімок оновлено.',
+			'visual.logChanged' => 'Виявлено візуальну зміну',
+			'visual.logNoChangeSingle' => 'Без візуальних змін',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Без візуальних змін · ${count} перевірок',
+			'visual.notifBadge' => 'ВІЗУАЛ',
+			'visual.notifDetail' => ({required Object percent}) => 'Візуальна зміна (+${percent}%)',
 			_ => null,
 		};
 	}

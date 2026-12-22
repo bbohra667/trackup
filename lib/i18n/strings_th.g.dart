@@ -49,6 +49,8 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$th about = _Translations$about$th._(_root);
 	@override late final _Translations$productDetails$th productDetails = _Translations$productDetails$th._(_root);
 	@override late final _Translations$update$th update = _Translations$update$th._(_root);
+	@override late final _Translations$alarm$th alarm = _Translations$alarm$th._(_root);
+	@override late final _Translations$visual$th visual = _Translations$visual$th._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$th extends Translations$permissions$en {
 	@override String get unrestricted => 'ไม่มีข้อจำกัด';
 	@override String get lastBackgroundSweep => 'การตรวจเบื้องหลังล่าสุด';
 	@override String get openSystemSettings => 'เปิดการตั้งค่าระบบ';
+	@override String get alarmsReminders => 'นาฬิกาปลุกและการแจ้งเตือน';
+	@override String get alarmsRemindersDesc => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบปลุกได้ทันที แม้ในช่วงเวลาเงียบ';
+	@override String get allowed => 'อนุญาตแล้ว';
+	@override String get openAlarmSettings => 'เปิดการตั้งค่าน้ำเสียงปลุก';
+	@override String get fullScreenAlarms => 'การแจ้งเตือนแบบเต็มหน้าจอ';
+	@override String get fullScreenAlarmsDesc => 'อนุญาตให้การแจ้งเตือนสำคัญแสดงแบบเต็มหน้าจอบนหน้าจอล็อกและทับแอปอื่นที่เปิดอยู่';
+	@override String get openFullScreenAlarmSettings => 'เปิดการตั้งค่าเต็มหน้าจอ';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$th extends Translations$update$en {
 	@override String get viewOnGithub => 'ดูบน GitHub';
 	@override String get cancelDownload => 'ยกเลิก';
 	@override String downloadFailed({required Object error}) => 'อัปเดตไม่สำเร็จ: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$th extends Translations$alarm$en {
+	_Translations$alarm$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'นาฬิกาปลุกความสำคัญสูง';
+	@override String get subtitleDefault => 'แจ้งเตือนแบบปลุกและข้ามเวลาเงียบ';
+	@override String get subtitlePrice => 'ปลุกเมื่อราคาเปลี่ยน (ข้ามเวลาเงียบ)';
+	@override String get subtitleVisual => 'ปลุกเมื่อภาพเปลี่ยนชัดเจน (ข้ามเวลาเงียบ)';
+	@override String get badge => 'ปลุก';
+	@override String get permissionSnackBar => 'อนุญาต "นาฬิกาปลุกและการเตือนความจำ" สำหรับ TrackUp เพื่อให้ปลุกได้อย่างแม่นยำ';
+}
+
+// Path: visual
+class _Translations$visual$th extends Translations$visual$en {
+	_Translations$visual$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'เลือกราคา';
+	@override String get trackVisual => 'ติดตามภาพ';
+	@override String get badge => 'ภาพ';
+	@override String get visualWatch => 'ติดตามภาพหน้าเว็บ';
+	@override String get fullView => 'เต็มหน้าจอ';
+	@override String get cropRegion => 'ครอบตัดพื้นที่';
+	@override String get cropHint => 'ลากกรอบหรือมุมเพื่อเลือกพื้นที่ที่ต้องการติดตาม';
+	@override String get scrollHint => 'เลื่อนไปยังส่วนที่ต้องการแล้วจับภาพ';
+	@override String get capturing => 'กำลังจับภาพ...';
+	@override String get captureAndTrack => 'จับภาพและติดตาม';
+	@override String get captureFailed => 'ไม่สามารถจับภาพหน้าจอได้ กรุณาลองใหม่';
+	@override String get confirmTitle => 'ติดตามการเปลี่ยนแปลงของภาพ';
+	@override String get watchName => 'ชื่อรายการ';
+	@override String alertThresholdTitle({required Object percent}) => 'เกณฑ์แจ้งเตือน: ภาพเปลี่ยน ${percent}%';
+	@override String alertThresholdSubtitle({required Object percent}) => 'แจ้งเตือนเมื่อพื้นที่เปลี่ยนแปลงอย่างน้อย ${percent}%';
+	@override String get thresholdLabel => 'เกณฑ์การเปลี่ยนแปลงภาพ';
+	@override String get updateBaseline => 'อัปเดตภาพตั้งต้น';
+	@override String get saveVisualWatch => 'บันทึกการติดตามภาพ';
+	@override String get recaptureArea => 'จับภาพหน้า / พื้นที่ใหม่';
+	@override String get recaptureShort => 'จับภาพใหม่';
+	@override String get baseline => 'ตั้งต้น';
+	@override String changedStatus({required Object percent}) => 'เปลี่ยนแปลง · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'ไม่เปลี่ยนแปลง · ${percent}%';
+	@override String get modeLabel => 'โหมด';
+	@override String get lastDiffLabel => 'ความต่างล่าสุด';
+	@override String get thresholdMetric => 'เกณฑ์';
+	@override String get statusLabel => 'สถานะ';
+	@override String get statusChanged => 'เปลี่ยนแปลง';
+	@override String get statusUnchanged => 'ไม่เปลี่ยนแปลง';
+	@override String get diffTab => 'เทียบความต่าง';
+	@override String get comparisonTitle => 'เปรียบเทียบภาพ';
+	@override String get viewOriginal => 'ต้นฉบับ';
+	@override String get viewLatest => 'ล่าสุด';
+	@override String get viewBefore => 'ก่อนหน้า';
+	@override String get viewDiff => 'ความต่าง';
+	@override String get noScreenshotYet => 'ยังไม่มีภาพหน้าจอ';
+	@override String get noVisualChangeYet => 'ยังไม่มีการเปลี่ยนแปลงของภาพ';
+	@override String get setAsBaseline => 'ตั้งเป็นภาพตั้งต้น';
+	@override String get baselineUpdated => 'อัปเดตภาพตั้งต้นแล้ว';
+	@override String get logChanged => 'พบการเปลี่ยนแปลงของภาพ';
+	@override String get logNoChangeSingle => 'ไม่มีการเปลี่ยนแปลงของภาพ';
+	@override String logNoChangeMany({required Object count}) => 'ไม่มีการเปลี่ยนแปลง · ${count} ครั้ง';
+	@override String get notifBadge => 'ภาพ';
+	@override String notifDetail({required Object percent}) => 'ภาพเปลี่ยน (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <th>.
@@ -433,6 +510,13 @@ extension on TranslationsTh {
 			'permissions.unrestricted' => 'ไม่มีข้อจำกัด',
 			'permissions.lastBackgroundSweep' => 'การตรวจเบื้องหลังล่าสุด',
 			'permissions.openSystemSettings' => 'เปิดการตั้งค่าระบบ',
+			'permissions.alarmsReminders' => 'นาฬิกาปลุกและการแจ้งเตือน',
+			'permissions.alarmsRemindersDesc' => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบปลุกได้ทันที แม้ในช่วงเวลาเงียบ',
+			'permissions.allowed' => 'อนุญาตแล้ว',
+			'permissions.openAlarmSettings' => 'เปิดการตั้งค่าน้ำเสียงปลุก',
+			'permissions.fullScreenAlarms' => 'การแจ้งเตือนแบบเต็มหน้าจอ',
+			'permissions.fullScreenAlarmsDesc' => 'อนุญาตให้การแจ้งเตือนสำคัญแสดงแบบเต็มหน้าจอบนหน้าจอล็อกและทับแอปอื่นที่เปิดอยู่',
+			'permissions.openFullScreenAlarmSettings' => 'เปิดการตั้งค่าเต็มหน้าจอ',
 			'about.title' => 'เกี่ยวกับ TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'แอปติดตามราคาแบบโอเพ่นซอร์สและเป็นส่วนตัว ทำงานบนเครื่องของคุณ 100% ไม่มีบัญชี ไม่มีโฆษณา และไม่เก็บข้อมูล',
@@ -479,6 +563,56 @@ extension on TranslationsTh {
 			'update.viewOnGithub' => 'ดูบน GitHub',
 			'update.cancelDownload' => 'ยกเลิก',
 			'update.downloadFailed' => ({required Object error}) => 'อัปเดตไม่สำเร็จ: ${error}',
+			'alarm.title' => 'นาฬิกาปลุกความสำคัญสูง',
+			'alarm.subtitleDefault' => 'แจ้งเตือนแบบปลุกและข้ามเวลาเงียบ',
+			'alarm.subtitlePrice' => 'ปลุกเมื่อราคาเปลี่ยน (ข้ามเวลาเงียบ)',
+			'alarm.subtitleVisual' => 'ปลุกเมื่อภาพเปลี่ยนชัดเจน (ข้ามเวลาเงียบ)',
+			'alarm.badge' => 'ปลุก',
+			'alarm.permissionSnackBar' => 'อนุญาต "นาฬิกาปลุกและการเตือนความจำ" สำหรับ TrackUp เพื่อให้ปลุกได้อย่างแม่นยำ',
+			'visual.pickPrice' => 'เลือกราคา',
+			'visual.trackVisual' => 'ติดตามภาพ',
+			'visual.badge' => 'ภาพ',
+			'visual.visualWatch' => 'ติดตามภาพหน้าเว็บ',
+			'visual.fullView' => 'เต็มหน้าจอ',
+			'visual.cropRegion' => 'ครอบตัดพื้นที่',
+			'visual.cropHint' => 'ลากกรอบหรือมุมเพื่อเลือกพื้นที่ที่ต้องการติดตาม',
+			'visual.scrollHint' => 'เลื่อนไปยังส่วนที่ต้องการแล้วจับภาพ',
+			'visual.capturing' => 'กำลังจับภาพ...',
+			'visual.captureAndTrack' => 'จับภาพและติดตาม',
+			'visual.captureFailed' => 'ไม่สามารถจับภาพหน้าจอได้ กรุณาลองใหม่',
+			'visual.confirmTitle' => 'ติดตามการเปลี่ยนแปลงของภาพ',
+			'visual.watchName' => 'ชื่อรายการ',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'เกณฑ์แจ้งเตือน: ภาพเปลี่ยน ${percent}%',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'แจ้งเตือนเมื่อพื้นที่เปลี่ยนแปลงอย่างน้อย ${percent}%',
+			'visual.thresholdLabel' => 'เกณฑ์การเปลี่ยนแปลงภาพ',
+			'visual.updateBaseline' => 'อัปเดตภาพตั้งต้น',
+			'visual.saveVisualWatch' => 'บันทึกการติดตามภาพ',
+			'visual.recaptureArea' => 'จับภาพหน้า / พื้นที่ใหม่',
+			'visual.recaptureShort' => 'จับภาพใหม่',
+			'visual.baseline' => 'ตั้งต้น',
+			'visual.changedStatus' => ({required Object percent}) => 'เปลี่ยนแปลง · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'ไม่เปลี่ยนแปลง · ${percent}%',
+			'visual.modeLabel' => 'โหมด',
+			'visual.lastDiffLabel' => 'ความต่างล่าสุด',
+			'visual.thresholdMetric' => 'เกณฑ์',
+			'visual.statusLabel' => 'สถานะ',
+			'visual.statusChanged' => 'เปลี่ยนแปลง',
+			'visual.statusUnchanged' => 'ไม่เปลี่ยนแปลง',
+			'visual.diffTab' => 'เทียบความต่าง',
+			'visual.comparisonTitle' => 'เปรียบเทียบภาพ',
+			'visual.viewOriginal' => 'ต้นฉบับ',
+			'visual.viewLatest' => 'ล่าสุด',
+			'visual.viewBefore' => 'ก่อนหน้า',
+			'visual.viewDiff' => 'ความต่าง',
+			'visual.noScreenshotYet' => 'ยังไม่มีภาพหน้าจอ',
+			'visual.noVisualChangeYet' => 'ยังไม่มีการเปลี่ยนแปลงของภาพ',
+			'visual.setAsBaseline' => 'ตั้งเป็นภาพตั้งต้น',
+			'visual.baselineUpdated' => 'อัปเดตภาพตั้งต้นแล้ว',
+			'visual.logChanged' => 'พบการเปลี่ยนแปลงของภาพ',
+			'visual.logNoChangeSingle' => 'ไม่มีการเปลี่ยนแปลงของภาพ',
+			'visual.logNoChangeMany' => ({required Object count}) => 'ไม่มีการเปลี่ยนแปลง · ${count} ครั้ง',
+			'visual.notifBadge' => 'ภาพ',
+			'visual.notifDetail' => ({required Object percent}) => 'ภาพเปลี่ยน (+${percent}%)',
 			_ => null,
 		};
 	}

@@ -4,7 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/tracking/screenshot_diff_service.dart';
+import '../../core/tracking/tracking_types.dart';
 import '../../data/database/app_database.dart';
+import '../../i18n/supported_languages.dart';
 
 /// Soft-deleted products bin with one-tap Restore and permanent Delete dialog.
 class RecentlyDeletedScreen extends ConsumerWidget {
@@ -36,6 +39,7 @@ class RecentlyDeletedScreen extends ConsumerWidget {
     );
     if (confirmed ?? false) {
       await ref.read(appDatabaseProvider).hardDeleteProduct(product.id);
+      await ScreenshotStore().deleteForProduct(product.id);
     }
   }
 
@@ -75,10 +79,12 @@ class RecentlyDeletedScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              SupportedCurrencies.formatPrice(
-                                product.currentPrice,
-                                product.currency,
-                              ),
+                              product.isScreenshotTracking
+                                  ? tr(context).visual.visualWatch
+                                  : SupportedCurrencies.formatPrice(
+                                      product.currentPrice,
+                                      product.currency,
+                                    ),
                               style: context.expressiveText.priceSmall,
                             ),
                           ],

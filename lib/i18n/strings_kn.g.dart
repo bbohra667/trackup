@@ -49,6 +49,8 @@ class TranslationsKn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$kn about = _Translations$about$kn._(_root);
 	@override late final _Translations$productDetails$kn productDetails = _Translations$productDetails$kn._(_root);
 	@override late final _Translations$update$kn update = _Translations$update$kn._(_root);
+	@override late final _Translations$alarm$kn alarm = _Translations$alarm$kn._(_root);
+	@override late final _Translations$visual$kn visual = _Translations$visual$kn._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$kn extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ';
 	@override String get openSystemSettings => 'ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
+	@override String get alarmsReminders => 'ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು';
+	@override String get alarmsRemindersDesc => 'ನಿಶ್ಯಬ್ದ ಸಮಯದಲ್ಲೂ ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ.';
+	@override String get allowed => 'ಅನುಮತಿಸಲಾಗಿದೆ';
+	@override String get openAlarmSettings => 'ಅಲಾರಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
+	@override String get fullScreenAlarms => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರ್ಮ್‌ಗಳು';
+	@override String get fullScreenAlarmsDesc => 'ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೇಲೆ ಹೆಚ್ಚು ಆದ್ಯತೆಯ ಅಲಾರ್ಮ್‌ಗಳನ್ನು ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ತೋರಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.';
+	@override String get openFullScreenAlarmSettings => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$kn extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ';
 	@override String get cancelDownload => 'ರದ್ದುಮಾಡಿ';
 	@override String downloadFailed({required Object error}) => 'ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$kn extends Translations$alarm$en {
+	_Translations$alarm$kn._(TranslationsKn root) : this._root = root, super.internal(root);
+
+	final TranslationsKn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂ';
+	@override String get subtitleDefault => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ & ನಿಶ್ಯಬ್ದ ಸಮಯವನ್ನು ಮೀರಿ';
+	@override String get subtitlePrice => 'ಬೆಲೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)';
+	@override String get subtitleVisual => 'ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)';
+	@override String get badge => 'ಅಲಾರಂ';
+	@override String get permissionSnackBar => 'TrackUp ಅಲಾರಂಗಳು ಸರಿಯಾಗಿ ಬಾರಿಸಲು "Alarms and reminders" ಅನುಮತಿ ನೀಡಿ.';
+}
+
+// Path: visual
+class _Translations$visual$kn extends Translations$visual$en {
+	_Translations$visual$kn._(TranslationsKn root) : this._root = root, super.internal(root);
+
+	final TranslationsKn _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'ಬೆಲೆ ಆಯ್ಕೆ';
+	@override String get trackVisual => 'ದೃಶ್ಯ ಟ್ರ್ಯಾಕ್';
+	@override String get badge => 'ದೃಶ್ಯ';
+	@override String get visualWatch => 'ದೃಶ್ಯ ವೀಕ್ಷಣೆ';
+	@override String get fullView => 'ಪೂರ್ಣ ನೋಟ';
+	@override String get cropRegion => 'ಪ್ರದೇಶ ಕತ್ತರಿಸಿ';
+	@override String get cropHint => 'ನೋಡಬೇಕಾದ ಭಾಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಬಾಕ್ಸ್ ಅಥವಾ ಮೂಲೆಗಳನ್ನು ಎಳೆಯಿರಿ.';
+	@override String get scrollHint => 'ಗಮನಿಸಬೇಕಾದ ಭಾಗಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಸೆರೆಹಿಡಿಯಿರಿ.';
+	@override String get capturing => 'ಸೆರೆಹಿಡಿಯಲಾಗುತ್ತಿದೆ...';
+	@override String get captureAndTrack => 'ಸೆರೆಹಿಡಿದು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ';
+	@override String get captureFailed => 'ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+	@override String get confirmTitle => 'ದೃಶ್ಯ ಬದಲಾವಣೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ';
+	@override String get watchName => 'ಹೆಸರು';
+	@override String alertThresholdTitle({required Object percent}) => 'ಎಚ್ಚರಿಕೆ ಮಿತಿ: ${percent}% ದೃಶ್ಯ ಬದಲಾವಣೆ';
+	@override String alertThresholdSubtitle({required Object percent}) => 'ಕನಿಷ್ಠ ${percent}% ಪ್ರದೇಶ ಬದಲಾದಾಗ ತಿಳಿಸಿ.';
+	@override String get thresholdLabel => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಮಿತಿ';
+	@override String get updateBaseline => 'ಬೇಸ್‌ಲೈನ್ ನವೀಕರಿಸಿ';
+	@override String get saveVisualWatch => 'ದೃಶ್ಯ ವೀಕ್ಷಣೆ ಉಳಿಸಿ';
+	@override String get recaptureArea => 'ಪುಟ / ಪ್ರದೇಶ ಮರು-ಸೆರೆಹಿಡಿಯಿರಿ';
+	@override String get recaptureShort => 'ಮರು-ಸೆರೆಹಿಡಿ';
+	@override String get baseline => 'ಬೇಸ್‌ಲೈನ್';
+	@override String changedStatus({required Object percent}) => 'ಬದಲಾಗಿದೆ · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'ಬದಲಾವಣೆ ಇಲ್ಲ · ${percent}%';
+	@override String get modeLabel => 'ಮೋಡ್';
+	@override String get lastDiffLabel => 'ಕೊನೆಯ ವ್ಯತ್ಯಾಸ';
+	@override String get thresholdMetric => 'ಮಿತಿ';
+	@override String get statusLabel => 'ಸ್ಥಿತಿ';
+	@override String get statusChanged => 'ಬದಲಾಗಿದೆ';
+	@override String get statusUnchanged => 'ಬದಲಾಗಿಲ್ಲ';
+	@override String get diffTab => 'ದೃಶ್ಯ ವ್ಯತ್ಯಾಸ';
+	@override String get comparisonTitle => 'ದೃಶ್ಯ ಹೋಲಿಕೆ';
+	@override String get viewOriginal => 'ಮೂಲ';
+	@override String get viewLatest => 'ಇತ್ತೀಚಿನ';
+	@override String get viewBefore => 'ಮೊದಲು';
+	@override String get viewDiff => 'ವ್ಯತ್ಯಾಸ';
+	@override String get noScreenshotYet => 'ಇನ್ನೂ ಯಾವುದೇ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಇಲ್ಲ.';
+	@override String get noVisualChangeYet => 'ಇನ್ನೂ ಯಾವುದೇ ದೃಶ್ಯ ಬದಲಾವಣೆ ದಾಖಲಾಗಿಲ್ಲ.';
+	@override String get setAsBaseline => 'ಬೇಸ್‌ಲೈನ್ ಆಗಿ ಹೊಂದಿಸಿ';
+	@override String get baselineUpdated => 'ಬೇಸ್‌ಲೈನ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ನವೀಕರಿಸಲಾಗಿದೆ.';
+	@override String get logChanged => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಪತ್ತೆಯಾಗಿದೆ';
+	@override String get logNoChangeSingle => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಇಲ್ಲ';
+	@override String logNoChangeMany({required Object count}) => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಇಲ್ಲ · ${count} ಪರಿಶೀಲನೆ';
+	@override String get notifBadge => 'ದೃಶ್ಯ';
+	@override String notifDetail({required Object percent}) => 'ದೃಶ್ಯ ಬದಲಾವಣೆ (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <kn>.
@@ -433,6 +510,13 @@ extension on TranslationsKn {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ',
 			'permissions.openSystemSettings' => 'ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
+			'permissions.alarmsReminders' => 'ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು',
+			'permissions.alarmsRemindersDesc' => 'ನಿಶ್ಯಬ್ದ ಸಮಯದಲ್ಲೂ ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ.',
+			'permissions.allowed' => 'ಅನುಮತಿಸಲಾಗಿದೆ',
+			'permissions.openAlarmSettings' => 'ಅಲಾರಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
+			'permissions.fullScreenAlarms' => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರ್ಮ್‌ಗಳು',
+			'permissions.fullScreenAlarmsDesc' => 'ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮತ್ತು ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೇಲೆ ಹೆಚ್ಚು ಆದ್ಯತೆಯ ಅಲಾರ್ಮ್‌ಗಳನ್ನು ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ತೋರಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.',
+			'permissions.openFullScreenAlarmSettings' => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
 			'about.title' => 'TrackUp ಬಗ್ಗೆ',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ 100% ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಸಂಪೂರ್ಣ ಓಪನ್-ಸೋರ್ಸ್, ಖಾಸಗಿ ಬೆಲೆ ಟ್ರ್ಯಾಕರ್. ಖಾತೆ ಇಲ್ಲ, ಜಾಹೀರಾತಿಲ್ಲ, ಡೇಟಾ ಸಂಗ್ರಹವಿಲ್ಲ.',
@@ -479,6 +563,56 @@ extension on TranslationsKn {
 			'update.viewOnGithub' => 'GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ',
 			'update.cancelDownload' => 'ರದ್ದುಮಾಡಿ',
 			'update.downloadFailed' => ({required Object error}) => 'ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: ${error}',
+			'alarm.title' => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂ',
+			'alarm.subtitleDefault' => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ & ನಿಶ್ಯಬ್ದ ಸಮಯವನ್ನು ಮೀರಿ',
+			'alarm.subtitlePrice' => 'ಬೆಲೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)',
+			'alarm.subtitleVisual' => 'ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)',
+			'alarm.badge' => 'ಅಲಾರಂ',
+			'alarm.permissionSnackBar' => 'TrackUp ಅಲಾರಂಗಳು ಸರಿಯಾಗಿ ಬಾರಿಸಲು "Alarms and reminders" ಅನುಮತಿ ನೀಡಿ.',
+			'visual.pickPrice' => 'ಬೆಲೆ ಆಯ್ಕೆ',
+			'visual.trackVisual' => 'ದೃಶ್ಯ ಟ್ರ್ಯಾಕ್',
+			'visual.badge' => 'ದೃಶ್ಯ',
+			'visual.visualWatch' => 'ದೃಶ್ಯ ವೀಕ್ಷಣೆ',
+			'visual.fullView' => 'ಪೂರ್ಣ ನೋಟ',
+			'visual.cropRegion' => 'ಪ್ರದೇಶ ಕತ್ತರಿಸಿ',
+			'visual.cropHint' => 'ನೋಡಬೇಕಾದ ಭಾಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಬಾಕ್ಸ್ ಅಥವಾ ಮೂಲೆಗಳನ್ನು ಎಳೆಯಿರಿ.',
+			'visual.scrollHint' => 'ಗಮನಿಸಬೇಕಾದ ಭಾಗಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಸೆರೆಹಿಡಿಯಿರಿ.',
+			'visual.capturing' => 'ಸೆರೆಹಿಡಿಯಲಾಗುತ್ತಿದೆ...',
+			'visual.captureAndTrack' => 'ಸೆರೆಹಿಡಿದು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ',
+			'visual.captureFailed' => 'ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+			'visual.confirmTitle' => 'ದೃಶ್ಯ ಬದಲಾವಣೆಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ',
+			'visual.watchName' => 'ಹೆಸರು',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'ಎಚ್ಚರಿಕೆ ಮಿತಿ: ${percent}% ದೃಶ್ಯ ಬದಲಾವಣೆ',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'ಕನಿಷ್ಠ ${percent}% ಪ್ರದೇಶ ಬದಲಾದಾಗ ತಿಳಿಸಿ.',
+			'visual.thresholdLabel' => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಮಿತಿ',
+			'visual.updateBaseline' => 'ಬೇಸ್‌ಲೈನ್ ನವೀಕರಿಸಿ',
+			'visual.saveVisualWatch' => 'ದೃಶ್ಯ ವೀಕ್ಷಣೆ ಉಳಿಸಿ',
+			'visual.recaptureArea' => 'ಪುಟ / ಪ್ರದೇಶ ಮರು-ಸೆರೆಹಿಡಿಯಿರಿ',
+			'visual.recaptureShort' => 'ಮರು-ಸೆರೆಹಿಡಿ',
+			'visual.baseline' => 'ಬೇಸ್‌ಲೈನ್',
+			'visual.changedStatus' => ({required Object percent}) => 'ಬದಲಾಗಿದೆ · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'ಬದಲಾವಣೆ ಇಲ್ಲ · ${percent}%',
+			'visual.modeLabel' => 'ಮೋಡ್',
+			'visual.lastDiffLabel' => 'ಕೊನೆಯ ವ್ಯತ್ಯಾಸ',
+			'visual.thresholdMetric' => 'ಮಿತಿ',
+			'visual.statusLabel' => 'ಸ್ಥಿತಿ',
+			'visual.statusChanged' => 'ಬದಲಾಗಿದೆ',
+			'visual.statusUnchanged' => 'ಬದಲಾಗಿಲ್ಲ',
+			'visual.diffTab' => 'ದೃಶ್ಯ ವ್ಯತ್ಯಾಸ',
+			'visual.comparisonTitle' => 'ದೃಶ್ಯ ಹೋಲಿಕೆ',
+			'visual.viewOriginal' => 'ಮೂಲ',
+			'visual.viewLatest' => 'ಇತ್ತೀಚಿನ',
+			'visual.viewBefore' => 'ಮೊದಲು',
+			'visual.viewDiff' => 'ವ್ಯತ್ಯಾಸ',
+			'visual.noScreenshotYet' => 'ಇನ್ನೂ ಯಾವುದೇ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಇಲ್ಲ.',
+			'visual.noVisualChangeYet' => 'ಇನ್ನೂ ಯಾವುದೇ ದೃಶ್ಯ ಬದಲಾವಣೆ ದಾಖಲಾಗಿಲ್ಲ.',
+			'visual.setAsBaseline' => 'ಬೇಸ್‌ಲೈನ್ ಆಗಿ ಹೊಂದಿಸಿ',
+			'visual.baselineUpdated' => 'ಬೇಸ್‌ಲೈನ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ನವೀಕರಿಸಲಾಗಿದೆ.',
+			'visual.logChanged' => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಪತ್ತೆಯಾಗಿದೆ',
+			'visual.logNoChangeSingle' => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಇಲ್ಲ',
+			'visual.logNoChangeMany' => ({required Object count}) => 'ದೃಶ್ಯ ಬದಲಾವಣೆ ಇಲ್ಲ · ${count} ಪರಿಶೀಲನೆ',
+			'visual.notifBadge' => 'ದೃಶ್ಯ',
+			'visual.notifDetail' => ({required Object percent}) => 'ದೃಶ್ಯ ಬದಲಾವಣೆ (+${percent}%)',
 			_ => null,
 		};
 	}

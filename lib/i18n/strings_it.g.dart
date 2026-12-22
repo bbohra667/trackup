@@ -49,6 +49,8 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$it about = _Translations$about$it._(_root);
 	@override late final _Translations$productDetails$it productDetails = _Translations$productDetails$it._(_root);
 	@override late final _Translations$update$it update = _Translations$update$it._(_root);
+	@override late final _Translations$alarm$it alarm = _Translations$alarm$it._(_root);
+	@override late final _Translations$visual$it visual = _Translations$visual$it._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$it extends Translations$permissions$en {
 	@override String get unrestricted => 'Senza restrizioni';
 	@override String get lastBackgroundSweep => 'Ultimo controllo in background';
 	@override String get openSystemSettings => 'Apri impostazioni di sistema';
+	@override String get alarmsReminders => 'Sveglie e promemoria';
+	@override String get alarmsRemindersDesc => 'Consente agli articoli prioritari di attivare subito avvisi tipo sveglia, anche durante le ore di silenzio.';
+	@override String get allowed => 'Consentito';
+	@override String get openAlarmSettings => 'Apri impostazioni sveglie';
+	@override String get fullScreenAlarms => 'Allarmi a schermo intero';
+	@override String get fullScreenAlarmsDesc => 'Consente agli allarmi ad alta priorità di apparire a schermo intero sulla schermata di blocco e sopra altre app.';
+	@override String get openFullScreenAlarmSettings => 'Apri impostazioni schermo intero';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$it extends Translations$update$en {
 	@override String get viewOnGithub => 'Vedi su GitHub';
 	@override String get cancelDownload => 'Annulla';
 	@override String downloadFailed({required Object error}) => 'Aggiornamento non riuscito: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$it extends Translations$alarm$en {
+	_Translations$alarm$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sveglia ad alta priorità';
+	@override String get subtitleDefault => 'Attiva avviso sveglia e ignora ore di silenzio';
+	@override String get subtitlePrice => 'Sveglia al cambio prezzo (ignora ore di silenzio)';
+	@override String get subtitleVisual => 'Sveglia su modifica visiva (ignora ore di silenzio)';
+	@override String get badge => 'Sveglia';
+	@override String get permissionSnackBar => 'Consenti «Sveglie e promemoria» per TrackUp per ricevere gli avvisi prioritari in modo affidabile.';
+}
+
+// Path: visual
+class _Translations$visual$it extends Translations$visual$en {
+	_Translations$visual$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Scegli prezzo';
+	@override String get trackVisual => 'Traccia visivo';
+	@override String get badge => 'Visivo';
+	@override String get visualWatch => 'Monitoraggio visivo';
+	@override String get fullView => 'Vista intera';
+	@override String get cropRegion => 'Ritaglia area';
+	@override String get cropHint => 'Trascina il riquadro o gli angoli per delimitare l\'area.';
+	@override String get scrollHint => 'Scorri alla sezione da monitorare, poi acquisisci.';
+	@override String get capturing => 'Acquisizione...';
+	@override String get captureAndTrack => 'Acquisisci e traccia';
+	@override String get captureFailed => 'Impossibile acquisire lo screenshot. Riprova.';
+	@override String get confirmTitle => 'Traccia modifiche visive';
+	@override String get watchName => 'Nome';
+	@override String alertThresholdTitle({required Object percent}) => 'Soglia avviso: ${percent}% di modifica visiva';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Avvisa quando cambia almeno il ${percent}% dell\'area.';
+	@override String get thresholdLabel => 'Soglia modifica visiva';
+	@override String get updateBaseline => 'Aggiorna riferimento';
+	@override String get saveVisualWatch => 'Salva monitoraggio visivo';
+	@override String get recaptureArea => 'Riacquisisci pagina / area';
+	@override String get recaptureShort => 'Riacquisisci';
+	@override String get baseline => 'Riferimento';
+	@override String changedStatus({required Object percent}) => 'Cambiato · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Invariato · ${percent}%';
+	@override String get modeLabel => 'Modalità';
+	@override String get lastDiffLabel => 'Ultima diff.';
+	@override String get thresholdMetric => 'Soglia';
+	@override String get statusLabel => 'Stato';
+	@override String get statusChanged => 'Cambiato';
+	@override String get statusUnchanged => 'Invariato';
+	@override String get diffTab => 'Diff. visiva';
+	@override String get comparisonTitle => 'Confronto visivo';
+	@override String get viewOriginal => 'Originale';
+	@override String get viewLatest => 'Recente';
+	@override String get viewBefore => 'Prima';
+	@override String get viewDiff => 'Diff';
+	@override String get noScreenshotYet => 'Nessuno screenshot acquisito.';
+	@override String get noVisualChangeYet => 'Nessuna modifica visiva registrata.';
+	@override String get setAsBaseline => 'Imposta come riferimento';
+	@override String get baselineUpdated => 'Screenshot di riferimento aggiornato.';
+	@override String get logChanged => 'Modifica visiva rilevata';
+	@override String get logNoChangeSingle => 'Nessuna modifica visiva';
+	@override String logNoChangeMany({required Object count}) => 'Nessuna modifica visiva · ${count} controlli';
+	@override String get notifBadge => 'VISIVO';
+	@override String notifDetail({required Object percent}) => 'Modifica visiva (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -433,6 +510,13 @@ extension on TranslationsIt {
 			'permissions.unrestricted' => 'Senza restrizioni',
 			'permissions.lastBackgroundSweep' => 'Ultimo controllo in background',
 			'permissions.openSystemSettings' => 'Apri impostazioni di sistema',
+			'permissions.alarmsReminders' => 'Sveglie e promemoria',
+			'permissions.alarmsRemindersDesc' => 'Consente agli articoli prioritari di attivare subito avvisi tipo sveglia, anche durante le ore di silenzio.',
+			'permissions.allowed' => 'Consentito',
+			'permissions.openAlarmSettings' => 'Apri impostazioni sveglie',
+			'permissions.fullScreenAlarms' => 'Allarmi a schermo intero',
+			'permissions.fullScreenAlarmsDesc' => 'Consente agli allarmi ad alta priorità di apparire a schermo intero sulla schermata di blocco e sopra altre app.',
+			'permissions.openFullScreenAlarmSettings' => 'Apri impostazioni schermo intero',
 			'about.title' => 'Informazioni su TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Un tracker prezzi open source e privato che funziona al 100% sul tuo dispositivo. Nessun account, nessuna pubblicità, nessuna raccolta dati.',
@@ -479,6 +563,56 @@ extension on TranslationsIt {
 			'update.viewOnGithub' => 'Vedi su GitHub',
 			'update.cancelDownload' => 'Annulla',
 			'update.downloadFailed' => ({required Object error}) => 'Aggiornamento non riuscito: ${error}',
+			'alarm.title' => 'Sveglia ad alta priorità',
+			'alarm.subtitleDefault' => 'Attiva avviso sveglia e ignora ore di silenzio',
+			'alarm.subtitlePrice' => 'Sveglia al cambio prezzo (ignora ore di silenzio)',
+			'alarm.subtitleVisual' => 'Sveglia su modifica visiva (ignora ore di silenzio)',
+			'alarm.badge' => 'Sveglia',
+			'alarm.permissionSnackBar' => 'Consenti «Sveglie e promemoria» per TrackUp per ricevere gli avvisi prioritari in modo affidabile.',
+			'visual.pickPrice' => 'Scegli prezzo',
+			'visual.trackVisual' => 'Traccia visivo',
+			'visual.badge' => 'Visivo',
+			'visual.visualWatch' => 'Monitoraggio visivo',
+			'visual.fullView' => 'Vista intera',
+			'visual.cropRegion' => 'Ritaglia area',
+			'visual.cropHint' => 'Trascina il riquadro o gli angoli per delimitare l\'area.',
+			'visual.scrollHint' => 'Scorri alla sezione da monitorare, poi acquisisci.',
+			'visual.capturing' => 'Acquisizione...',
+			'visual.captureAndTrack' => 'Acquisisci e traccia',
+			'visual.captureFailed' => 'Impossibile acquisire lo screenshot. Riprova.',
+			'visual.confirmTitle' => 'Traccia modifiche visive',
+			'visual.watchName' => 'Nome',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Soglia avviso: ${percent}% di modifica visiva',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Avvisa quando cambia almeno il ${percent}% dell\'area.',
+			'visual.thresholdLabel' => 'Soglia modifica visiva',
+			'visual.updateBaseline' => 'Aggiorna riferimento',
+			'visual.saveVisualWatch' => 'Salva monitoraggio visivo',
+			'visual.recaptureArea' => 'Riacquisisci pagina / area',
+			'visual.recaptureShort' => 'Riacquisisci',
+			'visual.baseline' => 'Riferimento',
+			'visual.changedStatus' => ({required Object percent}) => 'Cambiato · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Invariato · ${percent}%',
+			'visual.modeLabel' => 'Modalità',
+			'visual.lastDiffLabel' => 'Ultima diff.',
+			'visual.thresholdMetric' => 'Soglia',
+			'visual.statusLabel' => 'Stato',
+			'visual.statusChanged' => 'Cambiato',
+			'visual.statusUnchanged' => 'Invariato',
+			'visual.diffTab' => 'Diff. visiva',
+			'visual.comparisonTitle' => 'Confronto visivo',
+			'visual.viewOriginal' => 'Originale',
+			'visual.viewLatest' => 'Recente',
+			'visual.viewBefore' => 'Prima',
+			'visual.viewDiff' => 'Diff',
+			'visual.noScreenshotYet' => 'Nessuno screenshot acquisito.',
+			'visual.noVisualChangeYet' => 'Nessuna modifica visiva registrata.',
+			'visual.setAsBaseline' => 'Imposta come riferimento',
+			'visual.baselineUpdated' => 'Screenshot di riferimento aggiornato.',
+			'visual.logChanged' => 'Modifica visiva rilevata',
+			'visual.logNoChangeSingle' => 'Nessuna modifica visiva',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Nessuna modifica visiva · ${count} controlli',
+			'visual.notifBadge' => 'VISIVO',
+			'visual.notifDetail' => ({required Object percent}) => 'Modifica visiva (+${percent}%)',
 			_ => null,
 		};
 	}

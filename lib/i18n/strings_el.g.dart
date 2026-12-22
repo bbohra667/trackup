@@ -49,6 +49,8 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$el about = _Translations$about$el._(_root);
 	@override late final _Translations$productDetails$el productDetails = _Translations$productDetails$el._(_root);
 	@override late final _Translations$update$el update = _Translations$update$el._(_root);
+	@override late final _Translations$alarm$el alarm = _Translations$alarm$el._(_root);
+	@override late final _Translations$visual$el visual = _Translations$visual$el._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$el extends Translations$permissions$en {
 	@override String get unrestricted => 'Χωρίς περιορισμούς';
 	@override String get lastBackgroundSweep => 'Τελευταίος έλεγχος παρασκηνίου';
 	@override String get openSystemSettings => 'Ρυθμίσεις συστήματος';
+	@override String get alarmsReminders => 'Ξυπνητήρια & Υπενθυμίσεις';
+	@override String get alarmsRemindersDesc => 'Επιτρέπει σε σημαντικά στοιχεία να ενεργοποιούν άμεσες ειδοποιήσεις τύπου συναγερμού ακόμη και σε ώρες ησυχίας.';
+	@override String get allowed => 'Επιτρέπεται';
+	@override String get openAlarmSettings => 'Άνοιγμα ρυθμίσεων ξυπνητηριών';
+	@override String get fullScreenAlarms => 'Ξυπνητήρια πλήρους οθόνης';
+	@override String get fullScreenAlarmsDesc => 'Επιτρέπει την εμφάνιση ειδοποιήσεων υψηλής προτεραιότητας σε πλήρη οθόνη στην οθόνη κλειδώματος και πάνω από άλλες εφαρμογές.';
+	@override String get openFullScreenAlarmSettings => 'Άνοιγμα ρυθμίσεων πλήρους οθόνης';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$el extends Translations$update$en {
 	@override String get viewOnGithub => 'Προβολή στο GitHub';
 	@override String get cancelDownload => 'Ακύρωση';
 	@override String downloadFailed({required Object error}) => 'Η ενημέρωση απέτυχε: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$el extends Translations$alarm$en {
+	_Translations$alarm$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Συναγερμός υψηλής προτεραιότητας';
+	@override String get subtitleDefault => 'Ειδοποίηση τύπου συναγερμού & παράκαμψη ωρών ησυχίας';
+	@override String get subtitlePrice => 'Συναγερμός σε αλλαγή τιμής (παρακάμπτει ώρες ησυχίας)';
+	@override String get subtitleVisual => 'Συναγερμός σε σημαντική οπτική αλλαγή (παρακάμπτει ώρες ησυχίας)';
+	@override String get badge => 'Συναγερμός';
+	@override String get permissionSnackBar => 'Επιτρέψτε «Ξυπνητήρια και υπενθυμίσεις» για το TrackUp ώστε οι συναγερμοί να λειτουργούν αξιόπιστα.';
+}
+
+// Path: visual
+class _Translations$visual$el extends Translations$visual$en {
+	_Translations$visual$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Επιλογή τιμής';
+	@override String get trackVisual => 'Οπτική παρακολούθηση';
+	@override String get badge => 'Οπτικό';
+	@override String get visualWatch => 'Οπτική παρακολούθηση';
+	@override String get fullView => 'Πλήρης προβολή';
+	@override String get cropRegion => 'Περιοχή αποκοπής';
+	@override String get cropHint => 'Σύρετε το πλαίσιο ή τις γωνίες για να ορίσετε την περιοχή.';
+	@override String get scrollHint => 'Κυλήστε στο σημείο που θέλετε και καταγράψτε.';
+	@override String get capturing => 'Καταγραφή...';
+	@override String get captureAndTrack => 'Καταγραφή & παρακολούθηση';
+	@override String get captureFailed => 'Δεν ήταν δυνατή η λήψη στιγμιότυπου. Δοκιμάστε ξανά.';
+	@override String get confirmTitle => 'Παρακολούθηση οπτικών αλλαγών';
+	@override String get watchName => 'Όνομα';
+	@override String alertThresholdTitle({required Object percent}) => 'Όριο ειδοποίησης: ${percent}% οπτική αλλαγή';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Ειδοποίηση όταν αλλάξει τουλάχιστον το ${percent}% της περιοχής.';
+	@override String get thresholdLabel => 'Όριο οπτικής αλλαγής';
+	@override String get updateBaseline => 'Ενημέρωση βάσης';
+	@override String get saveVisualWatch => 'Αποθήκευση παρακολούθησης';
+	@override String get recaptureArea => 'Επαναλήψη λήψης σελίδας / περιοχής';
+	@override String get recaptureShort => 'Νέα λήψη';
+	@override String get baseline => 'Βάση';
+	@override String changedStatus({required Object percent}) => 'Άλλαξε · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Καμία αλλαγή · ${percent}%';
+	@override String get modeLabel => 'Λειτουργία';
+	@override String get lastDiffLabel => 'Τελευταία διαφορά';
+	@override String get thresholdMetric => 'Όριο';
+	@override String get statusLabel => 'Κατάσταση';
+	@override String get statusChanged => 'Άλλαξε';
+	@override String get statusUnchanged => 'Αμετάβλητο';
+	@override String get diffTab => 'Οπτική διαφορά';
+	@override String get comparisonTitle => 'Οπτική σύγκριση';
+	@override String get viewOriginal => 'Αρχική';
+	@override String get viewLatest => 'Τελευταίο';
+	@override String get viewBefore => 'Πριν';
+	@override String get viewDiff => 'Διαφορά';
+	@override String get noScreenshotYet => 'Δεν υπάρχει ακόμη στιγμιότυπο.';
+	@override String get noVisualChangeYet => 'Δεν έχει καταγραφεί ακόμη οπτική αλλαγή.';
+	@override String get setAsBaseline => 'Ορισμός ως βάση';
+	@override String get baselineUpdated => 'Το στιγμιότυπο βάσης ενημερώθηκε.';
+	@override String get logChanged => 'Εντοπίστηκε οπτική αλλαγή';
+	@override String get logNoChangeSingle => 'Καμία οπτική αλλαγή';
+	@override String logNoChangeMany({required Object count}) => 'Καμία οπτική αλλαγή · ${count} έλεγχοι';
+	@override String get notifBadge => 'ΟΠΤΙΚΟ';
+	@override String notifDetail({required Object percent}) => 'Οπτική αλλαγή (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <el>.
@@ -433,6 +510,13 @@ extension on TranslationsEl {
 			'permissions.unrestricted' => 'Χωρίς περιορισμούς',
 			'permissions.lastBackgroundSweep' => 'Τελευταίος έλεγχος παρασκηνίου',
 			'permissions.openSystemSettings' => 'Ρυθμίσεις συστήματος',
+			'permissions.alarmsReminders' => 'Ξυπνητήρια & Υπενθυμίσεις',
+			'permissions.alarmsRemindersDesc' => 'Επιτρέπει σε σημαντικά στοιχεία να ενεργοποιούν άμεσες ειδοποιήσεις τύπου συναγερμού ακόμη και σε ώρες ησυχίας.',
+			'permissions.allowed' => 'Επιτρέπεται',
+			'permissions.openAlarmSettings' => 'Άνοιγμα ρυθμίσεων ξυπνητηριών',
+			'permissions.fullScreenAlarms' => 'Ξυπνητήρια πλήρους οθόνης',
+			'permissions.fullScreenAlarmsDesc' => 'Επιτρέπει την εμφάνιση ειδοποιήσεων υψηλής προτεραιότητας σε πλήρη οθόνη στην οθόνη κλειδώματος και πάνω από άλλες εφαρμογές.',
+			'permissions.openFullScreenAlarmSettings' => 'Άνοιγμα ρυθμίσεων πλήρους οθόνης',
 			'about.title' => 'Σχετικά με το TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Πλήρως ανοιχτού κώδικα, ιδιωτικός εντοπιστής τιμών που εκτελείται 100% στη συσκευή σας. Χωρίς λογαριασμούς, διαφημίσεις ή συλλογή δεδομένων.',
@@ -479,6 +563,56 @@ extension on TranslationsEl {
 			'update.viewOnGithub' => 'Προβολή στο GitHub',
 			'update.cancelDownload' => 'Ακύρωση',
 			'update.downloadFailed' => ({required Object error}) => 'Η ενημέρωση απέτυχε: ${error}',
+			'alarm.title' => 'Συναγερμός υψηλής προτεραιότητας',
+			'alarm.subtitleDefault' => 'Ειδοποίηση τύπου συναγερμού & παράκαμψη ωρών ησυχίας',
+			'alarm.subtitlePrice' => 'Συναγερμός σε αλλαγή τιμής (παρακάμπτει ώρες ησυχίας)',
+			'alarm.subtitleVisual' => 'Συναγερμός σε σημαντική οπτική αλλαγή (παρακάμπτει ώρες ησυχίας)',
+			'alarm.badge' => 'Συναγερμός',
+			'alarm.permissionSnackBar' => 'Επιτρέψτε «Ξυπνητήρια και υπενθυμίσεις» για το TrackUp ώστε οι συναγερμοί να λειτουργούν αξιόπιστα.',
+			'visual.pickPrice' => 'Επιλογή τιμής',
+			'visual.trackVisual' => 'Οπτική παρακολούθηση',
+			'visual.badge' => 'Οπτικό',
+			'visual.visualWatch' => 'Οπτική παρακολούθηση',
+			'visual.fullView' => 'Πλήρης προβολή',
+			'visual.cropRegion' => 'Περιοχή αποκοπής',
+			'visual.cropHint' => 'Σύρετε το πλαίσιο ή τις γωνίες για να ορίσετε την περιοχή.',
+			'visual.scrollHint' => 'Κυλήστε στο σημείο που θέλετε και καταγράψτε.',
+			'visual.capturing' => 'Καταγραφή...',
+			'visual.captureAndTrack' => 'Καταγραφή & παρακολούθηση',
+			'visual.captureFailed' => 'Δεν ήταν δυνατή η λήψη στιγμιότυπου. Δοκιμάστε ξανά.',
+			'visual.confirmTitle' => 'Παρακολούθηση οπτικών αλλαγών',
+			'visual.watchName' => 'Όνομα',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Όριο ειδοποίησης: ${percent}% οπτική αλλαγή',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Ειδοποίηση όταν αλλάξει τουλάχιστον το ${percent}% της περιοχής.',
+			'visual.thresholdLabel' => 'Όριο οπτικής αλλαγής',
+			'visual.updateBaseline' => 'Ενημέρωση βάσης',
+			'visual.saveVisualWatch' => 'Αποθήκευση παρακολούθησης',
+			'visual.recaptureArea' => 'Επαναλήψη λήψης σελίδας / περιοχής',
+			'visual.recaptureShort' => 'Νέα λήψη',
+			'visual.baseline' => 'Βάση',
+			'visual.changedStatus' => ({required Object percent}) => 'Άλλαξε · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Καμία αλλαγή · ${percent}%',
+			'visual.modeLabel' => 'Λειτουργία',
+			'visual.lastDiffLabel' => 'Τελευταία διαφορά',
+			'visual.thresholdMetric' => 'Όριο',
+			'visual.statusLabel' => 'Κατάσταση',
+			'visual.statusChanged' => 'Άλλαξε',
+			'visual.statusUnchanged' => 'Αμετάβλητο',
+			'visual.diffTab' => 'Οπτική διαφορά',
+			'visual.comparisonTitle' => 'Οπτική σύγκριση',
+			'visual.viewOriginal' => 'Αρχική',
+			'visual.viewLatest' => 'Τελευταίο',
+			'visual.viewBefore' => 'Πριν',
+			'visual.viewDiff' => 'Διαφορά',
+			'visual.noScreenshotYet' => 'Δεν υπάρχει ακόμη στιγμιότυπο.',
+			'visual.noVisualChangeYet' => 'Δεν έχει καταγραφεί ακόμη οπτική αλλαγή.',
+			'visual.setAsBaseline' => 'Ορισμός ως βάση',
+			'visual.baselineUpdated' => 'Το στιγμιότυπο βάσης ενημερώθηκε.',
+			'visual.logChanged' => 'Εντοπίστηκε οπτική αλλαγή',
+			'visual.logNoChangeSingle' => 'Καμία οπτική αλλαγή',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Καμία οπτική αλλαγή · ${count} έλεγχοι',
+			'visual.notifBadge' => 'ΟΠΤΙΚΟ',
+			'visual.notifDetail' => ({required Object percent}) => 'Οπτική αλλαγή (+${percent}%)',
 			_ => null,
 		};
 	}

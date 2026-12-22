@@ -49,6 +49,8 @@ class TranslationsTa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ta about = _Translations$about$ta._(_root);
 	@override late final _Translations$productDetails$ta productDetails = _Translations$productDetails$ta._(_root);
 	@override late final _Translations$update$ta update = _Translations$update$ta._(_root);
+	@override late final _Translations$alarm$ta alarm = _Translations$alarm$ta._(_root);
+	@override late final _Translations$visual$ta visual = _Translations$visual$ta._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ta extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'கடைசி பின்னணி சோதனை';
 	@override String get openSystemSettings => 'கணினி அமைப்புகளைத் திற';
+	@override String get alarmsReminders => 'அலாரங்கள் & நினைவூட்டல்கள்';
+	@override String get alarmsRemindersDesc => 'அமைதி நேரங்களிலும் முக்கியப் பொருட்களுக்கு உடனடி அலாரம் எச்சரிக்கையை வழங்க அனுமதிக்கிறது.';
+	@override String get allowed => 'அனுமதிக்கப்பட்டது';
+	@override String get openAlarmSettings => 'அலாரம் அமைப்புகளைத் திற';
+	@override String get fullScreenAlarms => 'முழுத் திரை அலாரங்கள்';
+	@override String get fullScreenAlarmsDesc => 'பூட்டுத் திரையிலும் பிற செயலிகளுக்கு மேலேயும் அதிக முன்னுரிமை அலாரங்களை முழுத் திரையில் காட்ட அனுமதிக்கிறது.';
+	@override String get openFullScreenAlarmSettings => 'முழுத் திரை அமைப்புகளைத் திற';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ta extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub இல் காண்க';
 	@override String get cancelDownload => 'ரத்து செய்';
 	@override String downloadFailed({required Object error}) => 'புதுப்பிப்பு தோல்வியடைந்தது: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ta extends Translations$alarm$en {
+	_Translations$alarm$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'உயர் முன்னுரிமை அலாரம்';
+	@override String get subtitleDefault => 'அலாரம் எச்சரிக்கையை இயக்கி அமைதி நேரத்தைத் தவிர்க்கவும்';
+	@override String get subtitlePrice => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)';
+	@override String get subtitleVisual => 'காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)';
+	@override String get badge => 'அலாரம்';
+	@override String get permissionSnackBar => 'முக்கிய அலாரங்கள் சரியாக ஒலிக்க TrackUp-க்கு "Alarms and reminders" அனுமதி வழங்கவும்.';
+}
+
+// Path: visual
+class _Translations$visual$ta extends Translations$visual$en {
+	_Translations$visual$ta._(TranslationsTa root) : this._root = root, super.internal(root);
+
+	final TranslationsTa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'விலையைத் தேர்';
+	@override String get trackVisual => 'காட்சி கண்காணிப்பு';
+	@override String get badge => 'காட்சி';
+	@override String get visualWatch => 'காட்சி கண்காணிப்பு';
+	@override String get fullView => 'முழு பார்வை';
+	@override String get cropRegion => 'பகுதி வெட்டு';
+	@override String get cropHint => 'கண்காணிக்க வேண்டிய பகுதியைத் தேர்ந்தெடுக்க பெட்டி அல்லது மூலைகளை இழுக்கவும்.';
+	@override String get scrollHint => 'கண்காணிக்க வேண்டிய பகுதிக்கு உருட்டி பிடிக்கவும்.';
+	@override String get capturing => 'படம் எடுக்கிறது...';
+	@override String get captureAndTrack => 'பிடித்து கண்காணி';
+	@override String get captureFailed => 'திரைப்பிடிப்பு எடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+	@override String get confirmTitle => 'காட்சி மாற்றங்களைக் கண்காணிக்கவும்';
+	@override String get watchName => 'பெயர்';
+	@override String alertThresholdTitle({required Object percent}) => 'எச்சரிக்கை வரம்பு: ${percent}% மாற்றம்';
+	@override String alertThresholdSubtitle({required Object percent}) => 'குறைந்தது ${percent}% பகுதி மாறும்போது தெரிவிக்கவும்.';
+	@override String get thresholdLabel => 'காட்சி மாற்ற வரம்பு';
+	@override String get updateBaseline => 'அடிப்படை படத்தைப் புதுப்பி';
+	@override String get saveVisualWatch => 'காட்சி கண்காணிப்பைச் சேமி';
+	@override String get recaptureArea => 'பக்கம் / பகுதியை மீண்டும் பிடி';
+	@override String get recaptureShort => 'மீண்டும் பிடி';
+	@override String get baseline => 'அடிப்படை';
+	@override String changedStatus({required Object percent}) => 'மாறியது · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'மாற்றமில்லை · ${percent}%';
+	@override String get modeLabel => 'முறை';
+	@override String get lastDiffLabel => 'கடைசி வேறுபாடு';
+	@override String get thresholdMetric => 'வரம்பு';
+	@override String get statusLabel => 'நிலை';
+	@override String get statusChanged => 'மாறியது';
+	@override String get statusUnchanged => 'மாறவில்லை';
+	@override String get diffTab => 'காட்சி வேறுபாடு';
+	@override String get comparisonTitle => 'காட்சி ஒப்பீடு';
+	@override String get viewOriginal => 'மூலம்';
+	@override String get viewLatest => 'சமீபத்தியது';
+	@override String get viewBefore => 'முன்பு';
+	@override String get viewDiff => 'வேறுபாடு';
+	@override String get noScreenshotYet => 'திரைப்பிடிப்பு இன்னும் இல்லை.';
+	@override String get noVisualChangeYet => 'காட்சி மாற்றம் எதுவும் பதிவாகவில்லை.';
+	@override String get setAsBaseline => 'அடிப்படையாக அமை';
+	@override String get baselineUpdated => 'அடிப்படை திரைப்பிடிப்பு புதுப்பிக்கப்பட்டது.';
+	@override String get logChanged => 'காட்சி மாற்றம் கண்டறியப்பட்டது';
+	@override String get logNoChangeSingle => 'காட்சி மாற்றமில்லை';
+	@override String logNoChangeMany({required Object count}) => 'காட்சி மாற்றமில்லை · ${count} சோதனைகள்';
+	@override String get notifBadge => 'காட்சி';
+	@override String notifDetail({required Object percent}) => 'காட்சி மாற்றம் (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ta>.
@@ -433,6 +510,13 @@ extension on TranslationsTa {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'கடைசி பின்னணி சோதனை',
 			'permissions.openSystemSettings' => 'கணினி அமைப்புகளைத் திற',
+			'permissions.alarmsReminders' => 'அலாரங்கள் & நினைவூட்டல்கள்',
+			'permissions.alarmsRemindersDesc' => 'அமைதி நேரங்களிலும் முக்கியப் பொருட்களுக்கு உடனடி அலாரம் எச்சரிக்கையை வழங்க அனுமதிக்கிறது.',
+			'permissions.allowed' => 'அனுமதிக்கப்பட்டது',
+			'permissions.openAlarmSettings' => 'அலாரம் அமைப்புகளைத் திற',
+			'permissions.fullScreenAlarms' => 'முழுத் திரை அலாரங்கள்',
+			'permissions.fullScreenAlarmsDesc' => 'பூட்டுத் திரையிலும் பிற செயலிகளுக்கு மேலேயும் அதிக முன்னுரிமை அலாரங்களை முழுத் திரையில் காட்ட அனுமதிக்கிறது.',
+			'permissions.openFullScreenAlarmSettings' => 'முழுத் திரை அமைப்புகளைத் திற',
 			'about.title' => 'TrackUp பற்றி',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'உங்கள் சாதனத்தில் 100% இயங்கும் முழுமையான ஓப்பன் சோர்ஸ், தனிப்பட்ட விலை கண்காணிப்பி. கணக்கு, விளம்பரம், தரவு சேகரிப்பு எதுவும் இல்லை.',
@@ -479,6 +563,56 @@ extension on TranslationsTa {
 			'update.viewOnGithub' => 'GitHub இல் காண்க',
 			'update.cancelDownload' => 'ரத்து செய்',
 			'update.downloadFailed' => ({required Object error}) => 'புதுப்பிப்பு தோல்வியடைந்தது: ${error}',
+			'alarm.title' => 'உயர் முன்னுரிமை அலாரம்',
+			'alarm.subtitleDefault' => 'அலாரம் எச்சரிக்கையை இயக்கி அமைதி நேரத்தைத் தவிர்க்கவும்',
+			'alarm.subtitlePrice' => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)',
+			'alarm.subtitleVisual' => 'காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)',
+			'alarm.badge' => 'அலாரம்',
+			'alarm.permissionSnackBar' => 'முக்கிய அலாரங்கள் சரியாக ஒலிக்க TrackUp-க்கு "Alarms and reminders" அனுமதி வழங்கவும்.',
+			'visual.pickPrice' => 'விலையைத் தேர்',
+			'visual.trackVisual' => 'காட்சி கண்காணிப்பு',
+			'visual.badge' => 'காட்சி',
+			'visual.visualWatch' => 'காட்சி கண்காணிப்பு',
+			'visual.fullView' => 'முழு பார்வை',
+			'visual.cropRegion' => 'பகுதி வெட்டு',
+			'visual.cropHint' => 'கண்காணிக்க வேண்டிய பகுதியைத் தேர்ந்தெடுக்க பெட்டி அல்லது மூலைகளை இழுக்கவும்.',
+			'visual.scrollHint' => 'கண்காணிக்க வேண்டிய பகுதிக்கு உருட்டி பிடிக்கவும்.',
+			'visual.capturing' => 'படம் எடுக்கிறது...',
+			'visual.captureAndTrack' => 'பிடித்து கண்காணி',
+			'visual.captureFailed' => 'திரைப்பிடிப்பு எடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+			'visual.confirmTitle' => 'காட்சி மாற்றங்களைக் கண்காணிக்கவும்',
+			'visual.watchName' => 'பெயர்',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'எச்சரிக்கை வரம்பு: ${percent}% மாற்றம்',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'குறைந்தது ${percent}% பகுதி மாறும்போது தெரிவிக்கவும்.',
+			'visual.thresholdLabel' => 'காட்சி மாற்ற வரம்பு',
+			'visual.updateBaseline' => 'அடிப்படை படத்தைப் புதுப்பி',
+			'visual.saveVisualWatch' => 'காட்சி கண்காணிப்பைச் சேமி',
+			'visual.recaptureArea' => 'பக்கம் / பகுதியை மீண்டும் பிடி',
+			'visual.recaptureShort' => 'மீண்டும் பிடி',
+			'visual.baseline' => 'அடிப்படை',
+			'visual.changedStatus' => ({required Object percent}) => 'மாறியது · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'மாற்றமில்லை · ${percent}%',
+			'visual.modeLabel' => 'முறை',
+			'visual.lastDiffLabel' => 'கடைசி வேறுபாடு',
+			'visual.thresholdMetric' => 'வரம்பு',
+			'visual.statusLabel' => 'நிலை',
+			'visual.statusChanged' => 'மாறியது',
+			'visual.statusUnchanged' => 'மாறவில்லை',
+			'visual.diffTab' => 'காட்சி வேறுபாடு',
+			'visual.comparisonTitle' => 'காட்சி ஒப்பீடு',
+			'visual.viewOriginal' => 'மூலம்',
+			'visual.viewLatest' => 'சமீபத்தியது',
+			'visual.viewBefore' => 'முன்பு',
+			'visual.viewDiff' => 'வேறுபாடு',
+			'visual.noScreenshotYet' => 'திரைப்பிடிப்பு இன்னும் இல்லை.',
+			'visual.noVisualChangeYet' => 'காட்சி மாற்றம் எதுவும் பதிவாகவில்லை.',
+			'visual.setAsBaseline' => 'அடிப்படையாக அமை',
+			'visual.baselineUpdated' => 'அடிப்படை திரைப்பிடிப்பு புதுப்பிக்கப்பட்டது.',
+			'visual.logChanged' => 'காட்சி மாற்றம் கண்டறியப்பட்டது',
+			'visual.logNoChangeSingle' => 'காட்சி மாற்றமில்லை',
+			'visual.logNoChangeMany' => ({required Object count}) => 'காட்சி மாற்றமில்லை · ${count} சோதனைகள்',
+			'visual.notifBadge' => 'காட்சி',
+			'visual.notifDetail' => ({required Object percent}) => 'காட்சி மாற்றம் (+${percent}%)',
 			_ => null,
 		};
 	}

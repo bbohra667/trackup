@@ -1,9 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:trackup_native_scraper/trackup_native_scraper.dart';
 
 import '../../core/currency/supported_currencies.dart';
 import '../../core/diagnostics/diagnostic_logger.dart';
 import '../../core/tracking/price_evaluation_service.dart';
+import '../../core/tracking/tracking_types.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/background_status_store.dart';
 import '../../data/preferences/user_preferences.dart';
@@ -15,6 +18,8 @@ abstract final class NotificationChannels {
   static const String targetReached = 'target_reached_v4';
   static const String priceRises = 'price_rises_v4';
   static const String priceRisesHeadsUp = 'price_rises_heads_up_v4';
+  static const String highPriorityAlarm = 'high_priority_alarm_v1';
+  static const String visualChanges = 'visual_changes_v1';
   static const String trackingStatus = 'tracking_status';
   static const String dealsReminders = 'deals_reminders';
 
@@ -141,6 +146,30 @@ class NotificationService {
             groupId: NotificationChannels.alertGroupId,
           ),
           AndroidNotificationChannel(
+            NotificationChannels.highPriorityAlarm,
+            'High-Priority Alarms',
+            description: 'Alarm-style alerts for high-priority items (bypasses Quiet Hours)',
+            importance: Importance.max,
+            playSound: true,
+            enableVibration: true,
+            enableLights: true,
+            showBadge: true,
+            audioAttributesUsage: AudioAttributesUsage.alarm,
+            groupId: NotificationChannels.alertGroupId,
+          ),
+          AndroidNotificationChannel(
+            NotificationChannels.visualChanges,
+            'Visual Page Changes',
+            description: 'Alerts when tracked webpage screenshots change',
+            importance: Importance.max,
+            playSound: true,
+            enableVibration: true,
+            enableLights: true,
+            showBadge: true,
+            audioAttributesUsage: AudioAttributesUsage.notification,
+            groupId: NotificationChannels.alertGroupId,
+          ),
+          AndroidNotificationChannel(
             NotificationChannels.trackingStatus,
             'Tracking Status',
             description: 'Background check sync & watchlist notices',
@@ -205,12 +234,14 @@ class NotificationService {
     DateTime? now,
   }) async {
     final timestamp = now ?? DateTime.now();
-    if (PriceEvaluationService.isWithinQuietHours(
-      timestamp,
-      enabled: prefs.quietHoursEnabled,
-      startHour: prefs.quietHoursStart,
-      endHour: prefs.quietHoursEnd,
-    )) {
+    final isAlarm = product.isHighPriority;
+    if (!isAlarm &&
+        PriceEvaluationService.isWithinQuietHours(
+          timestamp,
+          enabled: prefs.quietHoursEnabled,
+          startHour: prefs.quietHoursStart,
+          endHour: prefs.quietHoursEnd,
+        )) {
       await DiagnosticLogger.record(
         category: 'notifications',
         level: 'info',
@@ -247,32 +278,43 @@ class NotificationService {
     final pctLabel =
         ' (${deltaPct >= 0 ? '+' : ''}${deltaPct.toStringAsFixed(1)}%)';
 
-    final riseHeadsUp = changeType == 'RISE'
+    final riseHeadsUp = changeType == AlertChangeType.rise
         ? await _statusStore.getHeadsUpForPriceRises()
         : false;
 
-    final (channelId, channelName, headline, isHeadsUp) = switch (changeType) {
-      'TARGET' => (
-        NotificationChannels.targetReached,
-        'Target Reached',
-        'Target hit: ${product.name}',
-        true,
-      ),
-      'RISE' => (
-        riseHeadsUp
-            ? NotificationChannels.priceRisesHeadsUp
-            : NotificationChannels.priceRises,
-        riseHeadsUp ? 'Price Increases (Heads-Up)' : 'Price Increases',
-        'Price rose: ${product.name}',
-        riseHeadsUp,
-      ),
-      _ => (
-        NotificationChannels.priceDrops,
-        'Price Drops',
-        'Price dropped: ${product.name}',
-        true,
-      ),
-    };
+    final (channelId, channelName, headline, isHeadsUp) = isAlarm
+        ? (
+            NotificationChannels.highPriorityAlarm,
+            'High-Priority Alarms',
+            switch (changeType) {
+              AlertChangeType.target => 'ALARM · Target hit: ${product.name}',
+              AlertChangeType.rise => 'ALARM · Price rose: ${product.name}',
+              _ => 'ALARM · Price dropped: ${product.name}',
+            },
+            true,
+          )
+        : switch (changeType) {
+            AlertChangeType.target => (
+              NotificationChannels.targetReached,
+              'Target Reached',
+              'Target hit: ${product.name}',
+              true,
+            ),
+            AlertChangeType.rise => (
+              riseHeadsUp
+                  ? NotificationChannels.priceRisesHeadsUp
+                  : NotificationChannels.priceRises,
+              riseHeadsUp ? 'Price Increases (Heads-Up)' : 'Price Increases',
+              'Price rose: ${product.name}',
+              riseHeadsUp,
+            ),
+            _ => (
+              NotificationChannels.priceDrops,
+              'Price Drops',
+              'Price dropped: ${product.name}',
+              true,
+            ),
+          };
 
     final body = '$oldFormatted -> $newFormatted$pctLabel';
     _recentAlertLines.add('${product.name}: $oldFormatted -> $newFormatted');
@@ -281,6 +323,7 @@ class NotificationService {
     }
 
     final useGroupSummary =
+        !isAlarm &&
         _recentAlertLines.length >= NotificationChannels.summaryThreshold;
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
@@ -291,13 +334,22 @@ class NotificationService {
         priority: isHeadsUp ? Priority.max : Priority.defaultPriority,
         playSound: isHeadsUp,
         enableVibration: isHeadsUp,
+        vibrationPattern: isAlarm
+            ? Int64List.fromList([0, 600, 250, 600, 250, 600])
+            : null,
+        fullScreenIntent: isAlarm,
+        audioAttributesUsage: isAlarm
+            ? AudioAttributesUsage.alarm
+            : AudioAttributesUsage.notification,
         enableLights: isHeadsUp,
         onlyAlertOnce: false,
         autoCancel: true,
         ticker: isHeadsUp ? headline : null,
         channelAction: AndroidNotificationChannelAction.createIfNotExists,
         visibility: NotificationVisibility.public,
-        category: AndroidNotificationCategory.reminder,
+        category: isAlarm
+            ? AndroidNotificationCategory.alarm
+            : AndroidNotificationCategory.reminder,
         groupAlertBehavior: useGroupSummary
             ? GroupAlertBehavior.children
             : GroupAlertBehavior.all,
@@ -314,7 +366,7 @@ class NotificationService {
         presentList: true,
         presentSound: isHeadsUp,
         presentBadge: true,
-        interruptionLevel: changeType == 'TARGET'
+        interruptionLevel: (isAlarm || changeType == AlertChangeType.target)
             ? InterruptionLevel.timeSensitive
             : InterruptionLevel.active,
       ),
@@ -328,13 +380,33 @@ class NotificationService {
     }
 
     try {
-      await _plugin.show(
-        id: notificationId,
-        title: headline,
-        body: body,
-        notificationDetails: details,
-        payload: product.id.toString(),
-      );
+      var shownViaFullScreenAlarm = false;
+      if (isAlarm &&
+          !kIsWeb &&
+          defaultTargetPlatform == TargetPlatform.android) {
+        try {
+          shownViaFullScreenAlarm =
+              await TrackUpNativeScraper.triggerFullScreenAlarm(
+                notificationId: notificationId,
+                productId: product.id,
+                title: headline,
+                body: body,
+              );
+        } on MissingPluginException {
+          shownViaFullScreenAlarm = false;
+        } on PlatformException {
+          shownViaFullScreenAlarm = false;
+        }
+      }
+      if (!shownViaFullScreenAlarm) {
+        await _plugin.show(
+          id: notificationId,
+          title: headline,
+          body: body,
+          notificationDetails: details,
+          payload: product.id.toString(),
+        );
+      }
       await DiagnosticLogger.record(
         category: 'notifications',
         level: 'info',
@@ -377,6 +449,142 @@ class NotificationService {
         notificationDetails: summaryDetails,
       );
     }
+  }
+
+  /// Dispatches a visual screenshot change alert, routing through the
+  /// alarm-stream channel and bypassing Quiet Hours when [product.isHighPriority].
+  Future<void> showVisualChangeAlert({
+    required Product product,
+    required double diffPercent,
+    required int thresholdPercent,
+    required UserPreferences prefs,
+    DateTime? now,
+  }) async {
+    final timestamp = now ?? DateTime.now();
+    final isAlarm = product.isHighPriority;
+    if (!isAlarm &&
+        PriceEvaluationService.isWithinQuietHours(
+          timestamp,
+          enabled: prefs.quietHoursEnabled,
+          startHour: prefs.quietHoursStart,
+          endHour: prefs.quietHoursEnd,
+        )) {
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'info',
+        productId: product.id,
+        message: 'Skipped visual change notification due to quiet hours',
+        detail:
+            'diff=${diffPercent.toStringAsFixed(1)}% window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
+      );
+      return;
+    }
+
+    await initialize();
+    if (!_initialized) {
+      await DiagnosticLogger.record(
+        category: 'notifications',
+        level: 'error',
+        productId: product.id,
+        message: 'Dropped visual notification because NotificationService was uninitialized',
+      );
+      return;
+    }
+
+    final channelId = isAlarm
+        ? NotificationChannels.highPriorityAlarm
+        : NotificationChannels.visualChanges;
+    final channelName = isAlarm
+        ? 'High-Priority Alarms'
+        : 'Visual Page Changes';
+    final headline = isAlarm
+        ? 'ALARM · Visual change: ${product.name}'
+        : 'Visual change: ${product.name}';
+    final body =
+        'Page changed by ${diffPercent.toStringAsFixed(1)}% (threshold $thresholdPercent%)';
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        channelId,
+        channelName,
+        icon: _androidIcon,
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+        vibrationPattern: isAlarm
+            ? Int64List.fromList([0, 600, 250, 600, 250, 600])
+            : null,
+        fullScreenIntent: isAlarm,
+        audioAttributesUsage: isAlarm
+            ? AudioAttributesUsage.alarm
+            : AudioAttributesUsage.notification,
+        enableLights: true,
+        onlyAlertOnce: false,
+        autoCancel: true,
+        ticker: headline,
+        channelAction: AndroidNotificationChannelAction.createIfNotExists,
+        visibility: NotificationVisibility.public,
+        category: isAlarm
+            ? AndroidNotificationCategory.alarm
+            : AndroidNotificationCategory.reminder,
+        styleInformation: BigTextStyleInformation(
+          body,
+          contentTitle: headline,
+          summaryText: channelName,
+        ),
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBanner: true,
+        presentList: true,
+        presentSound: true,
+        presentBadge: true,
+        interruptionLevel: isAlarm
+            ? InterruptionLevel.timeSensitive
+            : InterruptionLevel.active,
+      ),
+    );
+
+    var notificationId =
+        ((product.id * 100019) ^ (timestamp.millisecondsSinceEpoch ~/ 1000)) &
+        0x7fffffff;
+    if (notificationId == NotificationChannels.inboxSummaryId) {
+      notificationId += 1;
+    }
+
+    var shownViaFullScreenAlarm = false;
+    if (isAlarm && !kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        shownViaFullScreenAlarm =
+            await TrackUpNativeScraper.triggerFullScreenAlarm(
+              notificationId: notificationId,
+              productId: product.id,
+              title: headline,
+              body: body,
+            );
+      } on MissingPluginException {
+        shownViaFullScreenAlarm = false;
+      } on PlatformException {
+        shownViaFullScreenAlarm = false;
+      }
+    }
+    if (!shownViaFullScreenAlarm) {
+      await _plugin.show(
+        id: notificationId,
+        title: headline,
+        body: body,
+        notificationDetails: details,
+        payload: product.id.toString(),
+      );
+    }
+    await DiagnosticLogger.record(
+      category: 'notifications',
+      level: 'info',
+      productId: product.id,
+      message: 'Dispatched VISUAL_CHANGE alert ($channelId)',
+      detail: 'id=$notificationId alarm=$isAlarm $body',
+    );
   }
 
   /// Sends an immediate heads-up sample notification bypassing quiet hours so

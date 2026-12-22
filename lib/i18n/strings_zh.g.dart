@@ -49,6 +49,8 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$zh about = _Translations$about$zh._(_root);
 	@override late final _Translations$productDetails$zh productDetails = _Translations$productDetails$zh._(_root);
 	@override late final _Translations$update$zh update = _Translations$update$zh._(_root);
+	@override late final _Translations$alarm$zh alarm = _Translations$alarm$zh._(_root);
+	@override late final _Translations$visual$zh visual = _Translations$visual$zh._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$zh extends Translations$permissions$en {
 	@override String get unrestricted => '无限制';
 	@override String get lastBackgroundSweep => '上次后台巡检';
 	@override String get openSystemSettings => '打开系统设置';
+	@override String get alarmsReminders => '闹钟与提醒';
+	@override String get alarmsRemindersDesc => '允许高优先级项目在免打扰时段内也能立即发出闹钟式提醒。';
+	@override String get allowed => '已允许';
+	@override String get openAlarmSettings => '打开闹钟设置';
+	@override String get fullScreenAlarms => '全屏闹钟提醒';
+	@override String get fullScreenAlarmsDesc => '允许高优先级提醒在锁屏界面和其他应用上方全屏弹出。';
+	@override String get openFullScreenAlarmSettings => '打开全屏提醒设置';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$zh extends Translations$update$en {
 	@override String get viewOnGithub => '在 GitHub 查看';
 	@override String get cancelDownload => '取消';
 	@override String downloadFailed({required Object error}) => '更新失败：${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$zh extends Translations$alarm$en {
+	_Translations$alarm$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '高优先级闹钟';
+	@override String get subtitleDefault => '发出闹钟式提醒并绕过免打扰时段';
+	@override String get subtitlePrice => '价格变化时闹钟提醒（绕过免打扰）';
+	@override String get subtitleVisual => '画面明显变化时闹钟提醒（绕过免打扰）';
+	@override String get badge => '闹钟';
+	@override String get permissionSnackBar => '请为 TrackUp 开启“闹钟和提醒”权限，以确保高优先级闹钟可靠响铃。';
+}
+
+// Path: visual
+class _Translations$visual$zh extends Translations$visual$en {
+	_Translations$visual$zh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => '选择价格';
+	@override String get trackVisual => '画面追踪';
+	@override String get badge => '画面';
+	@override String get visualWatch => '画面监控';
+	@override String get fullView => '完整视图';
+	@override String get cropRegion => '裁剪区域';
+	@override String get cropHint => '拖动边框或四角以框选需要监控的区域。';
+	@override String get scrollHint => '滚动到需要监控的位置后截图。';
+	@override String get capturing => '正在截图...';
+	@override String get captureAndTrack => '截图并追踪';
+	@override String get captureFailed => '无法截取屏幕，请重试。';
+	@override String get confirmTitle => '追踪画面变化';
+	@override String get watchName => '名称';
+	@override String alertThresholdTitle({required Object percent}) => '提醒阈值：${percent}% 画面变化';
+	@override String alertThresholdSubtitle({required Object percent}) => '当至少 ${percent}% 的区域发生变化时通知。';
+	@override String get thresholdLabel => '画面变化阈值';
+	@override String get updateBaseline => '更新基准图';
+	@override String get saveVisualWatch => '保存画面监控';
+	@override String get recaptureArea => '重新截取页面 / 区域';
+	@override String get recaptureShort => '重新截图';
+	@override String get baseline => '基准';
+	@override String changedStatus({required Object percent}) => '已变化 · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => '无变化 · ${percent}%';
+	@override String get modeLabel => '模式';
+	@override String get lastDiffLabel => '上次差异';
+	@override String get thresholdMetric => '阈值';
+	@override String get statusLabel => '状态';
+	@override String get statusChanged => '已变化';
+	@override String get statusUnchanged => '未变化';
+	@override String get diffTab => '画面差异';
+	@override String get comparisonTitle => '画面对比';
+	@override String get viewOriginal => '原图';
+	@override String get viewLatest => '最新';
+	@override String get viewBefore => '变化前';
+	@override String get viewDiff => '差异';
+	@override String get noScreenshotYet => '尚未截取任何画面。';
+	@override String get noVisualChangeYet => '尚未记录到画面变化。';
+	@override String get setAsBaseline => '设为基准图';
+	@override String get baselineUpdated => '基准截图已更新。';
+	@override String get logChanged => '检测到画面变化';
+	@override String get logNoChangeSingle => '无画面变化';
+	@override String logNoChangeMany({required Object count}) => '无画面变化 · ${count} 次检查';
+	@override String get notifBadge => '画面';
+	@override String notifDetail({required Object percent}) => '画面变化 (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -433,6 +510,13 @@ extension on TranslationsZh {
 			'permissions.unrestricted' => '无限制',
 			'permissions.lastBackgroundSweep' => '上次后台巡检',
 			'permissions.openSystemSettings' => '打开系统设置',
+			'permissions.alarmsReminders' => '闹钟与提醒',
+			'permissions.alarmsRemindersDesc' => '允许高优先级项目在免打扰时段内也能立即发出闹钟式提醒。',
+			'permissions.allowed' => '已允许',
+			'permissions.openAlarmSettings' => '打开闹钟设置',
+			'permissions.fullScreenAlarms' => '全屏闹钟提醒',
+			'permissions.fullScreenAlarmsDesc' => '允许高优先级提醒在锁屏界面和其他应用上方全屏弹出。',
+			'permissions.openFullScreenAlarmSettings' => '打开全屏提醒设置',
 			'about.title' => '关于 TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => '完全开源的私密价格追踪器，100% 本地运行。无账号、无广告、无付费墙、无数据收集。',
@@ -479,6 +563,56 @@ extension on TranslationsZh {
 			'update.viewOnGithub' => '在 GitHub 查看',
 			'update.cancelDownload' => '取消',
 			'update.downloadFailed' => ({required Object error}) => '更新失败：${error}',
+			'alarm.title' => '高优先级闹钟',
+			'alarm.subtitleDefault' => '发出闹钟式提醒并绕过免打扰时段',
+			'alarm.subtitlePrice' => '价格变化时闹钟提醒（绕过免打扰）',
+			'alarm.subtitleVisual' => '画面明显变化时闹钟提醒（绕过免打扰）',
+			'alarm.badge' => '闹钟',
+			'alarm.permissionSnackBar' => '请为 TrackUp 开启“闹钟和提醒”权限，以确保高优先级闹钟可靠响铃。',
+			'visual.pickPrice' => '选择价格',
+			'visual.trackVisual' => '画面追踪',
+			'visual.badge' => '画面',
+			'visual.visualWatch' => '画面监控',
+			'visual.fullView' => '完整视图',
+			'visual.cropRegion' => '裁剪区域',
+			'visual.cropHint' => '拖动边框或四角以框选需要监控的区域。',
+			'visual.scrollHint' => '滚动到需要监控的位置后截图。',
+			'visual.capturing' => '正在截图...',
+			'visual.captureAndTrack' => '截图并追踪',
+			'visual.captureFailed' => '无法截取屏幕，请重试。',
+			'visual.confirmTitle' => '追踪画面变化',
+			'visual.watchName' => '名称',
+			'visual.alertThresholdTitle' => ({required Object percent}) => '提醒阈值：${percent}% 画面变化',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => '当至少 ${percent}% 的区域发生变化时通知。',
+			'visual.thresholdLabel' => '画面变化阈值',
+			'visual.updateBaseline' => '更新基准图',
+			'visual.saveVisualWatch' => '保存画面监控',
+			'visual.recaptureArea' => '重新截取页面 / 区域',
+			'visual.recaptureShort' => '重新截图',
+			'visual.baseline' => '基准',
+			'visual.changedStatus' => ({required Object percent}) => '已变化 · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => '无变化 · ${percent}%',
+			'visual.modeLabel' => '模式',
+			'visual.lastDiffLabel' => '上次差异',
+			'visual.thresholdMetric' => '阈值',
+			'visual.statusLabel' => '状态',
+			'visual.statusChanged' => '已变化',
+			'visual.statusUnchanged' => '未变化',
+			'visual.diffTab' => '画面差异',
+			'visual.comparisonTitle' => '画面对比',
+			'visual.viewOriginal' => '原图',
+			'visual.viewLatest' => '最新',
+			'visual.viewBefore' => '变化前',
+			'visual.viewDiff' => '差异',
+			'visual.noScreenshotYet' => '尚未截取任何画面。',
+			'visual.noVisualChangeYet' => '尚未记录到画面变化。',
+			'visual.setAsBaseline' => '设为基准图',
+			'visual.baselineUpdated' => '基准截图已更新。',
+			'visual.logChanged' => '检测到画面变化',
+			'visual.logNoChangeSingle' => '无画面变化',
+			'visual.logNoChangeMany' => ({required Object count}) => '无画面变化 · ${count} 次检查',
+			'visual.notifBadge' => '画面',
+			'visual.notifDetail' => ({required Object percent}) => '画面变化 (+${percent}%)',
 			_ => null,
 		};
 	}

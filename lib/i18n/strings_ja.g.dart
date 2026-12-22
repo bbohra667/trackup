@@ -49,6 +49,8 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ja about = _Translations$about$ja._(_root);
 	@override late final _Translations$productDetails$ja productDetails = _Translations$productDetails$ja._(_root);
 	@override late final _Translations$update$ja update = _Translations$update$ja._(_root);
+	@override late final _Translations$alarm$ja alarm = _Translations$alarm$ja._(_root);
+	@override late final _Translations$visual$ja visual = _Translations$visual$ja._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ja extends Translations$permissions$en {
 	@override String get unrestricted => '制限なし';
 	@override String get lastBackgroundSweep => '前回のバックグラウンド確認';
 	@override String get openSystemSettings => 'システム設定を開く';
+	@override String get alarmsReminders => 'アラームとリマインダー';
+	@override String get alarmsRemindersDesc => '優先度の高い項目で、おやすみ時間中でも即座にアラーム通知を鳴らせるようにします。';
+	@override String get allowed => '許可済み';
+	@override String get openAlarmSettings => 'アラーム設定を開く';
+	@override String get fullScreenAlarms => '全画面アラーム';
+	@override String get fullScreenAlarmsDesc => 'ロック画面や他のアプリ上に高優先度アラームを全画面表示できるようにします。';
+	@override String get openFullScreenAlarmSettings => '全画面設定を開く';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ja extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub で見る';
 	@override String get cancelDownload => 'キャンセル';
 	@override String downloadFailed({required Object error}) => 'アップデート失敗: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ja extends Translations$alarm$en {
+	_Translations$alarm$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '高優先度アラーム';
+	@override String get subtitleDefault => 'アラーム形式で通知し、おやすみ時間を回避';
+	@override String get subtitlePrice => '価格変動時にアラーム通知（おやすみ時間を回避）';
+	@override String get subtitleVisual => '大きな外観変化時にアラーム通知（おやすみ時間を回避）';
+	@override String get badge => 'アラーム';
+	@override String get permissionSnackBar => '高優先度アラームを確実に鳴らすため、TrackUp の「アラームとリマインダー」を許可してください。';
+}
+
+// Path: visual
+class _Translations$visual$ja extends Translations$visual$en {
+	_Translations$visual$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => '価格を選択';
+	@override String get trackVisual => 'ビジュアル追跡';
+	@override String get badge => 'ビジュアル';
+	@override String get visualWatch => 'ビジュアル監視';
+	@override String get fullView => '全体表示';
+	@override String get cropRegion => '範囲を選択';
+	@override String get cropHint => '枠や角をドラッグして監視する範囲を指定してください。';
+	@override String get scrollHint => '監視したい箇所までスクロールしてから撮影してください。';
+	@override String get capturing => '撮影中...';
+	@override String get captureAndTrack => '撮影して追跡';
+	@override String get captureFailed => 'スクリーンショットを取得できませんでした。再試行してください。';
+	@override String get confirmTitle => 'ビジュアル変化を追跡';
+	@override String get watchName => '監視名';
+	@override String alertThresholdTitle({required Object percent}) => '通知しきい値: ${percent}% の変化';
+	@override String alertThresholdSubtitle({required Object percent}) => '選択範囲の ${percent}% 以上が変化したら通知します。';
+	@override String get thresholdLabel => 'ビジュアル変化のしきい値';
+	@override String get updateBaseline => '基準画像を更新';
+	@override String get saveVisualWatch => 'ビジュアル監視を保存';
+	@override String get recaptureArea => 'ページ / 範囲を再撮影';
+	@override String get recaptureShort => '再撮影';
+	@override String get baseline => '基準';
+	@override String changedStatus({required Object percent}) => '変化あり · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => '変化なし · ${percent}%';
+	@override String get modeLabel => 'モード';
+	@override String get lastDiffLabel => '前回差分';
+	@override String get thresholdMetric => 'しきい値';
+	@override String get statusLabel => '状態';
+	@override String get statusChanged => '変化あり';
+	@override String get statusUnchanged => '変化なし';
+	@override String get diffTab => '差分表示';
+	@override String get comparisonTitle => '画像比較';
+	@override String get viewOriginal => '元画像';
+	@override String get viewLatest => '最新';
+	@override String get viewBefore => '変化前';
+	@override String get viewDiff => '差分';
+	@override String get noScreenshotYet => 'まだスクリーンショットがありません。';
+	@override String get noVisualChangeYet => 'まだビジュアル変化は記録されていません。';
+	@override String get setAsBaseline => '基準画像に設定';
+	@override String get baselineUpdated => '基準画像を更新しました。';
+	@override String get logChanged => 'ビジュアル変化を検出';
+	@override String get logNoChangeSingle => 'ビジュアル変化なし';
+	@override String logNoChangeMany({required Object count}) => 'ビジュアル変化なし · ${count}回';
+	@override String get notifBadge => 'ビジュアル';
+	@override String notifDetail({required Object percent}) => 'ビジュアル変化 (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -433,6 +510,13 @@ extension on TranslationsJa {
 			'permissions.unrestricted' => '制限なし',
 			'permissions.lastBackgroundSweep' => '前回のバックグラウンド確認',
 			'permissions.openSystemSettings' => 'システム設定を開く',
+			'permissions.alarmsReminders' => 'アラームとリマインダー',
+			'permissions.alarmsRemindersDesc' => '優先度の高い項目で、おやすみ時間中でも即座にアラーム通知を鳴らせるようにします。',
+			'permissions.allowed' => '許可済み',
+			'permissions.openAlarmSettings' => 'アラーム設定を開く',
+			'permissions.fullScreenAlarms' => '全画面アラーム',
+			'permissions.fullScreenAlarmsDesc' => 'ロック画面や他のアプリ上に高優先度アラームを全画面表示できるようにします。',
+			'permissions.openFullScreenAlarmSettings' => '全画面設定を開く',
 			'about.title' => 'TrackUp について',
 			'about.appName' => 'TrackUp',
 			'about.description' => '100% 端末内で動作する完全オープンソースのプライベート価格トラッカー。アカウント・広告・データ収集はありません。',
@@ -479,6 +563,56 @@ extension on TranslationsJa {
 			'update.viewOnGithub' => 'GitHub で見る',
 			'update.cancelDownload' => 'キャンセル',
 			'update.downloadFailed' => ({required Object error}) => 'アップデート失敗: ${error}',
+			'alarm.title' => '高優先度アラーム',
+			'alarm.subtitleDefault' => 'アラーム形式で通知し、おやすみ時間を回避',
+			'alarm.subtitlePrice' => '価格変動時にアラーム通知（おやすみ時間を回避）',
+			'alarm.subtitleVisual' => '大きな外観変化時にアラーム通知（おやすみ時間を回避）',
+			'alarm.badge' => 'アラーム',
+			'alarm.permissionSnackBar' => '高優先度アラームを確実に鳴らすため、TrackUp の「アラームとリマインダー」を許可してください。',
+			'visual.pickPrice' => '価格を選択',
+			'visual.trackVisual' => 'ビジュアル追跡',
+			'visual.badge' => 'ビジュアル',
+			'visual.visualWatch' => 'ビジュアル監視',
+			'visual.fullView' => '全体表示',
+			'visual.cropRegion' => '範囲を選択',
+			'visual.cropHint' => '枠や角をドラッグして監視する範囲を指定してください。',
+			'visual.scrollHint' => '監視したい箇所までスクロールしてから撮影してください。',
+			'visual.capturing' => '撮影中...',
+			'visual.captureAndTrack' => '撮影して追跡',
+			'visual.captureFailed' => 'スクリーンショットを取得できませんでした。再試行してください。',
+			'visual.confirmTitle' => 'ビジュアル変化を追跡',
+			'visual.watchName' => '監視名',
+			'visual.alertThresholdTitle' => ({required Object percent}) => '通知しきい値: ${percent}% の変化',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => '選択範囲の ${percent}% 以上が変化したら通知します。',
+			'visual.thresholdLabel' => 'ビジュアル変化のしきい値',
+			'visual.updateBaseline' => '基準画像を更新',
+			'visual.saveVisualWatch' => 'ビジュアル監視を保存',
+			'visual.recaptureArea' => 'ページ / 範囲を再撮影',
+			'visual.recaptureShort' => '再撮影',
+			'visual.baseline' => '基準',
+			'visual.changedStatus' => ({required Object percent}) => '変化あり · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => '変化なし · ${percent}%',
+			'visual.modeLabel' => 'モード',
+			'visual.lastDiffLabel' => '前回差分',
+			'visual.thresholdMetric' => 'しきい値',
+			'visual.statusLabel' => '状態',
+			'visual.statusChanged' => '変化あり',
+			'visual.statusUnchanged' => '変化なし',
+			'visual.diffTab' => '差分表示',
+			'visual.comparisonTitle' => '画像比較',
+			'visual.viewOriginal' => '元画像',
+			'visual.viewLatest' => '最新',
+			'visual.viewBefore' => '変化前',
+			'visual.viewDiff' => '差分',
+			'visual.noScreenshotYet' => 'まだスクリーンショットがありません。',
+			'visual.noVisualChangeYet' => 'まだビジュアル変化は記録されていません。',
+			'visual.setAsBaseline' => '基準画像に設定',
+			'visual.baselineUpdated' => '基準画像を更新しました。',
+			'visual.logChanged' => 'ビジュアル変化を検出',
+			'visual.logNoChangeSingle' => 'ビジュアル変化なし',
+			'visual.logNoChangeMany' => ({required Object count}) => 'ビジュアル変化なし · ${count}回',
+			'visual.notifBadge' => 'ビジュアル',
+			'visual.notifDetail' => ({required Object percent}) => 'ビジュアル変化 (+${percent}%)',
 			_ => null,
 		};
 	}

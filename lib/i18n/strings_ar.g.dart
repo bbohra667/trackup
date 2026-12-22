@@ -49,6 +49,8 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ar about = _Translations$about$ar._(_root);
 	@override late final _Translations$productDetails$ar productDetails = _Translations$productDetails$ar._(_root);
 	@override late final _Translations$update$ar update = _Translations$update$ar._(_root);
+	@override late final _Translations$alarm$ar alarm = _Translations$alarm$ar._(_root);
+	@override late final _Translations$visual$ar visual = _Translations$visual$ar._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ar extends Translations$permissions$en {
 	@override String get unrestricted => 'غير مقيد';
 	@override String get lastBackgroundSweep => 'آخر فحص في الخلفية';
 	@override String get openSystemSettings => 'فتح إعدادات النظام';
+	@override String get alarmsReminders => 'المنبهات والتذكيرات';
+	@override String get alarmsRemindersDesc => 'يسمح للعناصر عالية الأولوية بإطلاق تنبيهات بنمط المنبه فورًا، حتى أثناء ساعات الهدوء.';
+	@override String get allowed => 'مسموح';
+	@override String get openAlarmSettings => 'فتح إعدادات المنبه';
+	@override String get fullScreenAlarms => 'تنبيهات ملء الشاشة';
+	@override String get fullScreenAlarmsDesc => 'يسمح بعرض التنبيهات ذات الأولوية العالية بملء الشاشة على شاشة القفل وفوق التطبيقات الأخرى.';
+	@override String get openFullScreenAlarmSettings => 'فتح إعدادات ملء الشاشة';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ar extends Translations$update$en {
 	@override String get viewOnGithub => 'عرض على GitHub';
 	@override String get cancelDownload => 'إلغاء';
 	@override String downloadFailed({required Object error}) => 'فشل التحديث: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ar extends Translations$alarm$en {
+	_Translations$alarm$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'منبه عالي الأولوية';
+	@override String get subtitleDefault => 'إطلاق تنبيه بنمط المنبه وتجاوز ساعات الهدوء';
+	@override String get subtitlePrice => 'تنبيه منبه عند تغير السعر (يتجاوز ساعات الهدوء)';
+	@override String get subtitleVisual => 'تنبيه منبه عند تغير بصري ملحوظ (يتجاوز ساعات الهدوء)';
+	@override String get badge => 'منبه';
+	@override String get permissionSnackBar => 'اسمح بـ "المنبهات والتذكيرات" لتطبيق TrackUp لتعمل التنبيهات عالية الأولوية بشكل موثوق.';
+}
+
+// Path: visual
+class _Translations$visual$ar extends Translations$visual$en {
+	_Translations$visual$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'تحديد السعر';
+	@override String get trackVisual => 'تتبع بصري';
+	@override String get badge => 'بصري';
+	@override String get visualWatch => 'مراقبة بصرية';
+	@override String get fullView => 'عرض كامل';
+	@override String get cropRegion => 'تحديد منطقة';
+	@override String get cropHint => 'اسحب المربع أو الزوايا لتحديد المنطقة المراد مراقبتها.';
+	@override String get scrollHint => 'مرّر إلى الجزء الذي تريد مراقبته ثم التقط.';
+	@override String get capturing => 'جارٍ الالتقاط...';
+	@override String get captureAndTrack => 'التقاط وتتبع';
+	@override String get captureFailed => 'تعذر التقاط لقطة الشاشة. حاول مجددًا.';
+	@override String get confirmTitle => 'تتبع التغييرات البصرية';
+	@override String get watchName => 'اسم المراقبة';
+	@override String alertThresholdTitle({required Object percent}) => 'حد التنبيه: تغير بصري بنسبة ${percent}%';
+	@override String alertThresholdSubtitle({required Object percent}) => 'أرسل تنبيهًا عند تغير ${percent}% على الأقل من المنطقة.';
+	@override String get thresholdLabel => 'حد التغيير البصري';
+	@override String get updateBaseline => 'تحديث خط الأساس';
+	@override String get saveVisualWatch => 'حفظ المراقبة البصرية';
+	@override String get recaptureArea => 'إعادة التقاط الصفحة / المنطقة';
+	@override String get recaptureShort => 'إعادة التقاط';
+	@override String get baseline => 'خط الأساس';
+	@override String changedStatus({required Object percent}) => 'تغيّر · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'لا تغيير · ${percent}%';
+	@override String get modeLabel => 'الوضع';
+	@override String get lastDiffLabel => 'آخر فرق';
+	@override String get thresholdMetric => 'الحد';
+	@override String get statusLabel => 'الحالة';
+	@override String get statusChanged => 'متغيّر';
+	@override String get statusUnchanged => 'دون تغيير';
+	@override String get diffTab => 'الفرق البصري';
+	@override String get comparisonTitle => 'المقارنة البصرية';
+	@override String get viewOriginal => 'الأصلية';
+	@override String get viewLatest => 'الأحدث';
+	@override String get viewBefore => 'قبل';
+	@override String get viewDiff => 'الفرق';
+	@override String get noScreenshotYet => 'لم تُلتقط أي لقطة شاشة بعد.';
+	@override String get noVisualChangeYet => 'لم يُسجل أي تغيير بصري بعد.';
+	@override String get setAsBaseline => 'تعيين كخط أساس';
+	@override String get baselineUpdated => 'تم تحديث لقطة الأساس.';
+	@override String get logChanged => 'تم رصد تغيير بصري';
+	@override String get logNoChangeSingle => 'لا تغيير بصري';
+	@override String logNoChangeMany({required Object count}) => 'لا تغيير بصري · ${count} فحوصات';
+	@override String get notifBadge => 'بصري';
+	@override String notifDetail({required Object percent}) => 'تغيير بصري (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -433,6 +510,13 @@ extension on TranslationsAr {
 			'permissions.unrestricted' => 'غير مقيد',
 			'permissions.lastBackgroundSweep' => 'آخر فحص في الخلفية',
 			'permissions.openSystemSettings' => 'فتح إعدادات النظام',
+			'permissions.alarmsReminders' => 'المنبهات والتذكيرات',
+			'permissions.alarmsRemindersDesc' => 'يسمح للعناصر عالية الأولوية بإطلاق تنبيهات بنمط المنبه فورًا، حتى أثناء ساعات الهدوء.',
+			'permissions.allowed' => 'مسموح',
+			'permissions.openAlarmSettings' => 'فتح إعدادات المنبه',
+			'permissions.fullScreenAlarms' => 'تنبيهات ملء الشاشة',
+			'permissions.fullScreenAlarmsDesc' => 'يسمح بعرض التنبيهات ذات الأولوية العالية بملء الشاشة على شاشة القفل وفوق التطبيقات الأخرى.',
+			'permissions.openFullScreenAlarmSettings' => 'فتح إعدادات ملء الشاشة',
 			'about.title' => 'حول TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'متتبع أسعار مفتوح المصدر وخاص يعمل بالكامل على جهازك. بدون حسابات أو إعلانات أو اشتراكات أو جمع بيانات.',
@@ -479,6 +563,56 @@ extension on TranslationsAr {
 			'update.viewOnGithub' => 'عرض على GitHub',
 			'update.cancelDownload' => 'إلغاء',
 			'update.downloadFailed' => ({required Object error}) => 'فشل التحديث: ${error}',
+			'alarm.title' => 'منبه عالي الأولوية',
+			'alarm.subtitleDefault' => 'إطلاق تنبيه بنمط المنبه وتجاوز ساعات الهدوء',
+			'alarm.subtitlePrice' => 'تنبيه منبه عند تغير السعر (يتجاوز ساعات الهدوء)',
+			'alarm.subtitleVisual' => 'تنبيه منبه عند تغير بصري ملحوظ (يتجاوز ساعات الهدوء)',
+			'alarm.badge' => 'منبه',
+			'alarm.permissionSnackBar' => 'اسمح بـ "المنبهات والتذكيرات" لتطبيق TrackUp لتعمل التنبيهات عالية الأولوية بشكل موثوق.',
+			'visual.pickPrice' => 'تحديد السعر',
+			'visual.trackVisual' => 'تتبع بصري',
+			'visual.badge' => 'بصري',
+			'visual.visualWatch' => 'مراقبة بصرية',
+			'visual.fullView' => 'عرض كامل',
+			'visual.cropRegion' => 'تحديد منطقة',
+			'visual.cropHint' => 'اسحب المربع أو الزوايا لتحديد المنطقة المراد مراقبتها.',
+			'visual.scrollHint' => 'مرّر إلى الجزء الذي تريد مراقبته ثم التقط.',
+			'visual.capturing' => 'جارٍ الالتقاط...',
+			'visual.captureAndTrack' => 'التقاط وتتبع',
+			'visual.captureFailed' => 'تعذر التقاط لقطة الشاشة. حاول مجددًا.',
+			'visual.confirmTitle' => 'تتبع التغييرات البصرية',
+			'visual.watchName' => 'اسم المراقبة',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'حد التنبيه: تغير بصري بنسبة ${percent}%',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'أرسل تنبيهًا عند تغير ${percent}% على الأقل من المنطقة.',
+			'visual.thresholdLabel' => 'حد التغيير البصري',
+			'visual.updateBaseline' => 'تحديث خط الأساس',
+			'visual.saveVisualWatch' => 'حفظ المراقبة البصرية',
+			'visual.recaptureArea' => 'إعادة التقاط الصفحة / المنطقة',
+			'visual.recaptureShort' => 'إعادة التقاط',
+			'visual.baseline' => 'خط الأساس',
+			'visual.changedStatus' => ({required Object percent}) => 'تغيّر · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'لا تغيير · ${percent}%',
+			'visual.modeLabel' => 'الوضع',
+			'visual.lastDiffLabel' => 'آخر فرق',
+			'visual.thresholdMetric' => 'الحد',
+			'visual.statusLabel' => 'الحالة',
+			'visual.statusChanged' => 'متغيّر',
+			'visual.statusUnchanged' => 'دون تغيير',
+			'visual.diffTab' => 'الفرق البصري',
+			'visual.comparisonTitle' => 'المقارنة البصرية',
+			'visual.viewOriginal' => 'الأصلية',
+			'visual.viewLatest' => 'الأحدث',
+			'visual.viewBefore' => 'قبل',
+			'visual.viewDiff' => 'الفرق',
+			'visual.noScreenshotYet' => 'لم تُلتقط أي لقطة شاشة بعد.',
+			'visual.noVisualChangeYet' => 'لم يُسجل أي تغيير بصري بعد.',
+			'visual.setAsBaseline' => 'تعيين كخط أساس',
+			'visual.baselineUpdated' => 'تم تحديث لقطة الأساس.',
+			'visual.logChanged' => 'تم رصد تغيير بصري',
+			'visual.logNoChangeSingle' => 'لا تغيير بصري',
+			'visual.logNoChangeMany' => ({required Object count}) => 'لا تغيير بصري · ${count} فحوصات',
+			'visual.notifBadge' => 'بصري',
+			'visual.notifDetail' => ({required Object percent}) => 'تغيير بصري (+${percent}%)',
 			_ => null,
 		};
 	}

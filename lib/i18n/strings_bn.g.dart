@@ -49,6 +49,8 @@ class TranslationsBn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$bn about = _Translations$about$bn._(_root);
 	@override late final _Translations$productDetails$bn productDetails = _Translations$productDetails$bn._(_root);
 	@override late final _Translations$update$bn update = _Translations$update$bn._(_root);
+	@override late final _Translations$alarm$bn alarm = _Translations$alarm$bn._(_root);
+	@override late final _Translations$visual$bn visual = _Translations$visual$bn._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$bn extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা';
 	@override String get openSystemSettings => 'সিস্টেম সেটিংস খুলুন';
+	@override String get alarmsReminders => 'অ্যালার্ম ও রিমাইন্ডার';
+	@override String get alarmsRemindersDesc => 'উচ্চ-অগ্রাধিকার আইটেমগুলোকে নীরব সময়েও তাৎক্ষণিক অ্যালার্ম-স্টাইল অ্যালার্ট দিতে দেয়।';
+	@override String get allowed => 'অনুমোদিত';
+	@override String get openAlarmSettings => 'অ্যালার্ম সেটিংস খুলুন';
+	@override String get fullScreenAlarms => 'ফুল-স্ক্রিন অ্যালার্ম';
+	@override String get fullScreenAlarmsDesc => 'লক স্ক্রিনে এবং অন্য অ্যাপের উপরে উচ্চ-অগ্রাধিকার অ্যালার্ম পূর্ণ-স্ক্রিনে দেখানোর অনুমতি দেয়।';
+	@override String get openFullScreenAlarmSettings => 'ফুল-স্ক্রিন সেটিংস খুলুন';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$bn extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub-এ দেখুন';
 	@override String get cancelDownload => 'বাতিল';
 	@override String downloadFailed({required Object error}) => 'আপডেট ব্যর্থ হয়েছে: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$bn extends Translations$alarm$en {
+	_Translations$alarm$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'উচ্চ-অগ্রাধিকার অ্যালার্ম';
+	@override String get subtitleDefault => 'অ্যালার্ম-স্টাইল অ্যালার্ট দিন এবং নীরব সময় এড়িয়ে যান';
+	@override String get subtitlePrice => 'দাম পরিবর্তনে অ্যালার্ম অ্যালার্ট (নীরব সময় এড়িয়ে যায়)';
+	@override String get subtitleVisual => 'উল্লেখযোগ্য ভিজ্যুয়াল পরিবর্তনে অ্যালার্ম (নীরব সময় এড়িয়ে যায়)';
+	@override String get badge => 'অ্যালার্ম';
+	@override String get permissionSnackBar => 'নির্ভরযোগ্য উচ্চ-অগ্রাধিকার অ্যালার্মের জন্য TrackUp-কে "Alarms and reminders" অনুমতি দিন।';
+}
+
+// Path: visual
+class _Translations$visual$bn extends Translations$visual$en {
+	_Translations$visual$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'দাম নির্বাচন';
+	@override String get trackVisual => 'ভিজ্যুয়াল ট্র্যাক';
+	@override String get badge => 'ভিজ্যুয়াল';
+	@override String get visualWatch => 'ভিজ্যুয়াল ওয়াচ';
+	@override String get fullView => 'সম্পূর্ণ ভিউ';
+	@override String get cropRegion => 'অংশ ক্রপ করুন';
+	@override String get cropHint => 'যে অংশটি দেখতে চান সেটি ঘিরতে বক্স বা কোণা টেনে আনুন।';
+	@override String get scrollHint => 'যে অংশটি পর্যবেক্ষণ করতে চান সেখানে স্ক্রল করে ক্যাপচার করুন।';
+	@override String get capturing => 'ক্যাপচার হচ্ছে...';
+	@override String get captureAndTrack => 'ক্যাপচার ও ট্র্যাক';
+	@override String get captureFailed => 'স্ক্রিনশট নেওয়া যায়নি। আবার চেষ্টা করুন।';
+	@override String get confirmTitle => 'ভিজ্যুয়াল পরিবর্তন ট্র্যাক করুন';
+	@override String get watchName => 'ওয়াচের নাম';
+	@override String alertThresholdTitle({required Object percent}) => 'অ্যালার্ট থ্রেশহোল্ড: ${percent}% ভিজ্যুয়াল পরিবর্তন';
+	@override String alertThresholdSubtitle({required Object percent}) => 'অন্তত ${percent}% এলাকা পরিবর্তিত হলে নোটিফিকেশন দিন।';
+	@override String get thresholdLabel => 'ভিজ্যুয়াল পরিবর্তনের সীমা';
+	@override String get updateBaseline => 'বেসলাইন আপডেট করুন';
+	@override String get saveVisualWatch => 'ভিজ্যুয়াল ওয়াচ সেভ করুন';
+	@override String get recaptureArea => 'পৃষ্ঠা / অংশ আবার ক্যাপচার করুন';
+	@override String get recaptureShort => 'পুনরায় ক্যাপচার';
+	@override String get baseline => 'বেসলাইন';
+	@override String changedStatus({required Object percent}) => 'পরিবর্তিত · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'কোনো পরিবর্তন নেই · ${percent}%';
+	@override String get modeLabel => 'মোড';
+	@override String get lastDiffLabel => 'সর্বশেষ পার্থক্য';
+	@override String get thresholdMetric => 'সীমা';
+	@override String get statusLabel => 'অবস্থা';
+	@override String get statusChanged => 'পরিবর্তিত';
+	@override String get statusUnchanged => 'অপরিবর্তিত';
+	@override String get diffTab => 'ভিজ্যুয়াল পার্থক্য';
+	@override String get comparisonTitle => 'ভিজ্যুয়াল তুলনা';
+	@override String get viewOriginal => 'আসল';
+	@override String get viewLatest => 'সর্বশেষ';
+	@override String get viewBefore => 'আগে';
+	@override String get viewDiff => 'পার্থক্য';
+	@override String get noScreenshotYet => 'এখনও কোনো স্ক্রিনশট নেওয়া হয়নি।';
+	@override String get noVisualChangeYet => 'এখনও কোনো ভিজ্যুয়াল পরিবর্তন রেকর্ড হয়নি।';
+	@override String get setAsBaseline => 'বেসলাইন হিসেবে সেট করুন';
+	@override String get baselineUpdated => 'বেসলাইন স্ক্রিনশট আপডেট হয়েছে।';
+	@override String get logChanged => 'ভিজ্যুয়াল পরিবর্তন ধরা পড়েছে';
+	@override String get logNoChangeSingle => 'কোনো ভিজ্যুয়াল পরিবর্তন নেই';
+	@override String logNoChangeMany({required Object count}) => 'কোনো ভিজ্যুয়াল পরিবর্তন নেই · ${count}টি চেক';
+	@override String get notifBadge => 'ভিজ্যুয়াল';
+	@override String notifDetail({required Object percent}) => 'ভিজ্যুয়াল পরিবর্তন (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <bn>.
@@ -433,6 +510,13 @@ extension on TranslationsBn {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা',
 			'permissions.openSystemSettings' => 'সিস্টেম সেটিংস খুলুন',
+			'permissions.alarmsReminders' => 'অ্যালার্ম ও রিমাইন্ডার',
+			'permissions.alarmsRemindersDesc' => 'উচ্চ-অগ্রাধিকার আইটেমগুলোকে নীরব সময়েও তাৎক্ষণিক অ্যালার্ম-স্টাইল অ্যালার্ট দিতে দেয়।',
+			'permissions.allowed' => 'অনুমোদিত',
+			'permissions.openAlarmSettings' => 'অ্যালার্ম সেটিংস খুলুন',
+			'permissions.fullScreenAlarms' => 'ফুল-স্ক্রিন অ্যালার্ম',
+			'permissions.fullScreenAlarmsDesc' => 'লক স্ক্রিনে এবং অন্য অ্যাপের উপরে উচ্চ-অগ্রাধিকার অ্যালার্ম পূর্ণ-স্ক্রিনে দেখানোর অনুমতি দেয়।',
+			'permissions.openFullScreenAlarmSettings' => 'ফুল-স্ক্রিন সেটিংস খুলুন',
 			'about.title' => 'TrackUp সম্পর্কে',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'সম্পূর্ণ ওপেন-সোর্স, ব্যক্তিগত প্রাইস ট্র্যাকার যা ১০০% আপনার ডিভাইসেই চলে। কোনো অ্যাকাউন্ট, বিজ্ঞাপন বা ডেটা সংগ্রহ নেই।',
@@ -479,6 +563,56 @@ extension on TranslationsBn {
 			'update.viewOnGithub' => 'GitHub-এ দেখুন',
 			'update.cancelDownload' => 'বাতিল',
 			'update.downloadFailed' => ({required Object error}) => 'আপডেট ব্যর্থ হয়েছে: ${error}',
+			'alarm.title' => 'উচ্চ-অগ্রাধিকার অ্যালার্ম',
+			'alarm.subtitleDefault' => 'অ্যালার্ম-স্টাইল অ্যালার্ট দিন এবং নীরব সময় এড়িয়ে যান',
+			'alarm.subtitlePrice' => 'দাম পরিবর্তনে অ্যালার্ম অ্যালার্ট (নীরব সময় এড়িয়ে যায়)',
+			'alarm.subtitleVisual' => 'উল্লেখযোগ্য ভিজ্যুয়াল পরিবর্তনে অ্যালার্ম (নীরব সময় এড়িয়ে যায়)',
+			'alarm.badge' => 'অ্যালার্ম',
+			'alarm.permissionSnackBar' => 'নির্ভরযোগ্য উচ্চ-অগ্রাধিকার অ্যালার্মের জন্য TrackUp-কে "Alarms and reminders" অনুমতি দিন।',
+			'visual.pickPrice' => 'দাম নির্বাচন',
+			'visual.trackVisual' => 'ভিজ্যুয়াল ট্র্যাক',
+			'visual.badge' => 'ভিজ্যুয়াল',
+			'visual.visualWatch' => 'ভিজ্যুয়াল ওয়াচ',
+			'visual.fullView' => 'সম্পূর্ণ ভিউ',
+			'visual.cropRegion' => 'অংশ ক্রপ করুন',
+			'visual.cropHint' => 'যে অংশটি দেখতে চান সেটি ঘিরতে বক্স বা কোণা টেনে আনুন।',
+			'visual.scrollHint' => 'যে অংশটি পর্যবেক্ষণ করতে চান সেখানে স্ক্রল করে ক্যাপচার করুন।',
+			'visual.capturing' => 'ক্যাপচার হচ্ছে...',
+			'visual.captureAndTrack' => 'ক্যাপচার ও ট্র্যাক',
+			'visual.captureFailed' => 'স্ক্রিনশট নেওয়া যায়নি। আবার চেষ্টা করুন।',
+			'visual.confirmTitle' => 'ভিজ্যুয়াল পরিবর্তন ট্র্যাক করুন',
+			'visual.watchName' => 'ওয়াচের নাম',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'অ্যালার্ট থ্রেশহোল্ড: ${percent}% ভিজ্যুয়াল পরিবর্তন',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'অন্তত ${percent}% এলাকা পরিবর্তিত হলে নোটিফিকেশন দিন।',
+			'visual.thresholdLabel' => 'ভিজ্যুয়াল পরিবর্তনের সীমা',
+			'visual.updateBaseline' => 'বেসলাইন আপডেট করুন',
+			'visual.saveVisualWatch' => 'ভিজ্যুয়াল ওয়াচ সেভ করুন',
+			'visual.recaptureArea' => 'পৃষ্ঠা / অংশ আবার ক্যাপচার করুন',
+			'visual.recaptureShort' => 'পুনরায় ক্যাপচার',
+			'visual.baseline' => 'বেসলাইন',
+			'visual.changedStatus' => ({required Object percent}) => 'পরিবর্তিত · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'কোনো পরিবর্তন নেই · ${percent}%',
+			'visual.modeLabel' => 'মোড',
+			'visual.lastDiffLabel' => 'সর্বশেষ পার্থক্য',
+			'visual.thresholdMetric' => 'সীমা',
+			'visual.statusLabel' => 'অবস্থা',
+			'visual.statusChanged' => 'পরিবর্তিত',
+			'visual.statusUnchanged' => 'অপরিবর্তিত',
+			'visual.diffTab' => 'ভিজ্যুয়াল পার্থক্য',
+			'visual.comparisonTitle' => 'ভিজ্যুয়াল তুলনা',
+			'visual.viewOriginal' => 'আসল',
+			'visual.viewLatest' => 'সর্বশেষ',
+			'visual.viewBefore' => 'আগে',
+			'visual.viewDiff' => 'পার্থক্য',
+			'visual.noScreenshotYet' => 'এখনও কোনো স্ক্রিনশট নেওয়া হয়নি।',
+			'visual.noVisualChangeYet' => 'এখনও কোনো ভিজ্যুয়াল পরিবর্তন রেকর্ড হয়নি।',
+			'visual.setAsBaseline' => 'বেসলাইন হিসেবে সেট করুন',
+			'visual.baselineUpdated' => 'বেসলাইন স্ক্রিনশট আপডেট হয়েছে।',
+			'visual.logChanged' => 'ভিজ্যুয়াল পরিবর্তন ধরা পড়েছে',
+			'visual.logNoChangeSingle' => 'কোনো ভিজ্যুয়াল পরিবর্তন নেই',
+			'visual.logNoChangeMany' => ({required Object count}) => 'কোনো ভিজ্যুয়াল পরিবর্তন নেই · ${count}টি চেক',
+			'visual.notifBadge' => 'ভিজ্যুয়াল',
+			'visual.notifDetail' => ({required Object percent}) => 'ভিজ্যুয়াল পরিবর্তন (+${percent}%)',
 			_ => null,
 		};
 	}

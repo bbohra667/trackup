@@ -49,6 +49,8 @@ class TranslationsGu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$gu about = _Translations$about$gu._(_root);
 	@override late final _Translations$productDetails$gu productDetails = _Translations$productDetails$gu._(_root);
 	@override late final _Translations$update$gu update = _Translations$update$gu._(_root);
+	@override late final _Translations$alarm$gu alarm = _Translations$alarm$gu._(_root);
+	@override late final _Translations$visual$gu visual = _Translations$visual$gu._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$gu extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'છેલ્લી બેકગ્રાઉન્ડ તપાસ';
 	@override String get openSystemSettings => 'સિસ્ટમ સેટિંગ્સ ખોલો';
+	@override String get alarmsReminders => 'અલાર્મ અને રિમાઇન્ડર્સ';
+	@override String get alarmsRemindersDesc => 'ઉચ્ચ-પ્રાથમિકતા આઇટમ્સને શાંત સમય દરમિયાન પણ તરત અલાર્મ જેવી ચેતવણી આપવા દે છે.';
+	@override String get allowed => 'મંજૂર';
+	@override String get openAlarmSettings => 'અલાર્મ સેટિંગ્સ ખોલો';
+	@override String get fullScreenAlarms => 'ફુલ-સ્ક્રીન એલાર્મ';
+	@override String get fullScreenAlarmsDesc => 'લૉક સ્ક્રીન પર અને અન્ય એપ્સની ઉપર ઉચ્ચ-અગ્રતા એલાર્મ ફુલ-સ્ક્રીનમાં બતાવવાની મંજૂરી આપે છે.';
+	@override String get openFullScreenAlarmSettings => 'ફુલ-સ્ક્રીન સેટિંગ્સ ખોલો';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$gu extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub પર જુઓ';
 	@override String get cancelDownload => 'રદ કરો';
 	@override String downloadFailed({required Object error}) => 'અપડેટ નિષ્ફળ ગયું: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$gu extends Translations$alarm$en {
+	_Translations$alarm$gu._(TranslationsGu root) : this._root = root, super.internal(root);
+
+	final TranslationsGu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ';
+	@override String get subtitleDefault => 'અલાર્મ જેવી ચેતવણી આપો અને શાંત સમય બાયપાસ કરો';
+	@override String get subtitlePrice => 'ભાવ બદલાતા અલાર્મ ચેતવણી (શાંત સમય બાયપાસ કરે છે)';
+	@override String get subtitleVisual => 'મોટા વિઝ્યુઅલ ફેરફાર પર અલાર્મ (શાંત સમય બાયપાસ કરે છે)';
+	@override String get badge => 'અલાર્મ';
+	@override String get permissionSnackBar => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ વિશ્વસનીય રીતે વાગે તે માટે TrackUp માટે "Alarms and reminders" મંજૂર કરો.';
+}
+
+// Path: visual
+class _Translations$visual$gu extends Translations$visual$en {
+	_Translations$visual$gu._(TranslationsGu root) : this._root = root, super.internal(root);
+
+	final TranslationsGu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'ભાવ પસંદ કરો';
+	@override String get trackVisual => 'વિઝ્યુઅલ ટ્રેક કરો';
+	@override String get badge => 'વિઝ્યુઅલ';
+	@override String get visualWatch => 'વિઝ્યુઅલ વોચ';
+	@override String get fullView => 'સંપૂર્ણ દૃશ્ય';
+	@override String get cropRegion => 'વિસ્તાર પસંદ કરો';
+	@override String get cropHint => 'જોવા માટેનો વિસ્તાર નક્કી કરવા બોક્સ અથવા ખૂણા ખેંચો.';
+	@override String get scrollHint => 'જે ભાગ મોનિટર કરવો છે ત્યાં સ્ક્રોલ કરી કેપ્ચર કરો.';
+	@override String get capturing => 'કેપ્ચર થઈ રહ્યું છે...';
+	@override String get captureAndTrack => 'કેપ્ચર અને ટ્રેક';
+	@override String get captureFailed => 'સ્ક્રીનશોટ લઈ શકાયો નહીં. ફરી પ્રયાસ કરો.';
+	@override String get confirmTitle => 'વિઝ્યુઅલ ફેરફારો ટ્રેક કરો';
+	@override String get watchName => 'નામ';
+	@override String alertThresholdTitle({required Object percent}) => 'ચેતવણી મર્યાદા: ${percent}% વિઝ્યુઅલ ફેરફાર';
+	@override String alertThresholdSubtitle({required Object percent}) => 'ઓછામાં ઓછો ${percent}% વિસ્તાર બદલાય ત્યારે જાણ કરો.';
+	@override String get thresholdLabel => 'વિઝ્યુઅલ ફેરફાર મર્યાદા';
+	@override String get updateBaseline => 'બેઝલાઇન અપડેટ કરો';
+	@override String get saveVisualWatch => 'વિઝ્યુઅલ વોચ સાચવો';
+	@override String get recaptureArea => 'પૃષ્ઠ / વિસ્તાર ફરી કેપ્ચર કરો';
+	@override String get recaptureShort => 'ફરી કેપ્ચર';
+	@override String get baseline => 'બેઝલાઇન';
+	@override String changedStatus({required Object percent}) => 'બદલાયેલ · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'ફેરફાર નથી · ${percent}%';
+	@override String get modeLabel => 'મોડ';
+	@override String get lastDiffLabel => 'છેલ્લો તફાવત';
+	@override String get thresholdMetric => 'મર્યાદા';
+	@override String get statusLabel => 'સ્થિતિ';
+	@override String get statusChanged => 'બદલાયેલ';
+	@override String get statusUnchanged => 'યથાવત';
+	@override String get diffTab => 'વિઝ્યુઅલ તફાવત';
+	@override String get comparisonTitle => 'વિઝ્યુઅલ સરખામણી';
+	@override String get viewOriginal => 'મૂળ';
+	@override String get viewLatest => 'નવીનતમ';
+	@override String get viewBefore => 'પહેલાં';
+	@override String get viewDiff => 'તફાવત';
+	@override String get noScreenshotYet => 'હજી સુધી કોઈ સ્ક્રીનશોટ લેવાયો નથી.';
+	@override String get noVisualChangeYet => 'હજી સુધી કોઈ વિઝ્યુઅલ ફેરફાર નોંધાયો નથી.';
+	@override String get setAsBaseline => 'બેઝલાઇન તરીકે સેટ કરો';
+	@override String get baselineUpdated => 'બેઝલાઇન સ્ક્રીનશોટ અપડેટ થયો.';
+	@override String get logChanged => 'વિઝ્યુઅલ ફેરફાર મળ્યો';
+	@override String get logNoChangeSingle => 'કોઈ વિઝ્યુઅલ ફેરફાર નથી';
+	@override String logNoChangeMany({required Object count}) => 'કોઈ વિઝ્યુઅલ ફેરફાર નથી · ${count} તપાસ';
+	@override String get notifBadge => 'વિઝ્યુઅલ';
+	@override String notifDetail({required Object percent}) => 'વિઝ્યુઅલ ફેરફાર (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <gu>.
@@ -433,6 +510,13 @@ extension on TranslationsGu {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'છેલ્લી બેકગ્રાઉન્ડ તપાસ',
 			'permissions.openSystemSettings' => 'સિસ્ટમ સેટિંગ્સ ખોલો',
+			'permissions.alarmsReminders' => 'અલાર્મ અને રિમાઇન્ડર્સ',
+			'permissions.alarmsRemindersDesc' => 'ઉચ્ચ-પ્રાથમિકતા આઇટમ્સને શાંત સમય દરમિયાન પણ તરત અલાર્મ જેવી ચેતવણી આપવા દે છે.',
+			'permissions.allowed' => 'મંજૂર',
+			'permissions.openAlarmSettings' => 'અલાર્મ સેટિંગ્સ ખોલો',
+			'permissions.fullScreenAlarms' => 'ફુલ-સ્ક્રીન એલાર્મ',
+			'permissions.fullScreenAlarmsDesc' => 'લૉક સ્ક્રીન પર અને અન્ય એપ્સની ઉપર ઉચ્ચ-અગ્રતા એલાર્મ ફુલ-સ્ક્રીનમાં બતાવવાની મંજૂરી આપે છે.',
+			'permissions.openFullScreenAlarmSettings' => 'ફુલ-સ્ક્રીન સેટિંગ્સ ખોલો',
 			'about.title' => 'TrackUp વિશે',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'સંપૂર્ણપણે ઓપન-સોર્સ, ખાનગી ભાવ ટ્રેકર જે 100% તમારા ઉપકરણ પર ચાલે છે. કોઈ એકાઉન્ટ નહીં, કોઈ જાહેરાત નહીં અને કોઈ ડેટા સંગ્રહ નહીં.',
@@ -479,6 +563,56 @@ extension on TranslationsGu {
 			'update.viewOnGithub' => 'GitHub પર જુઓ',
 			'update.cancelDownload' => 'રદ કરો',
 			'update.downloadFailed' => ({required Object error}) => 'અપડેટ નિષ્ફળ ગયું: ${error}',
+			'alarm.title' => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ',
+			'alarm.subtitleDefault' => 'અલાર્મ જેવી ચેતવણી આપો અને શાંત સમય બાયપાસ કરો',
+			'alarm.subtitlePrice' => 'ભાવ બદલાતા અલાર્મ ચેતવણી (શાંત સમય બાયપાસ કરે છે)',
+			'alarm.subtitleVisual' => 'મોટા વિઝ્યુઅલ ફેરફાર પર અલાર્મ (શાંત સમય બાયપાસ કરે છે)',
+			'alarm.badge' => 'અલાર્મ',
+			'alarm.permissionSnackBar' => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ વિશ્વસનીય રીતે વાગે તે માટે TrackUp માટે "Alarms and reminders" મંજૂર કરો.',
+			'visual.pickPrice' => 'ભાવ પસંદ કરો',
+			'visual.trackVisual' => 'વિઝ્યુઅલ ટ્રેક કરો',
+			'visual.badge' => 'વિઝ્યુઅલ',
+			'visual.visualWatch' => 'વિઝ્યુઅલ વોચ',
+			'visual.fullView' => 'સંપૂર્ણ દૃશ્ય',
+			'visual.cropRegion' => 'વિસ્તાર પસંદ કરો',
+			'visual.cropHint' => 'જોવા માટેનો વિસ્તાર નક્કી કરવા બોક્સ અથવા ખૂણા ખેંચો.',
+			'visual.scrollHint' => 'જે ભાગ મોનિટર કરવો છે ત્યાં સ્ક્રોલ કરી કેપ્ચર કરો.',
+			'visual.capturing' => 'કેપ્ચર થઈ રહ્યું છે...',
+			'visual.captureAndTrack' => 'કેપ્ચર અને ટ્રેક',
+			'visual.captureFailed' => 'સ્ક્રીનશોટ લઈ શકાયો નહીં. ફરી પ્રયાસ કરો.',
+			'visual.confirmTitle' => 'વિઝ્યુઅલ ફેરફારો ટ્રેક કરો',
+			'visual.watchName' => 'નામ',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'ચેતવણી મર્યાદા: ${percent}% વિઝ્યુઅલ ફેરફાર',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'ઓછામાં ઓછો ${percent}% વિસ્તાર બદલાય ત્યારે જાણ કરો.',
+			'visual.thresholdLabel' => 'વિઝ્યુઅલ ફેરફાર મર્યાદા',
+			'visual.updateBaseline' => 'બેઝલાઇન અપડેટ કરો',
+			'visual.saveVisualWatch' => 'વિઝ્યુઅલ વોચ સાચવો',
+			'visual.recaptureArea' => 'પૃષ્ઠ / વિસ્તાર ફરી કેપ્ચર કરો',
+			'visual.recaptureShort' => 'ફરી કેપ્ચર',
+			'visual.baseline' => 'બેઝલાઇન',
+			'visual.changedStatus' => ({required Object percent}) => 'બદલાયેલ · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'ફેરફાર નથી · ${percent}%',
+			'visual.modeLabel' => 'મોડ',
+			'visual.lastDiffLabel' => 'છેલ્લો તફાવત',
+			'visual.thresholdMetric' => 'મર્યાદા',
+			'visual.statusLabel' => 'સ્થિતિ',
+			'visual.statusChanged' => 'બદલાયેલ',
+			'visual.statusUnchanged' => 'યથાવત',
+			'visual.diffTab' => 'વિઝ્યુઅલ તફાવત',
+			'visual.comparisonTitle' => 'વિઝ્યુઅલ સરખામણી',
+			'visual.viewOriginal' => 'મૂળ',
+			'visual.viewLatest' => 'નવીનતમ',
+			'visual.viewBefore' => 'પહેલાં',
+			'visual.viewDiff' => 'તફાવત',
+			'visual.noScreenshotYet' => 'હજી સુધી કોઈ સ્ક્રીનશોટ લેવાયો નથી.',
+			'visual.noVisualChangeYet' => 'હજી સુધી કોઈ વિઝ્યુઅલ ફેરફાર નોંધાયો નથી.',
+			'visual.setAsBaseline' => 'બેઝલાઇન તરીકે સેટ કરો',
+			'visual.baselineUpdated' => 'બેઝલાઇન સ્ક્રીનશોટ અપડેટ થયો.',
+			'visual.logChanged' => 'વિઝ્યુઅલ ફેરફાર મળ્યો',
+			'visual.logNoChangeSingle' => 'કોઈ વિઝ્યુઅલ ફેરફાર નથી',
+			'visual.logNoChangeMany' => ({required Object count}) => 'કોઈ વિઝ્યુઅલ ફેરફાર નથી · ${count} તપાસ',
+			'visual.notifBadge' => 'વિઝ્યુઅલ',
+			'visual.notifDetail' => ({required Object percent}) => 'વિઝ્યુઅલ ફેરફાર (+${percent}%)',
 			_ => null,
 		};
 	}

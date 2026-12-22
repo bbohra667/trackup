@@ -33,11 +33,6 @@ class _AdBlockerSheetState extends ConsumerState<AdBlockerSheet> {
     );
   }
 
-  Future<void> _setEnabled(bool enabled) async {
-    await ref.read(backgroundStatusStoreProvider).setAdBlockerEnabled(enabled);
-    ref.invalidate(adBlockerEnabledProvider);
-  }
-
   Future<void> _selectSource(AdFilterListSource source) async {
     await ref.read(backgroundStatusStoreProvider).setAdFilterSource(source.key);
     ref.invalidate(adFilterSourceProvider);
@@ -94,7 +89,6 @@ class _AdBlockerSheetState extends ConsumerState<AdBlockerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = ref.watch(adBlockerEnabledProvider).value ?? true;
     final source =
         ref.watch(adFilterSourceProvider).value ??
         AdFilterListSource.adguardDns;
@@ -135,17 +129,6 @@ class _AdBlockerSheetState extends ConsumerState<AdBlockerSheet> {
                     ),
                   ),
                 ],
-              ),
-              const SizedBox(height: 12),
-              Card(
-                child: SwitchListTile(
-                  title: const Text('Built-in Ad Blocker'),
-                  subtitle: const Text(
-                    'Blocks ads, trackers, and pop-ups in the browser',
-                  ),
-                  value: enabled,
-                  onChanged: _busy ? null : _setEnabled,
-                ),
               ),
               const SizedBox(height: 14),
               Text(

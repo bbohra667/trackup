@@ -47,9 +47,16 @@ class SettingsScreen extends ConsumerWidget {
         (updatedAtMs: null, domainCount: 0);
     final activeLocale =
         ref.watch(appLocaleProvider).value ?? LocaleSettings.currentLocale;
-    final autoCheckUpdates = ref.watch(autoCheckUpdatesProvider).value ?? true;
     final activeLanguage = SupportedLanguages.byLocale(activeLocale);
     final strings = tr(context);
+    void openAdBlockerSheet() {
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => const AdBlockerSheet(),
+      );
+    }
+
     final lastSweep = ref.watch(lastBackgroundSweepProvider).value;
     final lastSweepLabel = lastSweep?.timestampMs == null
         ? strings.settings.noSweepYet
@@ -324,12 +331,19 @@ class SettingsScreen extends ConsumerWidget {
                               : 'On · Built-in list')
                         : 'Off',
                   ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (_) => const AdBlockerSheet(),
+                  trailing: Switch(
+                    value: adBlockEnabled,
+                    onChanged: (enabled) async {
+                      await ref
+                          .read(backgroundStatusStoreProvider)
+                          .setAdBlockerEnabled(enabled);
+                      ref.invalidate(adBlockerEnabledProvider);
+                      if (enabled && context.mounted) {
+                        openAdBlockerSheet();
+                      }
+                    },
                   ),
+                  onTap: openAdBlockerSheet,
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
@@ -386,15 +400,6 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(strings.settings.permissions),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(AppRoutes.permissions),
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  title: Text(strings.settings.autoCheckUpdates),
-                  subtitle: Text(strings.settings.autoCheckUpdatesSubtitle),
-                  value: autoCheckUpdates,
-                  onChanged: (enabled) => ref
-                      .read(autoCheckUpdatesProvider.notifier)
-                      .setEnabled(enabled),
                 ),
                 const Divider(height: 1),
                 ListTile(

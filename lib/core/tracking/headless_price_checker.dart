@@ -22,6 +22,9 @@ import 'js_bundle_loader.dart';
 import 'price_evaluation_service.dart';
 import 'price_tracking_config.dart';
 import 'scraped_price_result.dart';
+import 'screenshot_diff_service.dart';
+import 'tracking_types.dart';
+import 'visual_tracking_config.dart';
 import 'webview_config.dart';
 
 /// Simple async FIFO semaphore capping concurrent headless WebView checks.
@@ -64,6 +67,8 @@ class HeadlessPriceChecker {
     required BackgroundScheduler backgroundScheduler,
     HttpPriceFetcher? httpFetcher,
     PriceEvaluationService evaluationService = const PriceEvaluationService(),
+    ScreenshotStore? screenshotStore,
+    this.screenshotCaptureOverride,
   }) : _db = database,
        _jsLoader = jsBundleLoader,
        _timeouts = timeoutStore,
@@ -71,7 +76,8 @@ class HeadlessPriceChecker {
        _notifications = notificationService,
        _scheduler = backgroundScheduler,
        _httpFetcher = httpFetcher ?? HttpPriceFetcher(),
-       _evaluation = evaluationService;
+       _evaluation = evaluationService,
+       _screenshotStore = screenshotStore ?? ScreenshotStore();
 
   static const int _dedupCooldownMs = 60 * 1000;
 
@@ -83,6 +89,13 @@ class HeadlessPriceChecker {
   final BackgroundScheduler _scheduler;
   final HttpPriceFetcher _httpFetcher;
   final PriceEvaluationService _evaluation;
+  final ScreenshotStore _screenshotStore;
+  final Future<Uint8List?> Function(
+    Product product,
+    VisualTrackingConfig config,
+    bool desktopMode,
+  )?
+  screenshotCaptureOverride;
 
   final AsyncSemaphore _semaphore = AsyncSemaphore(
     WebViewConfig.maxConcurrentChecks,
@@ -245,6 +258,16 @@ class HeadlessPriceChecker {
   }) async {
     final productId = product.id;
     final scheduledFor = product.nextCheckAt;
+    if (product.isScreenshotTracking) {
+      return _performVisualCheck(
+        product: product,
+        prefs: prefs,
+        allowWebViewFallback: allowWebViewFallback,
+        trigger: trigger,
+        startedAt: startedAt,
+        scheduledFor: scheduledFor,
+      );
+    }
     final config = PriceTrackingConfig.tryParseJsonString(
       product.priceExtractionConfigJson,
     );
@@ -264,7 +287,7 @@ class HeadlessPriceChecker {
         product: product,
         scheduledFor: scheduledFor,
         trigger: trigger,
-        status: 'failed',
+        status: WatchLogStatus.failed,
         durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
         message: reason,
       );
@@ -301,13 +324,13 @@ class HeadlessPriceChecker {
           detail: httpOutcome.errorMessage,
         );
         final latestLog = await _db.getLatestWatchLogForProduct(productId);
-        if (latestLog?.status != 'offline_skipped') {
+        if (latestLog?.status != WatchLogStatus.offlineSkipped) {
           await _insertWatchLog(
             product: product,
             scheduledFor: scheduledFor,
             trigger: trigger,
-            status: 'offline_skipped',
-            fetchMethod: 'http',
+            status: WatchLogStatus.offlineSkipped,
+            fetchMethod: FetchMethod.http,
             durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
             message: 'Offline — will check once back online',
           );
@@ -360,8 +383,8 @@ class HeadlessPriceChecker {
         product: product,
         scheduledFor: scheduledFor,
         trigger: trigger,
-        status: 'failed',
-        fetchMethod: usedMethod ?? 'http',
+        status: WatchLogStatus.failed,
+        fetchMethod: usedMethod ?? FetchMethod.http,
         durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
         message: reason,
       );
@@ -405,8 +428,8 @@ class HeadlessPriceChecker {
         product: product,
         scheduledFor: scheduledFor,
         trigger: trigger,
-        status: 'failed',
-        fetchMethod: 'http',
+        status: WatchLogStatus.failed,
+        fetchMethod: FetchMethod.http,
         durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
         message: reason,
       );
@@ -485,8 +508,8 @@ class HeadlessPriceChecker {
       product: product,
       scheduledFor: scheduledFor,
       trigger: trigger,
-      status: 'failed',
-      fetchMethod: allowWebViewFallback ? 'webview' : 'http',
+      status: WatchLogStatus.failed,
+      fetchMethod: allowWebViewFallback ? 'webview' : FetchMethod.http,
       durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
       message: reason,
     );
@@ -542,7 +565,7 @@ class HeadlessPriceChecker {
           product: product,
           scheduledFor: scheduledFor,
           trigger: trigger,
-          status: 'failed',
+          status: WatchLogStatus.failed,
           fetchMethod: fetchMethod,
           durationMs: durationMs,
           message: userReason,
@@ -571,7 +594,7 @@ class HeadlessPriceChecker {
           product: product,
           scheduledFor: scheduledFor,
           trigger: trigger,
-          status: 'quarantined',
+          status: WatchLogStatus.quarantined,
           previousPrice: product.currentPrice,
           observedPrice: pendingPrice,
           deltaAmount: delta,
@@ -595,7 +618,7 @@ class HeadlessPriceChecker {
           product: product,
           scheduledFor: scheduledFor,
           trigger: trigger,
-          status: 'unchanged',
+          status: WatchLogStatus.unchanged,
           previousPrice: product.currentPrice,
           observedPrice: newPrice,
           currency: newCurrency,
@@ -623,14 +646,14 @@ class HeadlessPriceChecker {
         final delta = newPrice - oldPrice;
         final pct = oldPrice > 0 ? (delta / oldPrice) * 100.0 : null;
         final status = isOutOfStock
-            ? 'out_of_stock'
-            : alertType == 'TARGET'
-            ? 'target_hit'
+            ? WatchLogStatus.outOfStock
+            : alertType == AlertChangeType.target
+            ? WatchLogStatus.targetHit
             : changed && delta < 0
-            ? 'dropped'
+            ? WatchLogStatus.dropped
             : changed && delta > 0
-            ? 'rose'
-            : 'unchanged';
+            ? WatchLogStatus.rose
+            : WatchLogStatus.unchanged;
 
         await _insertWatchLog(
           product: product,
@@ -702,6 +725,267 @@ class HeadlessPriceChecker {
         message: Value(message),
       ),
     );
+  }
+
+  Future<CheckOutcome> _performVisualCheck({
+    required Product product,
+    required UserPreferences prefs,
+    required bool allowWebViewFallback,
+    required String trigger,
+    required int startedAt,
+    required int? scheduledFor,
+  }) async {
+    final productId = product.id;
+    final intervalMs = prefs
+        .effectiveIntervalDurationFor(productId)
+        .inMilliseconds;
+    final visualConfig =
+        VisualTrackingConfig.tryParseJsonString(product.visualConfigJson) ??
+        const VisualTrackingConfig();
+
+    if (!allowWebViewFallback && screenshotCaptureOverride == null) {
+      await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+      await _insertWatchLog(
+        product: product,
+        scheduledFor: scheduledFor,
+        trigger: trigger,
+        status: WatchLogStatus.failed,
+        fetchMethod: FetchMethod.webviewScreenshot,
+        durationMs: DateTime.now().millisecondsSinceEpoch - startedAt,
+        message: 'Needs quick in-app refresh to capture screenshot',
+      );
+      return CheckOutcome.failed;
+    }
+
+    final timeoutMs = await _timeouts.getTimeoutMs(productId);
+    final latestBytes = screenshotCaptureOverride != null
+        ? await screenshotCaptureOverride!(
+            product,
+            visualConfig,
+            prefs.useDesktopMode,
+          )
+        : await _captureVisualScreenshot(
+            url: product.url,
+            config: visualConfig,
+            timeoutMs: timeoutMs,
+            desktopMode: prefs.useDesktopMode,
+            productId: productId,
+          );
+
+    final durationMs = DateTime.now().millisecondsSinceEpoch - startedAt;
+    if (latestBytes == null || latestBytes.isEmpty) {
+      await _timeouts.escalateTimeout(productId);
+      const reason = 'Could not capture webpage screenshot';
+      await _db.recordCheckFailure(productId: productId, reason: reason);
+      await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+      await _insertWatchLog(
+        product: product,
+        scheduledFor: scheduledFor,
+        trigger: trigger,
+        status: WatchLogStatus.failed,
+        fetchMethod: FetchMethod.webviewScreenshot,
+        durationMs: durationMs,
+        message: reason,
+      );
+      return CheckOutcome.failed;
+    }
+
+    await _timeouts.resetToDefault(productId);
+    final baselineBytes = await _screenshotStore.readBaseline(productId);
+    if (baselineBytes == null || baselineBytes.isEmpty) {
+      final latestPath = await _screenshotStore.saveInitialBaseline(
+        productId,
+        latestBytes,
+      );
+      await _db.recordVisualCheckResult(
+        productId: productId,
+        diffPercent: 0.0,
+        checkedAt: startedAt,
+        imageUrl: latestPath,
+      );
+      await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+      await _insertWatchLog(
+        product: product,
+        scheduledFor: scheduledFor,
+        trigger: trigger,
+        status: WatchLogStatus.visualUnchanged,
+        deltaPercent: 0.0,
+        fetchMethod: FetchMethod.webviewScreenshot,
+        durationMs: durationMs,
+        message: 'Baseline screenshot captured',
+      );
+      return CheckOutcome.unchanged;
+    }
+
+    final diff = await ScreenshotDiffService.comparePngs(
+      baselineBytes,
+      latestBytes,
+    );
+    final threshold = product.visualDiffThreshold.clamp(1, 50);
+    final exceeded = diff.diffPercent >= threshold;
+    final latestPath = await _screenshotStore.recordComparison(
+      productId,
+      latestBytes: latestBytes,
+      diffBytes: diff.diffPngBytes,
+      exceededThreshold: exceeded,
+    );
+    await _db.recordVisualCheckResult(
+      productId: productId,
+      diffPercent: diff.diffPercent,
+      checkedAt: startedAt,
+      imageUrl: latestPath,
+    );
+    await _db.scheduleNextCheck(productId, startedAt + intervalMs);
+
+    if (exceeded) {
+      await _insertWatchLog(
+        product: product,
+        scheduledFor: scheduledFor,
+        trigger: trigger,
+        status: WatchLogStatus.visualChanged,
+        deltaPercent: diff.diffPercent,
+        fetchMethod: FetchMethod.webviewScreenshot,
+        durationMs: durationMs,
+        message:
+            'Visual change: ${diff.diffPercent.toStringAsFixed(1)}% (threshold $threshold%)',
+      );
+      await _db.insertNotificationHistory(
+        NotificationHistoryEntriesCompanion.insert(
+          productId: productId,
+          productName: product.name,
+          productUrl: product.url,
+          oldPrice: 0.0,
+          newPrice: diff.diffPercent,
+          currency: '%',
+          timestamp: startedAt,
+          changeType: AlertChangeType.visualChange,
+        ),
+      );
+      await _notifications.showVisualChangeAlert(
+        product: product,
+        diffPercent: diff.diffPercent,
+        thresholdPercent: threshold,
+        prefs: prefs,
+      );
+      return CheckOutcome.updated;
+    }
+
+    await _insertWatchLog(
+      product: product,
+      scheduledFor: scheduledFor,
+      trigger: trigger,
+      status: WatchLogStatus.visualUnchanged,
+      deltaPercent: diff.diffPercent,
+      fetchMethod: FetchMethod.webviewScreenshot,
+      durationMs: durationMs,
+      message:
+          'No significant visual change (${diff.diffPercent.toStringAsFixed(1)}%)',
+    );
+    return CheckOutcome.unchanged;
+  }
+
+  Future<Uint8List?> _captureVisualScreenshot({
+    required String url,
+    required VisualTrackingConfig config,
+    required int timeoutMs,
+    required bool desktopMode,
+    required int productId,
+  }) async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        final bytes = await TrackUpNativeScraper.captureScreenshot(
+          url: url,
+          timeoutMs: timeoutMs,
+          userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
+          viewportWidth: config.viewportWidth,
+          viewportHeight: config.viewportHeight,
+          scrollX: config.scrollX,
+          scrollY: config.scrollY,
+          cropLeft: config.cropLeft,
+          cropTop: config.cropTop,
+          cropWidth: config.cropWidth,
+          cropHeight: config.cropHeight,
+          headers: WebViewConfig.navHeaders,
+          blockedHosts: WebViewConfig.blockedAnalyticsHosts.toList(
+            growable: false,
+          ),
+          blockedExtensions: WebViewConfig.blockedMediaExtensions.toList(
+            growable: false,
+          ),
+        );
+        if (bytes != null && bytes.isNotEmpty) {
+          return bytes;
+        }
+      } on MissingPluginException {
+        // Fall through to HeadlessInAppWebView in foreground/unlinked runners.
+      } catch (err) {
+        await DiagnosticLogger.record(
+          category: 'webview',
+          level: 'error',
+          productId: productId,
+          message: 'Offscreen screenshot capture exception',
+          detail: err.toString(),
+        );
+        return null;
+      }
+    }
+
+    final completer = Completer<Uint8List?>();
+    HeadlessInAppWebView? headless;
+    Timer? guardTimer;
+
+    try {
+      headless = HeadlessInAppWebView(
+        initialSize: Size(
+          config.viewportWidth.toDouble().clamp(360, 1440),
+          config.viewportHeight.toDouble().clamp(480, 2400),
+        ),
+        initialUrlRequest: URLRequest(
+          url: WebUri(url),
+          headers: WebViewConfig.navHeaders,
+        ),
+        initialSettings: InAppWebViewSettings(
+          javaScriptEnabled: true,
+          domStorageEnabled: true,
+          loadsImagesAutomatically: true,
+          userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
+          contentBlockers: WebViewConfig.buildContentBlockers(),
+        ),
+        onLoadStop: (controller, _) async {
+          if (config.scrollX > 0 || config.scrollY > 0) {
+            await controller.evaluateJavascript(
+              source: 'window.scrollTo(${config.scrollX}, ${config.scrollY});',
+            );
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 1800));
+          final rawShot = await controller.takeScreenshot();
+          if (rawShot != null && rawShot.isNotEmpty && config.hasCrop) {
+            final cropped = await ScreenshotDiffService.cropPngNormalized(
+              rawShot,
+              left: config.cropLeft!,
+              top: config.cropTop!,
+              width: config.cropWidth!,
+              height: config.cropHeight!,
+            );
+            if (!completer.isCompleted) completer.complete(cropped);
+            return;
+          }
+          if (!completer.isCompleted) completer.complete(rawShot);
+        },
+      );
+
+      guardTimer = Timer(Duration(milliseconds: timeoutMs), () {
+        if (!completer.isCompleted) completer.complete(null);
+      });
+
+      await headless.run();
+      return await completer.future;
+    } catch (_) {
+      return null;
+    } finally {
+      guardTimer?.cancel();
+      await headless?.dispose();
+    }
   }
 
   Future<ScrapedPriceResult?> _runHeadlessExtraction({

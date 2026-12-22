@@ -58,6 +58,16 @@ class Products extends Table {
       integer().named('lastCheckStartedAt').nullable()();
   TextColumn get preferredFetchMode =>
       text().named('preferredFetchMode').withDefault(const Constant('auto'))();
+  TextColumn get trackingMode =>
+      text().named('trackingMode').withDefault(const Constant('price'))();
+  TextColumn get visualConfigJson =>
+      text().named('visualConfigJson').nullable()();
+  IntColumn get visualDiffThreshold =>
+      integer().named('visualDiffThreshold').withDefault(const Constant(5))();
+  RealColumn get lastVisualDiffPercent =>
+      real().named('lastVisualDiffPercent').nullable()();
+  BoolColumn get isHighPriority =>
+      boolean().named('isHighPriority').withDefault(const Constant(false))();
 }
 
 @TableIndex(
@@ -162,7 +172,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? _openDefaultConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -175,6 +185,13 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(products, products.lastCheckStartedAt);
         await m.addColumn(products, products.preferredFetchMode);
         await m.createTable(watchLogEntries);
+      }
+      if (from < 3) {
+        await m.addColumn(products, products.trackingMode);
+        await m.addColumn(products, products.visualConfigJson);
+        await m.addColumn(products, products.visualDiffThreshold);
+        await m.addColumn(products, products.lastVisualDiffPercent);
+        await m.addColumn(products, products.isHighPriority);
       }
     },
     beforeOpen: (details) async {
@@ -797,5 +814,30 @@ class AppDatabase extends _$AppDatabase {
           }
           return prevMap;
         });
+  }
+
+  /// Updates the latest visual screenshot diff status for a screenshot-tracked item.
+  Future<void> recordVisualCheckResult({
+    required int productId,
+    required double diffPercent,
+    required int checkedAt,
+    String? imageUrl,
+    bool clearError = true,
+  }) async {
+    await (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(
+        lastChecked: Value(checkedAt),
+        lastVisualDiffPercent: Value(diffPercent),
+        failureReason: clearError ? const Value(null) : const Value.absent(),
+        imageUrl: imageUrl != null ? Value(imageUrl) : const Value.absent(),
+      ),
+    );
+  }
+
+  /// Updates the high-priority alarm toggle for a tracked item.
+  Future<void> setProductHighPriority(int productId, bool enabled) async {
+    await (update(products)..where((p) => p.id.equals(productId))).write(
+      ProductsCompanion(isHighPriority: Value(enabled)),
+    );
   }
 }

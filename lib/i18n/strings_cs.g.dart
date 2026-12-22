@@ -49,6 +49,8 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$cs about = _Translations$about$cs._(_root);
 	@override late final _Translations$productDetails$cs productDetails = _Translations$productDetails$cs._(_root);
 	@override late final _Translations$update$cs update = _Translations$update$cs._(_root);
+	@override late final _Translations$alarm$cs alarm = _Translations$alarm$cs._(_root);
+	@override late final _Translations$visual$cs visual = _Translations$visual$cs._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$cs extends Translations$permissions$en {
 	@override String get unrestricted => 'Neomezeno';
 	@override String get lastBackgroundSweep => 'Poslední kontrola na pozadí';
 	@override String get openSystemSettings => 'Otevřít systémová nastavení';
+	@override String get alarmsReminders => 'Budíky a připomenutí';
+	@override String get alarmsRemindersDesc => 'Umožňuje položkám s vysokou prioritou spouštět okamžitá upozornění ve stylu budíku i během tichých hodin.';
+	@override String get allowed => 'Povoleno';
+	@override String get openAlarmSettings => 'Otevřít nastavení budíků';
+	@override String get fullScreenAlarms => 'Celoobrazovkové alarmy';
+	@override String get fullScreenAlarmsDesc => 'Umožňuje zobrazit alarmy s vysokou prioritou přes celou obrazovku na zamčené obrazovce i nad ostatními aplikacemi.';
+	@override String get openFullScreenAlarmSettings => 'Otevřít nastavení celé obrazovky';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$cs extends Translations$update$en {
 	@override String get viewOnGithub => 'Zobrazit na GitHubu';
 	@override String get cancelDownload => 'Zrušit';
 	@override String downloadFailed({required Object error}) => 'Aktualizace selhala: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$cs extends Translations$alarm$en {
+	_Translations$alarm$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Budík s vysokou prioritou';
+	@override String get subtitleDefault => 'Spustit upozornění ve stylu budíku a obejít tiché hodiny';
+	@override String get subtitlePrice => 'Budík při změně ceny (obchází tiché hodiny)';
+	@override String get subtitleVisual => 'Budík při výrazné vizuální změně (obchází tiché hodiny)';
+	@override String get badge => 'Budík';
+	@override String get permissionSnackBar => 'Povolte pro TrackUp oprávnění „Budíky a připomenutí“, aby upozornění spolehlivě fungovala.';
+}
+
+// Path: visual
+class _Translations$visual$cs extends Translations$visual$en {
+	_Translations$visual$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Vybrat cenu';
+	@override String get trackVisual => 'Sledovat vzhled';
+	@override String get badge => 'Vizuální';
+	@override String get visualWatch => 'Vizuální sledování';
+	@override String get fullView => 'Celý náhled';
+	@override String get cropRegion => 'Výřez oblasti';
+	@override String get cropHint => 'Přetáhněte rámeček nebo rohy pro označení sledované oblasti.';
+	@override String get scrollHint => 'Posuňte stránku na sledovanou část a pořiďte snímek.';
+	@override String get capturing => 'Snímání...';
+	@override String get captureAndTrack => 'Zachytit a sledovat';
+	@override String get captureFailed => 'Snímek obrazovky se nepodařilo pořídit. Zkuste to znovu.';
+	@override String get confirmTitle => 'Sledovat vizuální změny';
+	@override String get watchName => 'Název sledování';
+	@override String alertThresholdTitle({required Object percent}) => 'Práh upozornění: ${percent}% vizuální změny';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Upozornit při změně alespoň ${percent}% zachycené oblasti.';
+	@override String get thresholdLabel => 'Práh vizuální změny';
+	@override String get updateBaseline => 'Aktualizovat výchozí stav';
+	@override String get saveVisualWatch => 'Uložit vizuální sledování';
+	@override String get recaptureArea => 'Znovu zachytit stránku / oblast';
+	@override String get recaptureShort => 'Znovu zachytit';
+	@override String get baseline => 'Výchozí';
+	@override String changedStatus({required Object percent}) => 'Změněno · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Beze změny · ${percent}%';
+	@override String get modeLabel => 'Režim';
+	@override String get lastDiffLabel => 'Poslední rozdíl';
+	@override String get thresholdMetric => 'Práh';
+	@override String get statusLabel => 'Stav';
+	@override String get statusChanged => 'Změněno';
+	@override String get statusUnchanged => 'Beze změny';
+	@override String get diffTab => 'Vizuální rozdíl';
+	@override String get comparisonTitle => 'Vizuální srovnání';
+	@override String get viewOriginal => 'Původní';
+	@override String get viewLatest => 'Nejnovější';
+	@override String get viewBefore => 'Před';
+	@override String get viewDiff => 'Rozdíl';
+	@override String get noScreenshotYet => 'Zatím nebyl pořízen žádný snímek.';
+	@override String get noVisualChangeYet => 'Zatím nebyla zaznamenána žádná vizuální změna.';
+	@override String get setAsBaseline => 'Nastavit jako výchozí';
+	@override String get baselineUpdated => 'Výchozí snímek byl aktualizován.';
+	@override String get logChanged => 'Zjištěna vizuální změna';
+	@override String get logNoChangeSingle => 'Žádná vizuální změna';
+	@override String logNoChangeMany({required Object count}) => 'Žádná vizuální změna · ${count} kontrol';
+	@override String get notifBadge => 'VIZUÁLNÍ';
+	@override String notifDetail({required Object percent}) => 'Vizuální změna (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <cs>.
@@ -433,6 +510,13 @@ extension on TranslationsCs {
 			'permissions.unrestricted' => 'Neomezeno',
 			'permissions.lastBackgroundSweep' => 'Poslední kontrola na pozadí',
 			'permissions.openSystemSettings' => 'Otevřít systémová nastavení',
+			'permissions.alarmsReminders' => 'Budíky a připomenutí',
+			'permissions.alarmsRemindersDesc' => 'Umožňuje položkám s vysokou prioritou spouštět okamžitá upozornění ve stylu budíku i během tichých hodin.',
+			'permissions.allowed' => 'Povoleno',
+			'permissions.openAlarmSettings' => 'Otevřít nastavení budíků',
+			'permissions.fullScreenAlarms' => 'Celoobrazovkové alarmy',
+			'permissions.fullScreenAlarmsDesc' => 'Umožňuje zobrazit alarmy s vysokou prioritou přes celou obrazovku na zamčené obrazovce i nad ostatními aplikacemi.',
+			'permissions.openFullScreenAlarmSettings' => 'Otevřít nastavení celé obrazovky',
 			'about.title' => 'O aplikaci TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Plně open-source, soukromý sledovač cen běžící ze 100 % na vašem zařízení. Bez účtů, reklam a sběru dat.',
@@ -479,6 +563,56 @@ extension on TranslationsCs {
 			'update.viewOnGithub' => 'Zobrazit na GitHubu',
 			'update.cancelDownload' => 'Zrušit',
 			'update.downloadFailed' => ({required Object error}) => 'Aktualizace selhala: ${error}',
+			'alarm.title' => 'Budík s vysokou prioritou',
+			'alarm.subtitleDefault' => 'Spustit upozornění ve stylu budíku a obejít tiché hodiny',
+			'alarm.subtitlePrice' => 'Budík při změně ceny (obchází tiché hodiny)',
+			'alarm.subtitleVisual' => 'Budík při výrazné vizuální změně (obchází tiché hodiny)',
+			'alarm.badge' => 'Budík',
+			'alarm.permissionSnackBar' => 'Povolte pro TrackUp oprávnění „Budíky a připomenutí“, aby upozornění spolehlivě fungovala.',
+			'visual.pickPrice' => 'Vybrat cenu',
+			'visual.trackVisual' => 'Sledovat vzhled',
+			'visual.badge' => 'Vizuální',
+			'visual.visualWatch' => 'Vizuální sledování',
+			'visual.fullView' => 'Celý náhled',
+			'visual.cropRegion' => 'Výřez oblasti',
+			'visual.cropHint' => 'Přetáhněte rámeček nebo rohy pro označení sledované oblasti.',
+			'visual.scrollHint' => 'Posuňte stránku na sledovanou část a pořiďte snímek.',
+			'visual.capturing' => 'Snímání...',
+			'visual.captureAndTrack' => 'Zachytit a sledovat',
+			'visual.captureFailed' => 'Snímek obrazovky se nepodařilo pořídit. Zkuste to znovu.',
+			'visual.confirmTitle' => 'Sledovat vizuální změny',
+			'visual.watchName' => 'Název sledování',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Práh upozornění: ${percent}% vizuální změny',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Upozornit při změně alespoň ${percent}% zachycené oblasti.',
+			'visual.thresholdLabel' => 'Práh vizuální změny',
+			'visual.updateBaseline' => 'Aktualizovat výchozí stav',
+			'visual.saveVisualWatch' => 'Uložit vizuální sledování',
+			'visual.recaptureArea' => 'Znovu zachytit stránku / oblast',
+			'visual.recaptureShort' => 'Znovu zachytit',
+			'visual.baseline' => 'Výchozí',
+			'visual.changedStatus' => ({required Object percent}) => 'Změněno · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Beze změny · ${percent}%',
+			'visual.modeLabel' => 'Režim',
+			'visual.lastDiffLabel' => 'Poslední rozdíl',
+			'visual.thresholdMetric' => 'Práh',
+			'visual.statusLabel' => 'Stav',
+			'visual.statusChanged' => 'Změněno',
+			'visual.statusUnchanged' => 'Beze změny',
+			'visual.diffTab' => 'Vizuální rozdíl',
+			'visual.comparisonTitle' => 'Vizuální srovnání',
+			'visual.viewOriginal' => 'Původní',
+			'visual.viewLatest' => 'Nejnovější',
+			'visual.viewBefore' => 'Před',
+			'visual.viewDiff' => 'Rozdíl',
+			'visual.noScreenshotYet' => 'Zatím nebyl pořízen žádný snímek.',
+			'visual.noVisualChangeYet' => 'Zatím nebyla zaznamenána žádná vizuální změna.',
+			'visual.setAsBaseline' => 'Nastavit jako výchozí',
+			'visual.baselineUpdated' => 'Výchozí snímek byl aktualizován.',
+			'visual.logChanged' => 'Zjištěna vizuální změna',
+			'visual.logNoChangeSingle' => 'Žádná vizuální změna',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Žádná vizuální změna · ${count} kontrol',
+			'visual.notifBadge' => 'VIZUÁLNÍ',
+			'visual.notifDetail' => ({required Object percent}) => 'Vizuální změna (+${percent}%)',
 			_ => null,
 		};
 	}

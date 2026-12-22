@@ -49,6 +49,8 @@ class TranslationsMs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ms about = _Translations$about$ms._(_root);
 	@override late final _Translations$productDetails$ms productDetails = _Translations$productDetails$ms._(_root);
 	@override late final _Translations$update$ms update = _Translations$update$ms._(_root);
+	@override late final _Translations$alarm$ms alarm = _Translations$alarm$ms._(_root);
+	@override late final _Translations$visual$ms visual = _Translations$visual$ms._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ms extends Translations$permissions$en {
 	@override String get unrestricted => 'Tanpa Sekatan';
 	@override String get lastBackgroundSweep => 'Semakan Latar Belakang Terakhir';
 	@override String get openSystemSettings => 'Buka Tetapan Sistem';
+	@override String get alarmsReminders => 'Penggera & Peringatan';
+	@override String get alarmsRemindersDesc => 'Membolehkan item keutamaan tinggi membunyikan amaran penggera serta-merta walaupun semasa Waktu Senyap.';
+	@override String get allowed => 'Dibenarkan';
+	@override String get openAlarmSettings => 'Buka Tetapan Penggera';
+	@override String get fullScreenAlarms => 'Penggera Skrin Penuh';
+	@override String get fullScreenAlarmsDesc => 'Membolehkan penggera keutamaan tinggi dipaparkan skrin penuh pada skrin kunci dan di atas aplikasi lain.';
+	@override String get openFullScreenAlarmSettings => 'Buka Tetapan Skrin Penuh';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ms extends Translations$update$en {
 	@override String get viewOnGithub => 'Lihat di GitHub';
 	@override String get cancelDownload => 'Batal';
 	@override String downloadFailed({required Object error}) => 'Kemas kini gagal: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ms extends Translations$alarm$en {
+	_Translations$alarm$ms._(TranslationsMs root) : this._root = root, super.internal(root);
+
+	final TranslationsMs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Penggera Keutamaan Tinggi';
+	@override String get subtitleDefault => 'Mainkan amaran penggera & abaikan Waktu Senyap';
+	@override String get subtitlePrice => 'Penggera apabila harga berubah (abaikan Waktu Senyap)';
+	@override String get subtitleVisual => 'Penggera pada perubahan visual ketara (abaikan Waktu Senyap)';
+	@override String get badge => 'Penggera';
+	@override String get permissionSnackBar => 'Benarkan "Penggera dan peringatan" untuk TrackUp supaya penggera keutamaan tinggi berfungsi dengan lancar.';
+}
+
+// Path: visual
+class _Translations$visual$ms extends Translations$visual$en {
+	_Translations$visual$ms._(TranslationsMs root) : this._root = root, super.internal(root);
+
+	final TranslationsMs _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Pilih Harga';
+	@override String get trackVisual => 'Jejak Visual';
+	@override String get badge => 'Visual';
+	@override String get visualWatch => 'Pantauan visual';
+	@override String get fullView => 'Paparan Penuh';
+	@override String get cropRegion => 'Potong Kawasan';
+	@override String get cropHint => 'Seret kotak atau bucu untuk memilih kawasan yang dipantau.';
+	@override String get scrollHint => 'Tatal ke bahagian yang ingin dipantau lalu tangkap.';
+	@override String get capturing => 'Menangkap...';
+	@override String get captureAndTrack => 'Tangkap & Jejak';
+	@override String get captureFailed => 'Gagal mengambil tangkapan skrin. Cuba lagi.';
+	@override String get confirmTitle => 'Jejak Perubahan Visual';
+	@override String get watchName => 'Nama Pantauan';
+	@override String alertThresholdTitle({required Object percent}) => 'Ambang Amaran: ${percent}% perubahan visual';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Maklumkan apabila sekurang-kurangnya ${percent}% kawasan berubah.';
+	@override String get thresholdLabel => 'Ambang Perubahan Visual';
+	@override String get updateBaseline => 'Kemas Kini Asas';
+	@override String get saveVisualWatch => 'Simpan Pantauan Visual';
+	@override String get recaptureArea => 'Tangkap Semula Halaman / Kawasan';
+	@override String get recaptureShort => 'Tangkap Semula';
+	@override String get baseline => 'Asas';
+	@override String changedStatus({required Object percent}) => 'Berubah · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Tiada perubahan · ${percent}%';
+	@override String get modeLabel => 'Mod';
+	@override String get lastDiffLabel => 'Beza Terakhir';
+	@override String get thresholdMetric => 'Ambang';
+	@override String get statusLabel => 'Status';
+	@override String get statusChanged => 'Berubah';
+	@override String get statusUnchanged => 'Tidak berubah';
+	@override String get diffTab => 'Beza Visual';
+	@override String get comparisonTitle => 'Perbandingan Visual';
+	@override String get viewOriginal => 'Asal';
+	@override String get viewLatest => 'Terkini';
+	@override String get viewBefore => 'Sebelum';
+	@override String get viewDiff => 'Beza';
+	@override String get noScreenshotYet => 'Belum ada tangkapan skrin.';
+	@override String get noVisualChangeYet => 'Belum ada perubahan visual direkodkan.';
+	@override String get setAsBaseline => 'Tetapkan sebagai Asas';
+	@override String get baselineUpdated => 'Tangkapan skrin asas dikemas kini.';
+	@override String get logChanged => 'Perubahan visual dikesan';
+	@override String get logNoChangeSingle => 'Tiada perubahan visual';
+	@override String logNoChangeMany({required Object count}) => 'Tiada perubahan visual · ${count} semakan';
+	@override String get notifBadge => 'VISUAL';
+	@override String notifDetail({required Object percent}) => 'Perubahan visual (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ms>.
@@ -433,6 +510,13 @@ extension on TranslationsMs {
 			'permissions.unrestricted' => 'Tanpa Sekatan',
 			'permissions.lastBackgroundSweep' => 'Semakan Latar Belakang Terakhir',
 			'permissions.openSystemSettings' => 'Buka Tetapan Sistem',
+			'permissions.alarmsReminders' => 'Penggera & Peringatan',
+			'permissions.alarmsRemindersDesc' => 'Membolehkan item keutamaan tinggi membunyikan amaran penggera serta-merta walaupun semasa Waktu Senyap.',
+			'permissions.allowed' => 'Dibenarkan',
+			'permissions.openAlarmSettings' => 'Buka Tetapan Penggera',
+			'permissions.fullScreenAlarms' => 'Penggera Skrin Penuh',
+			'permissions.fullScreenAlarmsDesc' => 'Membolehkan penggera keutamaan tinggi dipaparkan skrin penuh pada skrin kunci dan di atas aplikasi lain.',
+			'permissions.openFullScreenAlarmSettings' => 'Buka Tetapan Skrin Penuh',
 			'about.title' => 'Perihal TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Penjejak harga peribadi sumber terbuka yang berjalan 100% pada peranti anda. Tiada akaun, tiada iklan dan tiada pengumpulan data.',
@@ -479,6 +563,56 @@ extension on TranslationsMs {
 			'update.viewOnGithub' => 'Lihat di GitHub',
 			'update.cancelDownload' => 'Batal',
 			'update.downloadFailed' => ({required Object error}) => 'Kemas kini gagal: ${error}',
+			'alarm.title' => 'Penggera Keutamaan Tinggi',
+			'alarm.subtitleDefault' => 'Mainkan amaran penggera & abaikan Waktu Senyap',
+			'alarm.subtitlePrice' => 'Penggera apabila harga berubah (abaikan Waktu Senyap)',
+			'alarm.subtitleVisual' => 'Penggera pada perubahan visual ketara (abaikan Waktu Senyap)',
+			'alarm.badge' => 'Penggera',
+			'alarm.permissionSnackBar' => 'Benarkan "Penggera dan peringatan" untuk TrackUp supaya penggera keutamaan tinggi berfungsi dengan lancar.',
+			'visual.pickPrice' => 'Pilih Harga',
+			'visual.trackVisual' => 'Jejak Visual',
+			'visual.badge' => 'Visual',
+			'visual.visualWatch' => 'Pantauan visual',
+			'visual.fullView' => 'Paparan Penuh',
+			'visual.cropRegion' => 'Potong Kawasan',
+			'visual.cropHint' => 'Seret kotak atau bucu untuk memilih kawasan yang dipantau.',
+			'visual.scrollHint' => 'Tatal ke bahagian yang ingin dipantau lalu tangkap.',
+			'visual.capturing' => 'Menangkap...',
+			'visual.captureAndTrack' => 'Tangkap & Jejak',
+			'visual.captureFailed' => 'Gagal mengambil tangkapan skrin. Cuba lagi.',
+			'visual.confirmTitle' => 'Jejak Perubahan Visual',
+			'visual.watchName' => 'Nama Pantauan',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Ambang Amaran: ${percent}% perubahan visual',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Maklumkan apabila sekurang-kurangnya ${percent}% kawasan berubah.',
+			'visual.thresholdLabel' => 'Ambang Perubahan Visual',
+			'visual.updateBaseline' => 'Kemas Kini Asas',
+			'visual.saveVisualWatch' => 'Simpan Pantauan Visual',
+			'visual.recaptureArea' => 'Tangkap Semula Halaman / Kawasan',
+			'visual.recaptureShort' => 'Tangkap Semula',
+			'visual.baseline' => 'Asas',
+			'visual.changedStatus' => ({required Object percent}) => 'Berubah · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Tiada perubahan · ${percent}%',
+			'visual.modeLabel' => 'Mod',
+			'visual.lastDiffLabel' => 'Beza Terakhir',
+			'visual.thresholdMetric' => 'Ambang',
+			'visual.statusLabel' => 'Status',
+			'visual.statusChanged' => 'Berubah',
+			'visual.statusUnchanged' => 'Tidak berubah',
+			'visual.diffTab' => 'Beza Visual',
+			'visual.comparisonTitle' => 'Perbandingan Visual',
+			'visual.viewOriginal' => 'Asal',
+			'visual.viewLatest' => 'Terkini',
+			'visual.viewBefore' => 'Sebelum',
+			'visual.viewDiff' => 'Beza',
+			'visual.noScreenshotYet' => 'Belum ada tangkapan skrin.',
+			'visual.noVisualChangeYet' => 'Belum ada perubahan visual direkodkan.',
+			'visual.setAsBaseline' => 'Tetapkan sebagai Asas',
+			'visual.baselineUpdated' => 'Tangkapan skrin asas dikemas kini.',
+			'visual.logChanged' => 'Perubahan visual dikesan',
+			'visual.logNoChangeSingle' => 'Tiada perubahan visual',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Tiada perubahan visual · ${count} semakan',
+			'visual.notifBadge' => 'VISUAL',
+			'visual.notifDetail' => ({required Object percent}) => 'Perubahan visual (+${percent}%)',
 			_ => null,
 		};
 	}

@@ -49,6 +49,8 @@ class TranslationsUr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ur about = _Translations$about$ur._(_root);
 	@override late final _Translations$productDetails$ur productDetails = _Translations$productDetails$ur._(_root);
 	@override late final _Translations$update$ur update = _Translations$update$ur._(_root);
+	@override late final _Translations$alarm$ur alarm = _Translations$alarm$ur._(_root);
+	@override late final _Translations$visual$ur visual = _Translations$visual$ur._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ur extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'آخری پس منظر جانچ';
 	@override String get openSystemSettings => 'سسٹم ترتیبات کھولیں';
+	@override String get alarmsReminders => 'الارم اور ریمائنڈرز';
+	@override String get alarmsRemindersDesc => 'اہم آئٹمز کو خاموش اوقات کے دوران بھی فوری الارم الرٹ بجانے کی اجازت دیتا ہے۔';
+	@override String get allowed => 'اجازت ہے';
+	@override String get openAlarmSettings => 'الارم سیٹنگز کھولیں';
+	@override String get fullScreenAlarms => 'فل اسکرین الارمز';
+	@override String get fullScreenAlarmsDesc => 'اعلیٰ ترجیحی الارمز کو لاک اسکرین اور دیگر ایپس کے اوپر فل اسکرین دکھانے کی اجازت دیتا ہے۔';
+	@override String get openFullScreenAlarmSettings => 'فل اسکرین سیٹنگز کھولیں';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ur extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub پر دیکھیں';
 	@override String get cancelDownload => 'منسوخ کریں';
 	@override String downloadFailed({required Object error}) => 'اپ ڈیٹ ناکام ہوگیا: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ur extends Translations$alarm$en {
+	_Translations$alarm$ur._(TranslationsUr root) : this._root = root, super.internal(root);
+
+	final TranslationsUr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ہائی پرائیورٹی الارم';
+	@override String get subtitleDefault => 'الارم الرٹ بجائیں اور خاموش اوقات نظر انداز کریں';
+	@override String get subtitlePrice => 'قیمت تبدیل ہونے پر الارم (خاموش اوقات کے بغیر)';
+	@override String get subtitleVisual => 'واضح بصری تبدیلی پر الارم (خاموش اوقات کے بغیر)';
+	@override String get badge => 'الارم';
+	@override String get permissionSnackBar => 'قابل اعتماد الارمز کے لیے TrackUp کو "Alarms and reminders" کی اجازت دیں۔';
+}
+
+// Path: visual
+class _Translations$visual$ur extends Translations$visual$en {
+	_Translations$visual$ur._(TranslationsUr root) : this._root = root, super.internal(root);
+
+	final TranslationsUr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'قیمت منتخب کریں';
+	@override String get trackVisual => 'بصری ٹریکنگ';
+	@override String get badge => 'بصری';
+	@override String get visualWatch => 'بصری واچ';
+	@override String get fullView => 'مکمل ویو';
+	@override String get cropRegion => 'علاقہ کراپ کریں';
+	@override String get cropHint => 'مطلوبہ حصے کو منتخب کرنے کے لیے باکس یا کونے گھسیٹیں۔';
+	@override String get scrollHint => 'مطلوبہ حصے تک اسکرول کر کے کیپچر کریں۔';
+	@override String get capturing => 'کیپچر ہو رہا ہے...';
+	@override String get captureAndTrack => 'کیپچر اور ٹریک';
+	@override String get captureFailed => 'اسکرین شاٹ نہیں لیا جا سکا۔ دوبارہ کوشش کریں۔';
+	@override String get confirmTitle => 'بصری تبدیلیاں ٹریک کریں';
+	@override String get watchName => 'نام';
+	@override String alertThresholdTitle({required Object percent}) => 'الرٹ حد: ${percent}% بصری تبدیلی';
+	@override String alertThresholdSubtitle({required Object percent}) => 'کم از کم ${percent}% حصہ بدلنے پر اطلاع دیں۔';
+	@override String get thresholdLabel => 'بصری تبدیلی کی حد';
+	@override String get updateBaseline => 'بیس لائن اپ ڈیٹ کریں';
+	@override String get saveVisualWatch => 'بصری واچ محفوظ کریں';
+	@override String get recaptureArea => 'صفحہ / حصہ دوبارہ کیپچر کریں';
+	@override String get recaptureShort => 'دوبارہ کیپچر';
+	@override String get baseline => 'بیس لائن';
+	@override String changedStatus({required Object percent}) => 'تبدیل ہوا · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'کوئی تبدیلی نہیں · ${percent}%';
+	@override String get modeLabel => 'موڈ';
+	@override String get lastDiffLabel => 'آخری فرق';
+	@override String get thresholdMetric => 'حد';
+	@override String get statusLabel => 'حالت';
+	@override String get statusChanged => 'تبدیل ہوا';
+	@override String get statusUnchanged => 'بلا تبدیلی';
+	@override String get diffTab => 'بصری فرق';
+	@override String get comparisonTitle => 'بصری موازنہ';
+	@override String get viewOriginal => 'اصل';
+	@override String get viewLatest => 'تازہ ترین';
+	@override String get viewBefore => 'پہلے';
+	@override String get viewDiff => 'فرق';
+	@override String get noScreenshotYet => 'ابھی تک کوئی اسکرین شاٹ نہیں۔';
+	@override String get noVisualChangeYet => 'ابھی تک کوئی بصری تبدیلی درج نہیں۔';
+	@override String get setAsBaseline => 'بیس لائن بنائیں';
+	@override String get baselineUpdated => 'بیس لائن اسکرین شاٹ اپ ڈیٹ ہو گیا۔';
+	@override String get logChanged => 'بصری تبدیلی ملی';
+	@override String get logNoChangeSingle => 'کوئی بصری تبدیلی نہیں';
+	@override String logNoChangeMany({required Object count}) => 'کوئی بصری تبدیلی نہیں · ${count} چیک';
+	@override String get notifBadge => 'بصری';
+	@override String notifDetail({required Object percent}) => 'بصری تبدیلی (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ur>.
@@ -433,6 +510,13 @@ extension on TranslationsUr {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'آخری پس منظر جانچ',
 			'permissions.openSystemSettings' => 'سسٹم ترتیبات کھولیں',
+			'permissions.alarmsReminders' => 'الارم اور ریمائنڈرز',
+			'permissions.alarmsRemindersDesc' => 'اہم آئٹمز کو خاموش اوقات کے دوران بھی فوری الارم الرٹ بجانے کی اجازت دیتا ہے۔',
+			'permissions.allowed' => 'اجازت ہے',
+			'permissions.openAlarmSettings' => 'الارم سیٹنگز کھولیں',
+			'permissions.fullScreenAlarms' => 'فل اسکرین الارمز',
+			'permissions.fullScreenAlarmsDesc' => 'اعلیٰ ترجیحی الارمز کو لاک اسکرین اور دیگر ایپس کے اوپر فل اسکرین دکھانے کی اجازت دیتا ہے۔',
+			'permissions.openFullScreenAlarmSettings' => 'فل اسکرین سیٹنگز کھولیں',
 			'about.title' => 'TrackUp کے بارے میں',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'مکمل طور پر اوپن سورس، نجی پرائس ٹریکر جو 100% آپ کے آلے پر چلتا ہے۔ کوئی اکاؤنٹ، اشتہار یا ڈیٹا اکٹھا کرنا نہیں۔',
@@ -479,6 +563,56 @@ extension on TranslationsUr {
 			'update.viewOnGithub' => 'GitHub پر دیکھیں',
 			'update.cancelDownload' => 'منسوخ کریں',
 			'update.downloadFailed' => ({required Object error}) => 'اپ ڈیٹ ناکام ہوگیا: ${error}',
+			'alarm.title' => 'ہائی پرائیورٹی الارم',
+			'alarm.subtitleDefault' => 'الارم الرٹ بجائیں اور خاموش اوقات نظر انداز کریں',
+			'alarm.subtitlePrice' => 'قیمت تبدیل ہونے پر الارم (خاموش اوقات کے بغیر)',
+			'alarm.subtitleVisual' => 'واضح بصری تبدیلی پر الارم (خاموش اوقات کے بغیر)',
+			'alarm.badge' => 'الارم',
+			'alarm.permissionSnackBar' => 'قابل اعتماد الارمز کے لیے TrackUp کو "Alarms and reminders" کی اجازت دیں۔',
+			'visual.pickPrice' => 'قیمت منتخب کریں',
+			'visual.trackVisual' => 'بصری ٹریکنگ',
+			'visual.badge' => 'بصری',
+			'visual.visualWatch' => 'بصری واچ',
+			'visual.fullView' => 'مکمل ویو',
+			'visual.cropRegion' => 'علاقہ کراپ کریں',
+			'visual.cropHint' => 'مطلوبہ حصے کو منتخب کرنے کے لیے باکس یا کونے گھسیٹیں۔',
+			'visual.scrollHint' => 'مطلوبہ حصے تک اسکرول کر کے کیپچر کریں۔',
+			'visual.capturing' => 'کیپچر ہو رہا ہے...',
+			'visual.captureAndTrack' => 'کیپچر اور ٹریک',
+			'visual.captureFailed' => 'اسکرین شاٹ نہیں لیا جا سکا۔ دوبارہ کوشش کریں۔',
+			'visual.confirmTitle' => 'بصری تبدیلیاں ٹریک کریں',
+			'visual.watchName' => 'نام',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'الرٹ حد: ${percent}% بصری تبدیلی',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'کم از کم ${percent}% حصہ بدلنے پر اطلاع دیں۔',
+			'visual.thresholdLabel' => 'بصری تبدیلی کی حد',
+			'visual.updateBaseline' => 'بیس لائن اپ ڈیٹ کریں',
+			'visual.saveVisualWatch' => 'بصری واچ محفوظ کریں',
+			'visual.recaptureArea' => 'صفحہ / حصہ دوبارہ کیپچر کریں',
+			'visual.recaptureShort' => 'دوبارہ کیپچر',
+			'visual.baseline' => 'بیس لائن',
+			'visual.changedStatus' => ({required Object percent}) => 'تبدیل ہوا · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'کوئی تبدیلی نہیں · ${percent}%',
+			'visual.modeLabel' => 'موڈ',
+			'visual.lastDiffLabel' => 'آخری فرق',
+			'visual.thresholdMetric' => 'حد',
+			'visual.statusLabel' => 'حالت',
+			'visual.statusChanged' => 'تبدیل ہوا',
+			'visual.statusUnchanged' => 'بلا تبدیلی',
+			'visual.diffTab' => 'بصری فرق',
+			'visual.comparisonTitle' => 'بصری موازنہ',
+			'visual.viewOriginal' => 'اصل',
+			'visual.viewLatest' => 'تازہ ترین',
+			'visual.viewBefore' => 'پہلے',
+			'visual.viewDiff' => 'فرق',
+			'visual.noScreenshotYet' => 'ابھی تک کوئی اسکرین شاٹ نہیں۔',
+			'visual.noVisualChangeYet' => 'ابھی تک کوئی بصری تبدیلی درج نہیں۔',
+			'visual.setAsBaseline' => 'بیس لائن بنائیں',
+			'visual.baselineUpdated' => 'بیس لائن اسکرین شاٹ اپ ڈیٹ ہو گیا۔',
+			'visual.logChanged' => 'بصری تبدیلی ملی',
+			'visual.logNoChangeSingle' => 'کوئی بصری تبدیلی نہیں',
+			'visual.logNoChangeMany' => ({required Object count}) => 'کوئی بصری تبدیلی نہیں · ${count} چیک',
+			'visual.notifBadge' => 'بصری',
+			'visual.notifDetail' => ({required Object percent}) => 'بصری تبدیلی (+${percent}%)',
 			_ => null,
 		};
 	}

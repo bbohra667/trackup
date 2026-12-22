@@ -15,11 +15,16 @@ import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/currency_detector.dart';
 import '../../core/currency/price_cleaner.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/permissions/alarm_permission_helper.dart';
 import '../../core/tracking/ad_blocker_service.dart';
 import '../../core/tracking/price_tracking_config.dart';
+import '../../core/tracking/screenshot_diff_service.dart';
+import '../../core/tracking/tracking_types.dart';
+import '../../core/tracking/visual_tracking_config.dart';
 import '../../core/tracking/webview_config.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/user_preferences.dart';
+import '../../i18n/supported_languages.dart';
 import '../add_product/add_product_draft.dart';
 import '../shared/cadence_slider.dart';
 import '../shared/currency_picker_sheet.dart';
@@ -32,11 +37,13 @@ class WebViewPickerScreen extends ConsumerStatefulWidget {
     required this.initialUrl,
     this.productId,
     this.draft,
+    this.initialVisualMode = false,
   });
 
   final String initialUrl;
   final int? productId;
   final AddProductDraft? draft;
+  final bool initialVisualMode;
 
   @override
   ConsumerState<WebViewPickerScreen> createState() =>
@@ -59,11 +66,16 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   int _blockedCount = 0;
   int _pendingBlockedHits = 0;
   bool _blockedUpdateScheduled = false;
+  bool _visualMode = false;
+  bool _useCropRegion = false;
+  Rect _cropRectNorm = const Rect.fromLTWH(0.12, 0.2, 0.76, 0.42);
+  bool _capturingVisual = false;
 
   @override
   void initState() {
     super.initState();
     _currentUrl = widget.initialUrl;
+    _visualMode = widget.initialVisualMode;
     unawaited(_initAdBlocker());
   }
 
@@ -418,7 +430,7 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
   }
 
   Future<void> _handleCapturedConfig(Object? rawPayload) async {
-    if (_sheetOpen || !mounted) return;
+    if (_visualMode || _sheetOpen || !mounted) return;
     final jsonString = rawPayload?.toString();
     final config = PriceTrackingConfig.tryParseJsonString(jsonString);
     if (config == null || !config.isValid) return;
@@ -511,6 +523,100 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
 
     if ((confirmed ?? false) && mounted) {
       context.go(AppRoutes.home);
+    }
+  }
+
+  Future<void> _captureVisualAndConfirm() async {
+    final controller = _controller;
+    if (controller == null || _capturingVisual || _sheetOpen) return;
+    setState(() => _capturingVisual = true);
+    try {
+      var scrollX = 0;
+      var scrollY = 0;
+      var viewportWidth = 1080;
+      var viewportHeight = 1920;
+      try {
+        final rawMetrics = await controller.evaluateJavascript(
+          source: 'JSON.stringify({x: Math.round(window.scrollX || 0), y: Math.round(window.scrollY || 0), w: Math.round((window.innerWidth || 360) * (window.devicePixelRatio || 1)), h: Math.round((window.innerHeight || 640) * (window.devicePixelRatio || 1))})',
+        );
+        if (rawMetrics is String && rawMetrics.isNotEmpty) {
+          final decoded = jsonDecode(rawMetrics);
+          if (decoded is Map) {
+            scrollX = (decoded['x'] as num?)?.round() ?? 0;
+            scrollY = (decoded['y'] as num?)?.round() ?? 0;
+            viewportWidth = ((decoded['w'] as num?)?.round() ?? 1080).clamp(
+              360,
+              1440,
+            );
+            viewportHeight = ((decoded['h'] as num?)?.round() ?? 1920).clamp(
+              480,
+              2800,
+            );
+          }
+        }
+      } catch (_) {}
+
+      final rawShot = await controller.takeScreenshot();
+      if (rawShot == null || rawShot.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(tr(context).visual.captureFailed)),
+          );
+        }
+        return;
+      }
+
+      final pngBytes = _useCropRegion
+          ? await ScreenshotDiffService.cropPngNormalized(
+              rawShot,
+              left: _cropRectNorm.left,
+              top: _cropRectNorm.top,
+              width: _cropRectNorm.width,
+              height: _cropRectNorm.height,
+            )
+          : rawShot;
+
+      final visualConfig = VisualTrackingConfig(
+        scrollX: scrollX,
+        scrollY: scrollY,
+        viewportWidth: viewportWidth,
+        viewportHeight: viewportHeight,
+        cropLeft: _useCropRegion ? _cropRectNorm.left : null,
+        cropTop: _useCropRegion ? _cropRectNorm.top : null,
+        cropWidth: _useCropRegion ? _cropRectNorm.width : null,
+        cropHeight: _useCropRegion ? _cropRectNorm.height : null,
+      );
+
+      if (!mounted) return;
+      final defaultTitle = (widget.draft?.name.isNotEmpty ?? false)
+          ? widget.draft!.name
+          : (_extractedTitle.isNotEmpty
+                ? _extractedTitle
+                : (_pageTitle.isNotEmpty
+                      ? _pageTitle
+                      : (Uri.tryParse(_currentUrl)?.host ?? 'Visual Watch')));
+
+      _sheetOpen = true;
+      final confirmed = await showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        builder: (_) => _ConfirmVisualTrackSheet(
+          url: _currentUrl,
+          defaultName: defaultTitle,
+          snapshotBytes: pngBytes,
+          visualConfig: visualConfig,
+          productId: widget.productId,
+        ),
+      );
+      _sheetOpen = false;
+      if ((confirmed ?? false) && mounted) {
+        context.go(AppRoutes.home);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _capturingVisual = false);
+      }
     }
   }
 
@@ -709,6 +815,13 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
               await _injectInteractiveScripts();
             },
           ),
+          if (_visualMode && _useCropRegion)
+            Positioned.fill(
+              child: _VisualCropOverlay(
+                normalizedRect: _cropRectNorm,
+                onChanged: (next) => setState(() => _cropRectNorm = next),
+              ),
+            ),
           Positioned(
             left: 16,
             right: 16,
@@ -727,66 +840,144 @@ class _WebViewPickerScreenState extends ConsumerState<WebViewPickerScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        _detectedConfigs.isEmpty
-                            ? 'Tap the product price on the page to lock it in.'
-                            : 'Detected ${_detectedConfigs.length} candidate prices — tap one on the page or use Auto-Pick.',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          ActionChip(
-                            avatar: const Icon(
-                              Icons.layers_clear_rounded,
-                              size: 16,
-                            ),
-                            label: const Text('Dismiss Popups'),
-                            onPressed: _dismissPopupsOnly,
-                          ),
-                          if (_detectedConfigs.isNotEmpty)
-                            FilledButton.tonalIcon(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: accent.softContainerFor(
-                                  brightness,
-                                ),
-                                foregroundColor: accent.foregroundFor(
-                                  brightness,
-                                ),
-                              ),
-                              onPressed: () {
-                                final best = _detectedConfigs.first;
-                                final price = PriceCleaner.parsePrice(
-                                  best.price ?? best.originalPriceText ?? '',
-                                );
-                                if (price != null) {
-                                  _showConfirmSheet(best, price);
-                                }
-                              },
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<bool>(
+                          segments: [
+                            ButtonSegment(
+                              value: false,
                               icon: const Icon(
-                                Icons.auto_awesome_rounded,
-                                size: 18,
-                              ),
-                              label: Text(
-                                'Auto-Pick ${_displayPriceFor(_detectedConfigs.first, prefs.currencyCode)}',
-                              ),
-                            ),
-                          if (_detectedConfigs.length > 1)
-                            ActionChip(
-                              avatar: const Icon(
-                                Icons.format_list_numbered_rounded,
+                                Icons.attach_money_rounded,
                                 size: 16,
                               ),
-                              label: Text(
-                                'All Prices (${_detectedConfigs.length})',
-                              ),
-                              onPressed: () =>
-                                  _showCandidatesSheet(prefs.currencyCode),
+                              label: Text(tr(context).visual.pickPrice),
                             ),
-                        ],
+                            ButtonSegment(
+                              value: true,
+                              icon: const Icon(
+                                Icons.screenshot_rounded,
+                                size: 16,
+                              ),
+                              label: Text(tr(context).visual.trackVisual),
+                            ),
+                          ],
+                          selected: {_visualMode},
+                          onSelectionChanged: (selection) =>
+                              setState(() => _visualMode = selection.first),
+                        ),
                       ),
+                      const SizedBox(height: 10),
+                      if (_visualMode) ...[
+                        Text(
+                          _useCropRegion
+                              ? tr(context).visual.cropHint
+                              : tr(context).visual.scrollHint,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            ChoiceChip(
+                              label: Text(tr(context).visual.fullView),
+                              selected: !_useCropRegion,
+                              onSelected: (_) =>
+                                  setState(() => _useCropRegion = false),
+                            ),
+                            ChoiceChip(
+                              label: Text(tr(context).visual.cropRegion),
+                              selected: _useCropRegion,
+                              onSelected: (_) =>
+                                  setState(() => _useCropRegion = true),
+                            ),
+                            FilledButton.icon(
+                              onPressed: _capturingVisual
+                                  ? null
+                                  : _captureVisualAndConfirm,
+                              icon: _capturingVisual
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : const Icon(
+                                      Icons.camera_alt_outlined,
+                                      size: 18,
+                                    ),
+                              label: Text(
+                                _capturingVisual
+                                    ? tr(context).visual.capturing
+                                    : tr(context).visual.captureAndTrack,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ] else ...[
+                        Text(
+                          _detectedConfigs.isEmpty
+                              ? 'Tap the product price on the page to lock it in.'
+                              : 'Detected ${_detectedConfigs.length} candidate prices — tap one on the page or use Auto-Pick.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ActionChip(
+                              avatar: const Icon(
+                                Icons.layers_clear_rounded,
+                                size: 16,
+                              ),
+                              label: const Text('Dismiss Popups'),
+                              onPressed: _dismissPopupsOnly,
+                            ),
+                            if (_detectedConfigs.isNotEmpty)
+                              FilledButton.tonalIcon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: accent.softContainerFor(
+                                    brightness,
+                                  ),
+                                  foregroundColor: accent.foregroundFor(
+                                    brightness,
+                                  ),
+                                ),
+                                onPressed: () {
+                                  final best = _detectedConfigs.first;
+                                  final price = PriceCleaner.parsePrice(
+                                    best.price ?? best.originalPriceText ?? '',
+                                  );
+                                  if (price != null) {
+                                    _showConfirmSheet(best, price);
+                                  }
+                                },
+                                icon: const Icon(
+                                  Icons.auto_awesome_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  'Auto-Pick ${_displayPriceFor(_detectedConfigs.first, prefs.currencyCode)}',
+                                ),
+                              ),
+                            if (_detectedConfigs.length > 1)
+                              ActionChip(
+                                avatar: const Icon(
+                                  Icons.format_list_numbered_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(
+                                  'All Prices (${_detectedConfigs.length})',
+                                ),
+                                onPressed: () =>
+                                    _showCandidatesSheet(prefs.currencyCode),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -839,6 +1030,7 @@ class _ConfirmCapturedPriceSheetState
   bool _notifyOnTargetHit = true;
   bool _notifyOnSignificantChange = false;
   int _significantChangePercent = 5;
+  bool _isHighPriority = false;
   bool _saving = false;
 
   @override
@@ -1062,6 +1254,7 @@ class _ConfirmCapturedPriceSheetState
           notifyOnSignificantChange: Value(_notifyOnSignificantChange),
           significantChangePercent: Value(_significantChangePercent),
           notifyOnTargetHit: Value(_notifyOnTargetHit),
+          isHighPriority: Value(_isHighPriority),
           createdAt: now,
           priceExtractionConfigJson: Value(widget.config.toJsonString()),
           imageUrl: Value(_selectedImageUrl.isEmpty ? null : _selectedImageUrl),
@@ -1266,12 +1459,438 @@ class _ConfirmCapturedPriceSheetState
                   onChanged: (val) =>
                       setState(() => _significantChangePercent = val.round()),
                 ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                secondary: const Icon(Icons.alarm_on_rounded),
+                title: Text(tr(context).alarm.title),
+                subtitle: Text(tr(context).alarm.subtitleDefault),
+                value: _isHighPriority,
+                onChanged: (val) async {
+                  setState(() => _isHighPriority = val);
+                  if (val) {
+                    await AlarmPermissionHelper.ensureAlarmPermissionOnEnable(
+                      context,
+                    );
+                  }
+                },
+              ),
             ],
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: _saving ? null : _saveProduct,
               icon: const Icon(Icons.check_rounded),
               label: Text(_saving ? 'Saving...' : 'Save & Start Tracking'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VisualCropOverlay extends StatelessWidget {
+  const _VisualCropOverlay({
+    required this.normalizedRect,
+    required this.onChanged,
+  });
+
+  final Rect normalizedRect;
+  final ValueChanged<Rect> onChanged;
+
+  static const double _minFraction = 0.12;
+  static const double _handleSize = 26;
+
+  @override
+  Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        final left = normalizedRect.left * w;
+        final top = normalizedRect.top * h;
+        final boxW = normalizedRect.width * w;
+        final boxH = normalizedRect.height * h;
+
+        void emit(Rect next) {
+          final clampedW = next.width.clamp(_minFraction, 1.0);
+          final clampedH = next.height.clamp(_minFraction, 1.0);
+          final clampedL = next.left.clamp(0.0, 1.0 - clampedW);
+          final clampedT = next.top.clamp(0.0, 1.0 - clampedH);
+          onChanged(Rect.fromLTWH(clampedL, clampedT, clampedW, clampedH));
+        }
+
+        Widget cornerHandle({
+          required double x,
+          required double y,
+          required void Function(DragUpdateDetails) onPan,
+        }) {
+          return Positioned(
+            left: x - _handleSize / 2,
+            top: y - _handleSize / 2,
+            child: GestureDetector(
+              onPanUpdate: onPan,
+              child: Container(
+                width: _handleSize,
+                height: _handleSize,
+                decoration: BoxDecoration(
+                  color: primary,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 2.5),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                    Colors.black.withValues(alpha: 0.35),
+                    BlendMode.srcOut,
+                  ),
+                  child: Stack(
+                    children: [
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: Colors.black,
+                          backgroundBlendMode: BlendMode.dstOut,
+                        ),
+                      ),
+                      Positioned(
+                        left: left,
+                        top: top,
+                        width: boxW,
+                        height: boxH,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: left,
+              top: top,
+              width: boxW,
+              height: boxH,
+              child: GestureDetector(
+                onPanUpdate: (details) {
+                  emit(
+                    normalizedRect.shift(
+                      Offset(details.delta.dx / w, details.delta.dy / h),
+                    ),
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: primary, width: 2.5),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ),
+            cornerHandle(
+              x: left,
+              y: top,
+              onPan: (d) {
+                final dl = d.delta.dx / w;
+                final dt = d.delta.dy / h;
+                emit(
+                  Rect.fromLTRB(
+                    normalizedRect.left + dl,
+                    normalizedRect.top + dt,
+                    normalizedRect.right,
+                    normalizedRect.bottom,
+                  ),
+                );
+              },
+            ),
+            cornerHandle(
+              x: left + boxW,
+              y: top,
+              onPan: (d) {
+                final dr = d.delta.dx / w;
+                final dt = d.delta.dy / h;
+                emit(
+                  Rect.fromLTRB(
+                    normalizedRect.left,
+                    normalizedRect.top + dt,
+                    normalizedRect.right + dr,
+                    normalizedRect.bottom,
+                  ),
+                );
+              },
+            ),
+            cornerHandle(
+              x: left,
+              y: top + boxH,
+              onPan: (d) {
+                final dl = d.delta.dx / w;
+                final db = d.delta.dy / h;
+                emit(
+                  Rect.fromLTRB(
+                    normalizedRect.left + dl,
+                    normalizedRect.top,
+                    normalizedRect.right,
+                    normalizedRect.bottom + db,
+                  ),
+                );
+              },
+            ),
+            cornerHandle(
+              x: left + boxW,
+              y: top + boxH,
+              onPan: (d) {
+                final dr = d.delta.dx / w;
+                final db = d.delta.dy / h;
+                emit(
+                  Rect.fromLTRB(
+                    normalizedRect.left,
+                    normalizedRect.top,
+                    normalizedRect.right + dr,
+                    normalizedRect.bottom + db,
+                  ),
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ConfirmVisualTrackSheet extends ConsumerStatefulWidget {
+  const _ConfirmVisualTrackSheet({
+    required this.url,
+    required this.defaultName,
+    required this.snapshotBytes,
+    required this.visualConfig,
+    this.productId,
+  });
+
+  final String url;
+  final String defaultName;
+  final Uint8List snapshotBytes;
+  final VisualTrackingConfig visualConfig;
+  final int? productId;
+
+  @override
+  ConsumerState<_ConfirmVisualTrackSheet> createState() =>
+      _ConfirmVisualTrackSheetState();
+}
+
+class _ConfirmVisualTrackSheetState
+    extends ConsumerState<_ConfirmVisualTrackSheet> {
+  late final TextEditingController _nameController;
+  int _cadenceMinutes = 60;
+  int _diffThreshold = 5;
+  bool _isHighPriority = false;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.defaultName);
+    final prefs =
+        ref.read(userPreferencesProvider).value ?? const UserPreferences();
+    if (widget.productId != null) {
+      _cadenceMinutes = prefs.customIntervalFor(widget.productId!) ?? 60;
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveVisualWatch() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+
+    final db = ref.read(appDatabaseProvider);
+    final screenshotStore = ScreenshotStore();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final nextCheckAt = now + _cadenceMinutes * 60 * 1000;
+    final name = _nameController.text.trim().isEmpty
+        ? widget.defaultName
+        : _nameController.text.trim();
+
+    if (widget.productId != null) {
+      final latestPath = await screenshotStore.saveInitialBaseline(
+        widget.productId!,
+        widget.snapshotBytes,
+      );
+      await (db.update(
+        db.products,
+      )..where((p) => p.id.equals(widget.productId!))).write(
+        ProductsCompanion(
+          name: Value(name),
+          trackingMode: Value(TrackingMode.screenshot.dbValue),
+          visualConfigJson: Value(widget.visualConfig.toJsonString()),
+          visualDiffThreshold: Value(_diffThreshold),
+          lastVisualDiffPercent: const Value(0.0),
+          isHighPriority: Value(_isHighPriority),
+          imageUrl: Value(latestPath),
+          lastChecked: Value(now),
+          nextCheckAt: Value(nextCheckAt),
+          failureReason: const Value(null),
+        ),
+      );
+      await ref
+          .read(userPreferencesProvider.notifier)
+          .setPerProductCustomInterval(
+            productId: widget.productId!,
+            minutes: _cadenceMinutes,
+          );
+    } else {
+      final productId = await db.insertProduct(
+        ProductsCompanion.insert(
+          name: name,
+          url: widget.url,
+          currency: const Value('%'),
+          currentPrice: 0.0,
+          trackingMode: Value(TrackingMode.screenshot.dbValue),
+          visualConfigJson: Value(widget.visualConfig.toJsonString()),
+          visualDiffThreshold: Value(_diffThreshold),
+          lastVisualDiffPercent: const Value(0.0),
+          isHighPriority: Value(_isHighPriority),
+          lastChecked: Value(now),
+          nextCheckAt: Value(nextCheckAt),
+          createdAt: now,
+        ),
+      );
+      final latestPath = await screenshotStore.saveInitialBaseline(
+        productId,
+        widget.snapshotBytes,
+      );
+      await (db.update(db.products)..where((p) => p.id.equals(productId)))
+          .write(ProductsCompanion(imageUrl: Value(latestPath)));
+      await db.insertWatchLog(
+        WatchLogEntriesCompanion.insert(
+          productId: productId,
+          timestamp: now,
+          trigger: 'baseline',
+          status: WatchLogStatus.visualUnchanged,
+          deltaPercent: const Value(0.0),
+          fetchMethod: const Value(FetchMethod.webviewScreenshot),
+          message: const Value('Baseline screenshot captured'),
+        ),
+      );
+      await ref
+          .read(userPreferencesProvider.notifier)
+          .setPerProductCustomInterval(
+            productId: productId,
+            minutes: _cadenceMinutes,
+          );
+      await db.ensureAndAttachDomainTag(productId: productId, url: widget.url);
+    }
+
+    await ref.read(reconcileBackgroundScheduleProvider)();
+    if (mounted) {
+      Navigator.of(context).pop(true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          20 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              tr(context).visual.confirmTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Container(
+                height: 160,
+                color: colorScheme.surfaceContainerHighest,
+                child: Image.memory(widget.snapshotBytes, fit: BoxFit.contain),
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _nameController,
+              decoration: InputDecoration(
+                labelText: tr(context).visual.watchName,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              tr(context).visual
+                  .alertThresholdTitle(percent: _diffThreshold.toString()),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            Slider(
+              min: 1,
+              max: 50,
+              divisions: 49,
+              value: _diffThreshold.toDouble(),
+              label: '$_diffThreshold%',
+              onChanged: (v) => setState(() => _diffThreshold = v.round()),
+            ),
+            Text(
+              tr(context).visual
+                  .alertThresholdSubtitle(percent: _diffThreshold.toString()),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 10),
+            CadenceSlider(
+              title: 'Check Frequency',
+              minutes: _cadenceMinutes,
+              onChanged: (val) => setState(() => _cadenceMinutes = val),
+            ),
+            const Divider(height: 20),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              secondary: const Icon(Icons.alarm_on_rounded),
+              title: Text(tr(context).alarm.title),
+              subtitle: Text(tr(context).alarm.subtitleDefault),
+              value: _isHighPriority,
+              onChanged: (val) async {
+                setState(() => _isHighPriority = val);
+                if (val) {
+                  await AlarmPermissionHelper.ensureAlarmPermissionOnEnable(
+                    context,
+                  );
+                }
+              },
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: _saving ? null : _saveVisualWatch,
+              icon: const Icon(Icons.check_rounded),
+              label: Text(
+                _saving
+                    ? 'Saving...'
+                    : (widget.productId != null
+                          ? tr(context).visual.updateBaseline
+                          : tr(context).visual.saveVisualWatch),
+              ),
             ),
           ],
         ),

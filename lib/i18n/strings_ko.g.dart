@@ -49,6 +49,8 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ko about = _Translations$about$ko._(_root);
 	@override late final _Translations$productDetails$ko productDetails = _Translations$productDetails$ko._(_root);
 	@override late final _Translations$update$ko update = _Translations$update$ko._(_root);
+	@override late final _Translations$alarm$ko alarm = _Translations$alarm$ko._(_root);
+	@override late final _Translations$visual$ko visual = _Translations$visual$ko._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ko extends Translations$permissions$en {
 	@override String get unrestricted => '제한 없음';
 	@override String get lastBackgroundSweep => '마지막 백그라운드 점검';
 	@override String get openSystemSettings => '시스템 설정 열기';
+	@override String get alarmsReminders => '알람 및 리마인더';
+	@override String get alarmsRemindersDesc => '높음 우선순위 항목이 방해 금지 시간에도 즉시 알람 형식으로 울릴 수 있게 허용합니다.';
+	@override String get allowed => '허용됨';
+	@override String get openAlarmSettings => '알람 설정 열기';
+	@override String get fullScreenAlarms => '전체 화면 알람';
+	@override String get fullScreenAlarmsDesc => '잠금 화면 및 다른 앱 위에 우선순위 높은 알람을 전체 화면으로 표시할 수 있습니다.';
+	@override String get openFullScreenAlarmSettings => '전체 화면 설정 열기';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ko extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub에서 보기';
 	@override String get cancelDownload => '취소';
 	@override String downloadFailed({required Object error}) => '업데이트 실패: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ko extends Translations$alarm$en {
+	_Translations$alarm$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '고우선순위 알람';
+	@override String get subtitleDefault => '알람 형식 알림 및 방해 금지 시간 무시';
+	@override String get subtitlePrice => '가격 변동 시 알람 알림 (방해 금지 시간 무시)';
+	@override String get subtitleVisual => '시각적 변화 시 알람 알림 (방해 금지 시간 무시)';
+	@override String get badge => '알람';
+	@override String get permissionSnackBar => '고우선순위 알람이 정확히 울리도록 TrackUp의 \'알람 및 리마인더\'를 허용해 주세요.';
+}
+
+// Path: visual
+class _Translations$visual$ko extends Translations$visual$en {
+	_Translations$visual$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => '가격 선택';
+	@override String get trackVisual => '시각 추적';
+	@override String get badge => '시각';
+	@override String get visualWatch => '시각 모니터링';
+	@override String get fullView => '전체 화면';
+	@override String get cropRegion => '영역 지정';
+	@override String get cropHint => '상자나 모서리를 끌어 감시할 영역을 지정하세요.';
+	@override String get scrollHint => '감시할 위치로 스크롤한 뒤 캡처하세요.';
+	@override String get capturing => '캡처 중...';
+	@override String get captureAndTrack => '캡처 및 추적';
+	@override String get captureFailed => '스크린샷을 캡처할 수 없습니다. 다시 시도하세요.';
+	@override String get confirmTitle => '시각적 변화 추적';
+	@override String get watchName => '이름';
+	@override String alertThresholdTitle({required Object percent}) => '알림 기준: ${percent}% 변화';
+	@override String alertThresholdSubtitle({required Object percent}) => '영역의 최소 ${percent}%가 변경되면 알립니다.';
+	@override String get thresholdLabel => '시각 변화 기준';
+	@override String get updateBaseline => '기준 이미지 업데이트';
+	@override String get saveVisualWatch => '시각 모니터링 저장';
+	@override String get recaptureArea => '페이지 / 영역 다시 캡처';
+	@override String get recaptureShort => '다시 캡처';
+	@override String get baseline => '기준';
+	@override String changedStatus({required Object percent}) => '변경됨 · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => '변화 없음 · ${percent}%';
+	@override String get modeLabel => '모드';
+	@override String get lastDiffLabel => '최근 차이';
+	@override String get thresholdMetric => '기준';
+	@override String get statusLabel => '상태';
+	@override String get statusChanged => '변경됨';
+	@override String get statusUnchanged => '변화 없음';
+	@override String get diffTab => '시각 차이';
+	@override String get comparisonTitle => '이미지 비교';
+	@override String get viewOriginal => '원본';
+	@override String get viewLatest => '최신';
+	@override String get viewBefore => '이전';
+	@override String get viewDiff => '차이';
+	@override String get noScreenshotYet => '아직 캡처된 스크린샷이 없습니다.';
+	@override String get noVisualChangeYet => '아직 시각 변화 기록이 없습니다.';
+	@override String get setAsBaseline => '기준으로 설정';
+	@override String get baselineUpdated => '기준 스크린샷을 업데이트했습니다.';
+	@override String get logChanged => '시각 변화 감지됨';
+	@override String get logNoChangeSingle => '시각 변화 없음';
+	@override String logNoChangeMany({required Object count}) => '시각 변화 없음 · ${count}회 확인';
+	@override String get notifBadge => '시각';
+	@override String notifDetail({required Object percent}) => '시각 변화 (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -433,6 +510,13 @@ extension on TranslationsKo {
 			'permissions.unrestricted' => '제한 없음',
 			'permissions.lastBackgroundSweep' => '마지막 백그라운드 점검',
 			'permissions.openSystemSettings' => '시스템 설정 열기',
+			'permissions.alarmsReminders' => '알람 및 리마인더',
+			'permissions.alarmsRemindersDesc' => '높음 우선순위 항목이 방해 금지 시간에도 즉시 알람 형식으로 울릴 수 있게 허용합니다.',
+			'permissions.allowed' => '허용됨',
+			'permissions.openAlarmSettings' => '알람 설정 열기',
+			'permissions.fullScreenAlarms' => '전체 화면 알람',
+			'permissions.fullScreenAlarmsDesc' => '잠금 화면 및 다른 앱 위에 우선순위 높은 알람을 전체 화면으로 표시할 수 있습니다.',
+			'permissions.openFullScreenAlarmSettings' => '전체 화면 설정 열기',
 			'about.title' => 'TrackUp 정보',
 			'about.appName' => 'TrackUp',
 			'about.description' => '계정, 광고, 데이터 수집 없이 기기에서 100% 작동하는 완전 오픈소스 비공개 가격 추적기입니다.',
@@ -479,6 +563,56 @@ extension on TranslationsKo {
 			'update.viewOnGithub' => 'GitHub에서 보기',
 			'update.cancelDownload' => '취소',
 			'update.downloadFailed' => ({required Object error}) => '업데이트 실패: ${error}',
+			'alarm.title' => '고우선순위 알람',
+			'alarm.subtitleDefault' => '알람 형식 알림 및 방해 금지 시간 무시',
+			'alarm.subtitlePrice' => '가격 변동 시 알람 알림 (방해 금지 시간 무시)',
+			'alarm.subtitleVisual' => '시각적 변화 시 알람 알림 (방해 금지 시간 무시)',
+			'alarm.badge' => '알람',
+			'alarm.permissionSnackBar' => '고우선순위 알람이 정확히 울리도록 TrackUp의 \'알람 및 리마인더\'를 허용해 주세요.',
+			'visual.pickPrice' => '가격 선택',
+			'visual.trackVisual' => '시각 추적',
+			'visual.badge' => '시각',
+			'visual.visualWatch' => '시각 모니터링',
+			'visual.fullView' => '전체 화면',
+			'visual.cropRegion' => '영역 지정',
+			'visual.cropHint' => '상자나 모서리를 끌어 감시할 영역을 지정하세요.',
+			'visual.scrollHint' => '감시할 위치로 스크롤한 뒤 캡처하세요.',
+			'visual.capturing' => '캡처 중...',
+			'visual.captureAndTrack' => '캡처 및 추적',
+			'visual.captureFailed' => '스크린샷을 캡처할 수 없습니다. 다시 시도하세요.',
+			'visual.confirmTitle' => '시각적 변화 추적',
+			'visual.watchName' => '이름',
+			'visual.alertThresholdTitle' => ({required Object percent}) => '알림 기준: ${percent}% 변화',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => '영역의 최소 ${percent}%가 변경되면 알립니다.',
+			'visual.thresholdLabel' => '시각 변화 기준',
+			'visual.updateBaseline' => '기준 이미지 업데이트',
+			'visual.saveVisualWatch' => '시각 모니터링 저장',
+			'visual.recaptureArea' => '페이지 / 영역 다시 캡처',
+			'visual.recaptureShort' => '다시 캡처',
+			'visual.baseline' => '기준',
+			'visual.changedStatus' => ({required Object percent}) => '변경됨 · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => '변화 없음 · ${percent}%',
+			'visual.modeLabel' => '모드',
+			'visual.lastDiffLabel' => '최근 차이',
+			'visual.thresholdMetric' => '기준',
+			'visual.statusLabel' => '상태',
+			'visual.statusChanged' => '변경됨',
+			'visual.statusUnchanged' => '변화 없음',
+			'visual.diffTab' => '시각 차이',
+			'visual.comparisonTitle' => '이미지 비교',
+			'visual.viewOriginal' => '원본',
+			'visual.viewLatest' => '최신',
+			'visual.viewBefore' => '이전',
+			'visual.viewDiff' => '차이',
+			'visual.noScreenshotYet' => '아직 캡처된 스크린샷이 없습니다.',
+			'visual.noVisualChangeYet' => '아직 시각 변화 기록이 없습니다.',
+			'visual.setAsBaseline' => '기준으로 설정',
+			'visual.baselineUpdated' => '기준 스크린샷을 업데이트했습니다.',
+			'visual.logChanged' => '시각 변화 감지됨',
+			'visual.logNoChangeSingle' => '시각 변화 없음',
+			'visual.logNoChangeMany' => ({required Object count}) => '시각 변화 없음 · ${count}회 확인',
+			'visual.notifBadge' => '시각',
+			'visual.notifDetail' => ({required Object percent}) => '시각 변화 (+${percent}%)',
 			_ => null,
 		};
 	}

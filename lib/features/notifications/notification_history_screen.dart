@@ -8,7 +8,9 @@ import '../../app/router.dart';
 import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
+import '../../core/tracking/tracking_types.dart';
 import '../../data/database/app_database.dart';
+import '../../i18n/supported_languages.dart';
 
 /// Chronological alert feed displaying price drops, target hits, and increases
 /// with mark-read controls and deep links to product details.
@@ -116,30 +118,32 @@ class _NotificationCard extends StatelessWidget {
     final accent = context.accentTones;
     final colorScheme = Theme.of(context).colorScheme;
 
-    final oldFormatted = SupportedCurrencies.formatPrice(
-      entry.oldPrice,
-      entry.currency,
-    );
-    final newFormatted = SupportedCurrencies.formatPrice(
-      entry.newPrice,
-      entry.currency,
-    );
+    final strings = tr(context);
+    final isVisual = entry.changeType == AlertChangeType.visualChange;
+    final detailLabel = isVisual
+        ? strings.visual.notifDetail(percent: entry.newPrice.toStringAsFixed(1))
+        : '${SupportedCurrencies.formatPrice(entry.oldPrice, entry.currency)} -> ${SupportedCurrencies.formatPrice(entry.newPrice, entry.currency)}';
     final dateLabel = DateFormat('MMM d, HH:mm')
         .format(DateTime.fromMillisecondsSinceEpoch(entry.timestamp));
 
     final (label, bgColor, fgColor) = switch (entry.changeType) {
-      'TARGET' => (
-        'TARGET',
+      AlertChangeType.visualChange => (
+        strings.visual.notifBadge,
+        colorScheme.primaryContainer,
+        colorScheme.onPrimaryContainer,
+      ),
+      AlertChangeType.target => (
+        AlertChangeType.target,
         accent.softContainerFor(brightness),
         accent.foregroundFor(brightness),
       ),
-      'RISE' => (
-        'RISE',
+      AlertChangeType.rise => (
+        AlertChangeType.rise,
         colorScheme.surfaceContainerHigh,
         colorScheme.onSurfaceVariant,
       ),
       _ => (
-        'DROP',
+        AlertChangeType.drop,
         accent.softContainerFor(brightness),
         accent.foregroundFor(brightness),
       ),
@@ -181,10 +185,7 @@ class _NotificationCard extends StatelessWidget {
           padding: const EdgeInsets.only(top: 6),
           child: Row(
             children: [
-              Text(
-                '$oldFormatted -> $newFormatted',
-                style: context.expressiveText.priceSmall,
-              ),
+              Text(detailLabel, style: context.expressiveText.priceSmall),
               const Spacer(),
               Text(dateLabel, style: Theme.of(context).textTheme.bodySmall),
             ],

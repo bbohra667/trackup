@@ -49,6 +49,8 @@ class TranslationsMl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$ml about = _Translations$about$ml._(_root);
 	@override late final _Translations$productDetails$ml productDetails = _Translations$productDetails$ml._(_root);
 	@override late final _Translations$update$ml update = _Translations$update$ml._(_root);
+	@override late final _Translations$alarm$ml alarm = _Translations$alarm$ml._(_root);
+	@override late final _Translations$visual$ml visual = _Translations$visual$ml._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$ml extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'അവസാന പശ്ചാത്തല പരിശോധന';
 	@override String get openSystemSettings => 'സിസ്റ്റം സെറ്റിംഗ്‌സ് തുറക്കുക';
+	@override String get alarmsReminders => 'അലാറങ്ങളും ഓർമ്മപ്പെടുത്തലുകളും';
+	@override String get alarmsRemindersDesc => 'നിശ്ശബ്ദ സമയത്തും മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം അലേർട്ട് നൽകാൻ അനുവദിക്കുന്നു.';
+	@override String get allowed => 'അനുവദിച്ചു';
+	@override String get openAlarmSettings => 'അലാറം ക്രമീകരണങ്ങൾ തുറക്കുക';
+	@override String get fullScreenAlarms => 'ഫുൾ-സ്‌ക്രീൻ അലാറങ്ങൾ';
+	@override String get fullScreenAlarmsDesc => 'ലോക്ക് സ്‌ക്രീനിലും മറ്റ് ആപ്പുകൾക്ക് മുകളിലും മുൻഗണനയുള്ള അലാറങ്ങൾ ഫുൾ-സ്‌ക്രീനിൽ കാണിക്കാൻ അനുവദിക്കുന്നു.';
+	@override String get openFullScreenAlarmSettings => 'ഫുൾ-സ്‌ക്രീൻ ക്രമീകരണങ്ങൾ തുറക്കുക';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$ml extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub-ൽ കാണുക';
 	@override String get cancelDownload => 'റദ്ദാക്കുക';
 	@override String downloadFailed({required Object error}) => 'അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$ml extends Translations$alarm$en {
+	_Translations$alarm$ml._(TranslationsMl root) : this._root = root, super.internal(root);
+
+	final TranslationsMl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ഉയർന്ന മുൻഗണനാ അലാറം';
+	@override String get subtitleDefault => 'അലാറം അലേർട്ട് നൽകി നിശ്ശബ്ദ സമയം മറികടക്കുക';
+	@override String get subtitlePrice => 'വില മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)';
+	@override String get subtitleVisual => 'ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)';
+	@override String get badge => 'അലാറം';
+	@override String get permissionSnackBar => 'അലാറങ്ങൾ ശരിയായി പ്രവർത്തിക്കാൻ TrackUp-ന് "Alarms and reminders" അനുമതി നൽകുക.';
+}
+
+// Path: visual
+class _Translations$visual$ml extends Translations$visual$en {
+	_Translations$visual$ml._(TranslationsMl root) : this._root = root, super.internal(root);
+
+	final TranslationsMl _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'വില തിരഞ്ഞെടുക്കുക';
+	@override String get trackVisual => 'ദൃശ്യ ട്രാക്കിംഗ്';
+	@override String get badge => 'ദൃശ്യം';
+	@override String get visualWatch => 'ദൃശ്യ നിരീക്ഷണം';
+	@override String get fullView => 'പൂർണ്ണ കാഴ്ച';
+	@override String get cropRegion => 'ഭാഗം തിരഞ്ഞെടുക്കുക';
+	@override String get cropHint => 'നിരീക്ഷിക്കേണ്ട ഭാഗം അടയാളപ്പെടുത്താൻ ബോക്സ് അല്ലെങ്കിൽ മൂലകൾ വലിക്കുക.';
+	@override String get scrollHint => 'നിരീക്ഷിക്കേണ്ട ഭാഗത്തേക്ക് സ്ക്രോൾ ചെയ്ത് ക്യാപ്ചർ ചെയ്യുക.';
+	@override String get capturing => 'ക്യാപ്ചർ ചെയ്യുന്നു...';
+	@override String get captureAndTrack => 'ക്യാപ്ചർ & ട്രാക്ക്';
+	@override String get captureFailed => 'സ്ക്രീൻഷോട്ട് എടുക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.';
+	@override String get confirmTitle => 'ദൃശ്യ മാറ്റങ്ങൾ ട്രാക്ക് ചെയ്യുക';
+	@override String get watchName => 'പേര്';
+	@override String alertThresholdTitle({required Object percent}) => 'അലേർട്ട് പരിധി: ${percent}% മാറ്റം';
+	@override String alertThresholdSubtitle({required Object percent}) => 'കുറഞ്ഞത് ${percent}% ഭാഗം മാറുമ്പോൾ അറിയിക്കുക.';
+	@override String get thresholdLabel => 'ദൃശ്യ മാറ്റ പരിധി';
+	@override String get updateBaseline => 'ബേസ്‌ലൈൻ അപ്ഡേറ്റ് ചെയ്യുക';
+	@override String get saveVisualWatch => 'ദൃശ്യ നിരീക്ഷണം സംരക്ഷിക്കുക';
+	@override String get recaptureArea => 'പേജ് / ഭാഗം വീണ്ടും ക്യാപ്ചർ ചെയ്യുക';
+	@override String get recaptureShort => 'വീണ്ടും ക്യാപ്ചർ';
+	@override String get baseline => 'ബേസ്‌ലൈൻ';
+	@override String changedStatus({required Object percent}) => 'മാറ്റം · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'മാറ്റമില്ല · ${percent}%';
+	@override String get modeLabel => 'മോഡ്';
+	@override String get lastDiffLabel => 'അവസാന വ്യത്യാസം';
+	@override String get thresholdMetric => 'പരിധി';
+	@override String get statusLabel => 'നില';
+	@override String get statusChanged => 'മാറി';
+	@override String get statusUnchanged => 'മാറിയിട്ടില്ല';
+	@override String get diffTab => 'ദൃശ്യ വ്യത്യാസം';
+	@override String get comparisonTitle => 'ദൃശ്യ താരതമ്യം';
+	@override String get viewOriginal => 'യഥാർത്ഥം';
+	@override String get viewLatest => 'ഏറ്റവും പുതിയത്';
+	@override String get viewBefore => 'മുമ്പ്';
+	@override String get viewDiff => 'വ്യത്യാസം';
+	@override String get noScreenshotYet => 'സ്ക്രീൻഷോട്ട് ഒന്നും ഇതുവരെയില്ല.';
+	@override String get noVisualChangeYet => 'ദൃശ്യ മാറ്റമൊന്നും ഇതുവരെയില്ല.';
+	@override String get setAsBaseline => 'ബേസ്‌ലൈൻ ആയി സജ്ജമാക്കുക';
+	@override String get baselineUpdated => 'ബേസ്‌ലൈൻ സ്ക്രീൻഷോട്ട് അപ്ഡേറ്റ് ചെയ്തു.';
+	@override String get logChanged => 'ദൃശ്യ മാറ്റം കണ്ടെത്തി';
+	@override String get logNoChangeSingle => 'ദൃശ്യ മാറ്റമില്ല';
+	@override String logNoChangeMany({required Object count}) => 'ദൃശ്യ മാറ്റമില്ല · ${count} പരിശോധനകൾ';
+	@override String get notifBadge => 'ദൃശ്യം';
+	@override String notifDetail({required Object percent}) => 'ദൃശ്യ മാറ്റം (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <ml>.
@@ -433,6 +510,13 @@ extension on TranslationsMl {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'അവസാന പശ്ചാത്തല പരിശോധന',
 			'permissions.openSystemSettings' => 'സിസ്റ്റം സെറ്റിംഗ്‌സ് തുറക്കുക',
+			'permissions.alarmsReminders' => 'അലാറങ്ങളും ഓർമ്മപ്പെടുത്തലുകളും',
+			'permissions.alarmsRemindersDesc' => 'നിശ്ശബ്ദ സമയത്തും മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം അലേർട്ട് നൽകാൻ അനുവദിക്കുന്നു.',
+			'permissions.allowed' => 'അനുവദിച്ചു',
+			'permissions.openAlarmSettings' => 'അലാറം ക്രമീകരണങ്ങൾ തുറക്കുക',
+			'permissions.fullScreenAlarms' => 'ഫുൾ-സ്‌ക്രീൻ അലാറങ്ങൾ',
+			'permissions.fullScreenAlarmsDesc' => 'ലോക്ക് സ്‌ക്രീനിലും മറ്റ് ആപ്പുകൾക്ക് മുകളിലും മുൻഗണനയുള്ള അലാറങ്ങൾ ഫുൾ-സ്‌ക്രീനിൽ കാണിക്കാൻ അനുവദിക്കുന്നു.',
+			'permissions.openFullScreenAlarmSettings' => 'ഫുൾ-സ്‌ക്രീൻ ക്രമീകരണങ്ങൾ തുറക്കുക',
 			'about.title' => 'TrackUp-നെ കുറിച്ച്',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'നിങ്ങളുടെ ഉപകരണത്തിൽ 100% പ്രാദേശികമായി പ്രവർത്തിക്കുന്ന പൂർണ്ണമായും ഓപ്പൺ സോഴ്സ്, സ്വകാര്യ പ്രൈസ് ട്രാക്കർ. അക്കൗണ്ടും പരസ്യവും ഡാറ്റ ശേഖരണവുമില്ല.',
@@ -479,6 +563,56 @@ extension on TranslationsMl {
 			'update.viewOnGithub' => 'GitHub-ൽ കാണുക',
 			'update.cancelDownload' => 'റദ്ദാക്കുക',
 			'update.downloadFailed' => ({required Object error}) => 'അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: ${error}',
+			'alarm.title' => 'ഉയർന്ന മുൻഗണനാ അലാറം',
+			'alarm.subtitleDefault' => 'അലാറം അലേർട്ട് നൽകി നിശ്ശബ്ദ സമയം മറികടക്കുക',
+			'alarm.subtitlePrice' => 'വില മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)',
+			'alarm.subtitleVisual' => 'ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)',
+			'alarm.badge' => 'അലാറം',
+			'alarm.permissionSnackBar' => 'അലാറങ്ങൾ ശരിയായി പ്രവർത്തിക്കാൻ TrackUp-ന് "Alarms and reminders" അനുമതി നൽകുക.',
+			'visual.pickPrice' => 'വില തിരഞ്ഞെടുക്കുക',
+			'visual.trackVisual' => 'ദൃശ്യ ട്രാക്കിംഗ്',
+			'visual.badge' => 'ദൃശ്യം',
+			'visual.visualWatch' => 'ദൃശ്യ നിരീക്ഷണം',
+			'visual.fullView' => 'പൂർണ്ണ കാഴ്ച',
+			'visual.cropRegion' => 'ഭാഗം തിരഞ്ഞെടുക്കുക',
+			'visual.cropHint' => 'നിരീക്ഷിക്കേണ്ട ഭാഗം അടയാളപ്പെടുത്താൻ ബോക്സ് അല്ലെങ്കിൽ മൂലകൾ വലിക്കുക.',
+			'visual.scrollHint' => 'നിരീക്ഷിക്കേണ്ട ഭാഗത്തേക്ക് സ്ക്രോൾ ചെയ്ത് ക്യാപ്ചർ ചെയ്യുക.',
+			'visual.capturing' => 'ക്യാപ്ചർ ചെയ്യുന്നു...',
+			'visual.captureAndTrack' => 'ക്യാപ്ചർ & ട്രാക്ക്',
+			'visual.captureFailed' => 'സ്ക്രീൻഷോട്ട് എടുക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.',
+			'visual.confirmTitle' => 'ദൃശ്യ മാറ്റങ്ങൾ ട്രാക്ക് ചെയ്യുക',
+			'visual.watchName' => 'പേര്',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'അലേർട്ട് പരിധി: ${percent}% മാറ്റം',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'കുറഞ്ഞത് ${percent}% ഭാഗം മാറുമ്പോൾ അറിയിക്കുക.',
+			'visual.thresholdLabel' => 'ദൃശ്യ മാറ്റ പരിധി',
+			'visual.updateBaseline' => 'ബേസ്‌ലൈൻ അപ്ഡേറ്റ് ചെയ്യുക',
+			'visual.saveVisualWatch' => 'ദൃശ്യ നിരീക്ഷണം സംരക്ഷിക്കുക',
+			'visual.recaptureArea' => 'പേജ് / ഭാഗം വീണ്ടും ക്യാപ്ചർ ചെയ്യുക',
+			'visual.recaptureShort' => 'വീണ്ടും ക്യാപ്ചർ',
+			'visual.baseline' => 'ബേസ്‌ലൈൻ',
+			'visual.changedStatus' => ({required Object percent}) => 'മാറ്റം · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'മാറ്റമില്ല · ${percent}%',
+			'visual.modeLabel' => 'മോഡ്',
+			'visual.lastDiffLabel' => 'അവസാന വ്യത്യാസം',
+			'visual.thresholdMetric' => 'പരിധി',
+			'visual.statusLabel' => 'നില',
+			'visual.statusChanged' => 'മാറി',
+			'visual.statusUnchanged' => 'മാറിയിട്ടില്ല',
+			'visual.diffTab' => 'ദൃശ്യ വ്യത്യാസം',
+			'visual.comparisonTitle' => 'ദൃശ്യ താരതമ്യം',
+			'visual.viewOriginal' => 'യഥാർത്ഥം',
+			'visual.viewLatest' => 'ഏറ്റവും പുതിയത്',
+			'visual.viewBefore' => 'മുമ്പ്',
+			'visual.viewDiff' => 'വ്യത്യാസം',
+			'visual.noScreenshotYet' => 'സ്ക്രീൻഷോട്ട് ഒന്നും ഇതുവരെയില്ല.',
+			'visual.noVisualChangeYet' => 'ദൃശ്യ മാറ്റമൊന്നും ഇതുവരെയില്ല.',
+			'visual.setAsBaseline' => 'ബേസ്‌ലൈൻ ആയി സജ്ജമാക്കുക',
+			'visual.baselineUpdated' => 'ബേസ്‌ലൈൻ സ്ക്രീൻഷോട്ട് അപ്ഡേറ്റ് ചെയ്തു.',
+			'visual.logChanged' => 'ദൃശ്യ മാറ്റം കണ്ടെത്തി',
+			'visual.logNoChangeSingle' => 'ദൃശ്യ മാറ്റമില്ല',
+			'visual.logNoChangeMany' => ({required Object count}) => 'ദൃശ്യ മാറ്റമില്ല · ${count} പരിശോധനകൾ',
+			'visual.notifBadge' => 'ദൃശ്യം',
+			'visual.notifDetail' => ({required Object percent}) => 'ദൃശ്യ മാറ്റം (+${percent}%)',
 			_ => null,
 		};
 	}

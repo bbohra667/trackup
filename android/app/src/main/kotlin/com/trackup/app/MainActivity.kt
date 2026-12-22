@@ -1,5 +1,7 @@
 package com.trackup.app
 
+import android.app.AlarmManager
+import android.app.NotificationManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -74,6 +76,88 @@ class MainActivity : FlutterActivity() {
                                     Uri.fromParts("package", packageName, null),
                                 )
                                 startActivity(appDetails)
+                            }
+                        }
+                        result.success(true)
+                    }
+                    "canScheduleExactAlarms" -> {
+                        val allowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            val alarmManager = getSystemService(Context.ALARM_SERVICE) as? AlarmManager
+                            alarmManager?.canScheduleExactAlarms() ?: false
+                        } else {
+                            true
+                        }
+                        result.success(allowed)
+                    }
+                    "openExactAlarmSettings" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            val exactAlarmIntent = Intent(
+                                Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                Uri.parse("package:$packageName"),
+                            )
+                            if (exactAlarmIntent.resolveActivity(packageManager) != null) {
+                                startActivity(exactAlarmIntent)
+                            } else {
+                                val appDetails = Intent(
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                    Uri.fromParts("package", packageName, null),
+                                )
+                                startActivity(appDetails)
+                            }
+                        }
+                        result.success(true)
+                    }
+                    "canUseFullScreenIntent" -> {
+                        val allowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+                            nm?.canUseFullScreenIntent() ?: false
+                        } else {
+                            true
+                        }
+                        result.success(allowed)
+                    }
+                    "openFullScreenIntentSettings" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                            val intent = Intent(
+                                Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                                Uri.parse("package:$packageName"),
+                            )
+                            if (intent.resolveActivity(packageManager) != null) {
+                                startActivity(intent)
+                            } else {
+                                startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.fromParts("package", packageName, null),
+                                    ),
+                                )
+                            }
+                        }
+                        result.success(true)
+                    }
+                    "canDrawOverlays" -> {
+                        val allowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            Settings.canDrawOverlays(this)
+                        } else {
+                            true
+                        }
+                        result.success(allowed)
+                    }
+                    "openOverlaySettings" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                            val intent = Intent(
+                                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                Uri.parse("package:$packageName"),
+                            )
+                            if (intent.resolveActivity(packageManager) != null) {
+                                startActivity(intent)
+                            } else {
+                                startActivity(
+                                    Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.fromParts("package", packageName, null),
+                                    ),
+                                )
                             }
                         }
                         result.success(true)

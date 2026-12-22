@@ -49,6 +49,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$nl about = _Translations$about$nl._(_root);
 	@override late final _Translations$productDetails$nl productDetails = _Translations$productDetails$nl._(_root);
 	@override late final _Translations$update$nl update = _Translations$update$nl._(_root);
+	@override late final _Translations$alarm$nl alarm = _Translations$alarm$nl._(_root);
+	@override late final _Translations$visual$nl visual = _Translations$visual$nl._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$nl extends Translations$permissions$en {
 	@override String get unrestricted => 'Onbeperkt';
 	@override String get lastBackgroundSweep => 'Laatste achtergrondcontrole';
 	@override String get openSystemSettings => 'Systeeminstellingen openen';
+	@override String get alarmsReminders => 'Wekkers & herinneringen';
+	@override String get alarmsRemindersDesc => 'Laat items met hoge prioriteit direct een alarmmelding afspelen, zelfs tijdens stille uren.';
+	@override String get allowed => 'Toegestaan';
+	@override String get openAlarmSettings => 'Alarminstellingen openen';
+	@override String get fullScreenAlarms => 'Volledig-schermwekker';
+	@override String get fullScreenAlarmsDesc => 'Staat toe dat wekkers met hoge prioriteit volledig op het vergrendelscherm en boven andere apps verschijnen.';
+	@override String get openFullScreenAlarmSettings => 'Volledig-scherminstellingen openen';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$nl extends Translations$update$en {
 	@override String get viewOnGithub => 'Bekijken op GitHub';
 	@override String get cancelDownload => 'Annuleren';
 	@override String downloadFailed({required Object error}) => 'Update mislukt: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$nl extends Translations$alarm$en {
+	_Translations$alarm$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alarm met hoge prioriteit';
+	@override String get subtitleDefault => 'Alarmmelding geven & stille uren negeren';
+	@override String get subtitlePrice => 'Alarm bij prijswijziging (negeert stille uren)';
+	@override String get subtitleVisual => 'Alarm bij visuele wijziging (negeert stille uren)';
+	@override String get badge => 'Alarm';
+	@override String get permissionSnackBar => 'Sta \'Wekkers en herinneringen\' toe voor TrackUp zodat prioriteitsalarmen betrouwbaar afgaan.';
+}
+
+// Path: visual
+class _Translations$visual$nl extends Translations$visual$en {
+	_Translations$visual$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Prijs kiezen';
+	@override String get trackVisual => 'Visueel volgen';
+	@override String get badge => 'Visueel';
+	@override String get visualWatch => 'Visuele bewaking';
+	@override String get fullView => 'Volledig beeld';
+	@override String get cropRegion => 'Gebied bijsnijden';
+	@override String get cropHint => 'Sleep het vak of de hoeken om het te bewaken gebied te kiezen.';
+	@override String get scrollHint => 'Scroll naar het gewenste gedeelte en leg vast.';
+	@override String get capturing => 'Vastleggen...';
+	@override String get captureAndTrack => 'Vastleggen & volgen';
+	@override String get captureFailed => 'Kon geen screenshot maken. Probeer opnieuw.';
+	@override String get confirmTitle => 'Visuele wijzigingen volgen';
+	@override String get watchName => 'Naam';
+	@override String alertThresholdTitle({required Object percent}) => 'Waarschuwingsdrempel: ${percent}% wijziging';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Meld wanneer minstens ${percent}% van het gebied verandert.';
+	@override String get thresholdLabel => 'Drempel visuele wijziging';
+	@override String get updateBaseline => 'Referentie bijwerken';
+	@override String get saveVisualWatch => 'Visuele bewaking opslaan';
+	@override String get recaptureArea => 'Pagina / gebied opnieuw vastleggen';
+	@override String get recaptureShort => 'Opnieuw vastleggen';
+	@override String get baseline => 'Referentie';
+	@override String changedStatus({required Object percent}) => 'Gewijzigd · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Ongewijzigd · ${percent}%';
+	@override String get modeLabel => 'Modus';
+	@override String get lastDiffLabel => 'Laatste verschil';
+	@override String get thresholdMetric => 'Drempel';
+	@override String get statusLabel => 'Status';
+	@override String get statusChanged => 'Gewijzigd';
+	@override String get statusUnchanged => 'Ongewijzigd';
+	@override String get diffTab => 'Visueel verschil';
+	@override String get comparisonTitle => 'Visuele vergelijking';
+	@override String get viewOriginal => 'Origineel';
+	@override String get viewLatest => 'Laatste';
+	@override String get viewBefore => 'Eerder';
+	@override String get viewDiff => 'Verschil';
+	@override String get noScreenshotYet => 'Nog geen screenshot gemaakt.';
+	@override String get noVisualChangeYet => 'Nog geen visuele wijziging vastgelegd.';
+	@override String get setAsBaseline => 'Instellen als referentie';
+	@override String get baselineUpdated => 'Referentiescreenshot bijgewerkt.';
+	@override String get logChanged => 'Visuele wijziging gedetecteerd';
+	@override String get logNoChangeSingle => 'Geen visuele wijziging';
+	@override String logNoChangeMany({required Object count}) => 'Geen visuele wijziging · ${count} controles';
+	@override String get notifBadge => 'VISUEEL';
+	@override String notifDetail({required Object percent}) => 'Visuele wijziging (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -433,6 +510,13 @@ extension on TranslationsNl {
 			'permissions.unrestricted' => 'Onbeperkt',
 			'permissions.lastBackgroundSweep' => 'Laatste achtergrondcontrole',
 			'permissions.openSystemSettings' => 'Systeeminstellingen openen',
+			'permissions.alarmsReminders' => 'Wekkers & herinneringen',
+			'permissions.alarmsRemindersDesc' => 'Laat items met hoge prioriteit direct een alarmmelding afspelen, zelfs tijdens stille uren.',
+			'permissions.allowed' => 'Toegestaan',
+			'permissions.openAlarmSettings' => 'Alarminstellingen openen',
+			'permissions.fullScreenAlarms' => 'Volledig-schermwekker',
+			'permissions.fullScreenAlarmsDesc' => 'Staat toe dat wekkers met hoge prioriteit volledig op het vergrendelscherm en boven andere apps verschijnen.',
+			'permissions.openFullScreenAlarmSettings' => 'Volledig-scherminstellingen openen',
 			'about.title' => 'Over TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Een volledig open-source, privé prijstoezichthouder die 100% op je apparaat draait. Geen accounts, geen advertenties, geen dataverzameling.',
@@ -479,6 +563,56 @@ extension on TranslationsNl {
 			'update.viewOnGithub' => 'Bekijken op GitHub',
 			'update.cancelDownload' => 'Annuleren',
 			'update.downloadFailed' => ({required Object error}) => 'Update mislukt: ${error}',
+			'alarm.title' => 'Alarm met hoge prioriteit',
+			'alarm.subtitleDefault' => 'Alarmmelding geven & stille uren negeren',
+			'alarm.subtitlePrice' => 'Alarm bij prijswijziging (negeert stille uren)',
+			'alarm.subtitleVisual' => 'Alarm bij visuele wijziging (negeert stille uren)',
+			'alarm.badge' => 'Alarm',
+			'alarm.permissionSnackBar' => 'Sta \'Wekkers en herinneringen\' toe voor TrackUp zodat prioriteitsalarmen betrouwbaar afgaan.',
+			'visual.pickPrice' => 'Prijs kiezen',
+			'visual.trackVisual' => 'Visueel volgen',
+			'visual.badge' => 'Visueel',
+			'visual.visualWatch' => 'Visuele bewaking',
+			'visual.fullView' => 'Volledig beeld',
+			'visual.cropRegion' => 'Gebied bijsnijden',
+			'visual.cropHint' => 'Sleep het vak of de hoeken om het te bewaken gebied te kiezen.',
+			'visual.scrollHint' => 'Scroll naar het gewenste gedeelte en leg vast.',
+			'visual.capturing' => 'Vastleggen...',
+			'visual.captureAndTrack' => 'Vastleggen & volgen',
+			'visual.captureFailed' => 'Kon geen screenshot maken. Probeer opnieuw.',
+			'visual.confirmTitle' => 'Visuele wijzigingen volgen',
+			'visual.watchName' => 'Naam',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Waarschuwingsdrempel: ${percent}% wijziging',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Meld wanneer minstens ${percent}% van het gebied verandert.',
+			'visual.thresholdLabel' => 'Drempel visuele wijziging',
+			'visual.updateBaseline' => 'Referentie bijwerken',
+			'visual.saveVisualWatch' => 'Visuele bewaking opslaan',
+			'visual.recaptureArea' => 'Pagina / gebied opnieuw vastleggen',
+			'visual.recaptureShort' => 'Opnieuw vastleggen',
+			'visual.baseline' => 'Referentie',
+			'visual.changedStatus' => ({required Object percent}) => 'Gewijzigd · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Ongewijzigd · ${percent}%',
+			'visual.modeLabel' => 'Modus',
+			'visual.lastDiffLabel' => 'Laatste verschil',
+			'visual.thresholdMetric' => 'Drempel',
+			'visual.statusLabel' => 'Status',
+			'visual.statusChanged' => 'Gewijzigd',
+			'visual.statusUnchanged' => 'Ongewijzigd',
+			'visual.diffTab' => 'Visueel verschil',
+			'visual.comparisonTitle' => 'Visuele vergelijking',
+			'visual.viewOriginal' => 'Origineel',
+			'visual.viewLatest' => 'Laatste',
+			'visual.viewBefore' => 'Eerder',
+			'visual.viewDiff' => 'Verschil',
+			'visual.noScreenshotYet' => 'Nog geen screenshot gemaakt.',
+			'visual.noVisualChangeYet' => 'Nog geen visuele wijziging vastgelegd.',
+			'visual.setAsBaseline' => 'Instellen als referentie',
+			'visual.baselineUpdated' => 'Referentiescreenshot bijgewerkt.',
+			'visual.logChanged' => 'Visuele wijziging gedetecteerd',
+			'visual.logNoChangeSingle' => 'Geen visuele wijziging',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Geen visuele wijziging · ${count} controles',
+			'visual.notifBadge' => 'VISUEEL',
+			'visual.notifDetail' => ({required Object percent}) => 'Visuele wijziging (+${percent}%)',
 			_ => null,
 		};
 	}

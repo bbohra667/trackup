@@ -49,6 +49,8 @@ class TranslationsFa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$fa about = _Translations$about$fa._(_root);
 	@override late final _Translations$productDetails$fa productDetails = _Translations$productDetails$fa._(_root);
 	@override late final _Translations$update$fa update = _Translations$update$fa._(_root);
+	@override late final _Translations$alarm$fa alarm = _Translations$alarm$fa._(_root);
+	@override late final _Translations$visual$fa visual = _Translations$visual$fa._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$fa extends Translations$permissions$en {
 	@override String get unrestricted => 'نامحدود';
 	@override String get lastBackgroundSweep => 'آخرین بررسی پس‌زمینه';
 	@override String get openSystemSettings => 'باز کردن تنظیمات سیستم';
+	@override String get alarmsReminders => 'هشدارها و یادآورها';
+	@override String get alarmsRemindersDesc => 'به موارد دارای اولویت بالا اجازه می‌دهد حتی در ساعات سکوت فوراً هشدار زنگ‌دار ارسال کنند.';
+	@override String get allowed => 'مجاز';
+	@override String get openAlarmSettings => 'باز کردن تنظیمات هشدار';
+	@override String get fullScreenAlarms => 'هشدارهای تمام‌صفحه';
+	@override String get fullScreenAlarmsDesc => 'اجازه می‌دهد هشدارهای با اولویت بالا به‌صورت تمام‌صفحه روی صفحه قفل و روی سایر برنامه‌ها نمایش داده شوند.';
+	@override String get openFullScreenAlarmSettings => 'باز کردن تنظیمات تمام‌صفحه';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$fa extends Translations$update$en {
 	@override String get viewOnGithub => 'مشاهده در GitHub';
 	@override String get cancelDownload => 'لغو';
 	@override String downloadFailed({required Object error}) => 'به‌روزرسانی ناموفق بود: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$fa extends Translations$alarm$en {
+	_Translations$alarm$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'زنگ اولویت بالا';
+	@override String get subtitleDefault => 'پخش هشدار زنگ‌دار و نادیده گرفتن ساعات سکوت';
+	@override String get subtitlePrice => 'هشدار زنگ‌دار هنگام تغییر قیمت (عبور از ساعات سکوت)';
+	@override String get subtitleVisual => 'هشدار زنگ‌دار هنگام تغییر بصری (عبور از ساعات سکوت)';
+	@override String get badge => 'زنگ';
+	@override String get permissionSnackBar => 'برای پخش مطمئن هشدارها، اجازه «هشدارها و یادآورها» را برای TrackUp فعال کنید.';
+}
+
+// Path: visual
+class _Translations$visual$fa extends Translations$visual$en {
+	_Translations$visual$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'انتخاب قیمت';
+	@override String get trackVisual => 'ردیابی بصری';
+	@override String get badge => 'بصری';
+	@override String get visualWatch => 'ردیابی بصری';
+	@override String get fullView => 'نمای کامل';
+	@override String get cropRegion => 'انتخاب محدوده';
+	@override String get cropHint => 'کادر یا گوشه‌ها را بکشید تا محدوده مورد نظر مشخص شود.';
+	@override String get scrollHint => 'به بخش مورد نظر بروید و تصویر را ثبت کنید.';
+	@override String get capturing => 'در حال ثبت...';
+	@override String get captureAndTrack => 'ثبت و ردیابی';
+	@override String get captureFailed => 'ثبت تصویر ممکن نشد. دوباره تلاش کنید.';
+	@override String get confirmTitle => 'ردیابی تغییرات بصری';
+	@override String get watchName => 'نام';
+	@override String alertThresholdTitle({required Object percent}) => 'آستانه هشدار: ${percent}% تغییر بصری';
+	@override String alertThresholdSubtitle({required Object percent}) => 'وقتی حداقل ${percent}% از ناحیه تغییر کرد اطلاع بده.';
+	@override String get thresholdLabel => 'آستانه تغییر بصری';
+	@override String get updateBaseline => 'به‌روزرسانی مبنا';
+	@override String get saveVisualWatch => 'ذخیره ردیابی بصری';
+	@override String get recaptureArea => 'ثبت مجدد صفحه / محدوده';
+	@override String get recaptureShort => 'ثبت مجدد';
+	@override String get baseline => 'مبنا';
+	@override String changedStatus({required Object percent}) => 'تغییر کرده · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'بدون تغییر · ${percent}%';
+	@override String get modeLabel => 'حالت';
+	@override String get lastDiffLabel => 'آخرین تفاوت';
+	@override String get thresholdMetric => 'آستانه';
+	@override String get statusLabel => 'وضعیت';
+	@override String get statusChanged => 'تغییر کرده';
+	@override String get statusUnchanged => 'بدون تغییر';
+	@override String get diffTab => 'تفاوت بصری';
+	@override String get comparisonTitle => 'مقایسه بصری';
+	@override String get viewOriginal => 'اصلی';
+	@override String get viewLatest => 'آخرین';
+	@override String get viewBefore => 'قبل';
+	@override String get viewDiff => 'تفاوت';
+	@override String get noScreenshotYet => 'هنوز تصویری ثبت نشده است.';
+	@override String get noVisualChangeYet => 'هنوز تغییر بصری ثبت نشده است.';
+	@override String get setAsBaseline => 'تنظیم به عنوان مبنا';
+	@override String get baselineUpdated => 'تصویر مبنا به‌روزرسانی شد.';
+	@override String get logChanged => 'تغییر بصری شناسایی شد';
+	@override String get logNoChangeSingle => 'بدون تغییر بصری';
+	@override String logNoChangeMany({required Object count}) => 'بدون تغییر بصری · ${count} بررسی';
+	@override String get notifBadge => 'بصری';
+	@override String notifDetail({required Object percent}) => 'تغییر بصری (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <fa>.
@@ -433,6 +510,13 @@ extension on TranslationsFa {
 			'permissions.unrestricted' => 'نامحدود',
 			'permissions.lastBackgroundSweep' => 'آخرین بررسی پس‌زمینه',
 			'permissions.openSystemSettings' => 'باز کردن تنظیمات سیستم',
+			'permissions.alarmsReminders' => 'هشدارها و یادآورها',
+			'permissions.alarmsRemindersDesc' => 'به موارد دارای اولویت بالا اجازه می‌دهد حتی در ساعات سکوت فوراً هشدار زنگ‌دار ارسال کنند.',
+			'permissions.allowed' => 'مجاز',
+			'permissions.openAlarmSettings' => 'باز کردن تنظیمات هشدار',
+			'permissions.fullScreenAlarms' => 'هشدارهای تمام‌صفحه',
+			'permissions.fullScreenAlarmsDesc' => 'اجازه می‌دهد هشدارهای با اولویت بالا به‌صورت تمام‌صفحه روی صفحه قفل و روی سایر برنامه‌ها نمایش داده شوند.',
+			'permissions.openFullScreenAlarmSettings' => 'باز کردن تنظیمات تمام‌صفحه',
 			'about.title' => 'درباره TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'ردیاب قیمت متن‌باز و خصوصی که ۱۰۰٪ روی دستگاه شما اجرا می‌شود. بدون حساب کاربری، تبلیغات یا جمع‌آوری داده.',
@@ -479,6 +563,56 @@ extension on TranslationsFa {
 			'update.viewOnGithub' => 'مشاهده در GitHub',
 			'update.cancelDownload' => 'لغو',
 			'update.downloadFailed' => ({required Object error}) => 'به‌روزرسانی ناموفق بود: ${error}',
+			'alarm.title' => 'زنگ اولویت بالا',
+			'alarm.subtitleDefault' => 'پخش هشدار زنگ‌دار و نادیده گرفتن ساعات سکوت',
+			'alarm.subtitlePrice' => 'هشدار زنگ‌دار هنگام تغییر قیمت (عبور از ساعات سکوت)',
+			'alarm.subtitleVisual' => 'هشدار زنگ‌دار هنگام تغییر بصری (عبور از ساعات سکوت)',
+			'alarm.badge' => 'زنگ',
+			'alarm.permissionSnackBar' => 'برای پخش مطمئن هشدارها، اجازه «هشدارها و یادآورها» را برای TrackUp فعال کنید.',
+			'visual.pickPrice' => 'انتخاب قیمت',
+			'visual.trackVisual' => 'ردیابی بصری',
+			'visual.badge' => 'بصری',
+			'visual.visualWatch' => 'ردیابی بصری',
+			'visual.fullView' => 'نمای کامل',
+			'visual.cropRegion' => 'انتخاب محدوده',
+			'visual.cropHint' => 'کادر یا گوشه‌ها را بکشید تا محدوده مورد نظر مشخص شود.',
+			'visual.scrollHint' => 'به بخش مورد نظر بروید و تصویر را ثبت کنید.',
+			'visual.capturing' => 'در حال ثبت...',
+			'visual.captureAndTrack' => 'ثبت و ردیابی',
+			'visual.captureFailed' => 'ثبت تصویر ممکن نشد. دوباره تلاش کنید.',
+			'visual.confirmTitle' => 'ردیابی تغییرات بصری',
+			'visual.watchName' => 'نام',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'آستانه هشدار: ${percent}% تغییر بصری',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'وقتی حداقل ${percent}% از ناحیه تغییر کرد اطلاع بده.',
+			'visual.thresholdLabel' => 'آستانه تغییر بصری',
+			'visual.updateBaseline' => 'به‌روزرسانی مبنا',
+			'visual.saveVisualWatch' => 'ذخیره ردیابی بصری',
+			'visual.recaptureArea' => 'ثبت مجدد صفحه / محدوده',
+			'visual.recaptureShort' => 'ثبت مجدد',
+			'visual.baseline' => 'مبنا',
+			'visual.changedStatus' => ({required Object percent}) => 'تغییر کرده · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'بدون تغییر · ${percent}%',
+			'visual.modeLabel' => 'حالت',
+			'visual.lastDiffLabel' => 'آخرین تفاوت',
+			'visual.thresholdMetric' => 'آستانه',
+			'visual.statusLabel' => 'وضعیت',
+			'visual.statusChanged' => 'تغییر کرده',
+			'visual.statusUnchanged' => 'بدون تغییر',
+			'visual.diffTab' => 'تفاوت بصری',
+			'visual.comparisonTitle' => 'مقایسه بصری',
+			'visual.viewOriginal' => 'اصلی',
+			'visual.viewLatest' => 'آخرین',
+			'visual.viewBefore' => 'قبل',
+			'visual.viewDiff' => 'تفاوت',
+			'visual.noScreenshotYet' => 'هنوز تصویری ثبت نشده است.',
+			'visual.noVisualChangeYet' => 'هنوز تغییر بصری ثبت نشده است.',
+			'visual.setAsBaseline' => 'تنظیم به عنوان مبنا',
+			'visual.baselineUpdated' => 'تصویر مبنا به‌روزرسانی شد.',
+			'visual.logChanged' => 'تغییر بصری شناسایی شد',
+			'visual.logNoChangeSingle' => 'بدون تغییر بصری',
+			'visual.logNoChangeMany' => ({required Object count}) => 'بدون تغییر بصری · ${count} بررسی',
+			'visual.notifBadge' => 'بصری',
+			'visual.notifDetail' => ({required Object percent}) => 'تغییر بصری (+${percent}%)',
 			_ => null,
 		};
 	}

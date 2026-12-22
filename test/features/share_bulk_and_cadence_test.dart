@@ -8,6 +8,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'package:trackup/app/providers.dart';
 import 'package:trackup/app/theme/trackup_theme.dart';
 import 'package:trackup/app/theme/trackup_typography.dart';
+import 'package:trackup/core/tracking/tracking_types.dart';
 import 'package:trackup/data/database/app_database.dart';
 import 'package:trackup/data/preferences/user_preferences_repository.dart';
 import 'package:trackup/features/edit_product/edit_product_screen.dart';
@@ -97,6 +98,9 @@ void main() {
             nextCheckAt: null,
             lastCheckStartedAt: null,
             preferredFetchMode: 'auto',
+            trackingMode: TrackingMode.price.dbValue,
+            visualDiffThreshold: 5,
+            isHighPriority: false,
           ),
       ];
 

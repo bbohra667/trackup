@@ -49,6 +49,8 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$sw about = _Translations$about$sw._(_root);
 	@override late final _Translations$productDetails$sw productDetails = _Translations$productDetails$sw._(_root);
 	@override late final _Translations$update$sw update = _Translations$update$sw._(_root);
+	@override late final _Translations$alarm$sw alarm = _Translations$alarm$sw._(_root);
+	@override late final _Translations$visual$sw visual = _Translations$visual$sw._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$sw extends Translations$permissions$en {
 	@override String get unrestricted => 'Bila Kikomo';
 	@override String get lastBackgroundSweep => 'Ukaguzi wa Mwisho wa Chinichini';
 	@override String get openSystemSettings => 'Fungua Mipangilio ya Mfumo';
+	@override String get alarmsReminders => 'Kengele na Vikumbusho';
+	@override String get alarmsRemindersDesc => 'Hurusu vitu vya kipaumbele cha juu kutoa arifa za kengele mara moja hata wakati wa saa tulivu.';
+	@override String get allowed => 'Imeruhusiwa';
+	@override String get openAlarmSettings => 'Fungua Mipangilio ya Kengele';
+	@override String get fullScreenAlarms => 'Kengele za Skrini Nzima';
+	@override String get fullScreenAlarmsDesc => 'Huruhusu kengele za kipaumbele cha juu kuonekana kwenye skrini nzima kwenye skrini iliyofungwa na juu ya programu zingine.';
+	@override String get openFullScreenAlarmSettings => 'Fungua Mipangilio ya Skrini Nzima';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$sw extends Translations$update$en {
 	@override String get viewOnGithub => 'Tazama kwenye GitHub';
 	@override String get cancelDownload => 'Ghairi';
 	@override String downloadFailed({required Object error}) => 'Usasishaji umeshindwa: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$sw extends Translations$alarm$en {
+	_Translations$alarm$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kengele ya Kipaumbele';
+	@override String get subtitleDefault => 'Toa arifa ya kengele na upite saa tulivu';
+	@override String get subtitlePrice => 'Kengele bei ikibadilika (inapita saa tulivu)';
+	@override String get subtitleVisual => 'Kengele mwonekano ukibadilika (inapita saa tulivu)';
+	@override String get badge => 'Kengele';
+	@override String get permissionSnackBar => 'Ruhusu "Alarms and reminders" kwa TrackUp ili kengele za muhimu zilie kwa uhakika.';
+}
+
+// Path: visual
+class _Translations$visual$sw extends Translations$visual$en {
+	_Translations$visual$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Chagua Bei';
+	@override String get trackVisual => 'Fuatilia Mwonekano';
+	@override String get badge => 'Mwonekano';
+	@override String get visualWatch => 'Ufuatiliaji wa picha';
+	@override String get fullView => 'Mwonekano Kamili';
+	@override String get cropRegion => 'Kata Eneo';
+	@override String get cropHint => 'Buruta kisanduku au pembe kuchagua eneo la kufuatilia.';
+	@override String get scrollHint => 'Sogeza hadi sehemu unayotaka kisha piga picha.';
+	@override String get capturing => 'Inanasa...';
+	@override String get captureAndTrack => 'Nasa na Fuatilia';
+	@override String get captureFailed => 'Imeshindikana kupiga picha. Jaribu tena.';
+	@override String get confirmTitle => 'Fuatilia Mabadiliko ya Mwonekano';
+	@override String get watchName => 'Jina';
+	@override String alertThresholdTitle({required Object percent}) => 'Kiwango cha Arifa: ${percent}% mabadiliko';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Arifu angalau ${percent}% ya eneo ikibadilika.';
+	@override String get thresholdLabel => 'Kiwango cha Mabadiliko';
+	@override String get updateBaseline => 'Sasisha Msingi';
+	@override String get saveVisualWatch => 'Hifadhi Ufuatiliaji';
+	@override String get recaptureArea => 'Piga tena picha ya ukurasa / eneo';
+	@override String get recaptureShort => 'Piga tena';
+	@override String get baseline => 'Msingi';
+	@override String changedStatus({required Object percent}) => 'Imebadilika · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Hakuna mabadiliko · ${percent}%';
+	@override String get modeLabel => 'Hali';
+	@override String get lastDiffLabel => 'Tofauti ya Mwisho';
+	@override String get thresholdMetric => 'Kiwango';
+	@override String get statusLabel => 'Matokeo';
+	@override String get statusChanged => 'Imebadilika';
+	@override String get statusUnchanged => 'Haijabadilika';
+	@override String get diffTab => 'Tofauti ya Picha';
+	@override String get comparisonTitle => 'Ulinganisho wa Picha';
+	@override String get viewOriginal => 'Asili';
+	@override String get viewLatest => 'Mpya';
+	@override String get viewBefore => 'Awali';
+	@override String get viewDiff => 'Tofauti';
+	@override String get noScreenshotYet => 'Hakuna picha iliyopigwa bado.';
+	@override String get noVisualChangeYet => 'Hakuna mabadiliko ya picha bado.';
+	@override String get setAsBaseline => 'Weka kama Msingi';
+	@override String get baselineUpdated => 'Picha ya msingi imesasishwa.';
+	@override String get logChanged => 'Mabadiliko ya mwonekano yameonekana';
+	@override String get logNoChangeSingle => 'Hakuna mabadiliko ya mwonekano';
+	@override String logNoChangeMany({required Object count}) => 'Hakuna mabadiliko · ukaguzi ${count}';
+	@override String get notifBadge => 'PICHA';
+	@override String notifDetail({required Object percent}) => 'Mabadiliko ya mwonekano (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <sw>.
@@ -433,6 +510,13 @@ extension on TranslationsSw {
 			'permissions.unrestricted' => 'Bila Kikomo',
 			'permissions.lastBackgroundSweep' => 'Ukaguzi wa Mwisho wa Chinichini',
 			'permissions.openSystemSettings' => 'Fungua Mipangilio ya Mfumo',
+			'permissions.alarmsReminders' => 'Kengele na Vikumbusho',
+			'permissions.alarmsRemindersDesc' => 'Hurusu vitu vya kipaumbele cha juu kutoa arifa za kengele mara moja hata wakati wa saa tulivu.',
+			'permissions.allowed' => 'Imeruhusiwa',
+			'permissions.openAlarmSettings' => 'Fungua Mipangilio ya Kengele',
+			'permissions.fullScreenAlarms' => 'Kengele za Skrini Nzima',
+			'permissions.fullScreenAlarmsDesc' => 'Huruhusu kengele za kipaumbele cha juu kuonekana kwenye skrini nzima kwenye skrini iliyofungwa na juu ya programu zingine.',
+			'permissions.openFullScreenAlarmSettings' => 'Fungua Mipangilio ya Skrini Nzima',
 			'about.title' => 'Kuhusu TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Kifuatilia bei cha faragha na open-source kinachofanya kazi 100% kwenye kifaa chako. Hakuna akaunti, matangazo wala ukusanyaji wa data.',
@@ -479,6 +563,56 @@ extension on TranslationsSw {
 			'update.viewOnGithub' => 'Tazama kwenye GitHub',
 			'update.cancelDownload' => 'Ghairi',
 			'update.downloadFailed' => ({required Object error}) => 'Usasishaji umeshindwa: ${error}',
+			'alarm.title' => 'Kengele ya Kipaumbele',
+			'alarm.subtitleDefault' => 'Toa arifa ya kengele na upite saa tulivu',
+			'alarm.subtitlePrice' => 'Kengele bei ikibadilika (inapita saa tulivu)',
+			'alarm.subtitleVisual' => 'Kengele mwonekano ukibadilika (inapita saa tulivu)',
+			'alarm.badge' => 'Kengele',
+			'alarm.permissionSnackBar' => 'Ruhusu "Alarms and reminders" kwa TrackUp ili kengele za muhimu zilie kwa uhakika.',
+			'visual.pickPrice' => 'Chagua Bei',
+			'visual.trackVisual' => 'Fuatilia Mwonekano',
+			'visual.badge' => 'Mwonekano',
+			'visual.visualWatch' => 'Ufuatiliaji wa picha',
+			'visual.fullView' => 'Mwonekano Kamili',
+			'visual.cropRegion' => 'Kata Eneo',
+			'visual.cropHint' => 'Buruta kisanduku au pembe kuchagua eneo la kufuatilia.',
+			'visual.scrollHint' => 'Sogeza hadi sehemu unayotaka kisha piga picha.',
+			'visual.capturing' => 'Inanasa...',
+			'visual.captureAndTrack' => 'Nasa na Fuatilia',
+			'visual.captureFailed' => 'Imeshindikana kupiga picha. Jaribu tena.',
+			'visual.confirmTitle' => 'Fuatilia Mabadiliko ya Mwonekano',
+			'visual.watchName' => 'Jina',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Kiwango cha Arifa: ${percent}% mabadiliko',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Arifu angalau ${percent}% ya eneo ikibadilika.',
+			'visual.thresholdLabel' => 'Kiwango cha Mabadiliko',
+			'visual.updateBaseline' => 'Sasisha Msingi',
+			'visual.saveVisualWatch' => 'Hifadhi Ufuatiliaji',
+			'visual.recaptureArea' => 'Piga tena picha ya ukurasa / eneo',
+			'visual.recaptureShort' => 'Piga tena',
+			'visual.baseline' => 'Msingi',
+			'visual.changedStatus' => ({required Object percent}) => 'Imebadilika · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Hakuna mabadiliko · ${percent}%',
+			'visual.modeLabel' => 'Hali',
+			'visual.lastDiffLabel' => 'Tofauti ya Mwisho',
+			'visual.thresholdMetric' => 'Kiwango',
+			'visual.statusLabel' => 'Matokeo',
+			'visual.statusChanged' => 'Imebadilika',
+			'visual.statusUnchanged' => 'Haijabadilika',
+			'visual.diffTab' => 'Tofauti ya Picha',
+			'visual.comparisonTitle' => 'Ulinganisho wa Picha',
+			'visual.viewOriginal' => 'Asili',
+			'visual.viewLatest' => 'Mpya',
+			'visual.viewBefore' => 'Awali',
+			'visual.viewDiff' => 'Tofauti',
+			'visual.noScreenshotYet' => 'Hakuna picha iliyopigwa bado.',
+			'visual.noVisualChangeYet' => 'Hakuna mabadiliko ya picha bado.',
+			'visual.setAsBaseline' => 'Weka kama Msingi',
+			'visual.baselineUpdated' => 'Picha ya msingi imesasishwa.',
+			'visual.logChanged' => 'Mabadiliko ya mwonekano yameonekana',
+			'visual.logNoChangeSingle' => 'Hakuna mabadiliko ya mwonekano',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Hakuna mabadiliko · ukaguzi ${count}',
+			'visual.notifBadge' => 'PICHA',
+			'visual.notifDetail' => ({required Object percent}) => 'Mabadiliko ya mwonekano (+${percent}%)',
 			_ => null,
 		};
 	}

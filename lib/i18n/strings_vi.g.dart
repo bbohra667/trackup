@@ -49,6 +49,8 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$vi about = _Translations$about$vi._(_root);
 	@override late final _Translations$productDetails$vi productDetails = _Translations$productDetails$vi._(_root);
 	@override late final _Translations$update$vi update = _Translations$update$vi._(_root);
+	@override late final _Translations$alarm$vi alarm = _Translations$alarm$vi._(_root);
+	@override late final _Translations$visual$vi visual = _Translations$visual$vi._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$vi extends Translations$permissions$en {
 	@override String get unrestricted => 'Không hạn chế';
 	@override String get lastBackgroundSweep => 'Lần quét nền gần nhất';
 	@override String get openSystemSettings => 'Mở cài đặt hệ thống';
+	@override String get alarmsReminders => 'Báo thức & Lời nhắc';
+	@override String get alarmsRemindersDesc => 'Cho phép các mục ưu tiên cao phát cảnh báo kiểu báo thức ngay lập tức, kể cả trong Giờ yên tĩnh.';
+	@override String get allowed => 'Đã cho phép';
+	@override String get openAlarmSettings => 'Mở cài đặt báo thức';
+	@override String get fullScreenAlarms => 'Báo thức toàn màn hình';
+	@override String get fullScreenAlarmsDesc => 'Cho phép báo thức ưu tiên cao hiển thị toàn màn hình trên màn hình khóa và đè lên ứng dụng khác.';
+	@override String get openFullScreenAlarmSettings => 'Mở cài đặt toàn màn hình';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$vi extends Translations$update$en {
 	@override String get viewOnGithub => 'Xem trên GitHub';
 	@override String get cancelDownload => 'Hủy';
 	@override String downloadFailed({required Object error}) => 'Cập nhật thất bại: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$vi extends Translations$alarm$en {
+	_Translations$alarm$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Báo thức ưu tiên cao';
+	@override String get subtitleDefault => 'Phát cảnh báo kiểu báo thức & bỏ qua Giờ yên tĩnh';
+	@override String get subtitlePrice => 'Báo thức khi đổi giá (bỏ qua Giờ yên tĩnh)';
+	@override String get subtitleVisual => 'Báo thức khi thay đổi hình ảnh (bỏ qua Giờ yên tĩnh)';
+	@override String get badge => 'Báo thức';
+	@override String get permissionSnackBar => 'Hãy cho phép "Báo thức và lời nhắc" cho TrackUp để báo thức hoạt động ổn định.';
+}
+
+// Path: visual
+class _Translations$visual$vi extends Translations$visual$en {
+	_Translations$visual$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Chọn giá';
+	@override String get trackVisual => 'Theo dõi hình ảnh';
+	@override String get badge => 'Hình ảnh';
+	@override String get visualWatch => 'Theo dõi ảnh';
+	@override String get fullView => 'Toàn màn hình';
+	@override String get cropRegion => 'Cắt vùng chọn';
+	@override String get cropHint => 'Kéo khung hoặc các góc để chọn vùng cần theo dõi.';
+	@override String get scrollHint => 'Cuộn tới phần muốn theo dõi rồi chụp lại.';
+	@override String get capturing => 'Đang chụp...';
+	@override String get captureAndTrack => 'Chụp & theo dõi';
+	@override String get captureFailed => 'Không thể chụp ảnh màn hình. Hãy thử lại.';
+	@override String get confirmTitle => 'Theo dõi thay đổi hình ảnh';
+	@override String get watchName => 'Tên theo dõi';
+	@override String alertThresholdTitle({required Object percent}) => 'Ngưỡng báo: ${percent}% thay đổi';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Thông báo khi ít nhất ${percent}% vùng chọn thay đổi.';
+	@override String get thresholdLabel => 'Ngưỡng thay đổi hình ảnh';
+	@override String get updateBaseline => 'Cập nhật ảnh gốc';
+	@override String get saveVisualWatch => 'Lưu theo dõi ảnh';
+	@override String get recaptureArea => 'Chụp lại trang / vùng chọn';
+	@override String get recaptureShort => 'Chụp lại';
+	@override String get baseline => 'Ảnh gốc';
+	@override String changedStatus({required Object percent}) => 'Đã đổi · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Không đổi · ${percent}%';
+	@override String get modeLabel => 'Chế độ';
+	@override String get lastDiffLabel => 'Chênh lệch';
+	@override String get thresholdMetric => 'Ngưỡng';
+	@override String get statusLabel => 'Trạng thái';
+	@override String get statusChanged => 'Đã đổi';
+	@override String get statusUnchanged => 'Không đổi';
+	@override String get diffTab => 'So sánh ảnh';
+	@override String get comparisonTitle => 'Đối chiếu hình ảnh';
+	@override String get viewOriginal => 'Bản gốc';
+	@override String get viewLatest => 'Mới nhất';
+	@override String get viewBefore => 'Trước đó';
+	@override String get viewDiff => 'Khác biệt';
+	@override String get noScreenshotYet => 'Chưa có ảnh chụp nào.';
+	@override String get noVisualChangeYet => 'Chưa ghi nhận thay đổi hình ảnh nào.';
+	@override String get setAsBaseline => 'Đặt làm ảnh gốc';
+	@override String get baselineUpdated => 'Đã cập nhật ảnh gốc.';
+	@override String get logChanged => 'Phát hiện thay đổi hình ảnh';
+	@override String get logNoChangeSingle => 'Không đổi hình ảnh';
+	@override String logNoChangeMany({required Object count}) => 'Không đổi hình ảnh · ${count} lần kiểm tra';
+	@override String get notifBadge => 'HÌNH ẢNH';
+	@override String notifDetail({required Object percent}) => 'Thay đổi hình ảnh (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <vi>.
@@ -433,6 +510,13 @@ extension on TranslationsVi {
 			'permissions.unrestricted' => 'Không hạn chế',
 			'permissions.lastBackgroundSweep' => 'Lần quét nền gần nhất',
 			'permissions.openSystemSettings' => 'Mở cài đặt hệ thống',
+			'permissions.alarmsReminders' => 'Báo thức & Lời nhắc',
+			'permissions.alarmsRemindersDesc' => 'Cho phép các mục ưu tiên cao phát cảnh báo kiểu báo thức ngay lập tức, kể cả trong Giờ yên tĩnh.',
+			'permissions.allowed' => 'Đã cho phép',
+			'permissions.openAlarmSettings' => 'Mở cài đặt báo thức',
+			'permissions.fullScreenAlarms' => 'Báo thức toàn màn hình',
+			'permissions.fullScreenAlarmsDesc' => 'Cho phép báo thức ưu tiên cao hiển thị toàn màn hình trên màn hình khóa và đè lên ứng dụng khác.',
+			'permissions.openFullScreenAlarmSettings' => 'Mở cài đặt toàn màn hình',
 			'about.title' => 'Giới thiệu TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Trình theo dõi giá mã nguồn mở, riêng tư chạy 100% trên thiết bị của bạn. Không tài khoản, quảng cáo hay thu thập dữ liệu.',
@@ -479,6 +563,56 @@ extension on TranslationsVi {
 			'update.viewOnGithub' => 'Xem trên GitHub',
 			'update.cancelDownload' => 'Hủy',
 			'update.downloadFailed' => ({required Object error}) => 'Cập nhật thất bại: ${error}',
+			'alarm.title' => 'Báo thức ưu tiên cao',
+			'alarm.subtitleDefault' => 'Phát cảnh báo kiểu báo thức & bỏ qua Giờ yên tĩnh',
+			'alarm.subtitlePrice' => 'Báo thức khi đổi giá (bỏ qua Giờ yên tĩnh)',
+			'alarm.subtitleVisual' => 'Báo thức khi thay đổi hình ảnh (bỏ qua Giờ yên tĩnh)',
+			'alarm.badge' => 'Báo thức',
+			'alarm.permissionSnackBar' => 'Hãy cho phép "Báo thức và lời nhắc" cho TrackUp để báo thức hoạt động ổn định.',
+			'visual.pickPrice' => 'Chọn giá',
+			'visual.trackVisual' => 'Theo dõi hình ảnh',
+			'visual.badge' => 'Hình ảnh',
+			'visual.visualWatch' => 'Theo dõi ảnh',
+			'visual.fullView' => 'Toàn màn hình',
+			'visual.cropRegion' => 'Cắt vùng chọn',
+			'visual.cropHint' => 'Kéo khung hoặc các góc để chọn vùng cần theo dõi.',
+			'visual.scrollHint' => 'Cuộn tới phần muốn theo dõi rồi chụp lại.',
+			'visual.capturing' => 'Đang chụp...',
+			'visual.captureAndTrack' => 'Chụp & theo dõi',
+			'visual.captureFailed' => 'Không thể chụp ảnh màn hình. Hãy thử lại.',
+			'visual.confirmTitle' => 'Theo dõi thay đổi hình ảnh',
+			'visual.watchName' => 'Tên theo dõi',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Ngưỡng báo: ${percent}% thay đổi',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Thông báo khi ít nhất ${percent}% vùng chọn thay đổi.',
+			'visual.thresholdLabel' => 'Ngưỡng thay đổi hình ảnh',
+			'visual.updateBaseline' => 'Cập nhật ảnh gốc',
+			'visual.saveVisualWatch' => 'Lưu theo dõi ảnh',
+			'visual.recaptureArea' => 'Chụp lại trang / vùng chọn',
+			'visual.recaptureShort' => 'Chụp lại',
+			'visual.baseline' => 'Ảnh gốc',
+			'visual.changedStatus' => ({required Object percent}) => 'Đã đổi · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Không đổi · ${percent}%',
+			'visual.modeLabel' => 'Chế độ',
+			'visual.lastDiffLabel' => 'Chênh lệch',
+			'visual.thresholdMetric' => 'Ngưỡng',
+			'visual.statusLabel' => 'Trạng thái',
+			'visual.statusChanged' => 'Đã đổi',
+			'visual.statusUnchanged' => 'Không đổi',
+			'visual.diffTab' => 'So sánh ảnh',
+			'visual.comparisonTitle' => 'Đối chiếu hình ảnh',
+			'visual.viewOriginal' => 'Bản gốc',
+			'visual.viewLatest' => 'Mới nhất',
+			'visual.viewBefore' => 'Trước đó',
+			'visual.viewDiff' => 'Khác biệt',
+			'visual.noScreenshotYet' => 'Chưa có ảnh chụp nào.',
+			'visual.noVisualChangeYet' => 'Chưa ghi nhận thay đổi hình ảnh nào.',
+			'visual.setAsBaseline' => 'Đặt làm ảnh gốc',
+			'visual.baselineUpdated' => 'Đã cập nhật ảnh gốc.',
+			'visual.logChanged' => 'Phát hiện thay đổi hình ảnh',
+			'visual.logNoChangeSingle' => 'Không đổi hình ảnh',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Không đổi hình ảnh · ${count} lần kiểm tra',
+			'visual.notifBadge' => 'HÌNH ẢNH',
+			'visual.notifDetail' => ({required Object percent}) => 'Thay đổi hình ảnh (+${percent}%)',
 			_ => null,
 		};
 	}

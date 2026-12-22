@@ -49,6 +49,8 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$fr about = _Translations$about$fr._(_root);
 	@override late final _Translations$productDetails$fr productDetails = _Translations$productDetails$fr._(_root);
 	@override late final _Translations$update$fr update = _Translations$update$fr._(_root);
+	@override late final _Translations$alarm$fr alarm = _Translations$alarm$fr._(_root);
+	@override late final _Translations$visual$fr visual = _Translations$visual$fr._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$fr extends Translations$permissions$en {
 	@override String get unrestricted => 'Sans restriction';
 	@override String get lastBackgroundSweep => 'Dernier balayage en arrière-plan';
 	@override String get openSystemSettings => 'Ouvrir les paramètres système';
+	@override String get alarmsReminders => 'Alarmes et rappels';
+	@override String get alarmsRemindersDesc => 'Permet aux éléments prioritaires d\'envoyer des alertes type alarme immédiatement, même pendant les heures calmes.';
+	@override String get allowed => 'Autorisé';
+	@override String get openAlarmSettings => 'Ouvrir les paramètres d\'alarme';
+	@override String get fullScreenAlarms => 'Alarmes plein écran';
+	@override String get fullScreenAlarmsDesc => 'Permet aux alarmes haute priorité d\'apparaître en plein écran sur l\'écran verrouillé et au-dessus des autres applications.';
+	@override String get openFullScreenAlarmSettings => 'Ouvrir les réglages plein écran';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$fr extends Translations$update$en {
 	@override String get viewOnGithub => 'Voir sur GitHub';
 	@override String get cancelDownload => 'Annuler';
 	@override String downloadFailed({required Object error}) => 'Échec de la mise à jour : ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$fr extends Translations$alarm$en {
+	_Translations$alarm$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alarme haute priorité';
+	@override String get subtitleDefault => 'Alerte type alarme et contournement des heures calmes';
+	@override String get subtitlePrice => 'Alarme sur changement de prix (ignore les heures calmes)';
+	@override String get subtitleVisual => 'Alarme sur changement visuel (ignore les heures calmes)';
+	@override String get badge => 'Alarme';
+	@override String get permissionSnackBar => 'Autorisez « Alarmes et rappels » pour TrackUp afin que les alarmes prioritaires sonnent de manière fiable.';
+}
+
+// Path: visual
+class _Translations$visual$fr extends Translations$visual$en {
+	_Translations$visual$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Choisir le prix';
+	@override String get trackVisual => 'Suivi visuel';
+	@override String get badge => 'Visuel';
+	@override String get visualWatch => 'Suivi visuel';
+	@override String get fullView => 'Vue complète';
+	@override String get cropRegion => 'Zone à recadrer';
+	@override String get cropHint => 'Faites glisser le cadre ou les coins pour définir la zone.';
+	@override String get scrollHint => 'Faites défiler vers la section souhaitée puis capturez.';
+	@override String get capturing => 'Capture...';
+	@override String get captureAndTrack => 'Capturer et suivre';
+	@override String get captureFailed => 'Impossible de prendre la capture. Réessayez.';
+	@override String get confirmTitle => 'Suivre les changements visuels';
+	@override String get watchName => 'Nom';
+	@override String alertThresholdTitle({required Object percent}) => 'Seuil d\'alerte : ${percent}% de changement visuel';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Notifier si au moins ${percent}% de la zone capturée change.';
+	@override String get thresholdLabel => 'Seuil de changement visuel';
+	@override String get updateBaseline => 'Mettre à jour la référence';
+	@override String get saveVisualWatch => 'Enregistrer le suivi visuel';
+	@override String get recaptureArea => 'Recapturer la page / zone';
+	@override String get recaptureShort => 'Recapturer';
+	@override String get baseline => 'Référence';
+	@override String changedStatus({required Object percent}) => 'Modifié · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Inchangé · ${percent}%';
+	@override String get modeLabel => 'Mode';
+	@override String get lastDiffLabel => 'Dernier écart';
+	@override String get thresholdMetric => 'Seuil';
+	@override String get statusLabel => 'Statut';
+	@override String get statusChanged => 'Modifié';
+	@override String get statusUnchanged => 'Inchangé';
+	@override String get diffTab => 'Diff visuelle';
+	@override String get comparisonTitle => 'Comparaison visuelle';
+	@override String get viewOriginal => 'Originale';
+	@override String get viewLatest => 'Actuel';
+	@override String get viewBefore => 'Avant';
+	@override String get viewDiff => 'Diff';
+	@override String get noScreenshotYet => 'Aucune capture enregistrée.';
+	@override String get noVisualChangeYet => 'Aucun changement visuel enregistré.';
+	@override String get setAsBaseline => 'Définir comme référence';
+	@override String get baselineUpdated => 'Capture de référence mise à jour.';
+	@override String get logChanged => 'Changement visuel détecté';
+	@override String get logNoChangeSingle => 'Aucun changement visuel';
+	@override String logNoChangeMany({required Object count}) => 'Aucun changement visuel · ${count} vérifications';
+	@override String get notifBadge => 'VISUEL';
+	@override String notifDetail({required Object percent}) => 'Changement visuel (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -433,6 +510,13 @@ extension on TranslationsFr {
 			'permissions.unrestricted' => 'Sans restriction',
 			'permissions.lastBackgroundSweep' => 'Dernier balayage en arrière-plan',
 			'permissions.openSystemSettings' => 'Ouvrir les paramètres système',
+			'permissions.alarmsReminders' => 'Alarmes et rappels',
+			'permissions.alarmsRemindersDesc' => 'Permet aux éléments prioritaires d\'envoyer des alertes type alarme immédiatement, même pendant les heures calmes.',
+			'permissions.allowed' => 'Autorisé',
+			'permissions.openAlarmSettings' => 'Ouvrir les paramètres d\'alarme',
+			'permissions.fullScreenAlarms' => 'Alarmes plein écran',
+			'permissions.fullScreenAlarmsDesc' => 'Permet aux alarmes haute priorité d\'apparaître en plein écran sur l\'écran verrouillé et au-dessus des autres applications.',
+			'permissions.openFullScreenAlarmSettings' => 'Ouvrir les réglages plein écran',
 			'about.title' => 'À propos de TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'Un outil open source de suivi des prix fonctionnant à 100% sur votre appareil. Sans compte, sans pub ni collecte de données.',
@@ -479,6 +563,56 @@ extension on TranslationsFr {
 			'update.viewOnGithub' => 'Voir sur GitHub',
 			'update.cancelDownload' => 'Annuler',
 			'update.downloadFailed' => ({required Object error}) => 'Échec de la mise à jour : ${error}',
+			'alarm.title' => 'Alarme haute priorité',
+			'alarm.subtitleDefault' => 'Alerte type alarme et contournement des heures calmes',
+			'alarm.subtitlePrice' => 'Alarme sur changement de prix (ignore les heures calmes)',
+			'alarm.subtitleVisual' => 'Alarme sur changement visuel (ignore les heures calmes)',
+			'alarm.badge' => 'Alarme',
+			'alarm.permissionSnackBar' => 'Autorisez « Alarmes et rappels » pour TrackUp afin que les alarmes prioritaires sonnent de manière fiable.',
+			'visual.pickPrice' => 'Choisir le prix',
+			'visual.trackVisual' => 'Suivi visuel',
+			'visual.badge' => 'Visuel',
+			'visual.visualWatch' => 'Suivi visuel',
+			'visual.fullView' => 'Vue complète',
+			'visual.cropRegion' => 'Zone à recadrer',
+			'visual.cropHint' => 'Faites glisser le cadre ou les coins pour définir la zone.',
+			'visual.scrollHint' => 'Faites défiler vers la section souhaitée puis capturez.',
+			'visual.capturing' => 'Capture...',
+			'visual.captureAndTrack' => 'Capturer et suivre',
+			'visual.captureFailed' => 'Impossible de prendre la capture. Réessayez.',
+			'visual.confirmTitle' => 'Suivre les changements visuels',
+			'visual.watchName' => 'Nom',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Seuil d\'alerte : ${percent}% de changement visuel',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Notifier si au moins ${percent}% de la zone capturée change.',
+			'visual.thresholdLabel' => 'Seuil de changement visuel',
+			'visual.updateBaseline' => 'Mettre à jour la référence',
+			'visual.saveVisualWatch' => 'Enregistrer le suivi visuel',
+			'visual.recaptureArea' => 'Recapturer la page / zone',
+			'visual.recaptureShort' => 'Recapturer',
+			'visual.baseline' => 'Référence',
+			'visual.changedStatus' => ({required Object percent}) => 'Modifié · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Inchangé · ${percent}%',
+			'visual.modeLabel' => 'Mode',
+			'visual.lastDiffLabel' => 'Dernier écart',
+			'visual.thresholdMetric' => 'Seuil',
+			'visual.statusLabel' => 'Statut',
+			'visual.statusChanged' => 'Modifié',
+			'visual.statusUnchanged' => 'Inchangé',
+			'visual.diffTab' => 'Diff visuelle',
+			'visual.comparisonTitle' => 'Comparaison visuelle',
+			'visual.viewOriginal' => 'Originale',
+			'visual.viewLatest' => 'Actuel',
+			'visual.viewBefore' => 'Avant',
+			'visual.viewDiff' => 'Diff',
+			'visual.noScreenshotYet' => 'Aucune capture enregistrée.',
+			'visual.noVisualChangeYet' => 'Aucun changement visuel enregistré.',
+			'visual.setAsBaseline' => 'Définir comme référence',
+			'visual.baselineUpdated' => 'Capture de référence mise à jour.',
+			'visual.logChanged' => 'Changement visuel détecté',
+			'visual.logNoChangeSingle' => 'Aucun changement visuel',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Aucun changement visuel · ${count} vérifications',
+			'visual.notifBadge' => 'VISUEL',
+			'visual.notifDetail' => ({required Object percent}) => 'Changement visuel (+${percent}%)',
 			_ => null,
 		};
 	}

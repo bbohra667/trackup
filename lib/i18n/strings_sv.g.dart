@@ -49,6 +49,8 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$sv about = _Translations$about$sv._(_root);
 	@override late final _Translations$productDetails$sv productDetails = _Translations$productDetails$sv._(_root);
 	@override late final _Translations$update$sv update = _Translations$update$sv._(_root);
+	@override late final _Translations$alarm$sv alarm = _Translations$alarm$sv._(_root);
+	@override late final _Translations$visual$sv visual = _Translations$visual$sv._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$sv extends Translations$permissions$en {
 	@override String get unrestricted => 'Obegränsad';
 	@override String get lastBackgroundSweep => 'Senaste bakgrundskontroll';
 	@override String get openSystemSettings => 'Öppna systeminställningar';
+	@override String get alarmsReminders => 'Alarm & påminnelser';
+	@override String get alarmsRemindersDesc => 'Låter prioriterade poster utlösa larmliknande aviseringar direkt, även under tysta timmar.';
+	@override String get allowed => 'Tillåtet';
+	@override String get openAlarmSettings => 'Öppna larminställningar';
+	@override String get fullScreenAlarms => 'Helskärmslarm';
+	@override String get fullScreenAlarmsDesc => 'Låter högprioriterade larm visas i helskärm på låsskärmen och över andra appar.';
+	@override String get openFullScreenAlarmSettings => 'Öppna helskärmsinställningar';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$sv extends Translations$update$en {
 	@override String get viewOnGithub => 'Visa på GitHub';
 	@override String get cancelDownload => 'Avbryt';
 	@override String downloadFailed({required Object error}) => 'Uppdateringen misslyckades: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$sv extends Translations$alarm$en {
+	_Translations$alarm$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Högprioriterat alarm';
+	@override String get subtitleDefault => 'Larmliknande avisering som kringgår tysta timmar';
+	@override String get subtitlePrice => 'Alarm vid prisändring (kringgår tysta timmar)';
+	@override String get subtitleVisual => 'Alarm vid visuell ändring (kringgår tysta timmar)';
+	@override String get badge => 'Alarm';
+	@override String get permissionSnackBar => 'Tillåt ”Alarm och påminnelser” för TrackUp så att prioriterade alarm ringer tillförlitligt.';
+}
+
+// Path: visual
+class _Translations$visual$sv extends Translations$visual$en {
+	_Translations$visual$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'Välj pris';
+	@override String get trackVisual => 'Spåra visuellt';
+	@override String get badge => 'Visuell';
+	@override String get visualWatch => 'Visuell bevakning';
+	@override String get fullView => 'Hel vy';
+	@override String get cropRegion => 'Beskär område';
+	@override String get cropHint => 'Dra rutan eller hörnen för att rama in området.';
+	@override String get scrollHint => 'Skrolla till delen du vill bevaka och ta en bild.';
+	@override String get capturing => 'Fångar...';
+	@override String get captureAndTrack => 'Fånga & spåra';
+	@override String get captureFailed => 'Kunde inte ta skärmbild. Försök igen.';
+	@override String get confirmTitle => 'Spåra visuella ändringar';
+	@override String get watchName => 'Namn';
+	@override String alertThresholdTitle({required Object percent}) => 'Varningsgräns: ${percent}% visuell ändring';
+	@override String alertThresholdSubtitle({required Object percent}) => 'Meddela när minst ${percent}% av området ändras.';
+	@override String get thresholdLabel => 'Gräns för visuell ändring';
+	@override String get updateBaseline => 'Uppdatera referens';
+	@override String get saveVisualWatch => 'Spara visuell bevakning';
+	@override String get recaptureArea => 'Ta ny bild av sida / område';
+	@override String get recaptureShort => 'Ta ny bild';
+	@override String get baseline => 'Referens';
+	@override String changedStatus({required Object percent}) => 'Ändrad · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'Ingen ändring · ${percent}%';
+	@override String get modeLabel => 'Läge';
+	@override String get lastDiffLabel => 'Senaste diff';
+	@override String get thresholdMetric => 'Gräns';
+	@override String get statusLabel => 'Status';
+	@override String get statusChanged => 'Ändrad';
+	@override String get statusUnchanged => 'Oförändrad';
+	@override String get diffTab => 'Visuell diff';
+	@override String get comparisonTitle => 'Visuell jämförelse';
+	@override String get viewOriginal => 'Original';
+	@override String get viewLatest => 'Senaste';
+	@override String get viewBefore => 'Före';
+	@override String get viewDiff => 'Diff';
+	@override String get noScreenshotYet => 'Ingen skärmbild ännu.';
+	@override String get noVisualChangeYet => 'Ingen visuell ändring registrerad.';
+	@override String get setAsBaseline => 'Sätt som referens';
+	@override String get baselineUpdated => 'Referensbild uppdaterad.';
+	@override String get logChanged => 'Visuell ändring upptäckt';
+	@override String get logNoChangeSingle => 'Ingen visuell ändring';
+	@override String logNoChangeMany({required Object count}) => 'Ingen visuell ändring · ${count} kontroller';
+	@override String get notifBadge => 'VISUELL';
+	@override String notifDetail({required Object percent}) => 'Visuell ändring (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <sv>.
@@ -433,6 +510,13 @@ extension on TranslationsSv {
 			'permissions.unrestricted' => 'Obegränsad',
 			'permissions.lastBackgroundSweep' => 'Senaste bakgrundskontroll',
 			'permissions.openSystemSettings' => 'Öppna systeminställningar',
+			'permissions.alarmsReminders' => 'Alarm & påminnelser',
+			'permissions.alarmsRemindersDesc' => 'Låter prioriterade poster utlösa larmliknande aviseringar direkt, även under tysta timmar.',
+			'permissions.allowed' => 'Tillåtet',
+			'permissions.openAlarmSettings' => 'Öppna larminställningar',
+			'permissions.fullScreenAlarms' => 'Helskärmslarm',
+			'permissions.fullScreenAlarmsDesc' => 'Låter högprioriterade larm visas i helskärm på låsskärmen och över andra appar.',
+			'permissions.openFullScreenAlarmSettings' => 'Öppna helskärmsinställningar',
 			'about.title' => 'Om TrackUp',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'En helt öppen och privat prisbevakare som körs 100 % på din enhet. Inga konton, inga annonser och ingen datainsamling.',
@@ -479,6 +563,56 @@ extension on TranslationsSv {
 			'update.viewOnGithub' => 'Visa på GitHub',
 			'update.cancelDownload' => 'Avbryt',
 			'update.downloadFailed' => ({required Object error}) => 'Uppdateringen misslyckades: ${error}',
+			'alarm.title' => 'Högprioriterat alarm',
+			'alarm.subtitleDefault' => 'Larmliknande avisering som kringgår tysta timmar',
+			'alarm.subtitlePrice' => 'Alarm vid prisändring (kringgår tysta timmar)',
+			'alarm.subtitleVisual' => 'Alarm vid visuell ändring (kringgår tysta timmar)',
+			'alarm.badge' => 'Alarm',
+			'alarm.permissionSnackBar' => 'Tillåt ”Alarm och påminnelser” för TrackUp så att prioriterade alarm ringer tillförlitligt.',
+			'visual.pickPrice' => 'Välj pris',
+			'visual.trackVisual' => 'Spåra visuellt',
+			'visual.badge' => 'Visuell',
+			'visual.visualWatch' => 'Visuell bevakning',
+			'visual.fullView' => 'Hel vy',
+			'visual.cropRegion' => 'Beskär område',
+			'visual.cropHint' => 'Dra rutan eller hörnen för att rama in området.',
+			'visual.scrollHint' => 'Skrolla till delen du vill bevaka och ta en bild.',
+			'visual.capturing' => 'Fångar...',
+			'visual.captureAndTrack' => 'Fånga & spåra',
+			'visual.captureFailed' => 'Kunde inte ta skärmbild. Försök igen.',
+			'visual.confirmTitle' => 'Spåra visuella ändringar',
+			'visual.watchName' => 'Namn',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'Varningsgräns: ${percent}% visuell ändring',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'Meddela när minst ${percent}% av området ändras.',
+			'visual.thresholdLabel' => 'Gräns för visuell ändring',
+			'visual.updateBaseline' => 'Uppdatera referens',
+			'visual.saveVisualWatch' => 'Spara visuell bevakning',
+			'visual.recaptureArea' => 'Ta ny bild av sida / område',
+			'visual.recaptureShort' => 'Ta ny bild',
+			'visual.baseline' => 'Referens',
+			'visual.changedStatus' => ({required Object percent}) => 'Ändrad · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'Ingen ändring · ${percent}%',
+			'visual.modeLabel' => 'Läge',
+			'visual.lastDiffLabel' => 'Senaste diff',
+			'visual.thresholdMetric' => 'Gräns',
+			'visual.statusLabel' => 'Status',
+			'visual.statusChanged' => 'Ändrad',
+			'visual.statusUnchanged' => 'Oförändrad',
+			'visual.diffTab' => 'Visuell diff',
+			'visual.comparisonTitle' => 'Visuell jämförelse',
+			'visual.viewOriginal' => 'Original',
+			'visual.viewLatest' => 'Senaste',
+			'visual.viewBefore' => 'Före',
+			'visual.viewDiff' => 'Diff',
+			'visual.noScreenshotYet' => 'Ingen skärmbild ännu.',
+			'visual.noVisualChangeYet' => 'Ingen visuell ändring registrerad.',
+			'visual.setAsBaseline' => 'Sätt som referens',
+			'visual.baselineUpdated' => 'Referensbild uppdaterad.',
+			'visual.logChanged' => 'Visuell ändring upptäckt',
+			'visual.logNoChangeSingle' => 'Ingen visuell ändring',
+			'visual.logNoChangeMany' => ({required Object count}) => 'Ingen visuell ändring · ${count} kontroller',
+			'visual.notifBadge' => 'VISUELL',
+			'visual.notifDetail' => ({required Object percent}) => 'Visuell ändring (+${percent}%)',
 			_ => null,
 		};
 	}

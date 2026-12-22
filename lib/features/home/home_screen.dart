@@ -15,6 +15,7 @@ import '../../app/theme/trackup_motion.dart';
 import '../../app/theme/trackup_theme.dart';
 import '../../core/currency/supported_currencies.dart';
 import '../../core/tracking/page_metadata.dart';
+import '../../core/tracking/tracking_types.dart';
 import '../../data/database/app_database.dart';
 import '../../data/preferences/product_image_style_store.dart';
 import '../../data/preferences/user_preferences.dart';
@@ -183,7 +184,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         WatchlistFilter.all => true,
         WatchlistFilter.active => p.isActive,
         WatchlistFilter.dropped =>
-          p.pendingPrice != null ||
+          (p.isScreenshotTracking &&
+                  (p.lastVisualDiffPercent ?? 0) >= p.visualDiffThreshold) ||
+              p.pendingPrice != null ||
               (p.targetPrice != null && p.currentPrice <= p.targetPrice!),
         WatchlistFilter.targetHit =>
           p.targetPrice != null && p.currentPrice <= p.targetPrice!,
@@ -199,9 +202,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       case WatchlistSortOption.dateAddedOldest:
         filtered.sort((a, b) => a.createdAt.compareTo(b.createdAt));
       case WatchlistSortOption.priceLowHigh:
-        filtered.sort((a, b) => a.currentPrice.compareTo(b.currentPrice));
+        filtered.sort((a, b) {
+          final aVis = a.isScreenshotTracking;
+          final bVis = b.isScreenshotTracking;
+          if (aVis != bVis) return aVis ? 1 : -1;
+          return a.currentPrice.compareTo(b.currentPrice);
+        });
       case WatchlistSortOption.priceHighLow:
-        filtered.sort((a, b) => b.currentPrice.compareTo(a.currentPrice));
+        filtered.sort((a, b) {
+          final aVis = a.isScreenshotTracking;
+          final bVis = b.isScreenshotTracking;
+          if (aVis != bVis) return aVis ? 1 : -1;
+          return b.currentPrice.compareTo(a.currentPrice);
+        });
       case WatchlistSortOption.nameAZ:
         filtered.sort(
           (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
@@ -801,10 +814,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     required TrackUpDensity density,
     required ColorScheme colorScheme,
   }) {
-    final formatted = SupportedCurrencies.formatPrice(
-      product.currentPrice,
-      product.currency,
-    );
+    final strings = tr(context);
+    final isVisual = product.isScreenshotTracking;
+    final visualDiff = product.lastVisualDiffPercent;
+    final visualChanged =
+        isVisual && (visualDiff ?? 0) >= product.visualDiffThreshold;
+    final formatted = isVisual
+        ? (visualDiff == null
+              ? strings.visual.baseline
+              : visualChanged
+              ? strings.visual.changedStatus(
+                  percent: visualDiff.toStringAsFixed(1),
+                )
+              : strings.visual.noChangeStatus(
+                  percent: visualDiff.toStringAsFixed(1),
+                ))
+        : SupportedCurrencies.formatPrice(
+            product.currentPrice,
+            product.currency,
+          );
     final brand = DomainBrandHelper.brandNameForUrl(product.url);
     final storeLabel = brand.isNotEmpty
         ? brand
@@ -861,10 +889,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
     }
 
-    final initialDeltaBadge = initialPrice != null
+    final initialDeltaBadge = !isVisual && initialPrice != null
         ? buildDeltaBadge(baseline: initialPrice, suffix: 'added')
         : null;
     final hasPrevDelta =
+        !isVisual &&
         previousPrice != null &&
         (product.currentPrice - previousPrice).abs() > 0.01 &&
         (initialPrice == null || (previousPrice - initialPrice).abs() > 0.01);
@@ -874,10 +903,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final hasFooter =
         isChecking ||
+        isVisual ||
         statusBadge != null ||
         initialDeltaBadge != null ||
         prevDeltaBadge != null ||
-        product.targetPrice != null;
+        (!isVisual && product.targetPrice != null);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -949,21 +979,48 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: accent.softContainerFor(brightness),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Text(
-                          formatted,
-                          style: context.expressiveText.priceMedium.copyWith(
-                            color: accent.foregroundFor(brightness),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (product.isHighPriority) ...[
+                            Tooltip(
+                              message: strings.alarm.title,
+                              child: Icon(
+                                Icons.alarm_on_rounded,
+                                size: 16,
+                                color: accent.foregroundFor(brightness),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                          ],
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isVisual && !visualChanged
+                                  ? colorScheme.surfaceContainerHigh
+                                  : accent.softContainerFor(brightness),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              formatted,
+                              style: isVisual
+                                  ? Theme.of(context).textTheme.labelLarge
+                                        ?.copyWith(
+                                          color: visualChanged
+                                              ? accent.foregroundFor(brightness)
+                                              : colorScheme.onSurfaceVariant,
+                                          fontWeight: FontWeight.w700,
+                                        )
+                                  : context.expressiveText.priceMedium.copyWith(
+                                      color: accent.foregroundFor(brightness),
+                                    ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     ],
                   ),
@@ -1041,6 +1098,41 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelSmall,
+                                  ),
+                                ),
+                              if (isVisual)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.secondaryContainer,
+                                    borderRadius: BorderRadius.circular(
+                                      TrackUpMotion.pillRadius,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.screenshot_rounded,
+                                        size: 12,
+                                        color: colorScheme.onSecondaryContainer,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        strings.visual.badge,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: colorScheme
+                                                  .onSecondaryContainer,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ?initialDeltaBadge,

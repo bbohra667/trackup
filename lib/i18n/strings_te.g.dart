@@ -49,6 +49,8 @@ class TranslationsTe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$about$te about = _Translations$about$te._(_root);
 	@override late final _Translations$productDetails$te productDetails = _Translations$productDetails$te._(_root);
 	@override late final _Translations$update$te update = _Translations$update$te._(_root);
+	@override late final _Translations$alarm$te alarm = _Translations$alarm$te._(_root);
+	@override late final _Translations$visual$te visual = _Translations$visual$te._(_root);
 }
 
 // Path: common
@@ -231,6 +233,13 @@ class _Translations$permissions$te extends Translations$permissions$en {
 	@override String get unrestricted => 'Unrestricted';
 	@override String get lastBackgroundSweep => 'చివరి బ్యాక్‌గ్రౌండ్ తనిఖీ';
 	@override String get openSystemSettings => 'సిస్టమ్ సెట్టింగ్‌లు తెరవండి';
+	@override String get alarmsReminders => 'అలారాలు & రిమైండర్లు';
+	@override String get alarmsRemindersDesc => 'నిశ్శబ్ద సమయాల్లోనూ అధిక ప్రాధాన్యత గల ఐటమ్‌లకు వెంటనే అలారం అలర్ట్ ఇవ్వడానికి అనుమతిస్తుంది.';
+	@override String get allowed => 'అనుమతించబడింది';
+	@override String get openAlarmSettings => 'అలారం సెట్టింగ్‌లు తెరువు';
+	@override String get fullScreenAlarms => 'ఫుల్-స్క్రీన్ అలారాలు';
+	@override String get fullScreenAlarmsDesc => 'లాక్ స్క్రీన్‌పై మరియు ఇతర యాప్‌ల పైన అధిక ప్రాధాన్యత అలారాలను ఫుల్-స్క్రీన్‌లో చూపడానికి అనుమతిస్తుంది.';
+	@override String get openFullScreenAlarmSettings => 'ఫుల్-స్క్రీన్ సెట్టింగ్‌లను తెరవండి';
 }
 
 // Path: about
@@ -304,6 +313,74 @@ class _Translations$update$te extends Translations$update$en {
 	@override String get viewOnGithub => 'GitHub లో చూడు';
 	@override String get cancelDownload => 'రద్దు చేయి';
 	@override String downloadFailed({required Object error}) => 'అప్‌డేట్ విఫలమైంది: ${error}';
+}
+
+// Path: alarm
+class _Translations$alarm$te extends Translations$alarm$en {
+	_Translations$alarm$te._(TranslationsTe root) : this._root = root, super.internal(root);
+
+	final TranslationsTe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'అధిక ప్రాధాన్యత అలారం';
+	@override String get subtitleDefault => 'అలారం అలర్ట్ & నిశ్శబ్ద సమయాన్ని దాటవేయి';
+	@override String get subtitlePrice => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)';
+	@override String get subtitleVisual => 'దృశ్య మార్పుపై అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)';
+	@override String get badge => 'అలారం';
+	@override String get permissionSnackBar => 'అలారాలు సరిగ్గా మోగడానికి TrackUp కోసం "Alarms and reminders" అనుమతించండి.';
+}
+
+// Path: visual
+class _Translations$visual$te extends Translations$visual$en {
+	_Translations$visual$te._(TranslationsTe root) : this._root = root, super.internal(root);
+
+	final TranslationsTe _root; // ignore: unused_field
+
+	// Translations
+	@override String get pickPrice => 'ధర ఎంచుకోండి';
+	@override String get trackVisual => 'దృశ్య ట్రాకింగ్';
+	@override String get badge => 'దృశ్య';
+	@override String get visualWatch => 'దృశ్య వాచ్';
+	@override String get fullView => 'పూర్తి వీక్షణ';
+	@override String get cropRegion => 'ప్రాంతం క్రాప్ చేయి';
+	@override String get cropHint => 'గమనించాల్సిన ప్రాంతాన్ని ఎంచుకోవడానికి బాక్స్ లేదా మూలలను లాగండి.';
+	@override String get scrollHint => 'గమనించాల్సిన విభాగానికి స్క్రోల్ చేసి క్యాప్చర్ చేయండి.';
+	@override String get capturing => 'క్యాప్చర్ చేస్తోంది...';
+	@override String get captureAndTrack => 'క్యాప్చర్ & ట్రాక్';
+	@override String get captureFailed => 'స్క్రీన్‌షాట్ తీయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.';
+	@override String get confirmTitle => 'దృశ్య మార్పులను ట్రాక్ చేయండి';
+	@override String get watchName => 'పేరు';
+	@override String alertThresholdTitle({required Object percent}) => 'అలర్ట్ పరిమితి: ${percent}% మార్పు';
+	@override String alertThresholdSubtitle({required Object percent}) => 'కనీసం ${percent}% ప్రాంతం మారినప్పుడు తెలియజేస్తుంది.';
+	@override String get thresholdLabel => 'దృశ్య మార్పు పరిమితి';
+	@override String get updateBaseline => 'బేస్‌లైన్ అప్‌డేట్ చేయి';
+	@override String get saveVisualWatch => 'దృశ్య వాచ్ సేవ్ చేయి';
+	@override String get recaptureArea => 'పేజీ / ప్రాంతం మళ్లీ క్యాప్చర్ చేయి';
+	@override String get recaptureShort => 'మళ్లీ క్యాప్చర్';
+	@override String get baseline => 'బేస్‌లైన్';
+	@override String changedStatus({required Object percent}) => 'మారింది · ${percent}%';
+	@override String noChangeStatus({required Object percent}) => 'మార్పు లేదు · ${percent}%';
+	@override String get modeLabel => 'మోడ్';
+	@override String get lastDiffLabel => 'చివరి తేడా';
+	@override String get thresholdMetric => 'పరిమితి';
+	@override String get statusLabel => 'స్థితి';
+	@override String get statusChanged => 'మారింది';
+	@override String get statusUnchanged => 'మారలేదు';
+	@override String get diffTab => 'దృశ్య తేడా';
+	@override String get comparisonTitle => 'దృశ్య పోలిక';
+	@override String get viewOriginal => 'అసలు';
+	@override String get viewLatest => 'తాజా';
+	@override String get viewBefore => 'ముందు';
+	@override String get viewDiff => 'తేడా';
+	@override String get noScreenshotYet => 'ఇంకా స్క్రీన్‌షాట్ తీయబడలేదు.';
+	@override String get noVisualChangeYet => 'ఇంకా దృశ్య మార్పు నమోదు కాలేదు.';
+	@override String get setAsBaseline => 'బేస్‌లైన్‌గా సెట్ చేయి';
+	@override String get baselineUpdated => 'బేస్‌లైన్ స్క్రీన్‌షాట్ అప్‌డేట్ చేయబడింది.';
+	@override String get logChanged => 'దృశ్య మార్పు గుర్తించబడింది';
+	@override String get logNoChangeSingle => 'దృశ్య మార్పు లేదు';
+	@override String logNoChangeMany({required Object count}) => 'దృశ్య మార్పు లేదు · ${count} తనిఖీలు';
+	@override String get notifBadge => 'దృశ్య';
+	@override String notifDetail({required Object percent}) => 'దృశ్య మార్పు (+${percent}%)';
 }
 
 /// The flat map containing all translations for locale <te>.
@@ -433,6 +510,13 @@ extension on TranslationsTe {
 			'permissions.unrestricted' => 'Unrestricted',
 			'permissions.lastBackgroundSweep' => 'చివరి బ్యాక్‌గ్రౌండ్ తనిఖీ',
 			'permissions.openSystemSettings' => 'సిస్టమ్ సెట్టింగ్‌లు తెరవండి',
+			'permissions.alarmsReminders' => 'అలారాలు & రిమైండర్లు',
+			'permissions.alarmsRemindersDesc' => 'నిశ్శబ్ద సమయాల్లోనూ అధిక ప్రాధాన్యత గల ఐటమ్‌లకు వెంటనే అలారం అలర్ట్ ఇవ్వడానికి అనుమతిస్తుంది.',
+			'permissions.allowed' => 'అనుమతించబడింది',
+			'permissions.openAlarmSettings' => 'అలారం సెట్టింగ్‌లు తెరువు',
+			'permissions.fullScreenAlarms' => 'ఫుల్-స్క్రీన్ అలారాలు',
+			'permissions.fullScreenAlarmsDesc' => 'లాక్ స్క్రీన్‌పై మరియు ఇతర యాప్‌ల పైన అధిక ప్రాధాన్యత అలారాలను ఫుల్-స్క్రీన్‌లో చూపడానికి అనుమతిస్తుంది.',
+			'permissions.openFullScreenAlarmSettings' => 'ఫుల్-స్క్రీన్ సెట్టింగ్‌లను తెరవండి',
 			'about.title' => 'TrackUp గురించి',
 			'about.appName' => 'TrackUp',
 			'about.description' => 'మీ పరికరంలోనే 100% పనిచేసే పూర్తిగా ఓపెన్-సోర్స్, ప్రైవేట్ ధర ట్రాకర్. ఖాతా లేదు, ప్రకటనలు లేవు, డేటా సేకరణ లేదు.',
@@ -479,6 +563,56 @@ extension on TranslationsTe {
 			'update.viewOnGithub' => 'GitHub లో చూడు',
 			'update.cancelDownload' => 'రద్దు చేయి',
 			'update.downloadFailed' => ({required Object error}) => 'అప్‌డేట్ విఫలమైంది: ${error}',
+			'alarm.title' => 'అధిక ప్రాధాన్యత అలారం',
+			'alarm.subtitleDefault' => 'అలారం అలర్ట్ & నిశ్శబ్ద సమయాన్ని దాటవేయి',
+			'alarm.subtitlePrice' => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)',
+			'alarm.subtitleVisual' => 'దృశ్య మార్పుపై అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)',
+			'alarm.badge' => 'అలారం',
+			'alarm.permissionSnackBar' => 'అలారాలు సరిగ్గా మోగడానికి TrackUp కోసం "Alarms and reminders" అనుమతించండి.',
+			'visual.pickPrice' => 'ధర ఎంచుకోండి',
+			'visual.trackVisual' => 'దృశ్య ట్రాకింగ్',
+			'visual.badge' => 'దృశ్య',
+			'visual.visualWatch' => 'దృశ్య వాచ్',
+			'visual.fullView' => 'పూర్తి వీక్షణ',
+			'visual.cropRegion' => 'ప్రాంతం క్రాప్ చేయి',
+			'visual.cropHint' => 'గమనించాల్సిన ప్రాంతాన్ని ఎంచుకోవడానికి బాక్స్ లేదా మూలలను లాగండి.',
+			'visual.scrollHint' => 'గమనించాల్సిన విభాగానికి స్క్రోల్ చేసి క్యాప్చర్ చేయండి.',
+			'visual.capturing' => 'క్యాప్చర్ చేస్తోంది...',
+			'visual.captureAndTrack' => 'క్యాప్చర్ & ట్రాక్',
+			'visual.captureFailed' => 'స్క్రీన్‌షాట్ తీయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.',
+			'visual.confirmTitle' => 'దృశ్య మార్పులను ట్రాక్ చేయండి',
+			'visual.watchName' => 'పేరు',
+			'visual.alertThresholdTitle' => ({required Object percent}) => 'అలర్ట్ పరిమితి: ${percent}% మార్పు',
+			'visual.alertThresholdSubtitle' => ({required Object percent}) => 'కనీసం ${percent}% ప్రాంతం మారినప్పుడు తెలియజేస్తుంది.',
+			'visual.thresholdLabel' => 'దృశ్య మార్పు పరిమితి',
+			'visual.updateBaseline' => 'బేస్‌లైన్ అప్‌డేట్ చేయి',
+			'visual.saveVisualWatch' => 'దృశ్య వాచ్ సేవ్ చేయి',
+			'visual.recaptureArea' => 'పేజీ / ప్రాంతం మళ్లీ క్యాప్చర్ చేయి',
+			'visual.recaptureShort' => 'మళ్లీ క్యాప్చర్',
+			'visual.baseline' => 'బేస్‌లైన్',
+			'visual.changedStatus' => ({required Object percent}) => 'మారింది · ${percent}%',
+			'visual.noChangeStatus' => ({required Object percent}) => 'మార్పు లేదు · ${percent}%',
+			'visual.modeLabel' => 'మోడ్',
+			'visual.lastDiffLabel' => 'చివరి తేడా',
+			'visual.thresholdMetric' => 'పరిమితి',
+			'visual.statusLabel' => 'స్థితి',
+			'visual.statusChanged' => 'మారింది',
+			'visual.statusUnchanged' => 'మారలేదు',
+			'visual.diffTab' => 'దృశ్య తేడా',
+			'visual.comparisonTitle' => 'దృశ్య పోలిక',
+			'visual.viewOriginal' => 'అసలు',
+			'visual.viewLatest' => 'తాజా',
+			'visual.viewBefore' => 'ముందు',
+			'visual.viewDiff' => 'తేడా',
+			'visual.noScreenshotYet' => 'ఇంకా స్క్రీన్‌షాట్ తీయబడలేదు.',
+			'visual.noVisualChangeYet' => 'ఇంకా దృశ్య మార్పు నమోదు కాలేదు.',
+			'visual.setAsBaseline' => 'బేస్‌లైన్‌గా సెట్ చేయి',
+			'visual.baselineUpdated' => 'బేస్‌లైన్ స్క్రీన్‌షాట్ అప్‌డేట్ చేయబడింది.',
+			'visual.logChanged' => 'దృశ్య మార్పు గుర్తించబడింది',
+			'visual.logNoChangeSingle' => 'దృశ్య మార్పు లేదు',
+			'visual.logNoChangeMany' => ({required Object count}) => 'దృశ్య మార్పు లేదు · ${count} తనిఖీలు',
+			'visual.notifBadge' => 'దృశ్య',
+			'visual.notifDetail' => ({required Object percent}) => 'దృశ్య మార్పు (+${percent}%)',
 			_ => null,
 		};
 	}
