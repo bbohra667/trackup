@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 A **100% local-first, open-source price tracker** built with Flutter and Material 3 Expressive.
-Track product prices across stores with on-device scraping, tap-to-select price extraction, built-in ad blocking, and instant background alerts — with **no accounts, no tracking, and no backend servers**.
+Track product prices and visual webpage changes across stores with on-device scraping, tap-to-select extraction, built-in ad blocking, and instant background or full-screen alarm alerts — with **no accounts, no tracking, and no backend servers**.
 
 ---
 
@@ -21,6 +21,8 @@ Track product prices across stores with on-device scraping, tap-to-select price 
 
 - **100% On-Device & Private**: Scraping, DOM evaluation, SQLite history, product image disk caching, and WorkManager background checks run locally on your phone.
 - **Tap-to-Pick WebView + Share Integration**: Share a product link directly from Amazon or any shopping app — or paste messy store text containing a title and URL — to load the page directly in the in-app WebView and tap any price.
+- **Screenshot-Based Visual Tracking**: Monitor an entire webpage or a custom crop region for visual changes, configure your sensitivity threshold (`1%–50%`), and inspect **Original**, **Latest**, **Before**, and **Diff** snapshots.
+- **High-Priority Full-Screen Alarms**: Flag important items for alarm-style alerts with looping sound and vibration that wake the screen and break through Quiet Hours or open apps whenever a price or visual change is detected.
 - **Built-In Ad Blocker**: AdGuard & OISD filter lists with cosmetic CSS rules and in-app filter updates.
 - **Material 3 Expressive UI**: Light/Dark espresso & warm cream themes, Dynamic Color support, 10 built-in accent presets plus a custom HSL/Hex accent picker, and in-app Display Size (DPI) scaling.
 - **Multi-Language Support (36 Languages)**: Choose your preferred language during first-run setup or anytime in Settings, with full right-to-left (RTL) layout support.
