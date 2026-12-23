@@ -116,7 +116,14 @@
     "permissions": "Autorizzazioni",
     "aboutTrackUp": "Informazioni su TrackUp",
     "autoCheckUpdates": "Controllo automatico aggiornamenti",
-    "autoCheckUpdatesSubtitle": "Controlla GitHub Releases all'apertura dell'app"
+    "autoCheckUpdatesSubtitle": "Controlla GitHub Releases all'apertura dell'app",
+    "quietHoursSubtitle": "Silenzia tutti gli avvisi dalle $start alle $end",
+    "quietHoursSheetDesc": "Silenzia tutte le notifiche e gli allarmi ad alta priorità in questa fascia oraria.",
+    "quietHoursStart": "Ora di inizio",
+    "quietHoursEnd": "Ora di fine",
+    "saveQuietHours": "Salva ore di silenzio",
+    "quietHoursAllowAlarms": "Consenti allarmi ad alta priorità",
+    "quietHoursAllowAlarmsSubtitle": "Attiva comunque gli allarmi a schermo intero durante le ore di silenzio"
   },
   "permissions": {
     "title": "Autorizzazioni",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Ultimo controllo in background",
     "openSystemSettings": "Apri impostazioni di sistema",
     "alarmsReminders": "Sveglie e promemoria",
-    "alarmsRemindersDesc": "Consente agli articoli prioritari di attivare subito avvisi tipo sveglia, anche durante le ore di silenzio.",
+    "alarmsRemindersDesc": "Consente agli articoli ad alta priorità di attivare subito gli allarmi (rispetta le ore di silenzio).",
     "allowed": "Consentito",
     "openAlarmSettings": "Apri impostazioni sveglie",
     "fullScreenAlarms": "Allarmi a schermo intero",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Sveglia ad alta priorità",
-    "subtitleDefault": "Attiva avviso sveglia e ignora ore di silenzio",
-    "subtitlePrice": "Sveglia al cambio prezzo (ignora ore di silenzio)",
-    "subtitleVisual": "Sveglia su modifica visiva (ignora ore di silenzio)",
+    "subtitleDefault": "Attiva avviso di allarme (rispetta le ore di silenzio)",
+    "subtitlePrice": "Allarme al cambio di prezzo (rispetta le ore di silenzio)",
+    "subtitleVisual": "Allarme per cambio visivo rilevante (rispetta le ore di silenzio)",
     "badge": "Sveglia",
     "permissionSnackBar": "Consenti «Sveglie e promemoria» per TrackUp per ricevere gli avvisi prioritari in modo affidabile."
   },

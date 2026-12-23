@@ -212,6 +212,13 @@ class _Translations$settings$fil extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Tungkol sa TrackUp';
 	@override String get autoCheckUpdates => 'Awtomatikong suriin ang mga update';
 	@override String get autoCheckUpdatesSubtitle => 'Tingnan ang GitHub Releases kapag binuksan ang app';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'I-mute ang lahat ng alerto mula ${start} hanggang ${end}';
+	@override String get quietHoursSheetDesc => 'I-mute ang lahat ng notification at high-priority na alarm sa oras na ito.';
+	@override String get quietHoursStart => 'Oras ng Simula';
+	@override String get quietHoursEnd => 'Oras ng Tapos';
+	@override String get saveQuietHours => 'I-save ang Tahimik na Oras';
+	@override String get quietHoursAllowAlarms => 'Payagan ang High-Priority Alarms';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Magpatunog pa rin ng full-screen alarm sa Tahimik na Oras';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$fil extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Huling Background Check';
 	@override String get openSystemSettings => 'Buksan ang System Settings';
 	@override String get alarmsReminders => 'Mga Alarm at Paalala';
-	@override String get alarmsRemindersDesc => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm kahit nasa Quiet Hours.';
+	@override String get alarmsRemindersDesc => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm (sumusunod sa Tahimik na Oras).';
 	@override String get allowed => 'Pinapayagan';
 	@override String get openAlarmSettings => 'Buksan ang Settings ng Alarm';
 	@override String get fullScreenAlarms => 'Mga Full-Screen na Alarm';
@@ -323,9 +330,9 @@ class _Translations$alarm$fil extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'High-Priority na Alarm';
-	@override String get subtitleDefault => 'Maglabas ng alarm alert at lampasan ang Quiet Hours';
-	@override String get subtitlePrice => 'Alarm kapag nagbago ang presyo (lampas sa Quiet Hours)';
-	@override String get subtitleVisual => 'Alarm sa malaking pagbabago ng larawan (lampas sa Quiet Hours)';
+	@override String get subtitleDefault => 'Maglabas ng alarm alert (sumusunod sa Tahimik na Oras)';
+	@override String get subtitlePrice => 'Alarm kapag nagbago ang presyo (sumusunod sa Tahimik na Oras)';
+	@override String get subtitleVisual => 'Alarm sa malaking pagbabago ng larawan (sumusunod sa Tahimik na Oras)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Payagan ang "Alarms and reminders" para sa TrackUp upang tumunog nang maayos ang mga alarm.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsFil {
 			'settings.aboutTrackUp' => 'Tungkol sa TrackUp',
 			'settings.autoCheckUpdates' => 'Awtomatikong suriin ang mga update',
 			'settings.autoCheckUpdatesSubtitle' => 'Tingnan ang GitHub Releases kapag binuksan ang app',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'I-mute ang lahat ng alerto mula ${start} hanggang ${end}',
+			'settings.quietHoursSheetDesc' => 'I-mute ang lahat ng notification at high-priority na alarm sa oras na ito.',
+			'settings.quietHoursStart' => 'Oras ng Simula',
+			'settings.quietHoursEnd' => 'Oras ng Tapos',
+			'settings.saveQuietHours' => 'I-save ang Tahimik na Oras',
+			'settings.quietHoursAllowAlarms' => 'Payagan ang High-Priority Alarms',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Magpatunog pa rin ng full-screen alarm sa Tahimik na Oras',
 			'permissions.title' => 'Mga Pahintulot',
 			'permissions.refreshStatus' => 'I-refresh ang Status',
 			'permissions.priceDropNotifications' => 'Price Drop Notifications',
@@ -511,7 +525,7 @@ extension on TranslationsFil {
 			'permissions.lastBackgroundSweep' => 'Huling Background Check',
 			'permissions.openSystemSettings' => 'Buksan ang System Settings',
 			'permissions.alarmsReminders' => 'Mga Alarm at Paalala',
-			'permissions.alarmsRemindersDesc' => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm kahit nasa Quiet Hours.',
+			'permissions.alarmsRemindersDesc' => 'Pinapayagan ang mga high-priority item na magpatunog agad ng alarm (sumusunod sa Tahimik na Oras).',
 			'permissions.allowed' => 'Pinapayagan',
 			'permissions.openAlarmSettings' => 'Buksan ang Settings ng Alarm',
 			'permissions.fullScreenAlarms' => 'Mga Full-Screen na Alarm',
@@ -564,9 +578,9 @@ extension on TranslationsFil {
 			'update.cancelDownload' => 'Kanselahin',
 			'update.downloadFailed' => ({required Object error}) => 'Nabigo ang update: ${error}',
 			'alarm.title' => 'High-Priority na Alarm',
-			'alarm.subtitleDefault' => 'Maglabas ng alarm alert at lampasan ang Quiet Hours',
-			'alarm.subtitlePrice' => 'Alarm kapag nagbago ang presyo (lampas sa Quiet Hours)',
-			'alarm.subtitleVisual' => 'Alarm sa malaking pagbabago ng larawan (lampas sa Quiet Hours)',
+			'alarm.subtitleDefault' => 'Maglabas ng alarm alert (sumusunod sa Tahimik na Oras)',
+			'alarm.subtitlePrice' => 'Alarm kapag nagbago ang presyo (sumusunod sa Tahimik na Oras)',
+			'alarm.subtitleVisual' => 'Alarm sa malaking pagbabago ng larawan (sumusunod sa Tahimik na Oras)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Payagan ang "Alarms and reminders" para sa TrackUp upang tumunog nang maayos ang mga alarm.',
 			'visual.pickPrice' => 'Pumili ng Presyo',

@@ -116,7 +116,14 @@
     "permissions": "Permisiuni",
     "aboutTrackUp": "Despre TrackUp",
     "autoCheckUpdates": "Verificare automată a actualizărilor",
-    "autoCheckUpdatesSubtitle": "Verifică GitHub Releases la deschiderea aplicației"
+    "autoCheckUpdatesSubtitle": "Verifică GitHub Releases la deschiderea aplicației",
+    "quietHoursSubtitle": "Dezactivează sunetul tuturor alertelor între $start și $end",
+    "quietHoursSheetDesc": "Dezactivează toate notificările și alarmele de prioritate ridicată în acest interval.",
+    "quietHoursStart": "Ora de început",
+    "quietHoursEnd": "Ora de sfârșit",
+    "saveQuietHours": "Salvează orele de liniște",
+    "quietHoursAllowAlarms": "Permite alarmele de prioritate ridicată",
+    "quietHoursAllowAlarmsSubtitle": "Declanșează alarme pe tot ecranul și în orele de liniște"
   },
   "permissions": {
     "title": "Permisiuni",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Ultima verificare în fundal",
     "openSystemSettings": "Deschide setările de sistem",
     "alarmsReminders": "Alarme și mementouri",
-    "alarmsRemindersDesc": "Permite elementelor prioritare să declanșeze imediat alerte de tip alarmă, chiar și în orele de liniște.",
+    "alarmsRemindersDesc": "Permite articolelor prioritare să declanșeze alarme imediat (respectă orele de liniște).",
     "allowed": "Permis",
     "openAlarmSettings": "Deschide setările alarmelor",
     "fullScreenAlarms": "Alarme pe ecran complet",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarmă de prioritate mare",
-    "subtitleDefault": "Alertă tip alarmă și ocolirea orelor de liniște",
-    "subtitlePrice": "Alarmă la schimbarea prețului (ignoră orele de liniște)",
-    "subtitleVisual": "Alarmă la schimbare vizuală (ignoră orele de liniște)",
+    "subtitleDefault": "Declanșează alertă tip alarmă (respectă orele de liniște)",
+    "subtitlePrice": "Alarmă la schimbarea prețului (respectă orele de liniște)",
+    "subtitleVisual": "Alarmă la schimbare vizuală majoră (respectă orele de liniște)",
     "badge": "Alarmă",
     "permissionSnackBar": "Permite „Alarme și mementouri” pentru TrackUp pentru ca alarmele să sune sigur."
   },

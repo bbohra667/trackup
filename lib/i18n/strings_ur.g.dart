@@ -212,6 +212,13 @@ class _Translations$settings$ur extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp کے بارے میں';
 	@override String get autoCheckUpdates => 'خودکار اپ ڈیٹ چیک';
 	@override String get autoCheckUpdatesSubtitle => 'ایپ کھولنے پر GitHub Releases چیک کریں';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} سے ${end} تک تمام الرٹس خاموش کریں';
+	@override String get quietHoursSheetDesc => 'اس دوران تمام اطلاعات اور اعلی ترجیحی الارم خاموش کریں۔';
+	@override String get quietHoursStart => 'شروع کا وقت';
+	@override String get quietHoursEnd => 'ختم ہونے کا وقت';
+	@override String get saveQuietHours => 'خاموش اوقات محفوظ کریں';
+	@override String get quietHoursAllowAlarms => 'اعلی ترجیحی الارم کی اجازت دیں';
+	@override String get quietHoursAllowAlarmsSubtitle => 'خاموش اوقات کے دوران بھی فل اسکرین الارم بجائیں';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ur extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'آخری پس منظر جانچ';
 	@override String get openSystemSettings => 'سسٹم ترتیبات کھولیں';
 	@override String get alarmsReminders => 'الارم اور ریمائنڈرز';
-	@override String get alarmsRemindersDesc => 'اہم آئٹمز کو خاموش اوقات کے دوران بھی فوری الارم الرٹ بجانے کی اجازت دیتا ہے۔';
+	@override String get alarmsRemindersDesc => 'اعلی ترجیحی آئٹمز کے لیے فوری الارم کی اجازت دیتا ہے (خاموش اوقات کا احترام کرتا ہے)۔';
 	@override String get allowed => 'اجازت ہے';
 	@override String get openAlarmSettings => 'الارم سیٹنگز کھولیں';
 	@override String get fullScreenAlarms => 'فل اسکرین الارمز';
@@ -323,9 +330,9 @@ class _Translations$alarm$ur extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'ہائی پرائیورٹی الارم';
-	@override String get subtitleDefault => 'الارم الرٹ بجائیں اور خاموش اوقات نظر انداز کریں';
-	@override String get subtitlePrice => 'قیمت تبدیل ہونے پر الارم (خاموش اوقات کے بغیر)';
-	@override String get subtitleVisual => 'واضح بصری تبدیلی پر الارم (خاموش اوقات کے بغیر)';
+	@override String get subtitleDefault => 'الارم الرٹ چلائیں (خاموش اوقات کا احترام کرتا ہے)';
+	@override String get subtitlePrice => 'قیمت کی تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)';
+	@override String get subtitleVisual => 'بڑی بصری تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)';
 	@override String get badge => 'الارم';
 	@override String get permissionSnackBar => 'قابل اعتماد الارمز کے لیے TrackUp کو "Alarms and reminders" کی اجازت دیں۔';
 }
@@ -498,6 +505,13 @@ extension on TranslationsUr {
 			'settings.aboutTrackUp' => 'TrackUp کے بارے میں',
 			'settings.autoCheckUpdates' => 'خودکار اپ ڈیٹ چیک',
 			'settings.autoCheckUpdatesSubtitle' => 'ایپ کھولنے پر GitHub Releases چیک کریں',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} سے ${end} تک تمام الرٹس خاموش کریں',
+			'settings.quietHoursSheetDesc' => 'اس دوران تمام اطلاعات اور اعلی ترجیحی الارم خاموش کریں۔',
+			'settings.quietHoursStart' => 'شروع کا وقت',
+			'settings.quietHoursEnd' => 'ختم ہونے کا وقت',
+			'settings.saveQuietHours' => 'خاموش اوقات محفوظ کریں',
+			'settings.quietHoursAllowAlarms' => 'اعلی ترجیحی الارم کی اجازت دیں',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'خاموش اوقات کے دوران بھی فل اسکرین الارم بجائیں',
 			'permissions.title' => 'اجازتیں',
 			'permissions.refreshStatus' => 'صورتحال تازہ کریں',
 			'permissions.priceDropNotifications' => 'قیمت کمی کی اطلاعات',
@@ -511,7 +525,7 @@ extension on TranslationsUr {
 			'permissions.lastBackgroundSweep' => 'آخری پس منظر جانچ',
 			'permissions.openSystemSettings' => 'سسٹم ترتیبات کھولیں',
 			'permissions.alarmsReminders' => 'الارم اور ریمائنڈرز',
-			'permissions.alarmsRemindersDesc' => 'اہم آئٹمز کو خاموش اوقات کے دوران بھی فوری الارم الرٹ بجانے کی اجازت دیتا ہے۔',
+			'permissions.alarmsRemindersDesc' => 'اعلی ترجیحی آئٹمز کے لیے فوری الارم کی اجازت دیتا ہے (خاموش اوقات کا احترام کرتا ہے)۔',
 			'permissions.allowed' => 'اجازت ہے',
 			'permissions.openAlarmSettings' => 'الارم سیٹنگز کھولیں',
 			'permissions.fullScreenAlarms' => 'فل اسکرین الارمز',
@@ -564,9 +578,9 @@ extension on TranslationsUr {
 			'update.cancelDownload' => 'منسوخ کریں',
 			'update.downloadFailed' => ({required Object error}) => 'اپ ڈیٹ ناکام ہوگیا: ${error}',
 			'alarm.title' => 'ہائی پرائیورٹی الارم',
-			'alarm.subtitleDefault' => 'الارم الرٹ بجائیں اور خاموش اوقات نظر انداز کریں',
-			'alarm.subtitlePrice' => 'قیمت تبدیل ہونے پر الارم (خاموش اوقات کے بغیر)',
-			'alarm.subtitleVisual' => 'واضح بصری تبدیلی پر الارم (خاموش اوقات کے بغیر)',
+			'alarm.subtitleDefault' => 'الارم الرٹ چلائیں (خاموش اوقات کا احترام کرتا ہے)',
+			'alarm.subtitlePrice' => 'قیمت کی تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)',
+			'alarm.subtitleVisual' => 'بڑی بصری تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)',
 			'alarm.badge' => 'الارم',
 			'alarm.permissionSnackBar' => 'قابل اعتماد الارمز کے لیے TrackUp کو "Alarms and reminders" کی اجازت دیں۔',
 			'visual.pickPrice' => 'قیمت منتخب کریں',

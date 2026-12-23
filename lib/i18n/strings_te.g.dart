@@ -212,6 +212,13 @@ class _Translations$settings$te extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp గురించి';
 	@override String get autoCheckUpdates => 'అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి';
 	@override String get autoCheckUpdatesSubtitle => 'యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} నుండి ${end} వరకు అన్ని హెచ్చరికలను నిశ్శబ్దం చేయి';
+	@override String get quietHoursSheetDesc => 'ఈ సమయంలో అన్ని నోటిఫికేషన్లు మరియు అధిక-ప్రాధాన్యత అలారాలను మ్యూట్ చేయి.';
+	@override String get quietHoursStart => 'ప్రారంభ సమయం';
+	@override String get quietHoursEnd => 'ముగింపు సమయం';
+	@override String get saveQuietHours => 'నిశ్శబ్ద సమయాన్ని సేవ్ చేయి';
+	@override String get quietHoursAllowAlarms => 'అధిక-ప్రాధాన్యత అలారాలను అనుమతించు';
+	@override String get quietHoursAllowAlarmsSubtitle => 'నిశ్శబ్ద సమయంలో కూడా ఫుల్-స్క్రీన్ అలారాలను మోగించు';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$te extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'చివరి బ్యాక్‌గ్రౌండ్ తనిఖీ';
 	@override String get openSystemSettings => 'సిస్టమ్ సెట్టింగ్‌లు తెరవండి';
 	@override String get alarmsReminders => 'అలారాలు & రిమైండర్లు';
-	@override String get alarmsRemindersDesc => 'నిశ్శబ్ద సమయాల్లోనూ అధిక ప్రాధాన్యత గల ఐటమ్‌లకు వెంటనే అలారం అలర్ట్ ఇవ్వడానికి అనుమతిస్తుంది.';
+	@override String get alarmsRemindersDesc => 'అధిక-ప్రాధాన్యత వస్తువులకు వెంటనే అలారం మోగించడానికి అనుమతిస్తుంది (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది).';
 	@override String get allowed => 'అనుమతించబడింది';
 	@override String get openAlarmSettings => 'అలారం సెట్టింగ్‌లు తెరువు';
 	@override String get fullScreenAlarms => 'ఫుల్-స్క్రీన్ అలారాలు';
@@ -323,9 +330,9 @@ class _Translations$alarm$te extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'అధిక ప్రాధాన్యత అలారం';
-	@override String get subtitleDefault => 'అలారం అలర్ట్ & నిశ్శబ్ద సమయాన్ని దాటవేయి';
-	@override String get subtitlePrice => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)';
-	@override String get subtitleVisual => 'దృశ్య మార్పుపై అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)';
+	@override String get subtitleDefault => 'అలారం హెచ్చరికను మోగించు (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)';
+	@override String get subtitlePrice => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)';
+	@override String get subtitleVisual => 'పెద్ద దృశ్య మార్పులో అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)';
 	@override String get badge => 'అలారం';
 	@override String get permissionSnackBar => 'అలారాలు సరిగ్గా మోగడానికి TrackUp కోసం "Alarms and reminders" అనుమతించండి.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsTe {
 			'settings.aboutTrackUp' => 'TrackUp గురించి',
 			'settings.autoCheckUpdates' => 'అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి',
 			'settings.autoCheckUpdatesSubtitle' => 'యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} నుండి ${end} వరకు అన్ని హెచ్చరికలను నిశ్శబ్దం చేయి',
+			'settings.quietHoursSheetDesc' => 'ఈ సమయంలో అన్ని నోటిఫికేషన్లు మరియు అధిక-ప్రాధాన్యత అలారాలను మ్యూట్ చేయి.',
+			'settings.quietHoursStart' => 'ప్రారంభ సమయం',
+			'settings.quietHoursEnd' => 'ముగింపు సమయం',
+			'settings.saveQuietHours' => 'నిశ్శబ్ద సమయాన్ని సేవ్ చేయి',
+			'settings.quietHoursAllowAlarms' => 'అధిక-ప్రాధాన్యత అలారాలను అనుమతించు',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'నిశ్శబ్ద సమయంలో కూడా ఫుల్-స్క్రీన్ అలారాలను మోగించు',
 			'permissions.title' => 'అనుమతులు',
 			'permissions.refreshStatus' => 'స్థితిని రిఫ్రెష్ చేయండి',
 			'permissions.priceDropNotifications' => 'ధర తగ్గుదల నోటిఫికేషన్లు',
@@ -511,7 +525,7 @@ extension on TranslationsTe {
 			'permissions.lastBackgroundSweep' => 'చివరి బ్యాక్‌గ్రౌండ్ తనిఖీ',
 			'permissions.openSystemSettings' => 'సిస్టమ్ సెట్టింగ్‌లు తెరవండి',
 			'permissions.alarmsReminders' => 'అలారాలు & రిమైండర్లు',
-			'permissions.alarmsRemindersDesc' => 'నిశ్శబ్ద సమయాల్లోనూ అధిక ప్రాధాన్యత గల ఐటమ్‌లకు వెంటనే అలారం అలర్ట్ ఇవ్వడానికి అనుమతిస్తుంది.',
+			'permissions.alarmsRemindersDesc' => 'అధిక-ప్రాధాన్యత వస్తువులకు వెంటనే అలారం మోగించడానికి అనుమతిస్తుంది (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది).',
 			'permissions.allowed' => 'అనుమతించబడింది',
 			'permissions.openAlarmSettings' => 'అలారం సెట్టింగ్‌లు తెరువు',
 			'permissions.fullScreenAlarms' => 'ఫుల్-స్క్రీన్ అలారాలు',
@@ -564,9 +578,9 @@ extension on TranslationsTe {
 			'update.cancelDownload' => 'రద్దు చేయి',
 			'update.downloadFailed' => ({required Object error}) => 'అప్‌డేట్ విఫలమైంది: ${error}',
 			'alarm.title' => 'అధిక ప్రాధాన్యత అలారం',
-			'alarm.subtitleDefault' => 'అలారం అలర్ట్ & నిశ్శబ్ద సమయాన్ని దాటవేయి',
-			'alarm.subtitlePrice' => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)',
-			'alarm.subtitleVisual' => 'దృశ్య మార్పుపై అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)',
+			'alarm.subtitleDefault' => 'అలారం హెచ్చరికను మోగించు (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)',
+			'alarm.subtitlePrice' => 'ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)',
+			'alarm.subtitleVisual' => 'పెద్ద దృశ్య మార్పులో అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)',
 			'alarm.badge' => 'అలారం',
 			'alarm.permissionSnackBar' => 'అలారాలు సరిగ్గా మోగడానికి TrackUp కోసం "Alarms and reminders" అనుమతించండి.',
 			'visual.pickPrice' => 'ధర ఎంచుకోండి',

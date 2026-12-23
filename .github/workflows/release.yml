@@ -269,6 +269,32 @@ jobs:
               text=True,
           )
 
+          def extract_motivation_bullets(body_text: str) -> list[str]:
+              bullets = []
+              in_section = False
+              for raw_line in body_text.splitlines():
+                  stripped = raw_line.strip()
+                  if not in_section:
+                      if re.match(r"^motivational\s+background\s*:$", stripped, re.I):
+                          in_section = True
+                      continue
+                  if not stripped:
+                      if bullets:
+                          break
+                      continue
+                  if re.match(r"^[-*]\s+", stripped):
+                      text = re.sub(r"^[-*]\s+", "", stripped).strip()
+                      if text:
+                          bullets.append(f"  - {text}")
+                  elif re.match(r"^[A-Za-z][A-Za-z\s_-]*:$", stripped):
+                      break
+                  elif bullets:
+                      # Handle wrapped continuation lines cleanly.
+                      bullets[-1] = f"{bullets[-1]} {stripped}"
+                  else:
+                      break
+              return bullets
+
           breaking = []
           features = []
           fixes = []
@@ -280,7 +306,8 @@ jobs:
                   continue
               sha, subj, body = (entry.split("\x1f") + ["", ""])[:3]
               short_sha = sha[:7]
-              line = f"- {subj} (`{short_sha}`)"
+              motivation = extract_motivation_bullets(body)
+              line = "\n".join([f"- {subj} (`{short_sha}`)", *motivation])
               if re.match(r"^[a-z]+(\([^)]+\))?!:", subj) or "BREAKING CHANGE:" in body:
                   breaking.append(line)
               elif re.match(r"^feat(\([^)]+\))?:", subj):

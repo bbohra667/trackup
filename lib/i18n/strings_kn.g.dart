@@ -212,6 +212,13 @@ class _Translations$settings$kn extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp ಬಗ್ಗೆ';
 	@override String get autoCheckUpdates => 'ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ';
 	@override String get autoCheckUpdatesSubtitle => 'ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} ರಿಂದ ${end} ವರೆಗೆ ಎಲ್ಲಾ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮೌನಗೊಳಿಸಿ';
+	@override String get quietHoursSheetDesc => 'ಈ ಅವಧಿಯಲ್ಲಿ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಮೌನಗೊಳಿಸಿ.';
+	@override String get quietHoursStart => 'ಪ್ರಾರಂಭ ಸಮಯ';
+	@override String get quietHoursEnd => 'ಅಂತ್ಯ ಸಮಯ';
+	@override String get saveQuietHours => 'ಶಾಂತ ಸಮಯವನ್ನು ಉಳಿಸಿ';
+	@override String get quietHoursAllowAlarms => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಅನುಮತಿಸಿ';
+	@override String get quietHoursAllowAlarmsSubtitle => 'ಶಾಂತ ಸಮಯದಲ್ಲೂ ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರಂಗಳನ್ನು ಮೊಳಗಿಸಿ';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$kn extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ';
 	@override String get openSystemSettings => 'ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
 	@override String get alarmsReminders => 'ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು';
-	@override String get alarmsRemindersDesc => 'ನಿಶ್ಯಬ್ದ ಸಮಯದಲ್ಲೂ ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ.';
+	@override String get alarmsRemindersDesc => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ).';
 	@override String get allowed => 'ಅನುಮತಿಸಲಾಗಿದೆ';
 	@override String get openAlarmSettings => 'ಅಲಾರಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ';
 	@override String get fullScreenAlarms => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರ್ಮ್‌ಗಳು';
@@ -323,9 +330,9 @@ class _Translations$alarm$kn extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂ';
-	@override String get subtitleDefault => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ & ನಿಶ್ಯಬ್ದ ಸಮಯವನ್ನು ಮೀರಿ';
-	@override String get subtitlePrice => 'ಬೆಲೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)';
-	@override String get subtitleVisual => 'ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)';
+	@override String get subtitleDefault => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)';
+	@override String get subtitlePrice => 'ಬೆಲೆ ಬದಲಾದಾಗ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)';
+	@override String get subtitleVisual => 'ದೊಡ್ಡ ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)';
 	@override String get badge => 'ಅಲಾರಂ';
 	@override String get permissionSnackBar => 'TrackUp ಅಲಾರಂಗಳು ಸರಿಯಾಗಿ ಬಾರಿಸಲು "Alarms and reminders" ಅನುಮತಿ ನೀಡಿ.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsKn {
 			'settings.aboutTrackUp' => 'TrackUp ಬಗ್ಗೆ',
 			'settings.autoCheckUpdates' => 'ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ',
 			'settings.autoCheckUpdatesSubtitle' => 'ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} ರಿಂದ ${end} ವರೆಗೆ ಎಲ್ಲಾ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮೌನಗೊಳಿಸಿ',
+			'settings.quietHoursSheetDesc' => 'ಈ ಅವಧಿಯಲ್ಲಿ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಮೌನಗೊಳಿಸಿ.',
+			'settings.quietHoursStart' => 'ಪ್ರಾರಂಭ ಸಮಯ',
+			'settings.quietHoursEnd' => 'ಅಂತ್ಯ ಸಮಯ',
+			'settings.saveQuietHours' => 'ಶಾಂತ ಸಮಯವನ್ನು ಉಳಿಸಿ',
+			'settings.quietHoursAllowAlarms' => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಅನುಮತಿಸಿ',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'ಶಾಂತ ಸಮಯದಲ್ಲೂ ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರಂಗಳನ್ನು ಮೊಳಗಿಸಿ',
 			'permissions.title' => 'ಅನುಮತಿಗಳು',
 			'permissions.refreshStatus' => 'ಸ್ಥಿತಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ',
 			'permissions.priceDropNotifications' => 'ಬೆಲೆ ಇಳಿಕೆ ಅಧಿಸೂಚನೆಗಳು',
@@ -511,7 +525,7 @@ extension on TranslationsKn {
 			'permissions.lastBackgroundSweep' => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ',
 			'permissions.openSystemSettings' => 'ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
 			'permissions.alarmsReminders' => 'ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು',
-			'permissions.alarmsRemindersDesc' => 'ನಿಶ್ಯಬ್ದ ಸಮಯದಲ್ಲೂ ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ.',
+			'permissions.alarmsRemindersDesc' => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ).',
 			'permissions.allowed' => 'ಅನುಮತಿಸಲಾಗಿದೆ',
 			'permissions.openAlarmSettings' => 'ಅಲಾರಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
 			'permissions.fullScreenAlarms' => 'ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರ್ಮ್‌ಗಳು',
@@ -564,9 +578,9 @@ extension on TranslationsKn {
 			'update.cancelDownload' => 'ರದ್ದುಮಾಡಿ',
 			'update.downloadFailed' => ({required Object error}) => 'ಅಪ್‌ಡೇಟ್ ವಿಫಲವಾಗಿದೆ: ${error}',
 			'alarm.title' => 'ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂ',
-			'alarm.subtitleDefault' => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ & ನಿಶ್ಯಬ್ದ ಸಮಯವನ್ನು ಮೀರಿ',
-			'alarm.subtitlePrice' => 'ಬೆಲೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)',
-			'alarm.subtitleVisual' => 'ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)',
+			'alarm.subtitleDefault' => 'ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)',
+			'alarm.subtitlePrice' => 'ಬೆಲೆ ಬದಲಾದಾಗ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)',
+			'alarm.subtitleVisual' => 'ದೊಡ್ಡ ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)',
 			'alarm.badge' => 'ಅಲಾರಂ',
 			'alarm.permissionSnackBar' => 'TrackUp ಅಲಾರಂಗಳು ಸರಿಯಾಗಿ ಬಾರಿಸಲು "Alarms and reminders" ಅನುಮತಿ ನೀಡಿ.',
 			'visual.pickPrice' => 'ಬೆಲೆ ಆಯ್ಕೆ',

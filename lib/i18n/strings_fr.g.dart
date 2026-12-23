@@ -212,6 +212,13 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get aboutTrackUp => 'À propos de TrackUp';
 	@override String get autoCheckUpdates => 'Vérifier automatiquement les mises à jour';
 	@override String get autoCheckUpdatesSubtitle => 'Consulter GitHub Releases à l\'ouverture de l\'app';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Couper toutes les alertes de ${start} à ${end}';
+	@override String get quietHoursSheetDesc => 'Couper toutes les notifications et alarmes haute priorité pendant cette plage horaire.';
+	@override String get quietHoursStart => 'Heure de début';
+	@override String get quietHoursEnd => 'Heure de fin';
+	@override String get saveQuietHours => 'Enregistrer les heures calmes';
+	@override String get quietHoursAllowAlarms => 'Autoriser les alarmes haute priorité';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Faire sonner les alarmes plein écran pendant les heures calmes';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$fr extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Dernier balayage en arrière-plan';
 	@override String get openSystemSettings => 'Ouvrir les paramètres système';
 	@override String get alarmsReminders => 'Alarmes et rappels';
-	@override String get alarmsRemindersDesc => 'Permet aux éléments prioritaires d\'envoyer des alertes type alarme immédiatement, même pendant les heures calmes.';
+	@override String get alarmsRemindersDesc => 'Permet aux articles haute priorité de déclencher immédiatement une alarme (respecte les heures calmes).';
 	@override String get allowed => 'Autorisé';
 	@override String get openAlarmSettings => 'Ouvrir les paramètres d\'alarme';
 	@override String get fullScreenAlarms => 'Alarmes plein écran';
@@ -323,9 +330,9 @@ class _Translations$alarm$fr extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarme haute priorité';
-	@override String get subtitleDefault => 'Alerte type alarme et contournement des heures calmes';
-	@override String get subtitlePrice => 'Alarme sur changement de prix (ignore les heures calmes)';
-	@override String get subtitleVisual => 'Alarme sur changement visuel (ignore les heures calmes)';
+	@override String get subtitleDefault => 'Déclencher une alerte d\'alarme (respecte les heures calmes)';
+	@override String get subtitlePrice => 'Alarme lors d\'un changement de prix (respecte les heures calmes)';
+	@override String get subtitleVisual => 'Alarme lors d\'un changement visuel important (respecte les heures calmes)';
 	@override String get badge => 'Alarme';
 	@override String get permissionSnackBar => 'Autorisez « Alarmes et rappels » pour TrackUp afin que les alarmes prioritaires sonnent de manière fiable.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsFr {
 			'settings.aboutTrackUp' => 'À propos de TrackUp',
 			'settings.autoCheckUpdates' => 'Vérifier automatiquement les mises à jour',
 			'settings.autoCheckUpdatesSubtitle' => 'Consulter GitHub Releases à l\'ouverture de l\'app',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Couper toutes les alertes de ${start} à ${end}',
+			'settings.quietHoursSheetDesc' => 'Couper toutes les notifications et alarmes haute priorité pendant cette plage horaire.',
+			'settings.quietHoursStart' => 'Heure de début',
+			'settings.quietHoursEnd' => 'Heure de fin',
+			'settings.saveQuietHours' => 'Enregistrer les heures calmes',
+			'settings.quietHoursAllowAlarms' => 'Autoriser les alarmes haute priorité',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Faire sonner les alarmes plein écran pendant les heures calmes',
 			'permissions.title' => 'Autorisations',
 			'permissions.refreshStatus' => 'Actualiser',
 			'permissions.priceDropNotifications' => 'Notifications de baisse de prix',
@@ -511,7 +525,7 @@ extension on TranslationsFr {
 			'permissions.lastBackgroundSweep' => 'Dernier balayage en arrière-plan',
 			'permissions.openSystemSettings' => 'Ouvrir les paramètres système',
 			'permissions.alarmsReminders' => 'Alarmes et rappels',
-			'permissions.alarmsRemindersDesc' => 'Permet aux éléments prioritaires d\'envoyer des alertes type alarme immédiatement, même pendant les heures calmes.',
+			'permissions.alarmsRemindersDesc' => 'Permet aux articles haute priorité de déclencher immédiatement une alarme (respecte les heures calmes).',
 			'permissions.allowed' => 'Autorisé',
 			'permissions.openAlarmSettings' => 'Ouvrir les paramètres d\'alarme',
 			'permissions.fullScreenAlarms' => 'Alarmes plein écran',
@@ -564,9 +578,9 @@ extension on TranslationsFr {
 			'update.cancelDownload' => 'Annuler',
 			'update.downloadFailed' => ({required Object error}) => 'Échec de la mise à jour : ${error}',
 			'alarm.title' => 'Alarme haute priorité',
-			'alarm.subtitleDefault' => 'Alerte type alarme et contournement des heures calmes',
-			'alarm.subtitlePrice' => 'Alarme sur changement de prix (ignore les heures calmes)',
-			'alarm.subtitleVisual' => 'Alarme sur changement visuel (ignore les heures calmes)',
+			'alarm.subtitleDefault' => 'Déclencher une alerte d\'alarme (respecte les heures calmes)',
+			'alarm.subtitlePrice' => 'Alarme lors d\'un changement de prix (respecte les heures calmes)',
+			'alarm.subtitleVisual' => 'Alarme lors d\'un changement visuel important (respecte les heures calmes)',
 			'alarm.badge' => 'Alarme',
 			'alarm.permissionSnackBar' => 'Autorisez « Alarmes et rappels » pour TrackUp afin que les alarmes prioritaires sonnent de manière fiable.',
 			'visual.pickPrice' => 'Choisir le prix',

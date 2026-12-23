@@ -212,6 +212,13 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Om TrackUp';
 	@override String get autoCheckUpdates => 'Sök efter uppdateringar automatiskt';
 	@override String get autoCheckUpdatesSubtitle => 'Kontrollera GitHub Releases när appen öppnas';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Tysta alla aviseringar från ${start} till ${end}';
+	@override String get quietHoursSheetDesc => 'Tysta alla aviseringar och högprioriterade larm under detta intervall.';
+	@override String get quietHoursStart => 'Starttid';
+	@override String get quietHoursEnd => 'Sluttid';
+	@override String get saveQuietHours => 'Spara tysta timmar';
+	@override String get quietHoursAllowAlarms => 'Tillåt högprioriterade larm';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Låt helskärmslarm ljuda även under tysta timmar';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$sv extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Senaste bakgrundskontroll';
 	@override String get openSystemSettings => 'Öppna systeminställningar';
 	@override String get alarmsReminders => 'Alarm & påminnelser';
-	@override String get alarmsRemindersDesc => 'Låter prioriterade poster utlösa larmliknande aviseringar direkt, även under tysta timmar.';
+	@override String get alarmsRemindersDesc => 'Låter högprioriterade objekt utlösa larm omedelbart (respekterar tysta timmar).';
 	@override String get allowed => 'Tillåtet';
 	@override String get openAlarmSettings => 'Öppna larminställningar';
 	@override String get fullScreenAlarms => 'Helskärmslarm';
@@ -323,9 +330,9 @@ class _Translations$alarm$sv extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Högprioriterat alarm';
-	@override String get subtitleDefault => 'Larmliknande avisering som kringgår tysta timmar';
-	@override String get subtitlePrice => 'Alarm vid prisändring (kringgår tysta timmar)';
-	@override String get subtitleVisual => 'Alarm vid visuell ändring (kringgår tysta timmar)';
+	@override String get subtitleDefault => 'Utlös larmavisering (respekterar tysta timmar)';
+	@override String get subtitlePrice => 'Larm vid prisändring (respekterar tysta timmar)';
+	@override String get subtitleVisual => 'Larm vid stor visuell ändring (respekterar tysta timmar)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Tillåt ”Alarm och påminnelser” för TrackUp så att prioriterade alarm ringer tillförlitligt.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsSv {
 			'settings.aboutTrackUp' => 'Om TrackUp',
 			'settings.autoCheckUpdates' => 'Sök efter uppdateringar automatiskt',
 			'settings.autoCheckUpdatesSubtitle' => 'Kontrollera GitHub Releases när appen öppnas',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Tysta alla aviseringar från ${start} till ${end}',
+			'settings.quietHoursSheetDesc' => 'Tysta alla aviseringar och högprioriterade larm under detta intervall.',
+			'settings.quietHoursStart' => 'Starttid',
+			'settings.quietHoursEnd' => 'Sluttid',
+			'settings.saveQuietHours' => 'Spara tysta timmar',
+			'settings.quietHoursAllowAlarms' => 'Tillåt högprioriterade larm',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Låt helskärmslarm ljuda även under tysta timmar',
 			'permissions.title' => 'Behörigheter',
 			'permissions.refreshStatus' => 'Uppdatera status',
 			'permissions.priceDropNotifications' => 'Prissänkningsnotiser',
@@ -511,7 +525,7 @@ extension on TranslationsSv {
 			'permissions.lastBackgroundSweep' => 'Senaste bakgrundskontroll',
 			'permissions.openSystemSettings' => 'Öppna systeminställningar',
 			'permissions.alarmsReminders' => 'Alarm & påminnelser',
-			'permissions.alarmsRemindersDesc' => 'Låter prioriterade poster utlösa larmliknande aviseringar direkt, även under tysta timmar.',
+			'permissions.alarmsRemindersDesc' => 'Låter högprioriterade objekt utlösa larm omedelbart (respekterar tysta timmar).',
 			'permissions.allowed' => 'Tillåtet',
 			'permissions.openAlarmSettings' => 'Öppna larminställningar',
 			'permissions.fullScreenAlarms' => 'Helskärmslarm',
@@ -564,9 +578,9 @@ extension on TranslationsSv {
 			'update.cancelDownload' => 'Avbryt',
 			'update.downloadFailed' => ({required Object error}) => 'Uppdateringen misslyckades: ${error}',
 			'alarm.title' => 'Högprioriterat alarm',
-			'alarm.subtitleDefault' => 'Larmliknande avisering som kringgår tysta timmar',
-			'alarm.subtitlePrice' => 'Alarm vid prisändring (kringgår tysta timmar)',
-			'alarm.subtitleVisual' => 'Alarm vid visuell ändring (kringgår tysta timmar)',
+			'alarm.subtitleDefault' => 'Utlös larmavisering (respekterar tysta timmar)',
+			'alarm.subtitlePrice' => 'Larm vid prisändring (respekterar tysta timmar)',
+			'alarm.subtitleVisual' => 'Larm vid stor visuell ändring (respekterar tysta timmar)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Tillåt ”Alarm och påminnelser” för TrackUp så att prioriterade alarm ringer tillförlitligt.',
 			'visual.pickPrice' => 'Välj pris',

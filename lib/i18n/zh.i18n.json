@@ -116,7 +116,14 @@
     "permissions": "权限",
     "aboutTrackUp": "关于 TrackUp",
     "autoCheckUpdates": "自动检查更新",
-    "autoCheckUpdatesSubtitle": "打开应用时检查 GitHub Releases"
+    "autoCheckUpdatesSubtitle": "打开应用时检查 GitHub Releases",
+    "quietHoursSubtitle": "在 $start 至 $end 期间静音所有提醒",
+    "quietHoursSheetDesc": "在此时间段内静音所有通知和高优先级闹钟。",
+    "quietHoursStart": "开始时间",
+    "quietHoursEnd": "结束时间",
+    "saveQuietHours": "保存勿扰时段",
+    "quietHoursAllowAlarms": "允许高优先级闹钟",
+    "quietHoursAllowAlarmsSubtitle": "在勿扰时段内仍响起全屏闹钟"
   },
   "permissions": {
     "title": "权限",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "上次后台巡检",
     "openSystemSettings": "打开系统设置",
     "alarmsReminders": "闹钟与提醒",
-    "alarmsRemindersDesc": "允许高优先级项目在免打扰时段内也能立即发出闹钟式提醒。",
+    "alarmsRemindersDesc": "允许高优先级商品立即触发闹钟提醒（遵守勿扰时段）。",
     "allowed": "已允许",
     "openAlarmSettings": "打开闹钟设置",
     "fullScreenAlarms": "全屏闹钟提醒",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "高优先级闹钟",
-    "subtitleDefault": "发出闹钟式提醒并绕过免打扰时段",
-    "subtitlePrice": "价格变化时闹钟提醒（绕过免打扰）",
-    "subtitleVisual": "画面明显变化时闹钟提醒（绕过免打扰）",
+    "subtitleDefault": "触发闹钟样式提醒（遵守勿扰时段）",
+    "subtitlePrice": "价格变化时闹钟提醒（遵守勿扰时段）",
+    "subtitleVisual": "画面大幅变化时闹钟提醒（遵守勿扰时段）",
     "badge": "闹钟",
     "permissionSnackBar": "请为 TrackUp 开启“闹钟和提醒”权限，以确保高优先级闹钟可靠响铃。"
   },

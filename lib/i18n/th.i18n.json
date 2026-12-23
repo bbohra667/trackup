@@ -116,7 +116,14 @@
     "permissions": "สิทธิ์การใช้งาน",
     "aboutTrackUp": "เกี่ยวกับ TrackUp",
     "autoCheckUpdates": "ตรวจสอบอัปเดตอัตโนมัติ",
-    "autoCheckUpdatesSubtitle": "ตรวจสอบ GitHub Releases เมื่อเปิดแอป"
+    "autoCheckUpdatesSubtitle": "ตรวจสอบ GitHub Releases เมื่อเปิดแอป",
+    "quietHoursSubtitle": "ปิดเสียงการแจ้งเตือนทั้งหมดตั้งแต่ $start ถึง $end",
+    "quietHoursSheetDesc": "ปิดเสียงการแจ้งเตือนและการปลุกความสำคัญสูงทั้งหมดในช่วงเวลานี้",
+    "quietHoursStart": "เวลาเริ่มต้น",
+    "quietHoursEnd": "เวลาสิ้นสุด",
+    "saveQuietHours": "บันทึกช่วงเวลาเงียบ",
+    "quietHoursAllowAlarms": "อนุญาตนาฬิกาปลุกความสำคัญสูง",
+    "quietHoursAllowAlarmsSubtitle": "ยังคงส่งเสียงปลุกเต็มหน้าจอในช่วงเวลาเงียบ"
   },
   "permissions": {
     "title": "สิทธิ์การใช้งาน",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "การตรวจเบื้องหลังล่าสุด",
     "openSystemSettings": "เปิดการตั้งค่าระบบ",
     "alarmsReminders": "นาฬิกาปลุกและการแจ้งเตือน",
-    "alarmsRemindersDesc": "อนุญาตให้รายการสำคัญแจ้งเตือนแบบปลุกได้ทันที แม้ในช่วงเวลาเงียบ",
+    "alarmsRemindersDesc": "อนุญาตให้รายการสำคัญแจ้งเตือนแบบนาฬิกาปลุกทันที (เคารพช่วงเวลาเงียบ)",
     "allowed": "อนุญาตแล้ว",
     "openAlarmSettings": "เปิดการตั้งค่าน้ำเสียงปลุก",
     "fullScreenAlarms": "การแจ้งเตือนแบบเต็มหน้าจอ",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "นาฬิกาปลุกความสำคัญสูง",
-    "subtitleDefault": "แจ้งเตือนแบบปลุกและข้ามเวลาเงียบ",
-    "subtitlePrice": "ปลุกเมื่อราคาเปลี่ยน (ข้ามเวลาเงียบ)",
-    "subtitleVisual": "ปลุกเมื่อภาพเปลี่ยนชัดเจน (ข้ามเวลาเงียบ)",
+    "subtitleDefault": "แจ้งเตือนแบบนาฬิกาปลุก (เคารพช่วงเวลาเงียบ)",
+    "subtitlePrice": "ปลุกเมื่อราคาเปลี่ยนแปลง (เคารพช่วงเวลาเงียบ)",
+    "subtitleVisual": "ปลุกเมื่อมีการเปลี่ยนแปลงภาพชัดเจน (เคารพช่วงเวลาเงียบ)",
     "badge": "ปลุก",
     "permissionSnackBar": "อนุญาต \"นาฬิกาปลุกและการเตือนความจำ\" สำหรับ TrackUp เพื่อให้ปลุกได้อย่างแม่นยำ"
   },

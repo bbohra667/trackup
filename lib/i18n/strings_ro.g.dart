@@ -212,6 +212,13 @@ class _Translations$settings$ro extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Despre TrackUp';
 	@override String get autoCheckUpdates => 'Verificare automată a actualizărilor';
 	@override String get autoCheckUpdatesSubtitle => 'Verifică GitHub Releases la deschiderea aplicației';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Dezactivează sunetul tuturor alertelor între ${start} și ${end}';
+	@override String get quietHoursSheetDesc => 'Dezactivează toate notificările și alarmele de prioritate ridicată în acest interval.';
+	@override String get quietHoursStart => 'Ora de început';
+	@override String get quietHoursEnd => 'Ora de sfârșit';
+	@override String get saveQuietHours => 'Salvează orele de liniște';
+	@override String get quietHoursAllowAlarms => 'Permite alarmele de prioritate ridicată';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Declanșează alarme pe tot ecranul și în orele de liniște';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ro extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Ultima verificare în fundal';
 	@override String get openSystemSettings => 'Deschide setările de sistem';
 	@override String get alarmsReminders => 'Alarme și mementouri';
-	@override String get alarmsRemindersDesc => 'Permite elementelor prioritare să declanșeze imediat alerte de tip alarmă, chiar și în orele de liniște.';
+	@override String get alarmsRemindersDesc => 'Permite articolelor prioritare să declanșeze alarme imediat (respectă orele de liniște).';
 	@override String get allowed => 'Permis';
 	@override String get openAlarmSettings => 'Deschide setările alarmelor';
 	@override String get fullScreenAlarms => 'Alarme pe ecran complet';
@@ -323,9 +330,9 @@ class _Translations$alarm$ro extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarmă de prioritate mare';
-	@override String get subtitleDefault => 'Alertă tip alarmă și ocolirea orelor de liniște';
-	@override String get subtitlePrice => 'Alarmă la schimbarea prețului (ignoră orele de liniște)';
-	@override String get subtitleVisual => 'Alarmă la schimbare vizuală (ignoră orele de liniște)';
+	@override String get subtitleDefault => 'Declanșează alertă tip alarmă (respectă orele de liniște)';
+	@override String get subtitlePrice => 'Alarmă la schimbarea prețului (respectă orele de liniște)';
+	@override String get subtitleVisual => 'Alarmă la schimbare vizuală majoră (respectă orele de liniște)';
 	@override String get badge => 'Alarmă';
 	@override String get permissionSnackBar => 'Permite „Alarme și mementouri” pentru TrackUp pentru ca alarmele să sune sigur.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsRo {
 			'settings.aboutTrackUp' => 'Despre TrackUp',
 			'settings.autoCheckUpdates' => 'Verificare automată a actualizărilor',
 			'settings.autoCheckUpdatesSubtitle' => 'Verifică GitHub Releases la deschiderea aplicației',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Dezactivează sunetul tuturor alertelor între ${start} și ${end}',
+			'settings.quietHoursSheetDesc' => 'Dezactivează toate notificările și alarmele de prioritate ridicată în acest interval.',
+			'settings.quietHoursStart' => 'Ora de început',
+			'settings.quietHoursEnd' => 'Ora de sfârșit',
+			'settings.saveQuietHours' => 'Salvează orele de liniște',
+			'settings.quietHoursAllowAlarms' => 'Permite alarmele de prioritate ridicată',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Declanșează alarme pe tot ecranul și în orele de liniște',
 			'permissions.title' => 'Permisiuni',
 			'permissions.refreshStatus' => 'Reîmprospătează starea',
 			'permissions.priceDropNotifications' => 'Notificări de scădere a prețului',
@@ -511,7 +525,7 @@ extension on TranslationsRo {
 			'permissions.lastBackgroundSweep' => 'Ultima verificare în fundal',
 			'permissions.openSystemSettings' => 'Deschide setările de sistem',
 			'permissions.alarmsReminders' => 'Alarme și mementouri',
-			'permissions.alarmsRemindersDesc' => 'Permite elementelor prioritare să declanșeze imediat alerte de tip alarmă, chiar și în orele de liniște.',
+			'permissions.alarmsRemindersDesc' => 'Permite articolelor prioritare să declanșeze alarme imediat (respectă orele de liniște).',
 			'permissions.allowed' => 'Permis',
 			'permissions.openAlarmSettings' => 'Deschide setările alarmelor',
 			'permissions.fullScreenAlarms' => 'Alarme pe ecran complet',
@@ -564,9 +578,9 @@ extension on TranslationsRo {
 			'update.cancelDownload' => 'Anulează',
 			'update.downloadFailed' => ({required Object error}) => 'Actualizarea a eșuat: ${error}',
 			'alarm.title' => 'Alarmă de prioritate mare',
-			'alarm.subtitleDefault' => 'Alertă tip alarmă și ocolirea orelor de liniște',
-			'alarm.subtitlePrice' => 'Alarmă la schimbarea prețului (ignoră orele de liniște)',
-			'alarm.subtitleVisual' => 'Alarmă la schimbare vizuală (ignoră orele de liniște)',
+			'alarm.subtitleDefault' => 'Declanșează alertă tip alarmă (respectă orele de liniște)',
+			'alarm.subtitlePrice' => 'Alarmă la schimbarea prețului (respectă orele de liniște)',
+			'alarm.subtitleVisual' => 'Alarmă la schimbare vizuală majoră (respectă orele de liniște)',
 			'alarm.badge' => 'Alarmă',
 			'alarm.permissionSnackBar' => 'Permite „Alarme și mementouri” pentru TrackUp pentru ca alarmele să sune sigur.',
 			'visual.pickPrice' => 'Alege prețul',

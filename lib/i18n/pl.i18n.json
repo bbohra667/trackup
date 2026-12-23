@@ -116,7 +116,14 @@
     "permissions": "Uprawnienia",
     "aboutTrackUp": "O TrackUp",
     "autoCheckUpdates": "Automatycznie sprawdzaj aktualizacje",
-    "autoCheckUpdatesSubtitle": "Sprawdzaj GitHub Releases przy otwarciu aplikacji"
+    "autoCheckUpdatesSubtitle": "Sprawdzaj GitHub Releases przy otwarciu aplikacji",
+    "quietHoursSubtitle": "Wycisz wszystkie alerty od $start do $end",
+    "quietHoursSheetDesc": "Wycisz wszystkie powiadomienia i alarmy o wysokim priorytecie w tym przedziale.",
+    "quietHoursStart": "Godzina rozpoczęcia",
+    "quietHoursEnd": "Godzina zakończenia",
+    "saveQuietHours": "Zapisz godziny ciszy",
+    "quietHoursAllowAlarms": "Zezwalaj na alarmy o wysokim priorytecie",
+    "quietHoursAllowAlarmsSubtitle": "Odtwarzaj pełnoekranowe alarmy również w godzinach ciszy"
   },
   "permissions": {
     "title": "Uprawnienia",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Ostatnie sprawdzenie w tle",
     "openSystemSettings": "Otwórz ustawienia systemu",
     "alarmsReminders": "Alarmy i przypomnienia",
-    "alarmsRemindersDesc": "Pozwala priorytetowym elementom natychmiast uruchamiać powiadomienia alarmowe, nawet w godzinach ciszy.",
+    "alarmsRemindersDesc": "Pozwala elementom o wysokim priorytecie uruchamiać alarmy (respektuje godziny ciszy).",
     "allowed": "Dozwolone",
     "openAlarmSettings": "Otwórz ustawienia alarmów",
     "fullScreenAlarms": "Alarmy pełnoekranowe",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarm wysokiego priorytetu",
-    "subtitleDefault": "Powiadomienie alarmowe z pominięciem godzin ciszy",
-    "subtitlePrice": "Alarm przy zmianie ceny (pomija godziny ciszy)",
-    "subtitleVisual": "Alarm przy zmianie wizualnej (pomija godziny ciszy)",
+    "subtitleDefault": "Uruchom alarm (respektuje godziny ciszy)",
+    "subtitlePrice": "Alarm przy zmianie ceny (respektuje godziny ciszy)",
+    "subtitleVisual": "Alarm przy istotnej zmianie wizualnej (respektuje godziny ciszy)",
     "badge": "Alarm",
     "permissionSnackBar": "Zezwól TrackUp na „Alarmy i przypomnienia”, aby alarmy działały niezawodnie."
   },

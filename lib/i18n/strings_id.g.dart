@@ -212,6 +212,13 @@ class _Translations$settings$id extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Tentang TrackUp';
 	@override String get autoCheckUpdates => 'Periksa Pembaruan Otomatis';
 	@override String get autoCheckUpdatesSubtitle => 'Periksa GitHub Releases saat membuka aplikasi';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Senyapkan semua peringatan dari ${start} hingga ${end}';
+	@override String get quietHoursSheetDesc => 'Bisukan semua notifikasi dan alarm prioritas tinggi selama rentang waktu ini.';
+	@override String get quietHoursStart => 'Waktu Mulai';
+	@override String get quietHoursEnd => 'Waktu Selesai';
+	@override String get saveQuietHours => 'Simpan Jam Tenang';
+	@override String get quietHoursAllowAlarms => 'Izinkan Alarm Prioritas Tinggi';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Tetap bunyikan alarm layar penuh selama Jam Tenang';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$id extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Pemeriksaan Latar Terakhir';
 	@override String get openSystemSettings => 'Buka Pengaturan Sistem';
 	@override String get alarmsReminders => 'Alarm & Pengingat';
-	@override String get alarmsRemindersDesc => 'Memungkinkan item prioritas tinggi membunyikan peringatan alarm segera, bahkan saat Jam Tenang.';
+	@override String get alarmsRemindersDesc => 'Izinkan item prioritas tinggi memicu alarm seketika (mematuhi Jam Tenang).';
 	@override String get allowed => 'Diizinkan';
 	@override String get openAlarmSettings => 'Buka Setelan Alarm';
 	@override String get fullScreenAlarms => 'Alarm Layar Penuh';
@@ -323,9 +330,9 @@ class _Translations$alarm$id extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarm Prioritas Tinggi';
-	@override String get subtitleDefault => 'Bunyikan alarm & lewati Jam Tenang';
-	@override String get subtitlePrice => 'Alarm saat harga berubah (lewati Jam Tenang)';
-	@override String get subtitleVisual => 'Alarm saat perubahan visual signifikan (lewati Jam Tenang)';
+	@override String get subtitleDefault => 'Picu peringatan alarm (mematuhi Jam Tenang)';
+	@override String get subtitlePrice => 'Alarm saat harga berubah (mematuhi Jam Tenang)';
+	@override String get subtitleVisual => 'Alarm saat perubahan visual signifikan (mematuhi Jam Tenang)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Izinkan "Alarm dan pengingat" untuk TrackUp agar alarm prioritas tinggi berbunyi andal.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsId {
 			'settings.aboutTrackUp' => 'Tentang TrackUp',
 			'settings.autoCheckUpdates' => 'Periksa Pembaruan Otomatis',
 			'settings.autoCheckUpdatesSubtitle' => 'Periksa GitHub Releases saat membuka aplikasi',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Senyapkan semua peringatan dari ${start} hingga ${end}',
+			'settings.quietHoursSheetDesc' => 'Bisukan semua notifikasi dan alarm prioritas tinggi selama rentang waktu ini.',
+			'settings.quietHoursStart' => 'Waktu Mulai',
+			'settings.quietHoursEnd' => 'Waktu Selesai',
+			'settings.saveQuietHours' => 'Simpan Jam Tenang',
+			'settings.quietHoursAllowAlarms' => 'Izinkan Alarm Prioritas Tinggi',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Tetap bunyikan alarm layar penuh selama Jam Tenang',
 			'permissions.title' => 'Izin',
 			'permissions.refreshStatus' => 'Segarkan Status',
 			'permissions.priceDropNotifications' => 'Notifikasi Penurunan Harga',
@@ -511,7 +525,7 @@ extension on TranslationsId {
 			'permissions.lastBackgroundSweep' => 'Pemeriksaan Latar Terakhir',
 			'permissions.openSystemSettings' => 'Buka Pengaturan Sistem',
 			'permissions.alarmsReminders' => 'Alarm & Pengingat',
-			'permissions.alarmsRemindersDesc' => 'Memungkinkan item prioritas tinggi membunyikan peringatan alarm segera, bahkan saat Jam Tenang.',
+			'permissions.alarmsRemindersDesc' => 'Izinkan item prioritas tinggi memicu alarm seketika (mematuhi Jam Tenang).',
 			'permissions.allowed' => 'Diizinkan',
 			'permissions.openAlarmSettings' => 'Buka Setelan Alarm',
 			'permissions.fullScreenAlarms' => 'Alarm Layar Penuh',
@@ -564,9 +578,9 @@ extension on TranslationsId {
 			'update.cancelDownload' => 'Batal',
 			'update.downloadFailed' => ({required Object error}) => 'Pembaruan gagal: ${error}',
 			'alarm.title' => 'Alarm Prioritas Tinggi',
-			'alarm.subtitleDefault' => 'Bunyikan alarm & lewati Jam Tenang',
-			'alarm.subtitlePrice' => 'Alarm saat harga berubah (lewati Jam Tenang)',
-			'alarm.subtitleVisual' => 'Alarm saat perubahan visual signifikan (lewati Jam Tenang)',
+			'alarm.subtitleDefault' => 'Picu peringatan alarm (mematuhi Jam Tenang)',
+			'alarm.subtitlePrice' => 'Alarm saat harga berubah (mematuhi Jam Tenang)',
+			'alarm.subtitleVisual' => 'Alarm saat perubahan visual signifikan (mematuhi Jam Tenang)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Izinkan "Alarm dan pengingat" untuk TrackUp agar alarm prioritas tinggi berbunyi andal.',
 			'visual.pickPrice' => 'Pilih Harga',

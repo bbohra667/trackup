@@ -116,7 +116,14 @@
     "permissions": "Izin",
     "aboutTrackUp": "Tentang TrackUp",
     "autoCheckUpdates": "Periksa Pembaruan Otomatis",
-    "autoCheckUpdatesSubtitle": "Periksa GitHub Releases saat membuka aplikasi"
+    "autoCheckUpdatesSubtitle": "Periksa GitHub Releases saat membuka aplikasi",
+    "quietHoursSubtitle": "Senyapkan semua peringatan dari $start hingga $end",
+    "quietHoursSheetDesc": "Bisukan semua notifikasi dan alarm prioritas tinggi selama rentang waktu ini.",
+    "quietHoursStart": "Waktu Mulai",
+    "quietHoursEnd": "Waktu Selesai",
+    "saveQuietHours": "Simpan Jam Tenang",
+    "quietHoursAllowAlarms": "Izinkan Alarm Prioritas Tinggi",
+    "quietHoursAllowAlarmsSubtitle": "Tetap bunyikan alarm layar penuh selama Jam Tenang"
   },
   "permissions": {
     "title": "Izin",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Pemeriksaan Latar Terakhir",
     "openSystemSettings": "Buka Pengaturan Sistem",
     "alarmsReminders": "Alarm & Pengingat",
-    "alarmsRemindersDesc": "Memungkinkan item prioritas tinggi membunyikan peringatan alarm segera, bahkan saat Jam Tenang.",
+    "alarmsRemindersDesc": "Izinkan item prioritas tinggi memicu alarm seketika (mematuhi Jam Tenang).",
     "allowed": "Diizinkan",
     "openAlarmSettings": "Buka Setelan Alarm",
     "fullScreenAlarms": "Alarm Layar Penuh",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarm Prioritas Tinggi",
-    "subtitleDefault": "Bunyikan alarm & lewati Jam Tenang",
-    "subtitlePrice": "Alarm saat harga berubah (lewati Jam Tenang)",
-    "subtitleVisual": "Alarm saat perubahan visual signifikan (lewati Jam Tenang)",
+    "subtitleDefault": "Picu peringatan alarm (mematuhi Jam Tenang)",
+    "subtitlePrice": "Alarm saat harga berubah (mematuhi Jam Tenang)",
+    "subtitleVisual": "Alarm saat perubahan visual signifikan (mematuhi Jam Tenang)",
     "badge": "Alarm",
     "permissionSnackBar": "Izinkan \"Alarm dan pengingat\" untuk TrackUp agar alarm prioritas tinggi berbunyi andal."
   },

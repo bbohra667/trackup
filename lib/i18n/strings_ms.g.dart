@@ -212,6 +212,13 @@ class _Translations$settings$ms extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Perihal TrackUp';
 	@override String get autoCheckUpdates => 'Semak Kemas Kini Secara Automatik';
 	@override String get autoCheckUpdatesSubtitle => 'Semak GitHub Releases apabila membuka aplikasi';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Senyapkan semua amaran dari ${start} hingga ${end}';
+	@override String get quietHoursSheetDesc => 'Senyapkan semua pemberitahuan dan penggera keutamaan tinggi dalam tempoh ini.';
+	@override String get quietHoursStart => 'Masa Mula';
+	@override String get quietHoursEnd => 'Masa Tamat';
+	@override String get saveQuietHours => 'Simpan Waktu Senyap';
+	@override String get quietHoursAllowAlarms => 'Benarkan Penggera Keutamaan Tinggi';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Tetap bunyikan penggera skrin penuh semasa Waktu Senyap';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ms extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Semakan Latar Belakang Terakhir';
 	@override String get openSystemSettings => 'Buka Tetapan Sistem';
 	@override String get alarmsReminders => 'Penggera & Peringatan';
-	@override String get alarmsRemindersDesc => 'Membolehkan item keutamaan tinggi membunyikan amaran penggera serta-merta walaupun semasa Waktu Senyap.';
+	@override String get alarmsRemindersDesc => 'Membenarkan item keutamaan tinggi mencetuskan penggera serta-merta (mematuhi Waktu Senyap).';
 	@override String get allowed => 'Dibenarkan';
 	@override String get openAlarmSettings => 'Buka Tetapan Penggera';
 	@override String get fullScreenAlarms => 'Penggera Skrin Penuh';
@@ -323,9 +330,9 @@ class _Translations$alarm$ms extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Penggera Keutamaan Tinggi';
-	@override String get subtitleDefault => 'Mainkan amaran penggera & abaikan Waktu Senyap';
-	@override String get subtitlePrice => 'Penggera apabila harga berubah (abaikan Waktu Senyap)';
-	@override String get subtitleVisual => 'Penggera pada perubahan visual ketara (abaikan Waktu Senyap)';
+	@override String get subtitleDefault => 'Cetuskan amaran penggera (mematuhi Waktu Senyap)';
+	@override String get subtitlePrice => 'Penggera apabila harga berubah (mematuhi Waktu Senyap)';
+	@override String get subtitleVisual => 'Penggera apabila perubahan visual ketara (mematuhi Waktu Senyap)';
 	@override String get badge => 'Penggera';
 	@override String get permissionSnackBar => 'Benarkan "Penggera dan peringatan" untuk TrackUp supaya penggera keutamaan tinggi berfungsi dengan lancar.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsMs {
 			'settings.aboutTrackUp' => 'Perihal TrackUp',
 			'settings.autoCheckUpdates' => 'Semak Kemas Kini Secara Automatik',
 			'settings.autoCheckUpdatesSubtitle' => 'Semak GitHub Releases apabila membuka aplikasi',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Senyapkan semua amaran dari ${start} hingga ${end}',
+			'settings.quietHoursSheetDesc' => 'Senyapkan semua pemberitahuan dan penggera keutamaan tinggi dalam tempoh ini.',
+			'settings.quietHoursStart' => 'Masa Mula',
+			'settings.quietHoursEnd' => 'Masa Tamat',
+			'settings.saveQuietHours' => 'Simpan Waktu Senyap',
+			'settings.quietHoursAllowAlarms' => 'Benarkan Penggera Keutamaan Tinggi',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Tetap bunyikan penggera skrin penuh semasa Waktu Senyap',
 			'permissions.title' => 'Kebenaran',
 			'permissions.refreshStatus' => 'Segarkan Status',
 			'permissions.priceDropNotifications' => 'Pemberitahuan Penurunan Harga',
@@ -511,7 +525,7 @@ extension on TranslationsMs {
 			'permissions.lastBackgroundSweep' => 'Semakan Latar Belakang Terakhir',
 			'permissions.openSystemSettings' => 'Buka Tetapan Sistem',
 			'permissions.alarmsReminders' => 'Penggera & Peringatan',
-			'permissions.alarmsRemindersDesc' => 'Membolehkan item keutamaan tinggi membunyikan amaran penggera serta-merta walaupun semasa Waktu Senyap.',
+			'permissions.alarmsRemindersDesc' => 'Membenarkan item keutamaan tinggi mencetuskan penggera serta-merta (mematuhi Waktu Senyap).',
 			'permissions.allowed' => 'Dibenarkan',
 			'permissions.openAlarmSettings' => 'Buka Tetapan Penggera',
 			'permissions.fullScreenAlarms' => 'Penggera Skrin Penuh',
@@ -564,9 +578,9 @@ extension on TranslationsMs {
 			'update.cancelDownload' => 'Batal',
 			'update.downloadFailed' => ({required Object error}) => 'Kemas kini gagal: ${error}',
 			'alarm.title' => 'Penggera Keutamaan Tinggi',
-			'alarm.subtitleDefault' => 'Mainkan amaran penggera & abaikan Waktu Senyap',
-			'alarm.subtitlePrice' => 'Penggera apabila harga berubah (abaikan Waktu Senyap)',
-			'alarm.subtitleVisual' => 'Penggera pada perubahan visual ketara (abaikan Waktu Senyap)',
+			'alarm.subtitleDefault' => 'Cetuskan amaran penggera (mematuhi Waktu Senyap)',
+			'alarm.subtitlePrice' => 'Penggera apabila harga berubah (mematuhi Waktu Senyap)',
+			'alarm.subtitleVisual' => 'Penggera apabila perubahan visual ketara (mematuhi Waktu Senyap)',
 			'alarm.badge' => 'Penggera',
 			'alarm.permissionSnackBar' => 'Benarkan "Penggera dan peringatan" untuk TrackUp supaya penggera keutamaan tinggi berfungsi dengan lancar.',
 			'visual.pickPrice' => 'Pilih Harga',

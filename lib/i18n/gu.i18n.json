@@ -116,7 +116,14 @@
     "permissions": "પરવાનગીઓ",
     "aboutTrackUp": "TrackUp વિશે",
     "autoCheckUpdates": "આપમેળે અપડેટ્સ તપાસો",
-    "autoCheckUpdatesSubtitle": "એપ ખોલતી વખતે GitHub Releases તપાસો"
+    "autoCheckUpdatesSubtitle": "એપ ખોલતી વખતે GitHub Releases તપાસો",
+    "quietHoursSubtitle": "$start થી $end સુધી બધી ચેતવણીઓ શાંત કરો",
+    "quietHoursSheetDesc": "આ સમયગાળા દરમિયાન બધી સૂચનાઓ અને ઉચ્ચ-પ્રાથમિકતા એલાર્મ બંધ કરો.",
+    "quietHoursStart": "શરૂઆતનો સમય",
+    "quietHoursEnd": "અંતનો સમય",
+    "saveQuietHours": "શાંત કલાકો સાચવો",
+    "quietHoursAllowAlarms": "ઉચ્ચ-પ્રાથમિકતા એલાર્મને મંજૂરી આપો",
+    "quietHoursAllowAlarmsSubtitle": "શાંત કલાકો દરમિયાન પણ ફુલ-સ્ક્રીન એલાર્મ વગાડો"
   },
   "permissions": {
     "title": "પરવાનગીઓ",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "છેલ્લી બેકગ્રાઉન્ડ તપાસ",
     "openSystemSettings": "સિસ્ટમ સેટિંગ્સ ખોલો",
     "alarmsReminders": "અલાર્મ અને રિમાઇન્ડર્સ",
-    "alarmsRemindersDesc": "ઉચ્ચ-પ્રાથમિકતા આઇટમ્સને શાંત સમય દરમિયાન પણ તરત અલાર્મ જેવી ચેતવણી આપવા દે છે.",
+    "alarmsRemindersDesc": "ઉચ્ચ-પ્રાથમિકતા વસ્તુઓને તરત એલાર્મ ચેતવણી આપવાની મંજૂરી આપે છે (શાંત કલાકોનું પાલન કરે છે).",
     "allowed": "મંજૂર",
     "openAlarmSettings": "અલાર્મ સેટિંગ્સ ખોલો",
     "fullScreenAlarms": "ફુલ-સ્ક્રીન એલાર્મ",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "ઉચ્ચ-પ્રાથમિકતા અલાર્મ",
-    "subtitleDefault": "અલાર્મ જેવી ચેતવણી આપો અને શાંત સમય બાયપાસ કરો",
-    "subtitlePrice": "ભાવ બદલાતા અલાર્મ ચેતવણી (શાંત સમય બાયપાસ કરે છે)",
-    "subtitleVisual": "મોટા વિઝ્યુઅલ ફેરફાર પર અલાર્મ (શાંત સમય બાયપાસ કરે છે)",
+    "subtitleDefault": "એલાર્મ ચેતવણી ચાલુ કરો (શાંત કલાકોનું પાલન કરે છે)",
+    "subtitlePrice": "કિંમતમાં ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)",
+    "subtitleVisual": "મોટા દૃશ્ય ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)",
     "badge": "અલાર્મ",
     "permissionSnackBar": "ઉચ્ચ-પ્રાથમિકતા અલાર્મ વિશ્વસનીય રીતે વાગે તે માટે TrackUp માટે \"Alarms and reminders\" મંજૂર કરો."
   },

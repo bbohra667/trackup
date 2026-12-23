@@ -212,6 +212,13 @@ class _Translations$settings$bn extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp সম্পর্কে';
 	@override String get autoCheckUpdates => 'স্বয়ংক্রিয় আপডেট যাচাই';
 	@override String get autoCheckUpdatesSubtitle => 'অ্যাপ খোলার সময় GitHub Releases যাচাই করুন';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} থেকে ${end} পর্যন্ত সমস্ত সতর্কতা নীরব করুন';
+	@override String get quietHoursSheetDesc => 'এই সময়ের মধ্যে সমস্ত বিজ্ঞপ্তি এবং উচ্চ-অগ্রাধিকার অ্যালার্ম নীরব করুন।';
+	@override String get quietHoursStart => 'শুরুর সময়';
+	@override String get quietHoursEnd => 'শেষের সময়';
+	@override String get saveQuietHours => 'শান্ত সময় সংরক্ষণ করুন';
+	@override String get quietHoursAllowAlarms => 'উচ্চ-অগ্রাধিকার অ্যালার্মের অনুমতি দিন';
+	@override String get quietHoursAllowAlarmsSubtitle => 'শান্ত সময়েও ফুল-স্ক্রিন অ্যালার্ম বাজান';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$bn extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা';
 	@override String get openSystemSettings => 'সিস্টেম সেটিংস খুলুন';
 	@override String get alarmsReminders => 'অ্যালার্ম ও রিমাইন্ডার';
-	@override String get alarmsRemindersDesc => 'উচ্চ-অগ্রাধিকার আইটেমগুলোকে নীরব সময়েও তাৎক্ষণিক অ্যালার্ম-স্টাইল অ্যালার্ট দিতে দেয়।';
+	@override String get alarmsRemindersDesc => 'উচ্চ-অগ্রাধিকার আইটেমগুলিকে অবিলম্বে অ্যালার্ম-স্টাইল সতর্কতা পাঠাতে দেয় (শান্ত সময় মেনে চলে)।';
 	@override String get allowed => 'অনুমোদিত';
 	@override String get openAlarmSettings => 'অ্যালার্ম সেটিংস খুলুন';
 	@override String get fullScreenAlarms => 'ফুল-স্ক্রিন অ্যালার্ম';
@@ -323,9 +330,9 @@ class _Translations$alarm$bn extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'উচ্চ-অগ্রাধিকার অ্যালার্ম';
-	@override String get subtitleDefault => 'অ্যালার্ম-স্টাইল অ্যালার্ট দিন এবং নীরব সময় এড়িয়ে যান';
-	@override String get subtitlePrice => 'দাম পরিবর্তনে অ্যালার্ম অ্যালার্ট (নীরব সময় এড়িয়ে যায়)';
-	@override String get subtitleVisual => 'উল্লেখযোগ্য ভিজ্যুয়াল পরিবর্তনে অ্যালার্ম (নীরব সময় এড়িয়ে যায়)';
+	@override String get subtitleDefault => 'অ্যালার্ম-স্টাইল সতর্কতা চালু করুন (শান্ত সময় মেনে চলে)';
+	@override String get subtitlePrice => 'দাম পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)';
+	@override String get subtitleVisual => 'বড় দৃশ্যগত পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)';
 	@override String get badge => 'অ্যালার্ম';
 	@override String get permissionSnackBar => 'নির্ভরযোগ্য উচ্চ-অগ্রাধিকার অ্যালার্মের জন্য TrackUp-কে "Alarms and reminders" অনুমতি দিন।';
 }
@@ -498,6 +505,13 @@ extension on TranslationsBn {
 			'settings.aboutTrackUp' => 'TrackUp সম্পর্কে',
 			'settings.autoCheckUpdates' => 'স্বয়ংক্রিয় আপডেট যাচাই',
 			'settings.autoCheckUpdatesSubtitle' => 'অ্যাপ খোলার সময় GitHub Releases যাচাই করুন',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} থেকে ${end} পর্যন্ত সমস্ত সতর্কতা নীরব করুন',
+			'settings.quietHoursSheetDesc' => 'এই সময়ের মধ্যে সমস্ত বিজ্ঞপ্তি এবং উচ্চ-অগ্রাধিকার অ্যালার্ম নীরব করুন।',
+			'settings.quietHoursStart' => 'শুরুর সময়',
+			'settings.quietHoursEnd' => 'শেষের সময়',
+			'settings.saveQuietHours' => 'শান্ত সময় সংরক্ষণ করুন',
+			'settings.quietHoursAllowAlarms' => 'উচ্চ-অগ্রাধিকার অ্যালার্মের অনুমতি দিন',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'শান্ত সময়েও ফুল-স্ক্রিন অ্যালার্ম বাজান',
 			'permissions.title' => 'অনুমতি',
 			'permissions.refreshStatus' => 'অবস্থা রিফ্রেশ করুন',
 			'permissions.priceDropNotifications' => 'দাম কমার নোটিফিকেশন',
@@ -511,7 +525,7 @@ extension on TranslationsBn {
 			'permissions.lastBackgroundSweep' => 'সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা',
 			'permissions.openSystemSettings' => 'সিস্টেম সেটিংস খুলুন',
 			'permissions.alarmsReminders' => 'অ্যালার্ম ও রিমাইন্ডার',
-			'permissions.alarmsRemindersDesc' => 'উচ্চ-অগ্রাধিকার আইটেমগুলোকে নীরব সময়েও তাৎক্ষণিক অ্যালার্ম-স্টাইল অ্যালার্ট দিতে দেয়।',
+			'permissions.alarmsRemindersDesc' => 'উচ্চ-অগ্রাধিকার আইটেমগুলিকে অবিলম্বে অ্যালার্ম-স্টাইল সতর্কতা পাঠাতে দেয় (শান্ত সময় মেনে চলে)।',
 			'permissions.allowed' => 'অনুমোদিত',
 			'permissions.openAlarmSettings' => 'অ্যালার্ম সেটিংস খুলুন',
 			'permissions.fullScreenAlarms' => 'ফুল-স্ক্রিন অ্যালার্ম',
@@ -564,9 +578,9 @@ extension on TranslationsBn {
 			'update.cancelDownload' => 'বাতিল',
 			'update.downloadFailed' => ({required Object error}) => 'আপডেট ব্যর্থ হয়েছে: ${error}',
 			'alarm.title' => 'উচ্চ-অগ্রাধিকার অ্যালার্ম',
-			'alarm.subtitleDefault' => 'অ্যালার্ম-স্টাইল অ্যালার্ট দিন এবং নীরব সময় এড়িয়ে যান',
-			'alarm.subtitlePrice' => 'দাম পরিবর্তনে অ্যালার্ম অ্যালার্ট (নীরব সময় এড়িয়ে যায়)',
-			'alarm.subtitleVisual' => 'উল্লেখযোগ্য ভিজ্যুয়াল পরিবর্তনে অ্যালার্ম (নীরব সময় এড়িয়ে যায়)',
+			'alarm.subtitleDefault' => 'অ্যালার্ম-স্টাইল সতর্কতা চালু করুন (শান্ত সময় মেনে চলে)',
+			'alarm.subtitlePrice' => 'দাম পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)',
+			'alarm.subtitleVisual' => 'বড় দৃশ্যগত পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)',
 			'alarm.badge' => 'অ্যালার্ম',
 			'alarm.permissionSnackBar' => 'নির্ভরযোগ্য উচ্চ-অগ্রাধিকার অ্যালার্মের জন্য TrackUp-কে "Alarms and reminders" অনুমতি দিন।',
 			'visual.pickPrice' => 'দাম নির্বাচন',

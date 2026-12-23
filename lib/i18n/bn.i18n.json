@@ -116,7 +116,14 @@
     "permissions": "অনুমতি",
     "aboutTrackUp": "TrackUp সম্পর্কে",
     "autoCheckUpdates": "স্বয়ংক্রিয় আপডেট যাচাই",
-    "autoCheckUpdatesSubtitle": "অ্যাপ খোলার সময় GitHub Releases যাচাই করুন"
+    "autoCheckUpdatesSubtitle": "অ্যাপ খোলার সময় GitHub Releases যাচাই করুন",
+    "quietHoursSubtitle": "$start থেকে $end পর্যন্ত সমস্ত সতর্কতা নীরব করুন",
+    "quietHoursSheetDesc": "এই সময়ের মধ্যে সমস্ত বিজ্ঞপ্তি এবং উচ্চ-অগ্রাধিকার অ্যালার্ম নীরব করুন।",
+    "quietHoursStart": "শুরুর সময়",
+    "quietHoursEnd": "শেষের সময়",
+    "saveQuietHours": "শান্ত সময় সংরক্ষণ করুন",
+    "quietHoursAllowAlarms": "উচ্চ-অগ্রাধিকার অ্যালার্মের অনুমতি দিন",
+    "quietHoursAllowAlarmsSubtitle": "শান্ত সময়েও ফুল-স্ক্রিন অ্যালার্ম বাজান"
   },
   "permissions": {
     "title": "অনুমতি",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "সর্বশেষ ব্যাকগ্রাউন্ড পরীক্ষা",
     "openSystemSettings": "সিস্টেম সেটিংস খুলুন",
     "alarmsReminders": "অ্যালার্ম ও রিমাইন্ডার",
-    "alarmsRemindersDesc": "উচ্চ-অগ্রাধিকার আইটেমগুলোকে নীরব সময়েও তাৎক্ষণিক অ্যালার্ম-স্টাইল অ্যালার্ট দিতে দেয়।",
+    "alarmsRemindersDesc": "উচ্চ-অগ্রাধিকার আইটেমগুলিকে অবিলম্বে অ্যালার্ম-স্টাইল সতর্কতা পাঠাতে দেয় (শান্ত সময় মেনে চলে)।",
     "allowed": "অনুমোদিত",
     "openAlarmSettings": "অ্যালার্ম সেটিংস খুলুন",
     "fullScreenAlarms": "ফুল-স্ক্রিন অ্যালার্ম",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "উচ্চ-অগ্রাধিকার অ্যালার্ম",
-    "subtitleDefault": "অ্যালার্ম-স্টাইল অ্যালার্ট দিন এবং নীরব সময় এড়িয়ে যান",
-    "subtitlePrice": "দাম পরিবর্তনে অ্যালার্ম অ্যালার্ট (নীরব সময় এড়িয়ে যায়)",
-    "subtitleVisual": "উল্লেখযোগ্য ভিজ্যুয়াল পরিবর্তনে অ্যালার্ম (নীরব সময় এড়িয়ে যায়)",
+    "subtitleDefault": "অ্যালার্ম-স্টাইল সতর্কতা চালু করুন (শান্ত সময় মেনে চলে)",
+    "subtitlePrice": "দাম পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)",
+    "subtitleVisual": "বড় দৃশ্যগত পরিবর্তনে অ্যালার্ম সতর্কতা (শান্ত সময় মেনে চলে)",
     "badge": "অ্যালার্ম",
     "permissionSnackBar": "নির্ভরযোগ্য উচ্চ-অগ্রাধিকার অ্যালার্মের জন্য TrackUp-কে \"Alarms and reminders\" অনুমতি দিন।"
   },

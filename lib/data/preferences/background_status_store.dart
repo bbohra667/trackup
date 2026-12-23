@@ -23,6 +23,8 @@ class BackgroundStatusStore {
   static const String appLanguageKey = 'app_language_code';
   static const String autoCheckUpdatesKey = 'auto_check_updates';
   static const String skippedUpdateVersionKey = 'skipped_update_version';
+  static const String allowHighPriorityAlarmsInQuietHoursKey =
+      'allow_high_priority_alarms_in_quiet_hours';
 
   static const double minUiScale = 0.85;
   static const double maxUiScale = 1.15;
@@ -157,5 +159,14 @@ class BackgroundStatusStore {
     } else {
       await _prefs.setString(skippedUpdateVersionKey, version.trim());
     }
+  }
+
+  Future<bool> getAllowHighPriorityAlarmsInQuietHours() async {
+    return (await _prefs.getBool(allowHighPriorityAlarmsInQuietHoursKey)) ??
+        false;
+  }
+
+  Future<void> setAllowHighPriorityAlarmsInQuietHours(bool enabled) async {
+    await _prefs.setBool(allowHighPriorityAlarmsInQuietHoursKey, enabled);
   }
 }

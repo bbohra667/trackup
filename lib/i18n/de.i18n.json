@@ -116,7 +116,14 @@
     "permissions": "Berechtigungen",
     "aboutTrackUp": "Über TrackUp",
     "autoCheckUpdates": "Automatisch nach Updates suchen",
-    "autoCheckUpdatesSubtitle": "Beim App-Start auf GitHub Releases prüfen"
+    "autoCheckUpdatesSubtitle": "Beim App-Start auf GitHub Releases prüfen",
+    "quietHoursSubtitle": "Alle Warnungen von $start bis $end stummschalten",
+    "quietHoursSheetDesc": "Alle Benachrichtigungen und Alarme mit hoher Priorität in diesem Zeitraum stummschalten.",
+    "quietHoursStart": "Startzeit",
+    "quietHoursEnd": "Endzeit",
+    "saveQuietHours": "Ruhezeiten speichern",
+    "quietHoursAllowAlarms": "Alarme mit hoher Priorität erlauben",
+    "quietHoursAllowAlarmsSubtitle": "Vollbildalarme auch während der Ruhezeiten auslösen"
   },
   "permissions": {
     "title": "Berechtigungen",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Letzter Hintergrundlauf",
     "openSystemSettings": "Systemeinstellungen öffnen",
     "alarmsReminders": "Wecker & Erinnerungen",
-    "alarmsRemindersDesc": "Erlaubt wichtigen Einträgen sofortige Alarm-Benachrichtigungen, auch während Ruhezeiten.",
+    "alarmsRemindersDesc": "Erlaubt Elementen mit hoher Priorität sofortige Alarmmeldungen (beachtet Ruhezeiten).",
     "allowed": "Erlaubt",
     "openAlarmSettings": "Wecker-Einstellungen öffnen",
     "fullScreenAlarms": "Vollbild-Alarme",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarm mit hoher Priorität",
-    "subtitleDefault": "Alarm-Hinweis auslösen & Ruhezeiten umgehen",
-    "subtitlePrice": "Alarm bei Preisänderung (umgeht Ruhezeiten)",
-    "subtitleVisual": "Alarm bei deutlicher visueller Änderung (umgeht Ruhezeiten)",
+    "subtitleDefault": "Alarmmeldung auslösen (beachtet Ruhezeiten)",
+    "subtitlePrice": "Alarm bei Preisänderung (beachtet Ruhezeiten)",
+    "subtitleVisual": "Alarm bei deutlicher visueller Änderung (beachtet Ruhezeiten)",
     "badge": "Alarm",
     "permissionSnackBar": "Erlaube „Wecker und Erinnerungen“ für TrackUp, damit wichtige Alarme zuverlässig klingeln."
   },

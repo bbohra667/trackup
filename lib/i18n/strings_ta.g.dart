@@ -212,6 +212,13 @@ class _Translations$settings$ta extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp பற்றி';
 	@override String get autoCheckUpdates => 'புதுப்பிப்புகளைத் தானாகச் சரிபார்';
 	@override String get autoCheckUpdatesSubtitle => 'செயலியைத் திறக்கும்போது GitHub Releases ஐச் சரிபார்க்கவும்';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} முதல் ${end} வரை அனைத்து எச்சரிக்கைகளையும் அமைதிப்படுத்து';
+	@override String get quietHoursSheetDesc => 'இந்த நேரத்தில் அனைத்து அறிவிப்புகளையும் உயர் முன்னுரிமை அலாரங்களையும் அமைதிப்படுத்து.';
+	@override String get quietHoursStart => 'தொடக்க நேரம்';
+	@override String get quietHoursEnd => 'முடிவு நேரம்';
+	@override String get saveQuietHours => 'அமைதி நேரத்தை சேமி';
+	@override String get quietHoursAllowAlarms => 'உயர் முன்னுரிமை அலாரங்களை அனுமதி';
+	@override String get quietHoursAllowAlarmsSubtitle => 'அமைதி நேரத்திலும் முழுத்திரை அலாரங்களை ஒலிக்கச் செய்';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ta extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'கடைசி பின்னணி சோதனை';
 	@override String get openSystemSettings => 'கணினி அமைப்புகளைத் திற';
 	@override String get alarmsReminders => 'அலாரங்கள் & நினைவூட்டல்கள்';
-	@override String get alarmsRemindersDesc => 'அமைதி நேரங்களிலும் முக்கியப் பொருட்களுக்கு உடனடி அலாரம் எச்சரிக்கையை வழங்க அனுமதிக்கிறது.';
+	@override String get alarmsRemindersDesc => 'உயர் முன்னுரிமை பொருட்களுக்கு உடனடி அலாரம் இயக்க அனுமதிக்கிறது (அமைதி நேரத்தை மதிக்கும்).';
 	@override String get allowed => 'அனுமதிக்கப்பட்டது';
 	@override String get openAlarmSettings => 'அலாரம் அமைப்புகளைத் திற';
 	@override String get fullScreenAlarms => 'முழுத் திரை அலாரங்கள்';
@@ -323,9 +330,9 @@ class _Translations$alarm$ta extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'உயர் முன்னுரிமை அலாரம்';
-	@override String get subtitleDefault => 'அலாரம் எச்சரிக்கையை இயக்கி அமைதி நேரத்தைத் தவிர்க்கவும்';
-	@override String get subtitlePrice => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)';
-	@override String get subtitleVisual => 'காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)';
+	@override String get subtitleDefault => 'அலாரம் எச்சரிக்கையை இயக்கு (அமைதி நேரத்தை மதிக்கும்)';
+	@override String get subtitlePrice => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தை மதிக்கும்)';
+	@override String get subtitleVisual => 'பெரிய காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தை மதிக்கும்)';
 	@override String get badge => 'அலாரம்';
 	@override String get permissionSnackBar => 'முக்கிய அலாரங்கள் சரியாக ஒலிக்க TrackUp-க்கு "Alarms and reminders" அனுமதி வழங்கவும்.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsTa {
 			'settings.aboutTrackUp' => 'TrackUp பற்றி',
 			'settings.autoCheckUpdates' => 'புதுப்பிப்புகளைத் தானாகச் சரிபார்',
 			'settings.autoCheckUpdatesSubtitle' => 'செயலியைத் திறக்கும்போது GitHub Releases ஐச் சரிபார்க்கவும்',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} முதல் ${end} வரை அனைத்து எச்சரிக்கைகளையும் அமைதிப்படுத்து',
+			'settings.quietHoursSheetDesc' => 'இந்த நேரத்தில் அனைத்து அறிவிப்புகளையும் உயர் முன்னுரிமை அலாரங்களையும் அமைதிப்படுத்து.',
+			'settings.quietHoursStart' => 'தொடக்க நேரம்',
+			'settings.quietHoursEnd' => 'முடிவு நேரம்',
+			'settings.saveQuietHours' => 'அமைதி நேரத்தை சேமி',
+			'settings.quietHoursAllowAlarms' => 'உயர் முன்னுரிமை அலாரங்களை அனுமதி',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'அமைதி நேரத்திலும் முழுத்திரை அலாரங்களை ஒலிக்கச் செய்',
 			'permissions.title' => 'அனுமதிகள்',
 			'permissions.refreshStatus' => 'நிலையைப் புதுப்பி',
 			'permissions.priceDropNotifications' => 'விலை குறைப்பு அறிவிப்புகள்',
@@ -511,7 +525,7 @@ extension on TranslationsTa {
 			'permissions.lastBackgroundSweep' => 'கடைசி பின்னணி சோதனை',
 			'permissions.openSystemSettings' => 'கணினி அமைப்புகளைத் திற',
 			'permissions.alarmsReminders' => 'அலாரங்கள் & நினைவூட்டல்கள்',
-			'permissions.alarmsRemindersDesc' => 'அமைதி நேரங்களிலும் முக்கியப் பொருட்களுக்கு உடனடி அலாரம் எச்சரிக்கையை வழங்க அனுமதிக்கிறது.',
+			'permissions.alarmsRemindersDesc' => 'உயர் முன்னுரிமை பொருட்களுக்கு உடனடி அலாரம் இயக்க அனுமதிக்கிறது (அமைதி நேரத்தை மதிக்கும்).',
 			'permissions.allowed' => 'அனுமதிக்கப்பட்டது',
 			'permissions.openAlarmSettings' => 'அலாரம் அமைப்புகளைத் திற',
 			'permissions.fullScreenAlarms' => 'முழுத் திரை அலாரங்கள்',
@@ -564,9 +578,9 @@ extension on TranslationsTa {
 			'update.cancelDownload' => 'ரத்து செய்',
 			'update.downloadFailed' => ({required Object error}) => 'புதுப்பிப்பு தோல்வியடைந்தது: ${error}',
 			'alarm.title' => 'உயர் முன்னுரிமை அலாரம்',
-			'alarm.subtitleDefault' => 'அலாரம் எச்சரிக்கையை இயக்கி அமைதி நேரத்தைத் தவிர்க்கவும்',
-			'alarm.subtitlePrice' => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)',
-			'alarm.subtitleVisual' => 'காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தைத் தவிர்க்கும்)',
+			'alarm.subtitleDefault' => 'அலாரம் எச்சரிக்கையை இயக்கு (அமைதி நேரத்தை மதிக்கும்)',
+			'alarm.subtitlePrice' => 'விலை மாற்றத்தில் அலாரம் (அமைதி நேரத்தை மதிக்கும்)',
+			'alarm.subtitleVisual' => 'பெரிய காட்சி மாற்றத்தில் அலாரம் (அமைதி நேரத்தை மதிக்கும்)',
 			'alarm.badge' => 'அலாரம்',
 			'alarm.permissionSnackBar' => 'முக்கிய அலாரங்கள் சரியாக ஒலிக்க TrackUp-க்கு "Alarms and reminders" அனுமதி வழங்கவும்.',
 			'visual.pickPrice' => 'விலையைத் தேர்',

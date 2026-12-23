@@ -212,6 +212,13 @@ class _Translations$settings$zh extends Translations$settings$en {
 	@override String get aboutTrackUp => '关于 TrackUp';
 	@override String get autoCheckUpdates => '自动检查更新';
 	@override String get autoCheckUpdatesSubtitle => '打开应用时检查 GitHub Releases';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '在 ${start} 至 ${end} 期间静音所有提醒';
+	@override String get quietHoursSheetDesc => '在此时间段内静音所有通知和高优先级闹钟。';
+	@override String get quietHoursStart => '开始时间';
+	@override String get quietHoursEnd => '结束时间';
+	@override String get saveQuietHours => '保存勿扰时段';
+	@override String get quietHoursAllowAlarms => '允许高优先级闹钟';
+	@override String get quietHoursAllowAlarmsSubtitle => '在勿扰时段内仍响起全屏闹钟';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$zh extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => '上次后台巡检';
 	@override String get openSystemSettings => '打开系统设置';
 	@override String get alarmsReminders => '闹钟与提醒';
-	@override String get alarmsRemindersDesc => '允许高优先级项目在免打扰时段内也能立即发出闹钟式提醒。';
+	@override String get alarmsRemindersDesc => '允许高优先级商品立即触发闹钟提醒（遵守勿扰时段）。';
 	@override String get allowed => '已允许';
 	@override String get openAlarmSettings => '打开闹钟设置';
 	@override String get fullScreenAlarms => '全屏闹钟提醒';
@@ -323,9 +330,9 @@ class _Translations$alarm$zh extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => '高优先级闹钟';
-	@override String get subtitleDefault => '发出闹钟式提醒并绕过免打扰时段';
-	@override String get subtitlePrice => '价格变化时闹钟提醒（绕过免打扰）';
-	@override String get subtitleVisual => '画面明显变化时闹钟提醒（绕过免打扰）';
+	@override String get subtitleDefault => '触发闹钟样式提醒（遵守勿扰时段）';
+	@override String get subtitlePrice => '价格变化时闹钟提醒（遵守勿扰时段）';
+	@override String get subtitleVisual => '画面大幅变化时闹钟提醒（遵守勿扰时段）';
 	@override String get badge => '闹钟';
 	@override String get permissionSnackBar => '请为 TrackUp 开启“闹钟和提醒”权限，以确保高优先级闹钟可靠响铃。';
 }
@@ -498,6 +505,13 @@ extension on TranslationsZh {
 			'settings.aboutTrackUp' => '关于 TrackUp',
 			'settings.autoCheckUpdates' => '自动检查更新',
 			'settings.autoCheckUpdatesSubtitle' => '打开应用时检查 GitHub Releases',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '在 ${start} 至 ${end} 期间静音所有提醒',
+			'settings.quietHoursSheetDesc' => '在此时间段内静音所有通知和高优先级闹钟。',
+			'settings.quietHoursStart' => '开始时间',
+			'settings.quietHoursEnd' => '结束时间',
+			'settings.saveQuietHours' => '保存勿扰时段',
+			'settings.quietHoursAllowAlarms' => '允许高优先级闹钟',
+			'settings.quietHoursAllowAlarmsSubtitle' => '在勿扰时段内仍响起全屏闹钟',
 			'permissions.title' => '权限',
 			'permissions.refreshStatus' => '刷新状态',
 			'permissions.priceDropNotifications' => '降价通知权限',
@@ -511,7 +525,7 @@ extension on TranslationsZh {
 			'permissions.lastBackgroundSweep' => '上次后台巡检',
 			'permissions.openSystemSettings' => '打开系统设置',
 			'permissions.alarmsReminders' => '闹钟与提醒',
-			'permissions.alarmsRemindersDesc' => '允许高优先级项目在免打扰时段内也能立即发出闹钟式提醒。',
+			'permissions.alarmsRemindersDesc' => '允许高优先级商品立即触发闹钟提醒（遵守勿扰时段）。',
 			'permissions.allowed' => '已允许',
 			'permissions.openAlarmSettings' => '打开闹钟设置',
 			'permissions.fullScreenAlarms' => '全屏闹钟提醒',
@@ -564,9 +578,9 @@ extension on TranslationsZh {
 			'update.cancelDownload' => '取消',
 			'update.downloadFailed' => ({required Object error}) => '更新失败：${error}',
 			'alarm.title' => '高优先级闹钟',
-			'alarm.subtitleDefault' => '发出闹钟式提醒并绕过免打扰时段',
-			'alarm.subtitlePrice' => '价格变化时闹钟提醒（绕过免打扰）',
-			'alarm.subtitleVisual' => '画面明显变化时闹钟提醒（绕过免打扰）',
+			'alarm.subtitleDefault' => '触发闹钟样式提醒（遵守勿扰时段）',
+			'alarm.subtitlePrice' => '价格变化时闹钟提醒（遵守勿扰时段）',
+			'alarm.subtitleVisual' => '画面大幅变化时闹钟提醒（遵守勿扰时段）',
 			'alarm.badge' => '闹钟',
 			'alarm.permissionSnackBar' => '请为 TrackUp 开启“闹钟和提醒”权限，以确保高优先级闹钟可靠响铃。',
 			'visual.pickPrice' => '选择价格',

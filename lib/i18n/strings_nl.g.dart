@@ -212,6 +212,13 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Over TrackUp';
 	@override String get autoCheckUpdates => 'Automatisch controleren op updates';
 	@override String get autoCheckUpdatesSubtitle => 'Controleer GitHub Releases bij het openen van de app';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Zet alle meldingen stil van ${start} tot ${end}';
+	@override String get quietHoursSheetDesc => 'Demp alle meldingen en alarmen met hoge prioriteit tijdens dit venster.';
+	@override String get quietHoursStart => 'Begintijd';
+	@override String get quietHoursEnd => 'Eindtijd';
+	@override String get saveQuietHours => 'Stille uren opslaan';
+	@override String get quietHoursAllowAlarms => 'Alarmen met hoge prioriteit toestaan';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Toch alarmen op volledig scherm laten afgaan tijdens stille uren';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$nl extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Laatste achtergrondcontrole';
 	@override String get openSystemSettings => 'Systeeminstellingen openen';
 	@override String get alarmsReminders => 'Wekkers & herinneringen';
-	@override String get alarmsRemindersDesc => 'Laat items met hoge prioriteit direct een alarmmelding afspelen, zelfs tijdens stille uren.';
+	@override String get alarmsRemindersDesc => 'Laat items met hoge prioriteit direct een alarm afgeven (respecteert stille uren).';
 	@override String get allowed => 'Toegestaan';
 	@override String get openAlarmSettings => 'Alarminstellingen openen';
 	@override String get fullScreenAlarms => 'Volledig-schermwekker';
@@ -323,9 +330,9 @@ class _Translations$alarm$nl extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarm met hoge prioriteit';
-	@override String get subtitleDefault => 'Alarmmelding geven & stille uren negeren';
-	@override String get subtitlePrice => 'Alarm bij prijswijziging (negeert stille uren)';
-	@override String get subtitleVisual => 'Alarm bij visuele wijziging (negeert stille uren)';
+	@override String get subtitleDefault => 'Alarmmelding activeren (respecteert stille uren)';
+	@override String get subtitlePrice => 'Alarm bij prijswijziging (respecteert stille uren)';
+	@override String get subtitleVisual => 'Alarm bij grote visuele wijziging (respecteert stille uren)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Sta \'Wekkers en herinneringen\' toe voor TrackUp zodat prioriteitsalarmen betrouwbaar afgaan.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsNl {
 			'settings.aboutTrackUp' => 'Over TrackUp',
 			'settings.autoCheckUpdates' => 'Automatisch controleren op updates',
 			'settings.autoCheckUpdatesSubtitle' => 'Controleer GitHub Releases bij het openen van de app',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Zet alle meldingen stil van ${start} tot ${end}',
+			'settings.quietHoursSheetDesc' => 'Demp alle meldingen en alarmen met hoge prioriteit tijdens dit venster.',
+			'settings.quietHoursStart' => 'Begintijd',
+			'settings.quietHoursEnd' => 'Eindtijd',
+			'settings.saveQuietHours' => 'Stille uren opslaan',
+			'settings.quietHoursAllowAlarms' => 'Alarmen met hoge prioriteit toestaan',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Toch alarmen op volledig scherm laten afgaan tijdens stille uren',
 			'permissions.title' => 'Machtigingen',
 			'permissions.refreshStatus' => 'Status vernieuwen',
 			'permissions.priceDropNotifications' => 'Prijsdaling-meldingen',
@@ -511,7 +525,7 @@ extension on TranslationsNl {
 			'permissions.lastBackgroundSweep' => 'Laatste achtergrondcontrole',
 			'permissions.openSystemSettings' => 'Systeeminstellingen openen',
 			'permissions.alarmsReminders' => 'Wekkers & herinneringen',
-			'permissions.alarmsRemindersDesc' => 'Laat items met hoge prioriteit direct een alarmmelding afspelen, zelfs tijdens stille uren.',
+			'permissions.alarmsRemindersDesc' => 'Laat items met hoge prioriteit direct een alarm afgeven (respecteert stille uren).',
 			'permissions.allowed' => 'Toegestaan',
 			'permissions.openAlarmSettings' => 'Alarminstellingen openen',
 			'permissions.fullScreenAlarms' => 'Volledig-schermwekker',
@@ -564,9 +578,9 @@ extension on TranslationsNl {
 			'update.cancelDownload' => 'Annuleren',
 			'update.downloadFailed' => ({required Object error}) => 'Update mislukt: ${error}',
 			'alarm.title' => 'Alarm met hoge prioriteit',
-			'alarm.subtitleDefault' => 'Alarmmelding geven & stille uren negeren',
-			'alarm.subtitlePrice' => 'Alarm bij prijswijziging (negeert stille uren)',
-			'alarm.subtitleVisual' => 'Alarm bij visuele wijziging (negeert stille uren)',
+			'alarm.subtitleDefault' => 'Alarmmelding activeren (respecteert stille uren)',
+			'alarm.subtitlePrice' => 'Alarm bij prijswijziging (respecteert stille uren)',
+			'alarm.subtitleVisual' => 'Alarm bij grote visuele wijziging (respecteert stille uren)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Sta \'Wekkers en herinneringen\' toe voor TrackUp zodat prioriteitsalarmen betrouwbaar afgaan.',
 			'visual.pickPrice' => 'Prijs kiezen',

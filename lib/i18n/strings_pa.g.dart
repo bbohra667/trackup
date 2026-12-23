@@ -212,6 +212,13 @@ class _Translations$settings$pa extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp ਬਾਰੇ';
 	@override String get autoCheckUpdates => 'ਆਪਣੇ-ਆਪ ਅੱਪਡੇਟ ਜਾਂਚੋ';
 	@override String get autoCheckUpdatesSubtitle => 'ਐਪ ਖੋਲ੍ਹਣ \'ਤੇ GitHub Releases ਦੀ ਜਾਂਚ ਕਰੋ';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} ਤੋਂ ${end} ਤੱਕ ਸਾਰੇ ਅਲਰਟ ਚੁੱਪ ਕਰੋ';
+	@override String get quietHoursSheetDesc => 'ਇਸ ਸਮੇਂ ਦੌਰਾਨ ਸਾਰੀਆਂ ਸੂਚਨਾਵਾਂ ਅਤੇ ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਚੁੱਪ ਕਰੋ।';
+	@override String get quietHoursStart => 'ਸ਼ੁਰੂ ਸਮਾਂ';
+	@override String get quietHoursEnd => 'ਅੰਤ ਸਮਾਂ';
+	@override String get saveQuietHours => 'ਸ਼ਾਂਤ ਸਮਾਂ ਸੰਭਾਲੋ';
+	@override String get quietHoursAllowAlarms => 'ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ';
+	@override String get quietHoursAllowAlarmsSubtitle => 'ਸ਼ਾਂਤ ਸਮੇਂ ਦੌਰਾਨ ਵੀ ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ ਵਜਾਓ';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$pa extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'ਆਖ਼ਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਜਾਂਚ';
 	@override String get openSystemSettings => 'ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ';
 	@override String get alarmsReminders => 'ਅਲਾਰਮ ਅਤੇ ਰਿਮਾਈਂਡਰ';
-	@override String get alarmsRemindersDesc => 'ਉੱਚ-ਪਹਿਲ ਵਾਲੀਆਂ ਆਈਟਮਾਂ ਨੂੰ ਸ਼ਾਂਤ ਸਮੇਂ ਵਿੱਚ ਵੀ ਤੁਰੰਤ ਅਲਾਰਮ ਵਰਗਾ ਅਲਰਟ ਦੇਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।';
+	@override String get alarmsRemindersDesc => 'ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਆਈਟਮਾਂ ਲਈ ਤੁਰੰਤ ਅਲਾਰਮ ਚਲਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)।';
 	@override String get allowed => 'ਮਨਜ਼ੂਰ';
 	@override String get openAlarmSettings => 'ਅਲਾਰਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ';
 	@override String get fullScreenAlarms => 'ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ';
@@ -323,9 +330,9 @@ class _Translations$alarm$pa extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'ਉੱਚ-ਪਹਿਲ ਅਲਾਰਮ';
-	@override String get subtitleDefault => 'ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ ਅਤੇ ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ ਕਰੋ';
-	@override String get subtitlePrice => 'ਕੀਮਤ ਬਦਲਣ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)';
-	@override String get subtitleVisual => 'ਵੱਡੇ ਵਿਜ਼ੂਅਲ ਬਦਲਾਅ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)';
+	@override String get subtitleDefault => 'ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)';
+	@override String get subtitlePrice => 'ਕੀਮਤ ਬਦਲਣ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)';
+	@override String get subtitleVisual => 'ਵੱਡੇ ਦਿੱਖ ਬਦਲਾਅ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)';
 	@override String get badge => 'ਅਲਾਰਮ';
 	@override String get permissionSnackBar => 'ਭਰੋਸੇਯੋਗ ਅਲਾਰਮ ਲਈ TrackUp ਵਾਸਤੇ "Alarms and reminders" ਦੀ ਆਗਿਆ ਦਿਓ।';
 }
@@ -498,6 +505,13 @@ extension on TranslationsPa {
 			'settings.aboutTrackUp' => 'TrackUp ਬਾਰੇ',
 			'settings.autoCheckUpdates' => 'ਆਪਣੇ-ਆਪ ਅੱਪਡੇਟ ਜਾਂਚੋ',
 			'settings.autoCheckUpdatesSubtitle' => 'ਐਪ ਖੋਲ੍ਹਣ \'ਤੇ GitHub Releases ਦੀ ਜਾਂਚ ਕਰੋ',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} ਤੋਂ ${end} ਤੱਕ ਸਾਰੇ ਅਲਰਟ ਚੁੱਪ ਕਰੋ',
+			'settings.quietHoursSheetDesc' => 'ਇਸ ਸਮੇਂ ਦੌਰਾਨ ਸਾਰੀਆਂ ਸੂਚਨਾਵਾਂ ਅਤੇ ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਚੁੱਪ ਕਰੋ।',
+			'settings.quietHoursStart' => 'ਸ਼ੁਰੂ ਸਮਾਂ',
+			'settings.quietHoursEnd' => 'ਅੰਤ ਸਮਾਂ',
+			'settings.saveQuietHours' => 'ਸ਼ਾਂਤ ਸਮਾਂ ਸੰਭਾਲੋ',
+			'settings.quietHoursAllowAlarms' => 'ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'ਸ਼ਾਂਤ ਸਮੇਂ ਦੌਰਾਨ ਵੀ ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ ਵਜਾਓ',
 			'permissions.title' => 'ਇਜਾਜ਼ਤਾਂ',
 			'permissions.refreshStatus' => 'ਸਥਿਤੀ ਤਾਜ਼ਾ ਕਰੋ',
 			'permissions.priceDropNotifications' => 'ਕੀਮਤ ਘਟਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ',
@@ -511,7 +525,7 @@ extension on TranslationsPa {
 			'permissions.lastBackgroundSweep' => 'ਆਖ਼ਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਜਾਂਚ',
 			'permissions.openSystemSettings' => 'ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ',
 			'permissions.alarmsReminders' => 'ਅਲਾਰਮ ਅਤੇ ਰਿਮਾਈਂਡਰ',
-			'permissions.alarmsRemindersDesc' => 'ਉੱਚ-ਪਹਿਲ ਵਾਲੀਆਂ ਆਈਟਮਾਂ ਨੂੰ ਸ਼ਾਂਤ ਸਮੇਂ ਵਿੱਚ ਵੀ ਤੁਰੰਤ ਅਲਾਰਮ ਵਰਗਾ ਅਲਰਟ ਦੇਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।',
+			'permissions.alarmsRemindersDesc' => 'ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਆਈਟਮਾਂ ਲਈ ਤੁਰੰਤ ਅਲਾਰਮ ਚਲਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)।',
 			'permissions.allowed' => 'ਮਨਜ਼ੂਰ',
 			'permissions.openAlarmSettings' => 'ਅਲਾਰਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ',
 			'permissions.fullScreenAlarms' => 'ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ',
@@ -564,9 +578,9 @@ extension on TranslationsPa {
 			'update.cancelDownload' => 'ਰੱਦ ਕਰੋ',
 			'update.downloadFailed' => ({required Object error}) => 'ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ: ${error}',
 			'alarm.title' => 'ਉੱਚ-ਪਹਿਲ ਅਲਾਰਮ',
-			'alarm.subtitleDefault' => 'ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ ਅਤੇ ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ ਕਰੋ',
-			'alarm.subtitlePrice' => 'ਕੀਮਤ ਬਦਲਣ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)',
-			'alarm.subtitleVisual' => 'ਵੱਡੇ ਵਿਜ਼ੂਅਲ ਬਦਲਾਅ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)',
+			'alarm.subtitleDefault' => 'ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)',
+			'alarm.subtitlePrice' => 'ਕੀਮਤ ਬਦਲਣ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)',
+			'alarm.subtitleVisual' => 'ਵੱਡੇ ਦਿੱਖ ਬਦਲਾਅ \'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)',
 			'alarm.badge' => 'ਅਲਾਰਮ',
 			'alarm.permissionSnackBar' => 'ਭਰੋਸੇਯੋਗ ਅਲਾਰਮ ਲਈ TrackUp ਵਾਸਤੇ "Alarms and reminders" ਦੀ ਆਗਿਆ ਦਿਓ।',
 			'visual.pickPrice' => 'ਕੀਮਤ ਚੁਣੋ',

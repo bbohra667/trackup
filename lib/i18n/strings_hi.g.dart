@@ -212,6 +212,13 @@ class _Translations$settings$hi extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp के बारे में';
 	@override String get autoCheckUpdates => 'ऑटो-अपडेट जांचें';
 	@override String get autoCheckUpdatesSubtitle => 'ऐप खोलने पर GitHub Releases जांचें';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} से ${end} तक सभी अलर्ट शांत करें';
+	@override String get quietHoursSheetDesc => 'इस समय के दौरान सभी सूचनाओं और उच्च-प्राथमिकता अलार्म को शांत करें।';
+	@override String get quietHoursStart => 'शुरू करने का समय';
+	@override String get quietHoursEnd => 'समाप्त करने का समय';
+	@override String get saveQuietHours => 'शांत समय सहेजें';
+	@override String get quietHoursAllowAlarms => 'उच्च-प्राथमिकता अलार्म की अनुमति दें';
+	@override String get quietHoursAllowAlarmsSubtitle => 'शांत समय के दौरान भी फुल-स्क्रीन अलार्म बजाएं';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$hi extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'आखिरी बैकग्राउंड जांच';
 	@override String get openSystemSettings => 'सिस्टम सेटिंग्स खोलें';
 	@override String get alarmsReminders => 'अलार्म और रिमाइंडर';
-	@override String get alarmsRemindersDesc => 'हाई-प्रायोरिटी आइटम को शांत घंटों के दौरान भी तुरंत अलार्म जैसा अलर्ट भेजने देता है।';
+	@override String get alarmsRemindersDesc => 'उच्च-प्राथमिकता आइटम के लिए तुरंत अलार्म चलाने की अनुमति देता है (शांत समय का पालन करता है)।';
 	@override String get allowed => 'अनुमति है';
 	@override String get openAlarmSettings => 'अलार्म सेटिंग्स खोलें';
 	@override String get fullScreenAlarms => 'फुल-स्क्रीन अलार्म';
@@ -323,9 +330,9 @@ class _Translations$alarm$hi extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'हाई-प्रायोरिटी अलार्म';
-	@override String get subtitleDefault => 'अलार्म जैसा अलर्ट बजाएं और शांत घंटे बायपास करें';
-	@override String get subtitlePrice => 'कीमत बदलने पर अलार्म अलर्ट (शांत घंटे बायपास)';
-	@override String get subtitleVisual => 'बड़े विज़ुअल बदलाव पर अलार्म अलर्ट (शांत घंटे बायपास)';
+	@override String get subtitleDefault => 'अलार्म जैसा अलर्ट चलाएं (शांत समय का पालन करता है)';
+	@override String get subtitlePrice => 'कीमत बदलने पर अलार्म (शांत समय का पालन करता है)';
+	@override String get subtitleVisual => 'बड़े दृश्य परिवर्तन पर अलार्म (शांत समय का पालन करता है)';
 	@override String get badge => 'अलार्म';
 	@override String get permissionSnackBar => 'विश्वसनीय अलार्म के लिए TrackUp को "Alarms and reminders" की अनुमति दें।';
 }
@@ -498,6 +505,13 @@ extension on TranslationsHi {
 			'settings.aboutTrackUp' => 'TrackUp के बारे में',
 			'settings.autoCheckUpdates' => 'ऑटो-अपडेट जांचें',
 			'settings.autoCheckUpdatesSubtitle' => 'ऐप खोलने पर GitHub Releases जांचें',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} से ${end} तक सभी अलर्ट शांत करें',
+			'settings.quietHoursSheetDesc' => 'इस समय के दौरान सभी सूचनाओं और उच्च-प्राथमिकता अलार्म को शांत करें।',
+			'settings.quietHoursStart' => 'शुरू करने का समय',
+			'settings.quietHoursEnd' => 'समाप्त करने का समय',
+			'settings.saveQuietHours' => 'शांत समय सहेजें',
+			'settings.quietHoursAllowAlarms' => 'उच्च-प्राथमिकता अलार्म की अनुमति दें',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'शांत समय के दौरान भी फुल-स्क्रीन अलार्म बजाएं',
 			'permissions.title' => 'अनुमतियां',
 			'permissions.refreshStatus' => 'स्थिति रीफ़्रेश करें',
 			'permissions.priceDropNotifications' => 'प्राइस ड्रॉप सूचनाएं',
@@ -511,7 +525,7 @@ extension on TranslationsHi {
 			'permissions.lastBackgroundSweep' => 'आखिरी बैकग्राउंड जांच',
 			'permissions.openSystemSettings' => 'सिस्टम सेटिंग्स खोलें',
 			'permissions.alarmsReminders' => 'अलार्म और रिमाइंडर',
-			'permissions.alarmsRemindersDesc' => 'हाई-प्रायोरिटी आइटम को शांत घंटों के दौरान भी तुरंत अलार्म जैसा अलर्ट भेजने देता है।',
+			'permissions.alarmsRemindersDesc' => 'उच्च-प्राथमिकता आइटम के लिए तुरंत अलार्म चलाने की अनुमति देता है (शांत समय का पालन करता है)।',
 			'permissions.allowed' => 'अनुमति है',
 			'permissions.openAlarmSettings' => 'अलार्म सेटिंग्स खोलें',
 			'permissions.fullScreenAlarms' => 'फुल-स्क्रीन अलार्म',
@@ -564,9 +578,9 @@ extension on TranslationsHi {
 			'update.cancelDownload' => 'रद्द करें',
 			'update.downloadFailed' => ({required Object error}) => 'अपडेट विफल रहा: ${error}',
 			'alarm.title' => 'हाई-प्रायोरिटी अलार्म',
-			'alarm.subtitleDefault' => 'अलार्म जैसा अलर्ट बजाएं और शांत घंटे बायपास करें',
-			'alarm.subtitlePrice' => 'कीमत बदलने पर अलार्म अलर्ट (शांत घंटे बायपास)',
-			'alarm.subtitleVisual' => 'बड़े विज़ुअल बदलाव पर अलार्म अलर्ट (शांत घंटे बायपास)',
+			'alarm.subtitleDefault' => 'अलार्म जैसा अलर्ट चलाएं (शांत समय का पालन करता है)',
+			'alarm.subtitlePrice' => 'कीमत बदलने पर अलार्म (शांत समय का पालन करता है)',
+			'alarm.subtitleVisual' => 'बड़े दृश्य परिवर्तन पर अलार्म (शांत समय का पालन करता है)',
 			'alarm.badge' => 'अलार्म',
 			'alarm.permissionSnackBar' => 'विश्वसनीय अलार्म के लिए TrackUp को "Alarms and reminders" की अनुमति दें।',
 			'visual.pickPrice' => 'कीमत चुनें',

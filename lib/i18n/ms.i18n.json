@@ -116,7 +116,14 @@
     "permissions": "Kebenaran",
     "aboutTrackUp": "Perihal TrackUp",
     "autoCheckUpdates": "Semak Kemas Kini Secara Automatik",
-    "autoCheckUpdatesSubtitle": "Semak GitHub Releases apabila membuka aplikasi"
+    "autoCheckUpdatesSubtitle": "Semak GitHub Releases apabila membuka aplikasi",
+    "quietHoursSubtitle": "Senyapkan semua amaran dari $start hingga $end",
+    "quietHoursSheetDesc": "Senyapkan semua pemberitahuan dan penggera keutamaan tinggi dalam tempoh ini.",
+    "quietHoursStart": "Masa Mula",
+    "quietHoursEnd": "Masa Tamat",
+    "saveQuietHours": "Simpan Waktu Senyap",
+    "quietHoursAllowAlarms": "Benarkan Penggera Keutamaan Tinggi",
+    "quietHoursAllowAlarmsSubtitle": "Tetap bunyikan penggera skrin penuh semasa Waktu Senyap"
   },
   "permissions": {
     "title": "Kebenaran",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Semakan Latar Belakang Terakhir",
     "openSystemSettings": "Buka Tetapan Sistem",
     "alarmsReminders": "Penggera & Peringatan",
-    "alarmsRemindersDesc": "Membolehkan item keutamaan tinggi membunyikan amaran penggera serta-merta walaupun semasa Waktu Senyap.",
+    "alarmsRemindersDesc": "Membenarkan item keutamaan tinggi mencetuskan penggera serta-merta (mematuhi Waktu Senyap).",
     "allowed": "Dibenarkan",
     "openAlarmSettings": "Buka Tetapan Penggera",
     "fullScreenAlarms": "Penggera Skrin Penuh",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Penggera Keutamaan Tinggi",
-    "subtitleDefault": "Mainkan amaran penggera & abaikan Waktu Senyap",
-    "subtitlePrice": "Penggera apabila harga berubah (abaikan Waktu Senyap)",
-    "subtitleVisual": "Penggera pada perubahan visual ketara (abaikan Waktu Senyap)",
+    "subtitleDefault": "Cetuskan amaran penggera (mematuhi Waktu Senyap)",
+    "subtitlePrice": "Penggera apabila harga berubah (mematuhi Waktu Senyap)",
+    "subtitleVisual": "Penggera apabila perubahan visual ketara (mematuhi Waktu Senyap)",
     "badge": "Penggera",
     "permissionSnackBar": "Benarkan \"Penggera dan peringatan\" untuk TrackUp supaya penggera keutamaan tinggi berfungsi dengan lancar."
   },

@@ -116,7 +116,14 @@
     "permissions": "اجازتیں",
     "aboutTrackUp": "TrackUp کے بارے میں",
     "autoCheckUpdates": "خودکار اپ ڈیٹ چیک",
-    "autoCheckUpdatesSubtitle": "ایپ کھولنے پر GitHub Releases چیک کریں"
+    "autoCheckUpdatesSubtitle": "ایپ کھولنے پر GitHub Releases چیک کریں",
+    "quietHoursSubtitle": "$start سے $end تک تمام الرٹس خاموش کریں",
+    "quietHoursSheetDesc": "اس دوران تمام اطلاعات اور اعلی ترجیحی الارم خاموش کریں۔",
+    "quietHoursStart": "شروع کا وقت",
+    "quietHoursEnd": "ختم ہونے کا وقت",
+    "saveQuietHours": "خاموش اوقات محفوظ کریں",
+    "quietHoursAllowAlarms": "اعلی ترجیحی الارم کی اجازت دیں",
+    "quietHoursAllowAlarmsSubtitle": "خاموش اوقات کے دوران بھی فل اسکرین الارم بجائیں"
   },
   "permissions": {
     "title": "اجازتیں",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "آخری پس منظر جانچ",
     "openSystemSettings": "سسٹم ترتیبات کھولیں",
     "alarmsReminders": "الارم اور ریمائنڈرز",
-    "alarmsRemindersDesc": "اہم آئٹمز کو خاموش اوقات کے دوران بھی فوری الارم الرٹ بجانے کی اجازت دیتا ہے۔",
+    "alarmsRemindersDesc": "اعلی ترجیحی آئٹمز کے لیے فوری الارم کی اجازت دیتا ہے (خاموش اوقات کا احترام کرتا ہے)۔",
     "allowed": "اجازت ہے",
     "openAlarmSettings": "الارم سیٹنگز کھولیں",
     "fullScreenAlarms": "فل اسکرین الارمز",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "ہائی پرائیورٹی الارم",
-    "subtitleDefault": "الارم الرٹ بجائیں اور خاموش اوقات نظر انداز کریں",
-    "subtitlePrice": "قیمت تبدیل ہونے پر الارم (خاموش اوقات کے بغیر)",
-    "subtitleVisual": "واضح بصری تبدیلی پر الارم (خاموش اوقات کے بغیر)",
+    "subtitleDefault": "الارم الرٹ چلائیں (خاموش اوقات کا احترام کرتا ہے)",
+    "subtitlePrice": "قیمت کی تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)",
+    "subtitleVisual": "بڑی بصری تبدیلی پر الارم (خاموش اوقات کا احترام کرتا ہے)",
     "badge": "الارم",
     "permissionSnackBar": "قابل اعتماد الارمز کے لیے TrackUp کو \"Alarms and reminders\" کی اجازت دیں۔"
   },

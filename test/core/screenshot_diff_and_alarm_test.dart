@@ -16,9 +16,13 @@ import 'package:trackup/core/tracking/screenshot_diff_service.dart';
 import 'package:trackup/core/tracking/tracking_types.dart';
 import 'package:trackup/core/tracking/visual_tracking_config.dart';
 import 'package:trackup/data/database/app_database.dart';
+import 'package:trackup/data/preferences/background_status_store.dart';
+import 'package:trackup/data/preferences/user_preferences.dart';
 import 'package:trackup/features/home/home_screen.dart';
 import 'package:trackup/features/permissions/permissions_screen.dart';
 import 'package:trackup/features/product_details/product_details_screen.dart';
+import 'package:trackup/features/settings/quiet_hours_sheet.dart';
+import 'package:trackup/features/settings/settings_screen.dart';
 import 'package:trackup/i18n/strings.g.dart';
 import 'package:trackup/services/notifications/notification_service.dart';
 
@@ -421,6 +425,168 @@ void main() {
         expect(find.text('Visual change detected'), findsOneWidget);
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(Duration.zero);
+      },
+    );
+
+    test('NotificationService mutes high-priority alarms during Quiet Hours', () async {
+      final service = NotificationService();
+      final alarmProduct = Product(
+        id: 42,
+        name: 'Priority GPU',
+        url: 'https://shop.example.com/gpu',
+        currentPrice: 999.0,
+        currency: 'USD',
+        isActive: true,
+        isDeleted: false,
+        isOutOfStock: false,
+        isHighPriority: true,
+        notifyOnDecrease: true,
+        notifyOnIncrease: true,
+        notifyOnSignificantChange: true,
+        significantChangePercent: 5,
+        notifyOnTargetHit: true,
+        trackingMode: TrackingMode.price.dbValue,
+        visualDiffThreshold: 5,
+        priceExtractionConfigJson: '{}',
+        preferredFetchMode: 'auto',
+        notes: '',
+        sortOrder: 0,
+        reanchorFailureCount: 0,
+        createdAt: 1000,
+      );
+      const quietPrefs = UserPreferences(
+        quietHoursEnabled: true,
+        quietHoursStart: 22,
+        quietHoursEnd: 8,
+      );
+      final quietTimestamp = DateTime(2026, 12, 23, 23, 30);
+
+      // If Quiet Hours did NOT short-circuit before initialize(), the
+      // unconfigured platform plugin would throw or log an uninitialized drop.
+      await service.showPriceAlert(
+        product: alarmProduct,
+        oldPrice: 999.0,
+        newPrice: 799.0,
+        changeType: AlertChangeType.drop,
+        prefs: quietPrefs,
+        now: quietTimestamp,
+      );
+      await service.showVisualChangeAlert(
+        product: alarmProduct,
+        diffPercent: 25.0,
+        thresholdPercent: 5,
+        prefs: quietPrefs,
+        now: quietTimestamp,
+      );
+
+      // When user explicitly enables Allow High-Priority Alarms in Quiet Hours,
+      // Quiet Hours is bypassed and NotificationService proceeds to initialize().
+      final store = BackgroundStatusStore();
+      await store.setAllowHighPriorityAlarmsInQuietHours(true);
+      await expectLater(
+        () => service.showVisualChangeAlert(
+          product: alarmProduct,
+          diffPercent: 25.0,
+          thresholdPercent: 5,
+          prefs: quietPrefs,
+          now: quietTimestamp,
+        ),
+        returnsNormally,
+      );
+      expect(await store.getAllowHighPriorityAlarmsInQuietHours(), isTrue);
+    });
+
+    testWidgets(
+      'SettingsScreen places Quiet Hours above Ad Blocker and persists QuietHoursSheet options',
+      (tester) async {
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: TranslationProvider(
+              child: MaterialApp(
+                theme: TrackUpTheme.build(
+                  brightness: Brightness.light,
+                  accentKey: 'red',
+                ),
+                home: const SettingsScreen(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final sweepFinder = find.text('Last Background Sweep');
+        final quietHoursFinder = find.text('Quiet Hours');
+        final adBlockerFinder = find.text('Ad Blocker');
+        final headsUpFinder = find.text('Heads-Up for Price Rises');
+
+        await tester.scrollUntilVisible(
+          headsUpFinder,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+
+        expect(sweepFinder, findsOneWidget);
+        expect(quietHoursFinder, findsOneWidget);
+        expect(adBlockerFinder, findsOneWidget);
+        expect(headsUpFinder, findsOneWidget);
+
+        final sweepY = tester.getTopLeft(sweepFinder).dy;
+        final quietHoursY = tester.getTopLeft(quietHoursFinder).dy;
+        final adBlockerY = tester.getTopLeft(adBlockerFinder).dy;
+        final headsUpY = tester.getTopLeft(headsUpFinder).dy;
+        expect(quietHoursY, greaterThan(sweepY));
+        expect(adBlockerY, greaterThan(quietHoursY));
+        expect(headsUpY, greaterThan(adBlockerY));
+
+        await tester.ensureVisible(quietHoursFinder);
+        await tester.pumpAndSettle();
+        await tester.tap(quietHoursFinder);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(QuietHoursSheet), findsOneWidget);
+        expect(
+          find.text(
+            'Mute all notifications and high-priority alarms during this window.',
+          ),
+          findsOneWidget,
+        );
+        final allowAlarmsTile = find.widgetWithText(
+          SwitchListTile,
+          'Allow High-Priority Alarms',
+        );
+        expect(allowAlarmsTile, findsOneWidget);
+        expect(tester.widget<SwitchListTile>(allowAlarmsTile).value, isFalse);
+
+        final allowAlarmsY = tester.getTopLeft(allowAlarmsTile).dy;
+        final startTimeY = tester.getTopLeft(find.text('Start Time')).dy;
+        expect(allowAlarmsY, lessThan(startTimeY));
+
+        await tester.tap(allowAlarmsTile);
+        await tester.pumpAndSettle();
+        expect(tester.widget<SwitchListTile>(allowAlarmsTile).value, isTrue);
+
+        await tester.tap(find.text('23:00 – 07:00'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Save Quiet Hours'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(QuietHoursSheet), findsNothing);
+        final updatedPrefs = container.read(userPreferencesProvider).value!;
+        expect(updatedPrefs.quietHoursStart, 23);
+        expect(updatedPrefs.quietHoursEnd, 7);
+        final allowSaved = await container
+            .read(backgroundStatusStoreProvider)
+            .getAllowHighPriorityAlarmsInQuietHours();
+        expect(allowSaved, isTrue);
+        expect(
+          find.text('Silence all alerts from 23:00 to 07:00'),
+          findsOneWidget,
+        );
       },
     );
   });

@@ -116,7 +116,14 @@
     "permissions": "権限",
     "aboutTrackUp": "TrackUp について",
     "autoCheckUpdates": "アップデートを自動確認",
-    "autoCheckUpdatesSubtitle": "アプリ起動時に GitHub Releases を確認します"
+    "autoCheckUpdatesSubtitle": "アプリ起動時に GitHub Releases を確認します",
+    "quietHoursSubtitle": "$start〜$endの間、すべての通知を消音",
+    "quietHoursSheetDesc": "この時間帯はすべての通知と高優先度アラームをミュートします。",
+    "quietHoursStart": "開始時刻",
+    "quietHoursEnd": "終了時刻",
+    "saveQuietHours": "おやすみ時間を保存",
+    "quietHoursAllowAlarms": "高優先度アラームを許可",
+    "quietHoursAllowAlarmsSubtitle": "おやすみ時間中もフルスクリーンアラームを鳴らす"
   },
   "permissions": {
     "title": "権限",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "前回のバックグラウンド確認",
     "openSystemSettings": "システム設定を開く",
     "alarmsReminders": "アラームとリマインダー",
-    "alarmsRemindersDesc": "優先度の高い項目で、おやすみ時間中でも即座にアラーム通知を鳴らせるようにします。",
+    "alarmsRemindersDesc": "高優先度アイテムで即座にアラームを鳴らせます（おやすみ時間を尊重します）。",
     "allowed": "許可済み",
     "openAlarmSettings": "アラーム設定を開く",
     "fullScreenAlarms": "全画面アラーム",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "高優先度アラーム",
-    "subtitleDefault": "アラーム形式で通知し、おやすみ時間を回避",
-    "subtitlePrice": "価格変動時にアラーム通知（おやすみ時間を回避）",
-    "subtitleVisual": "大きな外観変化時にアラーム通知（おやすみ時間を回避）",
+    "subtitleDefault": "アラーム通知を発行（おやすみ時間を尊重）",
+    "subtitlePrice": "価格変動時にアラーム通知（おやすみ時間を尊重）",
+    "subtitleVisual": "大きな画面変化時にアラーム通知（おやすみ時間を尊重）",
     "badge": "アラーム",
     "permissionSnackBar": "高優先度アラームを確実に鳴らすため、TrackUp の「アラームとリマインダー」を許可してください。"
   },

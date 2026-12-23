@@ -116,7 +116,14 @@
     "permissions": "Permisos",
     "aboutTrackUp": "Acerca de TrackUp",
     "autoCheckUpdates": "Buscar actualizaciones automáticamente",
-    "autoCheckUpdatesSubtitle": "Comprobar GitHub Releases al abrir la app"
+    "autoCheckUpdatesSubtitle": "Comprobar GitHub Releases al abrir la app",
+    "quietHoursSubtitle": "Silenciar todas las alertas de $start a $end",
+    "quietHoursSheetDesc": "Silenciar todas las notificaciones y alarmas de alta prioridad durante este horario.",
+    "quietHoursStart": "Hora de inicio",
+    "quietHoursEnd": "Hora de fin",
+    "saveQuietHours": "Guardar horas de silencio",
+    "quietHoursAllowAlarms": "Permitir alarmas de alta prioridad",
+    "quietHoursAllowAlarmsSubtitle": "Seguir activando alarmas a pantalla completa durante las horas de silencio"
   },
   "permissions": {
     "title": "Permisos",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Último barrido en segundo plano",
     "openSystemSettings": "Abrir ajustes del sistema",
     "alarmsReminders": "Alarmas y recordatorios",
-    "alarmsRemindersDesc": "Permite que los artículos prioritarios emitan alertas de tipo alarma de inmediato, incluso en horas de silencio.",
+    "alarmsRemindersDesc": "Permite que los artículos de alta prioridad activen alarmas al instante (respeta las horas de silencio).",
     "allowed": "Permitido",
     "openAlarmSettings": "Abrir ajustes de alarma",
     "fullScreenAlarms": "Alarmas a pantalla completa",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarma de alta prioridad",
-    "subtitleDefault": "Activar alerta de alarma e ignorar horas de silencio",
-    "subtitlePrice": "Alarma al cambiar el precio (ignora horas de silencio)",
-    "subtitleVisual": "Alarma ante cambios visuales (ignora horas de silencio)",
+    "subtitleDefault": "Activar alerta tipo alarma (respeta las horas de silencio)",
+    "subtitlePrice": "Alarma ante cambios de precio (respeta las horas de silencio)",
+    "subtitleVisual": "Alarma ante cambio visual importante (respeta las horas de silencio)",
     "badge": "Alarma",
     "permissionSnackBar": "Permite «Alarmas y recordatorios» para TrackUp para que las alarmas prioritarias suenen siempre."
   },

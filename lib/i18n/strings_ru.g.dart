@@ -212,6 +212,13 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get aboutTrackUp => 'О TrackUp';
 	@override String get autoCheckUpdates => 'Автоматическая проверка обновлений';
 	@override String get autoCheckUpdatesSubtitle => 'Проверять GitHub Releases при запуске приложения';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Отключать все оповещения с ${start} до ${end}';
+	@override String get quietHoursSheetDesc => 'Отключать все уведомления и высокоприоритетные будильники в этот период.';
+	@override String get quietHoursStart => 'Время начала';
+	@override String get quietHoursEnd => 'Время окончания';
+	@override String get saveQuietHours => 'Сохранить тихие часы';
+	@override String get quietHoursAllowAlarms => 'Разрешить высокоприоритетные будильники';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Включать полноэкранные сигналы даже в тихие часы';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ru extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Последняя фоновая проверка';
 	@override String get openSystemSettings => 'Системные настройки';
 	@override String get alarmsReminders => 'Будильники и напоминания';
-	@override String get alarmsRemindersDesc => 'Позволяет приоритетным товарам сразу подавать сигнал будильника даже в тихие часы.';
+	@override String get alarmsRemindersDesc => 'Позволяет важным товарам сразу запускать сигнал тревоги (с учётом тихих часов).';
 	@override String get allowed => 'Разрешено';
 	@override String get openAlarmSettings => 'Открыть настройки будильников';
 	@override String get fullScreenAlarms => 'Полноэкранные будильники';
@@ -323,9 +330,9 @@ class _Translations$alarm$ru extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Будильник высокого приоритета';
-	@override String get subtitleDefault => 'Сигнал будильника в обход тихих часов';
-	@override String get subtitlePrice => 'Будильник при изменении цены (в обход тихих часов)';
-	@override String get subtitleVisual => 'Будильник при визуальном изменении (в обход тихих часов)';
+	@override String get subtitleDefault => 'Запускать сигнал тревоги (с учётом тихих часов)';
+	@override String get subtitlePrice => 'Сигнал при изменении цены (с учётом тихих часов)';
+	@override String get subtitleVisual => 'Сигнал при заметном визуальном изменении (с учётом тихих часов)';
 	@override String get badge => 'Будильник';
 	@override String get permissionSnackBar => 'Разрешите «Будильники и напоминания» для TrackUp для надёжного срабатывания сигналов.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsRu {
 			'settings.aboutTrackUp' => 'О TrackUp',
 			'settings.autoCheckUpdates' => 'Автоматическая проверка обновлений',
 			'settings.autoCheckUpdatesSubtitle' => 'Проверять GitHub Releases при запуске приложения',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Отключать все оповещения с ${start} до ${end}',
+			'settings.quietHoursSheetDesc' => 'Отключать все уведомления и высокоприоритетные будильники в этот период.',
+			'settings.quietHoursStart' => 'Время начала',
+			'settings.quietHoursEnd' => 'Время окончания',
+			'settings.saveQuietHours' => 'Сохранить тихие часы',
+			'settings.quietHoursAllowAlarms' => 'Разрешить высокоприоритетные будильники',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Включать полноэкранные сигналы даже в тихие часы',
 			'permissions.title' => 'Разрешения',
 			'permissions.refreshStatus' => 'Обновить статус',
 			'permissions.priceDropNotifications' => 'Уведомления о снижении цены',
@@ -511,7 +525,7 @@ extension on TranslationsRu {
 			'permissions.lastBackgroundSweep' => 'Последняя фоновая проверка',
 			'permissions.openSystemSettings' => 'Системные настройки',
 			'permissions.alarmsReminders' => 'Будильники и напоминания',
-			'permissions.alarmsRemindersDesc' => 'Позволяет приоритетным товарам сразу подавать сигнал будильника даже в тихие часы.',
+			'permissions.alarmsRemindersDesc' => 'Позволяет важным товарам сразу запускать сигнал тревоги (с учётом тихих часов).',
 			'permissions.allowed' => 'Разрешено',
 			'permissions.openAlarmSettings' => 'Открыть настройки будильников',
 			'permissions.fullScreenAlarms' => 'Полноэкранные будильники',
@@ -564,9 +578,9 @@ extension on TranslationsRu {
 			'update.cancelDownload' => 'Отмена',
 			'update.downloadFailed' => ({required Object error}) => 'Ошибка обновления: ${error}',
 			'alarm.title' => 'Будильник высокого приоритета',
-			'alarm.subtitleDefault' => 'Сигнал будильника в обход тихих часов',
-			'alarm.subtitlePrice' => 'Будильник при изменении цены (в обход тихих часов)',
-			'alarm.subtitleVisual' => 'Будильник при визуальном изменении (в обход тихих часов)',
+			'alarm.subtitleDefault' => 'Запускать сигнал тревоги (с учётом тихих часов)',
+			'alarm.subtitlePrice' => 'Сигнал при изменении цены (с учётом тихих часов)',
+			'alarm.subtitleVisual' => 'Сигнал при заметном визуальном изменении (с учётом тихих часов)',
 			'alarm.badge' => 'Будильник',
 			'alarm.permissionSnackBar' => 'Разрешите «Будильники и напоминания» для TrackUp для надёжного срабатывания сигналов.',
 			'visual.pickPrice' => 'Выбрать цену',

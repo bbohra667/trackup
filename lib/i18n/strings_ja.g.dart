@@ -212,6 +212,13 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp について';
 	@override String get autoCheckUpdates => 'アップデートを自動確認';
 	@override String get autoCheckUpdatesSubtitle => 'アプリ起動時に GitHub Releases を確認します';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start}〜${end}の間、すべての通知を消音';
+	@override String get quietHoursSheetDesc => 'この時間帯はすべての通知と高優先度アラームをミュートします。';
+	@override String get quietHoursStart => '開始時刻';
+	@override String get quietHoursEnd => '終了時刻';
+	@override String get saveQuietHours => 'おやすみ時間を保存';
+	@override String get quietHoursAllowAlarms => '高優先度アラームを許可';
+	@override String get quietHoursAllowAlarmsSubtitle => 'おやすみ時間中もフルスクリーンアラームを鳴らす';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ja extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => '前回のバックグラウンド確認';
 	@override String get openSystemSettings => 'システム設定を開く';
 	@override String get alarmsReminders => 'アラームとリマインダー';
-	@override String get alarmsRemindersDesc => '優先度の高い項目で、おやすみ時間中でも即座にアラーム通知を鳴らせるようにします。';
+	@override String get alarmsRemindersDesc => '高優先度アイテムで即座にアラームを鳴らせます（おやすみ時間を尊重します）。';
 	@override String get allowed => '許可済み';
 	@override String get openAlarmSettings => 'アラーム設定を開く';
 	@override String get fullScreenAlarms => '全画面アラーム';
@@ -323,9 +330,9 @@ class _Translations$alarm$ja extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => '高優先度アラーム';
-	@override String get subtitleDefault => 'アラーム形式で通知し、おやすみ時間を回避';
-	@override String get subtitlePrice => '価格変動時にアラーム通知（おやすみ時間を回避）';
-	@override String get subtitleVisual => '大きな外観変化時にアラーム通知（おやすみ時間を回避）';
+	@override String get subtitleDefault => 'アラーム通知を発行（おやすみ時間を尊重）';
+	@override String get subtitlePrice => '価格変動時にアラーム通知（おやすみ時間を尊重）';
+	@override String get subtitleVisual => '大きな画面変化時にアラーム通知（おやすみ時間を尊重）';
 	@override String get badge => 'アラーム';
 	@override String get permissionSnackBar => '高優先度アラームを確実に鳴らすため、TrackUp の「アラームとリマインダー」を許可してください。';
 }
@@ -498,6 +505,13 @@ extension on TranslationsJa {
 			'settings.aboutTrackUp' => 'TrackUp について',
 			'settings.autoCheckUpdates' => 'アップデートを自動確認',
 			'settings.autoCheckUpdatesSubtitle' => 'アプリ起動時に GitHub Releases を確認します',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start}〜${end}の間、すべての通知を消音',
+			'settings.quietHoursSheetDesc' => 'この時間帯はすべての通知と高優先度アラームをミュートします。',
+			'settings.quietHoursStart' => '開始時刻',
+			'settings.quietHoursEnd' => '終了時刻',
+			'settings.saveQuietHours' => 'おやすみ時間を保存',
+			'settings.quietHoursAllowAlarms' => '高優先度アラームを許可',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'おやすみ時間中もフルスクリーンアラームを鳴らす',
 			'permissions.title' => '権限',
 			'permissions.refreshStatus' => '状態を更新',
 			'permissions.priceDropNotifications' => '値下げ通知',
@@ -511,7 +525,7 @@ extension on TranslationsJa {
 			'permissions.lastBackgroundSweep' => '前回のバックグラウンド確認',
 			'permissions.openSystemSettings' => 'システム設定を開く',
 			'permissions.alarmsReminders' => 'アラームとリマインダー',
-			'permissions.alarmsRemindersDesc' => '優先度の高い項目で、おやすみ時間中でも即座にアラーム通知を鳴らせるようにします。',
+			'permissions.alarmsRemindersDesc' => '高優先度アイテムで即座にアラームを鳴らせます（おやすみ時間を尊重します）。',
 			'permissions.allowed' => '許可済み',
 			'permissions.openAlarmSettings' => 'アラーム設定を開く',
 			'permissions.fullScreenAlarms' => '全画面アラーム',
@@ -564,9 +578,9 @@ extension on TranslationsJa {
 			'update.cancelDownload' => 'キャンセル',
 			'update.downloadFailed' => ({required Object error}) => 'アップデート失敗: ${error}',
 			'alarm.title' => '高優先度アラーム',
-			'alarm.subtitleDefault' => 'アラーム形式で通知し、おやすみ時間を回避',
-			'alarm.subtitlePrice' => '価格変動時にアラーム通知（おやすみ時間を回避）',
-			'alarm.subtitleVisual' => '大きな外観変化時にアラーム通知（おやすみ時間を回避）',
+			'alarm.subtitleDefault' => 'アラーム通知を発行（おやすみ時間を尊重）',
+			'alarm.subtitlePrice' => '価格変動時にアラーム通知（おやすみ時間を尊重）',
+			'alarm.subtitleVisual' => '大きな画面変化時にアラーム通知（おやすみ時間を尊重）',
 			'alarm.badge' => 'アラーム',
 			'alarm.permissionSnackBar' => '高優先度アラームを確実に鳴らすため、TrackUp の「アラームとリマインダー」を許可してください。',
 			'visual.pickPrice' => '価格を選択',

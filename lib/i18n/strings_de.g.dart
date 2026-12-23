@@ -212,6 +212,13 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Über TrackUp';
 	@override String get autoCheckUpdates => 'Automatisch nach Updates suchen';
 	@override String get autoCheckUpdatesSubtitle => 'Beim App-Start auf GitHub Releases prüfen';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Alle Warnungen von ${start} bis ${end} stummschalten';
+	@override String get quietHoursSheetDesc => 'Alle Benachrichtigungen und Alarme mit hoher Priorität in diesem Zeitraum stummschalten.';
+	@override String get quietHoursStart => 'Startzeit';
+	@override String get quietHoursEnd => 'Endzeit';
+	@override String get saveQuietHours => 'Ruhezeiten speichern';
+	@override String get quietHoursAllowAlarms => 'Alarme mit hoher Priorität erlauben';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Vollbildalarme auch während der Ruhezeiten auslösen';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$de extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Letzter Hintergrundlauf';
 	@override String get openSystemSettings => 'Systemeinstellungen öffnen';
 	@override String get alarmsReminders => 'Wecker & Erinnerungen';
-	@override String get alarmsRemindersDesc => 'Erlaubt wichtigen Einträgen sofortige Alarm-Benachrichtigungen, auch während Ruhezeiten.';
+	@override String get alarmsRemindersDesc => 'Erlaubt Elementen mit hoher Priorität sofortige Alarmmeldungen (beachtet Ruhezeiten).';
 	@override String get allowed => 'Erlaubt';
 	@override String get openAlarmSettings => 'Wecker-Einstellungen öffnen';
 	@override String get fullScreenAlarms => 'Vollbild-Alarme';
@@ -323,9 +330,9 @@ class _Translations$alarm$de extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarm mit hoher Priorität';
-	@override String get subtitleDefault => 'Alarm-Hinweis auslösen & Ruhezeiten umgehen';
-	@override String get subtitlePrice => 'Alarm bei Preisänderung (umgeht Ruhezeiten)';
-	@override String get subtitleVisual => 'Alarm bei deutlicher visueller Änderung (umgeht Ruhezeiten)';
+	@override String get subtitleDefault => 'Alarmmeldung auslösen (beachtet Ruhezeiten)';
+	@override String get subtitlePrice => 'Alarm bei Preisänderung (beachtet Ruhezeiten)';
+	@override String get subtitleVisual => 'Alarm bei deutlicher visueller Änderung (beachtet Ruhezeiten)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Erlaube „Wecker und Erinnerungen“ für TrackUp, damit wichtige Alarme zuverlässig klingeln.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsDe {
 			'settings.aboutTrackUp' => 'Über TrackUp',
 			'settings.autoCheckUpdates' => 'Automatisch nach Updates suchen',
 			'settings.autoCheckUpdatesSubtitle' => 'Beim App-Start auf GitHub Releases prüfen',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Alle Warnungen von ${start} bis ${end} stummschalten',
+			'settings.quietHoursSheetDesc' => 'Alle Benachrichtigungen und Alarme mit hoher Priorität in diesem Zeitraum stummschalten.',
+			'settings.quietHoursStart' => 'Startzeit',
+			'settings.quietHoursEnd' => 'Endzeit',
+			'settings.saveQuietHours' => 'Ruhezeiten speichern',
+			'settings.quietHoursAllowAlarms' => 'Alarme mit hoher Priorität erlauben',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Vollbildalarme auch während der Ruhezeiten auslösen',
 			'permissions.title' => 'Berechtigungen',
 			'permissions.refreshStatus' => 'Status aktualisieren',
 			'permissions.priceDropNotifications' => 'Preissenkungs-Benachrichtigungen',
@@ -511,7 +525,7 @@ extension on TranslationsDe {
 			'permissions.lastBackgroundSweep' => 'Letzter Hintergrundlauf',
 			'permissions.openSystemSettings' => 'Systemeinstellungen öffnen',
 			'permissions.alarmsReminders' => 'Wecker & Erinnerungen',
-			'permissions.alarmsRemindersDesc' => 'Erlaubt wichtigen Einträgen sofortige Alarm-Benachrichtigungen, auch während Ruhezeiten.',
+			'permissions.alarmsRemindersDesc' => 'Erlaubt Elementen mit hoher Priorität sofortige Alarmmeldungen (beachtet Ruhezeiten).',
 			'permissions.allowed' => 'Erlaubt',
 			'permissions.openAlarmSettings' => 'Wecker-Einstellungen öffnen',
 			'permissions.fullScreenAlarms' => 'Vollbild-Alarme',
@@ -564,9 +578,9 @@ extension on TranslationsDe {
 			'update.cancelDownload' => 'Abbrechen',
 			'update.downloadFailed' => ({required Object error}) => 'Update fehlgeschlagen: ${error}',
 			'alarm.title' => 'Alarm mit hoher Priorität',
-			'alarm.subtitleDefault' => 'Alarm-Hinweis auslösen & Ruhezeiten umgehen',
-			'alarm.subtitlePrice' => 'Alarm bei Preisänderung (umgeht Ruhezeiten)',
-			'alarm.subtitleVisual' => 'Alarm bei deutlicher visueller Änderung (umgeht Ruhezeiten)',
+			'alarm.subtitleDefault' => 'Alarmmeldung auslösen (beachtet Ruhezeiten)',
+			'alarm.subtitlePrice' => 'Alarm bei Preisänderung (beachtet Ruhezeiten)',
+			'alarm.subtitleVisual' => 'Alarm bei deutlicher visueller Änderung (beachtet Ruhezeiten)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Erlaube „Wecker und Erinnerungen“ für TrackUp, damit wichtige Alarme zuverlässig klingeln.',
 			'visual.pickPrice' => 'Preis wählen',

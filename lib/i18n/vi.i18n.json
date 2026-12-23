@@ -116,7 +116,14 @@
     "permissions": "Quyền",
     "aboutTrackUp": "Giới thiệu TrackUp",
     "autoCheckUpdates": "Tự động kiểm tra cập nhật",
-    "autoCheckUpdatesSubtitle": "Kiểm tra GitHub Releases khi mở ứng dụng"
+    "autoCheckUpdatesSubtitle": "Kiểm tra GitHub Releases khi mở ứng dụng",
+    "quietHoursSubtitle": "Tắt tiếng mọi cảnh báo từ $start đến $end",
+    "quietHoursSheetDesc": "Tắt tiếng mọi thông báo và báo thức ưu tiên cao trong khung giờ này.",
+    "quietHoursStart": "Giờ bắt đầu",
+    "quietHoursEnd": "Giờ kết thúc",
+    "saveQuietHours": "Lưu giờ yên lặng",
+    "quietHoursAllowAlarms": "Cho phép báo thức ưu tiên cao",
+    "quietHoursAllowAlarmsSubtitle": "Vẫn đổ chuông báo thức toàn màn hình trong Giờ yên lặng"
   },
   "permissions": {
     "title": "Quyền",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Lần quét nền gần nhất",
     "openSystemSettings": "Mở cài đặt hệ thống",
     "alarmsReminders": "Báo thức & Lời nhắc",
-    "alarmsRemindersDesc": "Cho phép các mục ưu tiên cao phát cảnh báo kiểu báo thức ngay lập tức, kể cả trong Giờ yên tĩnh.",
+    "alarmsRemindersDesc": "Cho phép mục ưu tiên cao phát báo thức ngay lập tức (tuân thủ Giờ yên lặng).",
     "allowed": "Đã cho phép",
     "openAlarmSettings": "Mở cài đặt báo thức",
     "fullScreenAlarms": "Báo thức toàn màn hình",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Báo thức ưu tiên cao",
-    "subtitleDefault": "Phát cảnh báo kiểu báo thức & bỏ qua Giờ yên tĩnh",
-    "subtitlePrice": "Báo thức khi đổi giá (bỏ qua Giờ yên tĩnh)",
-    "subtitleVisual": "Báo thức khi thay đổi hình ảnh (bỏ qua Giờ yên tĩnh)",
+    "subtitleDefault": "Phát cảnh báo dạng báo thức (tuân thủ Giờ yên lặng)",
+    "subtitlePrice": "Báo thức khi giá thay đổi (tuân thủ Giờ yên lặng)",
+    "subtitleVisual": "Báo thức khi thay đổi hình ảnh đáng kể (tuân thủ Giờ yên lặng)",
     "badge": "Báo thức",
     "permissionSnackBar": "Hãy cho phép \"Báo thức và lời nhắc\" cho TrackUp để báo thức hoạt động ổn định."
   },

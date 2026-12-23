@@ -116,7 +116,14 @@
     "permissions": "അനുമതികൾ",
     "aboutTrackUp": "TrackUp-നെ കുറിച്ച്",
     "autoCheckUpdates": "സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക",
-    "autoCheckUpdatesSubtitle": "ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക"
+    "autoCheckUpdatesSubtitle": "ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക",
+    "quietHoursSubtitle": "$start മുതൽ $end വരെ എല്ലാ അറിയിപ്പുകളും നിശബ്ദമാക്കുക",
+    "quietHoursSheetDesc": "ഈ സമയത്ത് എല്ലാ അറിയിപ്പുകളും ഉയർന്ന മുൻഗണനാ അലാറങ്ങളും നിശബ്ദമാക്കുക.",
+    "quietHoursStart": "ആരംഭ സമയം",
+    "quietHoursEnd": "അവസാന സമയം",
+    "saveQuietHours": "നിശ്ശബ്ദ സമയം സംരക്ഷിക്കുക",
+    "quietHoursAllowAlarms": "ഉയർന്ന മുൻഗണനാ അലാറങ്ങൾ അനുവദിക്കുക",
+    "quietHoursAllowAlarmsSubtitle": "നിശ്ശബ്ദ സമയത്തും ഫുൾ-സ്ക്രീൻ അലാറങ്ങൾ മുഴക്കുക"
   },
   "permissions": {
     "title": "അനുമതികൾ",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "അവസാന പശ്ചാത്തല പരിശോധന",
     "openSystemSettings": "സിസ്റ്റം സെറ്റിംഗ്‌സ് തുറക്കുക",
     "alarmsReminders": "അലാറങ്ങളും ഓർമ്മപ്പെടുത്തലുകളും",
-    "alarmsRemindersDesc": "നിശ്ശബ്ദ സമയത്തും മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം അലേർട്ട് നൽകാൻ അനുവദിക്കുന്നു.",
+    "alarmsRemindersDesc": "ഉയർന്ന മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം നൽകാൻ അനുവദിക്കുന്നു (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു).",
     "allowed": "അനുവദിച്ചു",
     "openAlarmSettings": "അലാറം ക്രമീകരണങ്ങൾ തുറക്കുക",
     "fullScreenAlarms": "ഫുൾ-സ്‌ക്രീൻ അലാറങ്ങൾ",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "ഉയർന്ന മുൻഗണനാ അലാറം",
-    "subtitleDefault": "അലാറം അലേർട്ട് നൽകി നിശ്ശബ്ദ സമയം മറികടക്കുക",
-    "subtitlePrice": "വില മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)",
-    "subtitleVisual": "ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)",
+    "subtitleDefault": "അലാറം അറിയിപ്പ് നൽകുക (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)",
+    "subtitlePrice": "വില മാറുമ്പോൾ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)",
+    "subtitleVisual": "വലിയ ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)",
     "badge": "അലാറം",
     "permissionSnackBar": "അലാറങ്ങൾ ശരിയായി പ്രവർത്തിക്കാൻ TrackUp-ന് \"Alarms and reminders\" അനുമതി നൽകുക."
   },

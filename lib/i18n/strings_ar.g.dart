@@ -212,6 +212,13 @@ class _Translations$settings$ar extends Translations$settings$en {
 	@override String get aboutTrackUp => 'حول TrackUp';
 	@override String get autoCheckUpdates => 'التحقق التلقائي من التحديثات';
 	@override String get autoCheckUpdatesSubtitle => 'التحقق من إصدارات GitHub عند فتح التطبيق';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'كتم جميع التنبيهات من ${start} إلى ${end}';
+	@override String get quietHoursSheetDesc => 'كتم جميع الإشعارات والمنبهات ذات الأولوية العالية خلال هذه الفترة.';
+	@override String get quietHoursStart => 'وقت البدء';
+	@override String get quietHoursEnd => 'وقت الانتهاء';
+	@override String get saveQuietHours => 'حفظ ساعات الهدوء';
+	@override String get quietHoursAllowAlarms => 'السماح بالمنبهات ذات الأولوية العالية';
+	@override String get quietHoursAllowAlarmsSubtitle => 'تشغيل المنبهات بملء الشاشة أثناء ساعات الهدوء';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ar extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'آخر فحص في الخلفية';
 	@override String get openSystemSettings => 'فتح إعدادات النظام';
 	@override String get alarmsReminders => 'المنبهات والتذكيرات';
-	@override String get alarmsRemindersDesc => 'يسمح للعناصر عالية الأولوية بإطلاق تنبيهات بنمط المنبه فورًا، حتى أثناء ساعات الهدوء.';
+	@override String get alarmsRemindersDesc => 'يسمح للعناصر ذات الأولوية العالية بإطلاق تنبيهات منبه فورية (مع احترام ساعات الهدوء).';
 	@override String get allowed => 'مسموح';
 	@override String get openAlarmSettings => 'فتح إعدادات المنبه';
 	@override String get fullScreenAlarms => 'تنبيهات ملء الشاشة';
@@ -323,9 +330,9 @@ class _Translations$alarm$ar extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'منبه عالي الأولوية';
-	@override String get subtitleDefault => 'إطلاق تنبيه بنمط المنبه وتجاوز ساعات الهدوء';
-	@override String get subtitlePrice => 'تنبيه منبه عند تغير السعر (يتجاوز ساعات الهدوء)';
-	@override String get subtitleVisual => 'تنبيه منبه عند تغير بصري ملحوظ (يتجاوز ساعات الهدوء)';
+	@override String get subtitleDefault => 'إطلاق تنبيه على شكل منبه (يحترم ساعات الهدوء)';
+	@override String get subtitlePrice => 'تنبيه منبه عند تغير السعر (يحترم ساعات الهدوء)';
+	@override String get subtitleVisual => 'تنبيه منبه عند تغير مرئي كبير (يحترم ساعات الهدوء)';
 	@override String get badge => 'منبه';
 	@override String get permissionSnackBar => 'اسمح بـ "المنبهات والتذكيرات" لتطبيق TrackUp لتعمل التنبيهات عالية الأولوية بشكل موثوق.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsAr {
 			'settings.aboutTrackUp' => 'حول TrackUp',
 			'settings.autoCheckUpdates' => 'التحقق التلقائي من التحديثات',
 			'settings.autoCheckUpdatesSubtitle' => 'التحقق من إصدارات GitHub عند فتح التطبيق',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'كتم جميع التنبيهات من ${start} إلى ${end}',
+			'settings.quietHoursSheetDesc' => 'كتم جميع الإشعارات والمنبهات ذات الأولوية العالية خلال هذه الفترة.',
+			'settings.quietHoursStart' => 'وقت البدء',
+			'settings.quietHoursEnd' => 'وقت الانتهاء',
+			'settings.saveQuietHours' => 'حفظ ساعات الهدوء',
+			'settings.quietHoursAllowAlarms' => 'السماح بالمنبهات ذات الأولوية العالية',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'تشغيل المنبهات بملء الشاشة أثناء ساعات الهدوء',
 			'permissions.title' => 'الأذونات',
 			'permissions.refreshStatus' => 'تحديث الحالة',
 			'permissions.priceDropNotifications' => 'إشعارات انخفاض الأسعار',
@@ -511,7 +525,7 @@ extension on TranslationsAr {
 			'permissions.lastBackgroundSweep' => 'آخر فحص في الخلفية',
 			'permissions.openSystemSettings' => 'فتح إعدادات النظام',
 			'permissions.alarmsReminders' => 'المنبهات والتذكيرات',
-			'permissions.alarmsRemindersDesc' => 'يسمح للعناصر عالية الأولوية بإطلاق تنبيهات بنمط المنبه فورًا، حتى أثناء ساعات الهدوء.',
+			'permissions.alarmsRemindersDesc' => 'يسمح للعناصر ذات الأولوية العالية بإطلاق تنبيهات منبه فورية (مع احترام ساعات الهدوء).',
 			'permissions.allowed' => 'مسموح',
 			'permissions.openAlarmSettings' => 'فتح إعدادات المنبه',
 			'permissions.fullScreenAlarms' => 'تنبيهات ملء الشاشة',
@@ -564,9 +578,9 @@ extension on TranslationsAr {
 			'update.cancelDownload' => 'إلغاء',
 			'update.downloadFailed' => ({required Object error}) => 'فشل التحديث: ${error}',
 			'alarm.title' => 'منبه عالي الأولوية',
-			'alarm.subtitleDefault' => 'إطلاق تنبيه بنمط المنبه وتجاوز ساعات الهدوء',
-			'alarm.subtitlePrice' => 'تنبيه منبه عند تغير السعر (يتجاوز ساعات الهدوء)',
-			'alarm.subtitleVisual' => 'تنبيه منبه عند تغير بصري ملحوظ (يتجاوز ساعات الهدوء)',
+			'alarm.subtitleDefault' => 'إطلاق تنبيه على شكل منبه (يحترم ساعات الهدوء)',
+			'alarm.subtitlePrice' => 'تنبيه منبه عند تغير السعر (يحترم ساعات الهدوء)',
+			'alarm.subtitleVisual' => 'تنبيه منبه عند تغير مرئي كبير (يحترم ساعات الهدوء)',
 			'alarm.badge' => 'منبه',
 			'alarm.permissionSnackBar' => 'اسمح بـ "المنبهات والتذكيرات" لتطبيق TrackUp لتعمل التنبيهات عالية الأولوية بشكل موثوق.',
 			'visual.pickPrice' => 'تحديد السعر',

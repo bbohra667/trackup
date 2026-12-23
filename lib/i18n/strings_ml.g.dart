@@ -212,6 +212,13 @@ class _Translations$settings$ml extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp-നെ കുറിച്ച്';
 	@override String get autoCheckUpdates => 'സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക';
 	@override String get autoCheckUpdatesSubtitle => 'ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} മുതൽ ${end} വരെ എല്ലാ അറിയിപ്പുകളും നിശബ്ദമാക്കുക';
+	@override String get quietHoursSheetDesc => 'ഈ സമയത്ത് എല്ലാ അറിയിപ്പുകളും ഉയർന്ന മുൻഗണനാ അലാറങ്ങളും നിശബ്ദമാക്കുക.';
+	@override String get quietHoursStart => 'ആരംഭ സമയം';
+	@override String get quietHoursEnd => 'അവസാന സമയം';
+	@override String get saveQuietHours => 'നിശ്ശബ്ദ സമയം സംരക്ഷിക്കുക';
+	@override String get quietHoursAllowAlarms => 'ഉയർന്ന മുൻഗണനാ അലാറങ്ങൾ അനുവദിക്കുക';
+	@override String get quietHoursAllowAlarmsSubtitle => 'നിശ്ശബ്ദ സമയത്തും ഫുൾ-സ്ക്രീൻ അലാറങ്ങൾ മുഴക്കുക';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ml extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'അവസാന പശ്ചാത്തല പരിശോധന';
 	@override String get openSystemSettings => 'സിസ്റ്റം സെറ്റിംഗ്‌സ് തുറക്കുക';
 	@override String get alarmsReminders => 'അലാറങ്ങളും ഓർമ്മപ്പെടുത്തലുകളും';
-	@override String get alarmsRemindersDesc => 'നിശ്ശബ്ദ സമയത്തും മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം അലേർട്ട് നൽകാൻ അനുവദിക്കുന്നു.';
+	@override String get alarmsRemindersDesc => 'ഉയർന്ന മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം നൽകാൻ അനുവദിക്കുന്നു (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു).';
 	@override String get allowed => 'അനുവദിച്ചു';
 	@override String get openAlarmSettings => 'അലാറം ക്രമീകരണങ്ങൾ തുറക്കുക';
 	@override String get fullScreenAlarms => 'ഫുൾ-സ്‌ക്രീൻ അലാറങ്ങൾ';
@@ -323,9 +330,9 @@ class _Translations$alarm$ml extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'ഉയർന്ന മുൻഗണനാ അലാറം';
-	@override String get subtitleDefault => 'അലാറം അലേർട്ട് നൽകി നിശ്ശബ്ദ സമയം മറികടക്കുക';
-	@override String get subtitlePrice => 'വില മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)';
-	@override String get subtitleVisual => 'ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)';
+	@override String get subtitleDefault => 'അലാറം അറിയിപ്പ് നൽകുക (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)';
+	@override String get subtitlePrice => 'വില മാറുമ്പോൾ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)';
+	@override String get subtitleVisual => 'വലിയ ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)';
 	@override String get badge => 'അലാറം';
 	@override String get permissionSnackBar => 'അലാറങ്ങൾ ശരിയായി പ്രവർത്തിക്കാൻ TrackUp-ന് "Alarms and reminders" അനുമതി നൽകുക.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsMl {
 			'settings.aboutTrackUp' => 'TrackUp-നെ കുറിച്ച്',
 			'settings.autoCheckUpdates' => 'സ്വയമേവ അപ്ഡേറ്റുകൾ പരിശോധിക്കുക',
 			'settings.autoCheckUpdatesSubtitle' => 'ആപ്പ് തുറക്കുമ്പോൾ GitHub Releases പരിശോധിക്കുക',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} മുതൽ ${end} വരെ എല്ലാ അറിയിപ്പുകളും നിശബ്ദമാക്കുക',
+			'settings.quietHoursSheetDesc' => 'ഈ സമയത്ത് എല്ലാ അറിയിപ്പുകളും ഉയർന്ന മുൻഗണനാ അലാറങ്ങളും നിശബ്ദമാക്കുക.',
+			'settings.quietHoursStart' => 'ആരംഭ സമയം',
+			'settings.quietHoursEnd' => 'അവസാന സമയം',
+			'settings.saveQuietHours' => 'നിശ്ശബ്ദ സമയം സംരക്ഷിക്കുക',
+			'settings.quietHoursAllowAlarms' => 'ഉയർന്ന മുൻഗണനാ അലാറങ്ങൾ അനുവദിക്കുക',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'നിശ്ശബ്ദ സമയത്തും ഫുൾ-സ്ക്രീൻ അലാറങ്ങൾ മുഴക്കുക',
 			'permissions.title' => 'അനുമതികൾ',
 			'permissions.refreshStatus' => 'സ്റ്റാറ്റസ് പുതുക്കുക',
 			'permissions.priceDropNotifications' => 'വിലക്കുറവ് അറിയിപ്പുകൾ',
@@ -511,7 +525,7 @@ extension on TranslationsMl {
 			'permissions.lastBackgroundSweep' => 'അവസാന പശ്ചാത്തല പരിശോധന',
 			'permissions.openSystemSettings' => 'സിസ്റ്റം സെറ്റിംഗ്‌സ് തുറക്കുക',
 			'permissions.alarmsReminders' => 'അലാറങ്ങളും ഓർമ്മപ്പെടുത്തലുകളും',
-			'permissions.alarmsRemindersDesc' => 'നിശ്ശബ്ദ സമയത്തും മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം അലേർട്ട് നൽകാൻ അനുവദിക്കുന്നു.',
+			'permissions.alarmsRemindersDesc' => 'ഉയർന്ന മുൻഗണനാ ഇനങ്ങൾക്ക് ഉടൻ അലാറം നൽകാൻ അനുവദിക്കുന്നു (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു).',
 			'permissions.allowed' => 'അനുവദിച്ചു',
 			'permissions.openAlarmSettings' => 'അലാറം ക്രമീകരണങ്ങൾ തുറക്കുക',
 			'permissions.fullScreenAlarms' => 'ഫുൾ-സ്‌ക്രീൻ അലാറങ്ങൾ',
@@ -564,9 +578,9 @@ extension on TranslationsMl {
 			'update.cancelDownload' => 'റദ്ദാക്കുക',
 			'update.downloadFailed' => ({required Object error}) => 'അപ്ഡേറ്റ് പരാജയപ്പെട്ടു: ${error}',
 			'alarm.title' => 'ഉയർന്ന മുൻഗണനാ അലാറം',
-			'alarm.subtitleDefault' => 'അലാറം അലേർട്ട് നൽകി നിശ്ശബ്ദ സമയം മറികടക്കുക',
-			'alarm.subtitlePrice' => 'വില മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)',
-			'alarm.subtitleVisual' => 'ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം മറികടക്കുന്നു)',
+			'alarm.subtitleDefault' => 'അലാറം അറിയിപ്പ് നൽകുക (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)',
+			'alarm.subtitlePrice' => 'വില മാറുമ്പോൾ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)',
+			'alarm.subtitleVisual' => 'വലിയ ദൃശ്യ മാറ്റത്തിൽ അലാറം (നിശ്ശബ്ദ സമയം പാലിക്കുന്നു)',
 			'alarm.badge' => 'അലാറം',
 			'alarm.permissionSnackBar' => 'അലാറങ്ങൾ ശരിയായി പ്രവർത്തിക്കാൻ TrackUp-ന് "Alarms and reminders" അനുമതി നൽകുക.',
 			'visual.pickPrice' => 'വില തിരഞ്ഞെടുക്കുക',

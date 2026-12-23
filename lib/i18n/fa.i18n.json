@@ -116,7 +116,14 @@
     "permissions": "مجوزها",
     "aboutTrackUp": "درباره TrackUp",
     "autoCheckUpdates": "بررسی خودکار به‌روزرسانی‌ها",
-    "autoCheckUpdatesSubtitle": "بررسی GitHub Releases هنگام باز کردن برنامه"
+    "autoCheckUpdatesSubtitle": "بررسی GitHub Releases هنگام باز کردن برنامه",
+    "quietHoursSubtitle": "بی‌صدا کردن همه هشدارها از $start تا $end",
+    "quietHoursSheetDesc": "بی‌صدا کردن همه اعلان‌ها و آلارم‌های اولویت بالا در این بازه زمانی.",
+    "quietHoursStart": "زمان شروع",
+    "quietHoursEnd": "زمان پایان",
+    "saveQuietHours": "ذخیره ساعات سکوت",
+    "quietHoursAllowAlarms": "اجازه آلارم‌های با اولویت بالا",
+    "quietHoursAllowAlarmsSubtitle": "پخش آلارم‌های تمام‌صفحه در طول ساعات سکوت"
   },
   "permissions": {
     "title": "مجوزها",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "آخرین بررسی پس‌زمینه",
     "openSystemSettings": "باز کردن تنظیمات سیستم",
     "alarmsReminders": "هشدارها و یادآورها",
-    "alarmsRemindersDesc": "به موارد دارای اولویت بالا اجازه می‌دهد حتی در ساعات سکوت فوراً هشدار زنگ‌دار ارسال کنند.",
+    "alarmsRemindersDesc": "به موارد با اولویت بالا اجازه می‌دهد فوراً هشدار آلارم ارسال کنند (با رعایت ساعات سکوت).",
     "allowed": "مجاز",
     "openAlarmSettings": "باز کردن تنظیمات هشدار",
     "fullScreenAlarms": "هشدارهای تمام‌صفحه",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "زنگ اولویت بالا",
-    "subtitleDefault": "پخش هشدار زنگ‌دار و نادیده گرفتن ساعات سکوت",
-    "subtitlePrice": "هشدار زنگ‌دار هنگام تغییر قیمت (عبور از ساعات سکوت)",
-    "subtitleVisual": "هشدار زنگ‌دار هنگام تغییر بصری (عبور از ساعات سکوت)",
+    "subtitleDefault": "فعال‌سازی هشدار آلارم (با رعایت ساعات سکوت)",
+    "subtitlePrice": "آلارم هنگام تغییر قیمت (با رعایت ساعات سکوت)",
+    "subtitleVisual": "آلارم هنگام تغییر بصری چشمگیر (با رعایت ساعات سکوت)",
     "badge": "زنگ",
     "permissionSnackBar": "برای پخش مطمئن هشدارها، اجازه «هشدارها و یادآورها» را برای TrackUp فعال کنید."
   },

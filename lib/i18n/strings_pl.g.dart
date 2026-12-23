@@ -212,6 +212,13 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get aboutTrackUp => 'O TrackUp';
 	@override String get autoCheckUpdates => 'Automatycznie sprawdzaj aktualizacje';
 	@override String get autoCheckUpdatesSubtitle => 'Sprawdzaj GitHub Releases przy otwarciu aplikacji';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Wycisz wszystkie alerty od ${start} do ${end}';
+	@override String get quietHoursSheetDesc => 'Wycisz wszystkie powiadomienia i alarmy o wysokim priorytecie w tym przedziale.';
+	@override String get quietHoursStart => 'Godzina rozpoczęcia';
+	@override String get quietHoursEnd => 'Godzina zakończenia';
+	@override String get saveQuietHours => 'Zapisz godziny ciszy';
+	@override String get quietHoursAllowAlarms => 'Zezwalaj na alarmy o wysokim priorytecie';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Odtwarzaj pełnoekranowe alarmy również w godzinach ciszy';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$pl extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Ostatnie sprawdzenie w tle';
 	@override String get openSystemSettings => 'Otwórz ustawienia systemu';
 	@override String get alarmsReminders => 'Alarmy i przypomnienia';
-	@override String get alarmsRemindersDesc => 'Pozwala priorytetowym elementom natychmiast uruchamiać powiadomienia alarmowe, nawet w godzinach ciszy.';
+	@override String get alarmsRemindersDesc => 'Pozwala elementom o wysokim priorytecie uruchamiać alarmy (respektuje godziny ciszy).';
 	@override String get allowed => 'Dozwolone';
 	@override String get openAlarmSettings => 'Otwórz ustawienia alarmów';
 	@override String get fullScreenAlarms => 'Alarmy pełnoekranowe';
@@ -323,9 +330,9 @@ class _Translations$alarm$pl extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Alarm wysokiego priorytetu';
-	@override String get subtitleDefault => 'Powiadomienie alarmowe z pominięciem godzin ciszy';
-	@override String get subtitlePrice => 'Alarm przy zmianie ceny (pomija godziny ciszy)';
-	@override String get subtitleVisual => 'Alarm przy zmianie wizualnej (pomija godziny ciszy)';
+	@override String get subtitleDefault => 'Uruchom alarm (respektuje godziny ciszy)';
+	@override String get subtitlePrice => 'Alarm przy zmianie ceny (respektuje godziny ciszy)';
+	@override String get subtitleVisual => 'Alarm przy istotnej zmianie wizualnej (respektuje godziny ciszy)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Zezwól TrackUp na „Alarmy i przypomnienia”, aby alarmy działały niezawodnie.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsPl {
 			'settings.aboutTrackUp' => 'O TrackUp',
 			'settings.autoCheckUpdates' => 'Automatycznie sprawdzaj aktualizacje',
 			'settings.autoCheckUpdatesSubtitle' => 'Sprawdzaj GitHub Releases przy otwarciu aplikacji',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Wycisz wszystkie alerty od ${start} do ${end}',
+			'settings.quietHoursSheetDesc' => 'Wycisz wszystkie powiadomienia i alarmy o wysokim priorytecie w tym przedziale.',
+			'settings.quietHoursStart' => 'Godzina rozpoczęcia',
+			'settings.quietHoursEnd' => 'Godzina zakończenia',
+			'settings.saveQuietHours' => 'Zapisz godziny ciszy',
+			'settings.quietHoursAllowAlarms' => 'Zezwalaj na alarmy o wysokim priorytecie',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Odtwarzaj pełnoekranowe alarmy również w godzinach ciszy',
 			'permissions.title' => 'Uprawnienia',
 			'permissions.refreshStatus' => 'Odśwież status',
 			'permissions.priceDropNotifications' => 'Powiadomienia o spadku ceny',
@@ -511,7 +525,7 @@ extension on TranslationsPl {
 			'permissions.lastBackgroundSweep' => 'Ostatnie sprawdzenie w tle',
 			'permissions.openSystemSettings' => 'Otwórz ustawienia systemu',
 			'permissions.alarmsReminders' => 'Alarmy i przypomnienia',
-			'permissions.alarmsRemindersDesc' => 'Pozwala priorytetowym elementom natychmiast uruchamiać powiadomienia alarmowe, nawet w godzinach ciszy.',
+			'permissions.alarmsRemindersDesc' => 'Pozwala elementom o wysokim priorytecie uruchamiać alarmy (respektuje godziny ciszy).',
 			'permissions.allowed' => 'Dozwolone',
 			'permissions.openAlarmSettings' => 'Otwórz ustawienia alarmów',
 			'permissions.fullScreenAlarms' => 'Alarmy pełnoekranowe',
@@ -564,9 +578,9 @@ extension on TranslationsPl {
 			'update.cancelDownload' => 'Anuluj',
 			'update.downloadFailed' => ({required Object error}) => 'Aktualizacja nie powiodła się: ${error}',
 			'alarm.title' => 'Alarm wysokiego priorytetu',
-			'alarm.subtitleDefault' => 'Powiadomienie alarmowe z pominięciem godzin ciszy',
-			'alarm.subtitlePrice' => 'Alarm przy zmianie ceny (pomija godziny ciszy)',
-			'alarm.subtitleVisual' => 'Alarm przy zmianie wizualnej (pomija godziny ciszy)',
+			'alarm.subtitleDefault' => 'Uruchom alarm (respektuje godziny ciszy)',
+			'alarm.subtitlePrice' => 'Alarm przy zmianie ceny (respektuje godziny ciszy)',
+			'alarm.subtitleVisual' => 'Alarm przy istotnej zmianie wizualnej (respektuje godziny ciszy)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Zezwól TrackUp na „Alarmy i przypomnienia”, aby alarmy działały niezawodnie.',
 			'visual.pickPrice' => 'Wybierz cenę',

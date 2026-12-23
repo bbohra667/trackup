@@ -212,6 +212,13 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Informazioni su TrackUp';
 	@override String get autoCheckUpdates => 'Controllo automatico aggiornamenti';
 	@override String get autoCheckUpdatesSubtitle => 'Controlla GitHub Releases all\'apertura dell\'app';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Silenzia tutti gli avvisi dalle ${start} alle ${end}';
+	@override String get quietHoursSheetDesc => 'Silenzia tutte le notifiche e gli allarmi ad alta priorità in questa fascia oraria.';
+	@override String get quietHoursStart => 'Ora di inizio';
+	@override String get quietHoursEnd => 'Ora di fine';
+	@override String get saveQuietHours => 'Salva ore di silenzio';
+	@override String get quietHoursAllowAlarms => 'Consenti allarmi ad alta priorità';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Attiva comunque gli allarmi a schermo intero durante le ore di silenzio';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$it extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Ultimo controllo in background';
 	@override String get openSystemSettings => 'Apri impostazioni di sistema';
 	@override String get alarmsReminders => 'Sveglie e promemoria';
-	@override String get alarmsRemindersDesc => 'Consente agli articoli prioritari di attivare subito avvisi tipo sveglia, anche durante le ore di silenzio.';
+	@override String get alarmsRemindersDesc => 'Consente agli articoli ad alta priorità di attivare subito gli allarmi (rispetta le ore di silenzio).';
 	@override String get allowed => 'Consentito';
 	@override String get openAlarmSettings => 'Apri impostazioni sveglie';
 	@override String get fullScreenAlarms => 'Allarmi a schermo intero';
@@ -323,9 +330,9 @@ class _Translations$alarm$it extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Sveglia ad alta priorità';
-	@override String get subtitleDefault => 'Attiva avviso sveglia e ignora ore di silenzio';
-	@override String get subtitlePrice => 'Sveglia al cambio prezzo (ignora ore di silenzio)';
-	@override String get subtitleVisual => 'Sveglia su modifica visiva (ignora ore di silenzio)';
+	@override String get subtitleDefault => 'Attiva avviso di allarme (rispetta le ore di silenzio)';
+	@override String get subtitlePrice => 'Allarme al cambio di prezzo (rispetta le ore di silenzio)';
+	@override String get subtitleVisual => 'Allarme per cambio visivo rilevante (rispetta le ore di silenzio)';
 	@override String get badge => 'Sveglia';
 	@override String get permissionSnackBar => 'Consenti «Sveglie e promemoria» per TrackUp per ricevere gli avvisi prioritari in modo affidabile.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsIt {
 			'settings.aboutTrackUp' => 'Informazioni su TrackUp',
 			'settings.autoCheckUpdates' => 'Controllo automatico aggiornamenti',
 			'settings.autoCheckUpdatesSubtitle' => 'Controlla GitHub Releases all\'apertura dell\'app',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Silenzia tutti gli avvisi dalle ${start} alle ${end}',
+			'settings.quietHoursSheetDesc' => 'Silenzia tutte le notifiche e gli allarmi ad alta priorità in questa fascia oraria.',
+			'settings.quietHoursStart' => 'Ora di inizio',
+			'settings.quietHoursEnd' => 'Ora di fine',
+			'settings.saveQuietHours' => 'Salva ore di silenzio',
+			'settings.quietHoursAllowAlarms' => 'Consenti allarmi ad alta priorità',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Attiva comunque gli allarmi a schermo intero durante le ore di silenzio',
 			'permissions.title' => 'Autorizzazioni',
 			'permissions.refreshStatus' => 'Aggiorna stato',
 			'permissions.priceDropNotifications' => 'Notifiche di ribasso',
@@ -511,7 +525,7 @@ extension on TranslationsIt {
 			'permissions.lastBackgroundSweep' => 'Ultimo controllo in background',
 			'permissions.openSystemSettings' => 'Apri impostazioni di sistema',
 			'permissions.alarmsReminders' => 'Sveglie e promemoria',
-			'permissions.alarmsRemindersDesc' => 'Consente agli articoli prioritari di attivare subito avvisi tipo sveglia, anche durante le ore di silenzio.',
+			'permissions.alarmsRemindersDesc' => 'Consente agli articoli ad alta priorità di attivare subito gli allarmi (rispetta le ore di silenzio).',
 			'permissions.allowed' => 'Consentito',
 			'permissions.openAlarmSettings' => 'Apri impostazioni sveglie',
 			'permissions.fullScreenAlarms' => 'Allarmi a schermo intero',
@@ -564,9 +578,9 @@ extension on TranslationsIt {
 			'update.cancelDownload' => 'Annulla',
 			'update.downloadFailed' => ({required Object error}) => 'Aggiornamento non riuscito: ${error}',
 			'alarm.title' => 'Sveglia ad alta priorità',
-			'alarm.subtitleDefault' => 'Attiva avviso sveglia e ignora ore di silenzio',
-			'alarm.subtitlePrice' => 'Sveglia al cambio prezzo (ignora ore di silenzio)',
-			'alarm.subtitleVisual' => 'Sveglia su modifica visiva (ignora ore di silenzio)',
+			'alarm.subtitleDefault' => 'Attiva avviso di allarme (rispetta le ore di silenzio)',
+			'alarm.subtitlePrice' => 'Allarme al cambio di prezzo (rispetta le ore di silenzio)',
+			'alarm.subtitleVisual' => 'Allarme per cambio visivo rilevante (rispetta le ore di silenzio)',
 			'alarm.badge' => 'Sveglia',
 			'alarm.permissionSnackBar' => 'Consenti «Sveglie e promemoria» per TrackUp per ricevere gli avvisi prioritari in modo affidabile.',
 			'visual.pickPrice' => 'Scegli prezzo',

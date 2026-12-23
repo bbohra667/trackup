@@ -116,7 +116,14 @@
     "permissions": "Autorisations",
     "aboutTrackUp": "À propos de TrackUp",
     "autoCheckUpdates": "Vérifier automatiquement les mises à jour",
-    "autoCheckUpdatesSubtitle": "Consulter GitHub Releases à l'ouverture de l'app"
+    "autoCheckUpdatesSubtitle": "Consulter GitHub Releases à l'ouverture de l'app",
+    "quietHoursSubtitle": "Couper toutes les alertes de $start à $end",
+    "quietHoursSheetDesc": "Couper toutes les notifications et alarmes haute priorité pendant cette plage horaire.",
+    "quietHoursStart": "Heure de début",
+    "quietHoursEnd": "Heure de fin",
+    "saveQuietHours": "Enregistrer les heures calmes",
+    "quietHoursAllowAlarms": "Autoriser les alarmes haute priorité",
+    "quietHoursAllowAlarmsSubtitle": "Faire sonner les alarmes plein écran pendant les heures calmes"
   },
   "permissions": {
     "title": "Autorisations",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Dernier balayage en arrière-plan",
     "openSystemSettings": "Ouvrir les paramètres système",
     "alarmsReminders": "Alarmes et rappels",
-    "alarmsRemindersDesc": "Permet aux éléments prioritaires d'envoyer des alertes type alarme immédiatement, même pendant les heures calmes.",
+    "alarmsRemindersDesc": "Permet aux articles haute priorité de déclencher immédiatement une alarme (respecte les heures calmes).",
     "allowed": "Autorisé",
     "openAlarmSettings": "Ouvrir les paramètres d'alarme",
     "fullScreenAlarms": "Alarmes plein écran",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarme haute priorité",
-    "subtitleDefault": "Alerte type alarme et contournement des heures calmes",
-    "subtitlePrice": "Alarme sur changement de prix (ignore les heures calmes)",
-    "subtitleVisual": "Alarme sur changement visuel (ignore les heures calmes)",
+    "subtitleDefault": "Déclencher une alerte d'alarme (respecte les heures calmes)",
+    "subtitlePrice": "Alarme lors d'un changement de prix (respecte les heures calmes)",
+    "subtitleVisual": "Alarme lors d'un changement visuel important (respecte les heures calmes)",
     "badge": "Alarme",
     "permissionSnackBar": "Autorisez « Alarmes et rappels » pour TrackUp afin que les alarmes prioritaires sonnent de manière fiable."
   },

@@ -212,6 +212,13 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp 정보';
 	@override String get autoCheckUpdates => '업데이트 자동 확인';
 	@override String get autoCheckUpdatesSubtitle => '앱을 열 때 GitHub Releases 확인';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start}부터 ${end}까지 모든 알림 음소거';
+	@override String get quietHoursSheetDesc => '이 시간 동안 모든 알림과 높은 우선순위 알람을 음소거합니다.';
+	@override String get quietHoursStart => '시작 시간';
+	@override String get quietHoursEnd => '종료 시간';
+	@override String get saveQuietHours => '방해 금지 시간 저장';
+	@override String get quietHoursAllowAlarms => '높은 우선순위 알람 허용';
+	@override String get quietHoursAllowAlarmsSubtitle => '방해 금지 시간에도 전체 화면 알람 울리기';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$ko extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => '마지막 백그라운드 점검';
 	@override String get openSystemSettings => '시스템 설정 열기';
 	@override String get alarmsReminders => '알람 및 리마인더';
-	@override String get alarmsRemindersDesc => '높음 우선순위 항목이 방해 금지 시간에도 즉시 알람 형식으로 울릴 수 있게 허용합니다.';
+	@override String get alarmsRemindersDesc => '높은 우선순위 항목에 대해 즉시 알람을 울립니다 (방해 금지 시간 준수).';
 	@override String get allowed => '허용됨';
 	@override String get openAlarmSettings => '알람 설정 열기';
 	@override String get fullScreenAlarms => '전체 화면 알람';
@@ -323,9 +330,9 @@ class _Translations$alarm$ko extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => '고우선순위 알람';
-	@override String get subtitleDefault => '알람 형식 알림 및 방해 금지 시간 무시';
-	@override String get subtitlePrice => '가격 변동 시 알람 알림 (방해 금지 시간 무시)';
-	@override String get subtitleVisual => '시각적 변화 시 알람 알림 (방해 금지 시간 무시)';
+	@override String get subtitleDefault => '알람 스타일 알림 발생 (방해 금지 시간 준수)';
+	@override String get subtitlePrice => '가격 변동 시 알람 알림 (방해 금지 시간 준수)';
+	@override String get subtitleVisual => '큰 시각적 변화 시 알람 알림 (방해 금지 시간 준수)';
 	@override String get badge => '알람';
 	@override String get permissionSnackBar => '고우선순위 알람이 정확히 울리도록 TrackUp의 \'알람 및 리마인더\'를 허용해 주세요.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsKo {
 			'settings.aboutTrackUp' => 'TrackUp 정보',
 			'settings.autoCheckUpdates' => '업데이트 자동 확인',
 			'settings.autoCheckUpdatesSubtitle' => '앱을 열 때 GitHub Releases 확인',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start}부터 ${end}까지 모든 알림 음소거',
+			'settings.quietHoursSheetDesc' => '이 시간 동안 모든 알림과 높은 우선순위 알람을 음소거합니다.',
+			'settings.quietHoursStart' => '시작 시간',
+			'settings.quietHoursEnd' => '종료 시간',
+			'settings.saveQuietHours' => '방해 금지 시간 저장',
+			'settings.quietHoursAllowAlarms' => '높은 우선순위 알람 허용',
+			'settings.quietHoursAllowAlarmsSubtitle' => '방해 금지 시간에도 전체 화면 알람 울리기',
 			'permissions.title' => '권한',
 			'permissions.refreshStatus' => '상태 새로고침',
 			'permissions.priceDropNotifications' => '가격 하락 알림',
@@ -511,7 +525,7 @@ extension on TranslationsKo {
 			'permissions.lastBackgroundSweep' => '마지막 백그라운드 점검',
 			'permissions.openSystemSettings' => '시스템 설정 열기',
 			'permissions.alarmsReminders' => '알람 및 리마인더',
-			'permissions.alarmsRemindersDesc' => '높음 우선순위 항목이 방해 금지 시간에도 즉시 알람 형식으로 울릴 수 있게 허용합니다.',
+			'permissions.alarmsRemindersDesc' => '높은 우선순위 항목에 대해 즉시 알람을 울립니다 (방해 금지 시간 준수).',
 			'permissions.allowed' => '허용됨',
 			'permissions.openAlarmSettings' => '알람 설정 열기',
 			'permissions.fullScreenAlarms' => '전체 화면 알람',
@@ -564,9 +578,9 @@ extension on TranslationsKo {
 			'update.cancelDownload' => '취소',
 			'update.downloadFailed' => ({required Object error}) => '업데이트 실패: ${error}',
 			'alarm.title' => '고우선순위 알람',
-			'alarm.subtitleDefault' => '알람 형식 알림 및 방해 금지 시간 무시',
-			'alarm.subtitlePrice' => '가격 변동 시 알람 알림 (방해 금지 시간 무시)',
-			'alarm.subtitleVisual' => '시각적 변화 시 알람 알림 (방해 금지 시간 무시)',
+			'alarm.subtitleDefault' => '알람 스타일 알림 발생 (방해 금지 시간 준수)',
+			'alarm.subtitlePrice' => '가격 변동 시 알람 알림 (방해 금지 시간 준수)',
+			'alarm.subtitleVisual' => '큰 시각적 변화 시 알람 알림 (방해 금지 시간 준수)',
 			'alarm.badge' => '알람',
 			'alarm.permissionSnackBar' => '고우선순위 알람이 정확히 울리도록 TrackUp의 \'알람 및 리마인더\'를 허용해 주세요.',
 			'visual.pickPrice' => '가격 선택',

@@ -428,6 +428,27 @@ class Translations$settings$en {
 
 	/// en: 'Check GitHub Releases when opening the app'
 	String get autoCheckUpdatesSubtitle => 'Check GitHub Releases when opening the app';
+
+	/// en: 'Silence all alerts from $start to $end'
+	String quietHoursSubtitle({required Object start, required Object end}) => 'Silence all alerts from ${start} to ${end}';
+
+	/// en: 'Mute all notifications and high-priority alarms during this window.'
+	String get quietHoursSheetDesc => 'Mute all notifications and high-priority alarms during this window.';
+
+	/// en: 'Start Time'
+	String get quietHoursStart => 'Start Time';
+
+	/// en: 'End Time'
+	String get quietHoursEnd => 'End Time';
+
+	/// en: 'Save Quiet Hours'
+	String get saveQuietHours => 'Save Quiet Hours';
+
+	/// en: 'Allow High-Priority Alarms'
+	String get quietHoursAllowAlarms => 'Allow High-Priority Alarms';
+
+	/// en: 'Still ring full-screen alarms during Quiet Hours'
+	String get quietHoursAllowAlarmsSubtitle => 'Still ring full-screen alarms during Quiet Hours';
 }
 
 // Path: permissions
@@ -477,8 +498,8 @@ class Translations$permissions$en {
 	/// en: 'Alarms & Reminders'
 	String get alarmsReminders => 'Alarms & Reminders';
 
-	/// en: 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.'
-	String get alarmsRemindersDesc => 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.';
+	/// en: 'Allows high-priority items to trigger alarm-style alerts immediately (respects Quiet Hours).'
+	String get alarmsRemindersDesc => 'Allows high-priority items to trigger alarm-style alerts immediately (respects Quiet Hours).';
 
 	/// en: 'Allowed'
 	String get allowed => 'Allowed';
@@ -672,14 +693,14 @@ class Translations$alarm$en {
 	/// en: 'High-Priority Alarm'
 	String get title => 'High-Priority Alarm';
 
-	/// en: 'Trigger alarm-style alert & bypass Quiet Hours'
-	String get subtitleDefault => 'Trigger alarm-style alert & bypass Quiet Hours';
+	/// en: 'Trigger alarm-style alert (respects Quiet Hours)'
+	String get subtitleDefault => 'Trigger alarm-style alert (respects Quiet Hours)';
 
-	/// en: 'Alarm alert on price changes (bypasses Quiet Hours)'
-	String get subtitlePrice => 'Alarm alert on price changes (bypasses Quiet Hours)';
+	/// en: 'Alarm alert on price changes (respects Quiet Hours)'
+	String get subtitlePrice => 'Alarm alert on price changes (respects Quiet Hours)';
 
-	/// en: 'Alarm alert on significant visual change (bypasses Quiet Hours)'
-	String get subtitleVisual => 'Alarm alert on significant visual change (bypasses Quiet Hours)';
+	/// en: 'Alarm alert on significant visual change (respects Quiet Hours)'
+	String get subtitleVisual => 'Alarm alert on significant visual change (respects Quiet Hours)';
 
 	/// en: 'Alarm'
 	String get badge => 'Alarm';
@@ -944,6 +965,13 @@ extension on Translations {
 			'settings.aboutTrackUp' => 'About TrackUp',
 			'settings.autoCheckUpdates' => 'Auto-Check for Updates',
 			'settings.autoCheckUpdatesSubtitle' => 'Check GitHub Releases when opening the app',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Silence all alerts from ${start} to ${end}',
+			'settings.quietHoursSheetDesc' => 'Mute all notifications and high-priority alarms during this window.',
+			'settings.quietHoursStart' => 'Start Time',
+			'settings.quietHoursEnd' => 'End Time',
+			'settings.saveQuietHours' => 'Save Quiet Hours',
+			'settings.quietHoursAllowAlarms' => 'Allow High-Priority Alarms',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Still ring full-screen alarms during Quiet Hours',
 			'permissions.title' => 'Permissions',
 			'permissions.refreshStatus' => 'Refresh Status',
 			'permissions.priceDropNotifications' => 'Price Drop Notifications',
@@ -957,7 +985,7 @@ extension on Translations {
 			'permissions.lastBackgroundSweep' => 'Last Background Sweep',
 			'permissions.openSystemSettings' => 'Open System Settings',
 			'permissions.alarmsReminders' => 'Alarms & Reminders',
-			'permissions.alarmsRemindersDesc' => 'Allows high-priority items to trigger alarm-style alerts immediately, even during Quiet Hours.',
+			'permissions.alarmsRemindersDesc' => 'Allows high-priority items to trigger alarm-style alerts immediately (respects Quiet Hours).',
 			'permissions.allowed' => 'Allowed',
 			'permissions.openAlarmSettings' => 'Open Alarm Settings',
 			'permissions.fullScreenAlarms' => 'Full-Screen Alarms',
@@ -1010,9 +1038,9 @@ extension on Translations {
 			'update.cancelDownload' => 'Cancel',
 			'update.downloadFailed' => ({required Object error}) => 'Update failed: ${error}',
 			'alarm.title' => 'High-Priority Alarm',
-			'alarm.subtitleDefault' => 'Trigger alarm-style alert & bypass Quiet Hours',
-			'alarm.subtitlePrice' => 'Alarm alert on price changes (bypasses Quiet Hours)',
-			'alarm.subtitleVisual' => 'Alarm alert on significant visual change (bypasses Quiet Hours)',
+			'alarm.subtitleDefault' => 'Trigger alarm-style alert (respects Quiet Hours)',
+			'alarm.subtitlePrice' => 'Alarm alert on price changes (respects Quiet Hours)',
+			'alarm.subtitleVisual' => 'Alarm alert on significant visual change (respects Quiet Hours)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Allow "Alarms and reminders" for TrackUp so high-priority alarms can ring reliably.',
 			'visual.pickPrice' => 'Pick Price',

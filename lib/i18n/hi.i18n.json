@@ -116,7 +116,14 @@
     "permissions": "अनुमतियां",
     "aboutTrackUp": "TrackUp के बारे में",
     "autoCheckUpdates": "ऑटो-अपडेट जांचें",
-    "autoCheckUpdatesSubtitle": "ऐप खोलने पर GitHub Releases जांचें"
+    "autoCheckUpdatesSubtitle": "ऐप खोलने पर GitHub Releases जांचें",
+    "quietHoursSubtitle": "$start से $end तक सभी अलर्ट शांत करें",
+    "quietHoursSheetDesc": "इस समय के दौरान सभी सूचनाओं और उच्च-प्राथमिकता अलार्म को शांत करें।",
+    "quietHoursStart": "शुरू करने का समय",
+    "quietHoursEnd": "समाप्त करने का समय",
+    "saveQuietHours": "शांत समय सहेजें",
+    "quietHoursAllowAlarms": "उच्च-प्राथमिकता अलार्म की अनुमति दें",
+    "quietHoursAllowAlarmsSubtitle": "शांत समय के दौरान भी फुल-स्क्रीन अलार्म बजाएं"
   },
   "permissions": {
     "title": "अनुमतियां",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "आखिरी बैकग्राउंड जांच",
     "openSystemSettings": "सिस्टम सेटिंग्स खोलें",
     "alarmsReminders": "अलार्म और रिमाइंडर",
-    "alarmsRemindersDesc": "हाई-प्रायोरिटी आइटम को शांत घंटों के दौरान भी तुरंत अलार्म जैसा अलर्ट भेजने देता है।",
+    "alarmsRemindersDesc": "उच्च-प्राथमिकता आइटम के लिए तुरंत अलार्म चलाने की अनुमति देता है (शांत समय का पालन करता है)।",
     "allowed": "अनुमति है",
     "openAlarmSettings": "अलार्म सेटिंग्स खोलें",
     "fullScreenAlarms": "फुल-स्क्रीन अलार्म",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "हाई-प्रायोरिटी अलार्म",
-    "subtitleDefault": "अलार्म जैसा अलर्ट बजाएं और शांत घंटे बायपास करें",
-    "subtitlePrice": "कीमत बदलने पर अलार्म अलर्ट (शांत घंटे बायपास)",
-    "subtitleVisual": "बड़े विज़ुअल बदलाव पर अलार्म अलर्ट (शांत घंटे बायपास)",
+    "subtitleDefault": "अलार्म जैसा अलर्ट चलाएं (शांत समय का पालन करता है)",
+    "subtitlePrice": "कीमत बदलने पर अलार्म (शांत समय का पालन करता है)",
+    "subtitleVisual": "बड़े दृश्य परिवर्तन पर अलार्म (शांत समय का पालन करता है)",
     "badge": "अलार्म",
     "permissionSnackBar": "विश्वसनीय अलार्म के लिए TrackUp को \"Alarms and reminders\" की अनुमति दें।"
   },

@@ -212,6 +212,13 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp Hakkında';
 	@override String get autoCheckUpdates => 'Güncellemeleri Otomatik Denetle';
 	@override String get autoCheckUpdatesSubtitle => 'Uygulama açılırken GitHub Releases\'ı denetle';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} - ${end} arası tüm uyarıları sessize al';
+	@override String get quietHoursSheetDesc => 'Bu zaman aralığında tüm bildirimleri ve yüksek öncelikli alarmları sessize al.';
+	@override String get quietHoursStart => 'Başlangıç Saati';
+	@override String get quietHoursEnd => 'Bitiş Saati';
+	@override String get saveQuietHours => 'Sessiz Saatleri Kaydet';
+	@override String get quietHoursAllowAlarms => 'Yüksek Öncelikli Alarmlara İzin Ver';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Sessiz Saatlerde tam ekran alarmları çalmaya devam et';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$tr extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Son Arka Plan Taraması';
 	@override String get openSystemSettings => 'Sistem Ayarlarını Aç';
 	@override String get alarmsReminders => 'Alarmlar ve Hatırlatıcılar';
-	@override String get alarmsRemindersDesc => 'Yüksek öncelikli öğelerin Sessiz Saatler sırasında bile anında alarm tarzı uyarı vermesini sağlar.';
+	@override String get alarmsRemindersDesc => 'Yüksek öncelikli öğelerin hemen alarm vermesini sağlar (Sessiz Saatlere uyar).';
 	@override String get allowed => 'İzin verildi';
 	@override String get openAlarmSettings => 'Alarm Ayarlarını Aç';
 	@override String get fullScreenAlarms => 'Tam Ekran Alarmlar';
@@ -323,9 +330,9 @@ class _Translations$alarm$tr extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Yüksek Öncelikli Alarm';
-	@override String get subtitleDefault => 'Alarm tarzı uyarı ver ve Sessiz Saatleri atla';
-	@override String get subtitlePrice => 'Fiyat değişiminde alarm (Sessiz Saatleri atlar)';
-	@override String get subtitleVisual => 'Belirgin görsel değişimde alarm (Sessiz Saatleri atlar)';
+	@override String get subtitleDefault => 'Alarm tarzı uyarı ver (Sessiz Saatlere uyar)';
+	@override String get subtitlePrice => 'Fiyat değişiminde alarm (Sessiz Saatlere uyar)';
+	@override String get subtitleVisual => 'Önemli görsel değişimde alarm (Sessiz Saatlere uyar)';
 	@override String get badge => 'Alarm';
 	@override String get permissionSnackBar => 'Yüksek öncelikli alarmların güvenilir çalışması için TrackUp\'a "Alarmlar ve hatırlatıcılar" izni verin.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsTr {
 			'settings.aboutTrackUp' => 'TrackUp Hakkında',
 			'settings.autoCheckUpdates' => 'Güncellemeleri Otomatik Denetle',
 			'settings.autoCheckUpdatesSubtitle' => 'Uygulama açılırken GitHub Releases\'ı denetle',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} - ${end} arası tüm uyarıları sessize al',
+			'settings.quietHoursSheetDesc' => 'Bu zaman aralığında tüm bildirimleri ve yüksek öncelikli alarmları sessize al.',
+			'settings.quietHoursStart' => 'Başlangıç Saati',
+			'settings.quietHoursEnd' => 'Bitiş Saati',
+			'settings.saveQuietHours' => 'Sessiz Saatleri Kaydet',
+			'settings.quietHoursAllowAlarms' => 'Yüksek Öncelikli Alarmlara İzin Ver',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Sessiz Saatlerde tam ekran alarmları çalmaya devam et',
 			'permissions.title' => 'İzinler',
 			'permissions.refreshStatus' => 'Durumu Yenile',
 			'permissions.priceDropNotifications' => 'Fiyat Düşüşü Bildirimleri',
@@ -511,7 +525,7 @@ extension on TranslationsTr {
 			'permissions.lastBackgroundSweep' => 'Son Arka Plan Taraması',
 			'permissions.openSystemSettings' => 'Sistem Ayarlarını Aç',
 			'permissions.alarmsReminders' => 'Alarmlar ve Hatırlatıcılar',
-			'permissions.alarmsRemindersDesc' => 'Yüksek öncelikli öğelerin Sessiz Saatler sırasında bile anında alarm tarzı uyarı vermesini sağlar.',
+			'permissions.alarmsRemindersDesc' => 'Yüksek öncelikli öğelerin hemen alarm vermesini sağlar (Sessiz Saatlere uyar).',
 			'permissions.allowed' => 'İzin verildi',
 			'permissions.openAlarmSettings' => 'Alarm Ayarlarını Aç',
 			'permissions.fullScreenAlarms' => 'Tam Ekran Alarmlar',
@@ -564,9 +578,9 @@ extension on TranslationsTr {
 			'update.cancelDownload' => 'İptal',
 			'update.downloadFailed' => ({required Object error}) => 'Güncelleme başarısız oldu: ${error}',
 			'alarm.title' => 'Yüksek Öncelikli Alarm',
-			'alarm.subtitleDefault' => 'Alarm tarzı uyarı ver ve Sessiz Saatleri atla',
-			'alarm.subtitlePrice' => 'Fiyat değişiminde alarm (Sessiz Saatleri atlar)',
-			'alarm.subtitleVisual' => 'Belirgin görsel değişimde alarm (Sessiz Saatleri atlar)',
+			'alarm.subtitleDefault' => 'Alarm tarzı uyarı ver (Sessiz Saatlere uyar)',
+			'alarm.subtitlePrice' => 'Fiyat değişiminde alarm (Sessiz Saatlere uyar)',
+			'alarm.subtitleVisual' => 'Önemli görsel değişimde alarm (Sessiz Saatlere uyar)',
 			'alarm.badge' => 'Alarm',
 			'alarm.permissionSnackBar' => 'Yüksek öncelikli alarmların güvenilir çalışması için TrackUp\'a "Alarmlar ve hatırlatıcılar" izni verin.',
 			'visual.pickPrice' => 'Fiyat Seç',

@@ -212,6 +212,13 @@ class _Translations$settings$fa extends Translations$settings$en {
 	@override String get aboutTrackUp => 'درباره TrackUp';
 	@override String get autoCheckUpdates => 'بررسی خودکار به‌روزرسانی‌ها';
 	@override String get autoCheckUpdatesSubtitle => 'بررسی GitHub Releases هنگام باز کردن برنامه';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'بی‌صدا کردن همه هشدارها از ${start} تا ${end}';
+	@override String get quietHoursSheetDesc => 'بی‌صدا کردن همه اعلان‌ها و آلارم‌های اولویت بالا در این بازه زمانی.';
+	@override String get quietHoursStart => 'زمان شروع';
+	@override String get quietHoursEnd => 'زمان پایان';
+	@override String get saveQuietHours => 'ذخیره ساعات سکوت';
+	@override String get quietHoursAllowAlarms => 'اجازه آلارم‌های با اولویت بالا';
+	@override String get quietHoursAllowAlarmsSubtitle => 'پخش آلارم‌های تمام‌صفحه در طول ساعات سکوت';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$fa extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'آخرین بررسی پس‌زمینه';
 	@override String get openSystemSettings => 'باز کردن تنظیمات سیستم';
 	@override String get alarmsReminders => 'هشدارها و یادآورها';
-	@override String get alarmsRemindersDesc => 'به موارد دارای اولویت بالا اجازه می‌دهد حتی در ساعات سکوت فوراً هشدار زنگ‌دار ارسال کنند.';
+	@override String get alarmsRemindersDesc => 'به موارد با اولویت بالا اجازه می‌دهد فوراً هشدار آلارم ارسال کنند (با رعایت ساعات سکوت).';
 	@override String get allowed => 'مجاز';
 	@override String get openAlarmSettings => 'باز کردن تنظیمات هشدار';
 	@override String get fullScreenAlarms => 'هشدارهای تمام‌صفحه';
@@ -323,9 +330,9 @@ class _Translations$alarm$fa extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'زنگ اولویت بالا';
-	@override String get subtitleDefault => 'پخش هشدار زنگ‌دار و نادیده گرفتن ساعات سکوت';
-	@override String get subtitlePrice => 'هشدار زنگ‌دار هنگام تغییر قیمت (عبور از ساعات سکوت)';
-	@override String get subtitleVisual => 'هشدار زنگ‌دار هنگام تغییر بصری (عبور از ساعات سکوت)';
+	@override String get subtitleDefault => 'فعال‌سازی هشدار آلارم (با رعایت ساعات سکوت)';
+	@override String get subtitlePrice => 'آلارم هنگام تغییر قیمت (با رعایت ساعات سکوت)';
+	@override String get subtitleVisual => 'آلارم هنگام تغییر بصری چشمگیر (با رعایت ساعات سکوت)';
 	@override String get badge => 'زنگ';
 	@override String get permissionSnackBar => 'برای پخش مطمئن هشدارها، اجازه «هشدارها و یادآورها» را برای TrackUp فعال کنید.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsFa {
 			'settings.aboutTrackUp' => 'درباره TrackUp',
 			'settings.autoCheckUpdates' => 'بررسی خودکار به‌روزرسانی‌ها',
 			'settings.autoCheckUpdatesSubtitle' => 'بررسی GitHub Releases هنگام باز کردن برنامه',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'بی‌صدا کردن همه هشدارها از ${start} تا ${end}',
+			'settings.quietHoursSheetDesc' => 'بی‌صدا کردن همه اعلان‌ها و آلارم‌های اولویت بالا در این بازه زمانی.',
+			'settings.quietHoursStart' => 'زمان شروع',
+			'settings.quietHoursEnd' => 'زمان پایان',
+			'settings.saveQuietHours' => 'ذخیره ساعات سکوت',
+			'settings.quietHoursAllowAlarms' => 'اجازه آلارم‌های با اولویت بالا',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'پخش آلارم‌های تمام‌صفحه در طول ساعات سکوت',
 			'permissions.title' => 'مجوزها',
 			'permissions.refreshStatus' => 'بروزرسانی وضعیت',
 			'permissions.priceDropNotifications' => 'اعلان‌های کاهش قیمت',
@@ -511,7 +525,7 @@ extension on TranslationsFa {
 			'permissions.lastBackgroundSweep' => 'آخرین بررسی پس‌زمینه',
 			'permissions.openSystemSettings' => 'باز کردن تنظیمات سیستم',
 			'permissions.alarmsReminders' => 'هشدارها و یادآورها',
-			'permissions.alarmsRemindersDesc' => 'به موارد دارای اولویت بالا اجازه می‌دهد حتی در ساعات سکوت فوراً هشدار زنگ‌دار ارسال کنند.',
+			'permissions.alarmsRemindersDesc' => 'به موارد با اولویت بالا اجازه می‌دهد فوراً هشدار آلارم ارسال کنند (با رعایت ساعات سکوت).',
 			'permissions.allowed' => 'مجاز',
 			'permissions.openAlarmSettings' => 'باز کردن تنظیمات هشدار',
 			'permissions.fullScreenAlarms' => 'هشدارهای تمام‌صفحه',
@@ -564,9 +578,9 @@ extension on TranslationsFa {
 			'update.cancelDownload' => 'لغو',
 			'update.downloadFailed' => ({required Object error}) => 'به‌روزرسانی ناموفق بود: ${error}',
 			'alarm.title' => 'زنگ اولویت بالا',
-			'alarm.subtitleDefault' => 'پخش هشدار زنگ‌دار و نادیده گرفتن ساعات سکوت',
-			'alarm.subtitlePrice' => 'هشدار زنگ‌دار هنگام تغییر قیمت (عبور از ساعات سکوت)',
-			'alarm.subtitleVisual' => 'هشدار زنگ‌دار هنگام تغییر بصری (عبور از ساعات سکوت)',
+			'alarm.subtitleDefault' => 'فعال‌سازی هشدار آلارم (با رعایت ساعات سکوت)',
+			'alarm.subtitlePrice' => 'آلارم هنگام تغییر قیمت (با رعایت ساعات سکوت)',
+			'alarm.subtitleVisual' => 'آلارم هنگام تغییر بصری چشمگیر (با رعایت ساعات سکوت)',
 			'alarm.badge' => 'زنگ',
 			'alarm.permissionSnackBar' => 'برای پخش مطمئن هشدارها، اجازه «هشدارها و یادآورها» را برای TrackUp فعال کنید.',
 			'visual.pickPrice' => 'انتخاب قیمت',

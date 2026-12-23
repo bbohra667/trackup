@@ -116,7 +116,14 @@
     "permissions": "الأذونات",
     "aboutTrackUp": "حول TrackUp",
     "autoCheckUpdates": "التحقق التلقائي من التحديثات",
-    "autoCheckUpdatesSubtitle": "التحقق من إصدارات GitHub عند فتح التطبيق"
+    "autoCheckUpdatesSubtitle": "التحقق من إصدارات GitHub عند فتح التطبيق",
+    "quietHoursSubtitle": "كتم جميع التنبيهات من $start إلى $end",
+    "quietHoursSheetDesc": "كتم جميع الإشعارات والمنبهات ذات الأولوية العالية خلال هذه الفترة.",
+    "quietHoursStart": "وقت البدء",
+    "quietHoursEnd": "وقت الانتهاء",
+    "saveQuietHours": "حفظ ساعات الهدوء",
+    "quietHoursAllowAlarms": "السماح بالمنبهات ذات الأولوية العالية",
+    "quietHoursAllowAlarmsSubtitle": "تشغيل المنبهات بملء الشاشة أثناء ساعات الهدوء"
   },
   "permissions": {
     "title": "الأذونات",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "آخر فحص في الخلفية",
     "openSystemSettings": "فتح إعدادات النظام",
     "alarmsReminders": "المنبهات والتذكيرات",
-    "alarmsRemindersDesc": "يسمح للعناصر عالية الأولوية بإطلاق تنبيهات بنمط المنبه فورًا، حتى أثناء ساعات الهدوء.",
+    "alarmsRemindersDesc": "يسمح للعناصر ذات الأولوية العالية بإطلاق تنبيهات منبه فورية (مع احترام ساعات الهدوء).",
     "allowed": "مسموح",
     "openAlarmSettings": "فتح إعدادات المنبه",
     "fullScreenAlarms": "تنبيهات ملء الشاشة",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "منبه عالي الأولوية",
-    "subtitleDefault": "إطلاق تنبيه بنمط المنبه وتجاوز ساعات الهدوء",
-    "subtitlePrice": "تنبيه منبه عند تغير السعر (يتجاوز ساعات الهدوء)",
-    "subtitleVisual": "تنبيه منبه عند تغير بصري ملحوظ (يتجاوز ساعات الهدوء)",
+    "subtitleDefault": "إطلاق تنبيه على شكل منبه (يحترم ساعات الهدوء)",
+    "subtitlePrice": "تنبيه منبه عند تغير السعر (يحترم ساعات الهدوء)",
+    "subtitleVisual": "تنبيه منبه عند تغير مرئي كبير (يحترم ساعات الهدوء)",
     "badge": "منبه",
     "permissionSnackBar": "اسمح بـ \"المنبهات والتذكيرات\" لتطبيق TrackUp لتعمل التنبيهات عالية الأولوية بشكل موثوق."
   },

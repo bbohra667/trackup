@@ -19,6 +19,7 @@ import '../shared/language_picker_sheet.dart';
 import 'ad_blocker_sheet.dart';
 import 'backup_restore_sheet.dart';
 import 'custom_accent_color_sheet.dart';
+import 'quiet_hours_sheet.dart';
 
 /// Material 3 Expressive settings screen wiring Theme Mode, Dynamic Color,
 /// the 10-swatch AccentTones selector, and core organization sub-routes.
@@ -54,6 +55,14 @@ class SettingsScreen extends ConsumerWidget {
         context: context,
         isScrollControlled: true,
         builder: (_) => const AdBlockerSheet(),
+      );
+    }
+
+    void openQuietHoursSheet() {
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => const QuietHoursSheet(),
       );
     }
 
@@ -302,23 +311,26 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(height: 1),
-                SwitchListTile(
-                  title: Text(strings.settings.headsUpPriceRises),
-                  subtitle: Text(strings.settings.headsUpSubtitle),
-                  value: headsUpPriceRises,
-                  onChanged: (enabled) async {
-                    await ref
-                        .read(backgroundStatusStoreProvider)
-                        .setHeadsUpForPriceRises(enabled);
-                    ref.invalidate(headsUpPriceRisesProvider);
-                  },
-                ),
-                const Divider(height: 1),
-                SwitchListTile(
-                  title: Text(strings.settings.desktopWebView),
-                  subtitle: Text(strings.settings.desktopWebViewSubtitle),
-                  value: prefs.useDesktopMode,
-                  onChanged: notifier.setUseDesktopMode,
+                ListTile(
+                  leading: const Icon(Icons.bedtime_outlined),
+                  title: Text(strings.settings.quietHours),
+                  subtitle: Text(
+                    strings.settings.quietHoursSubtitle(
+                      start:
+                          '${prefs.quietHoursStart.toString().padLeft(2, '0')}:00',
+                      end:
+                          '${prefs.quietHoursEnd.toString().padLeft(2, '0')}:00',
+                    ),
+                  ),
+                  trailing: Switch(
+                    value: prefs.quietHoursEnabled,
+                    onChanged: (enabled) => notifier.setQuietHours(
+                      enabled: enabled,
+                      startHour: prefs.quietHoursStart,
+                      endHour: prefs.quietHoursEnd,
+                    ),
+                  ),
+                  onTap: openQuietHoursSheet,
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -347,16 +359,22 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
-                  title: Text(strings.settings.quietHours),
-                  subtitle: Text(
-                    'Silence alerts from ${prefs.quietHoursStart.toString().padLeft(2, '0')}:00 to ${prefs.quietHoursEnd.toString().padLeft(2, '0')}:00',
-                  ),
-                  value: prefs.quietHoursEnabled,
-                  onChanged: (enabled) => notifier.setQuietHours(
-                    enabled: enabled,
-                    startHour: prefs.quietHoursStart,
-                    endHour: prefs.quietHoursEnd,
-                  ),
+                  title: Text(strings.settings.headsUpPriceRises),
+                  subtitle: Text(strings.settings.headsUpSubtitle),
+                  value: headsUpPriceRises,
+                  onChanged: (enabled) async {
+                    await ref
+                        .read(backgroundStatusStoreProvider)
+                        .setHeadsUpForPriceRises(enabled);
+                    ref.invalidate(headsUpPriceRisesProvider);
+                  },
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  title: Text(strings.settings.desktopWebView),
+                  subtitle: Text(strings.settings.desktopWebViewSubtitle),
+                  value: prefs.useDesktopMode,
+                  onChanged: notifier.setUseDesktopMode,
                 ),
               ],
             ),

@@ -116,7 +116,14 @@
     "permissions": "권한",
     "aboutTrackUp": "TrackUp 정보",
     "autoCheckUpdates": "업데이트 자동 확인",
-    "autoCheckUpdatesSubtitle": "앱을 열 때 GitHub Releases 확인"
+    "autoCheckUpdatesSubtitle": "앱을 열 때 GitHub Releases 확인",
+    "quietHoursSubtitle": "$start부터 $end까지 모든 알림 음소거",
+    "quietHoursSheetDesc": "이 시간 동안 모든 알림과 높은 우선순위 알람을 음소거합니다.",
+    "quietHoursStart": "시작 시간",
+    "quietHoursEnd": "종료 시간",
+    "saveQuietHours": "방해 금지 시간 저장",
+    "quietHoursAllowAlarms": "높은 우선순위 알람 허용",
+    "quietHoursAllowAlarmsSubtitle": "방해 금지 시간에도 전체 화면 알람 울리기"
   },
   "permissions": {
     "title": "권한",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "마지막 백그라운드 점검",
     "openSystemSettings": "시스템 설정 열기",
     "alarmsReminders": "알람 및 리마인더",
-    "alarmsRemindersDesc": "높음 우선순위 항목이 방해 금지 시간에도 즉시 알람 형식으로 울릴 수 있게 허용합니다.",
+    "alarmsRemindersDesc": "높은 우선순위 항목에 대해 즉시 알람을 울립니다 (방해 금지 시간 준수).",
     "allowed": "허용됨",
     "openAlarmSettings": "알람 설정 열기",
     "fullScreenAlarms": "전체 화면 알람",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "고우선순위 알람",
-    "subtitleDefault": "알람 형식 알림 및 방해 금지 시간 무시",
-    "subtitlePrice": "가격 변동 시 알람 알림 (방해 금지 시간 무시)",
-    "subtitleVisual": "시각적 변화 시 알람 알림 (방해 금지 시간 무시)",
+    "subtitleDefault": "알람 스타일 알림 발생 (방해 금지 시간 준수)",
+    "subtitlePrice": "가격 변동 시 알람 알림 (방해 금지 시간 준수)",
+    "subtitleVisual": "큰 시각적 변화 시 알람 알림 (방해 금지 시간 준수)",
     "badge": "알람",
     "permissionSnackBar": "고우선순위 알람이 정확히 울리도록 TrackUp의 '알람 및 리마인더'를 허용해 주세요."
   },

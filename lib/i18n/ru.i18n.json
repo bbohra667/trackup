@@ -116,7 +116,14 @@
     "permissions": "Разрешения",
     "aboutTrackUp": "О TrackUp",
     "autoCheckUpdates": "Автоматическая проверка обновлений",
-    "autoCheckUpdatesSubtitle": "Проверять GitHub Releases при запуске приложения"
+    "autoCheckUpdatesSubtitle": "Проверять GitHub Releases при запуске приложения",
+    "quietHoursSubtitle": "Отключать все оповещения с $start до $end",
+    "quietHoursSheetDesc": "Отключать все уведомления и высокоприоритетные будильники в этот период.",
+    "quietHoursStart": "Время начала",
+    "quietHoursEnd": "Время окончания",
+    "saveQuietHours": "Сохранить тихие часы",
+    "quietHoursAllowAlarms": "Разрешить высокоприоритетные будильники",
+    "quietHoursAllowAlarmsSubtitle": "Включать полноэкранные сигналы даже в тихие часы"
   },
   "permissions": {
     "title": "Разрешения",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Последняя фоновая проверка",
     "openSystemSettings": "Системные настройки",
     "alarmsReminders": "Будильники и напоминания",
-    "alarmsRemindersDesc": "Позволяет приоритетным товарам сразу подавать сигнал будильника даже в тихие часы.",
+    "alarmsRemindersDesc": "Позволяет важным товарам сразу запускать сигнал тревоги (с учётом тихих часов).",
     "allowed": "Разрешено",
     "openAlarmSettings": "Открыть настройки будильников",
     "fullScreenAlarms": "Полноэкранные будильники",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Будильник высокого приоритета",
-    "subtitleDefault": "Сигнал будильника в обход тихих часов",
-    "subtitlePrice": "Будильник при изменении цены (в обход тихих часов)",
-    "subtitleVisual": "Будильник при визуальном изменении (в обход тихих часов)",
+    "subtitleDefault": "Запускать сигнал тревоги (с учётом тихих часов)",
+    "subtitlePrice": "Сигнал при изменении цены (с учётом тихих часов)",
+    "subtitleVisual": "Сигнал при заметном визуальном изменении (с учётом тихих часов)",
     "badge": "Будильник",
     "permissionSnackBar": "Разрешите «Будильники и напоминания» для TrackUp для надёжного срабатывания сигналов."
   },

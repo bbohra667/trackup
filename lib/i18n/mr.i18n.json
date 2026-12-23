@@ -116,7 +116,14 @@
     "permissions": "परवानग्या",
     "aboutTrackUp": "TrackUp बद्दल",
     "autoCheckUpdates": "अपडेट्स आपोआप तपासा",
-    "autoCheckUpdatesSubtitle": "ॲप उघडताना GitHub Releases तपासा"
+    "autoCheckUpdatesSubtitle": "ॲप उघडताना GitHub Releases तपासा",
+    "quietHoursSubtitle": "$start ते $end दरम्यान सर्व अलर्ट शांत करा",
+    "quietHoursSheetDesc": "या वेळेत सर्व सूचना आणि उच्च-प्राधान्य अलार्म शांत करा.",
+    "quietHoursStart": "सुरू होण्याची वेळ",
+    "quietHoursEnd": "समाप्तीची वेळ",
+    "saveQuietHours": "शांत तास जतन करा",
+    "quietHoursAllowAlarms": "उच्च-प्राधान्य अलार्मला परवानगी द्या",
+    "quietHoursAllowAlarmsSubtitle": "शांत तासांमध्येही फुल-स्क्रीन अलार्म वाजवा"
   },
   "permissions": {
     "title": "परवानग्या",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "शेवटची पार्श्वभूमी तपासणी",
     "openSystemSettings": "सिस्टम सेटिंग्ज उघडा",
     "alarmsReminders": "अलार्म आणि स्मरणपत्रे",
-    "alarmsRemindersDesc": "शांत वेळेतही उच्च-प्राधान्य आयटमला त्वरित अलार्मसारखा अलर्ट देण्याची परवानगी देते.",
+    "alarmsRemindersDesc": "उच्च-प्राधान्य वस्तूंसाठी त्वरित अलार्म वाजवण्याची परवानगी देते (शांत तासांचे पालन करते).",
     "allowed": "परवानगी आहे",
     "openAlarmSettings": "अलार्म सेटिंग्ज उघडा",
     "fullScreenAlarms": "फुल-स्क्रीन अलार्म",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "उच्च-प्राधान्य अलार्म",
-    "subtitleDefault": "अलार्मसारखा अलर्ट द्या आणि शांत वेळ वगळा",
-    "subtitlePrice": "किंमत बदलल्यावर अलार्म (शांत वेळ वगळून)",
-    "subtitleVisual": "दृश्य बदलावर अलार्म (शांत वेळ वगळून)",
+    "subtitleDefault": "अलार्म अलर्ट सुरू करा (शांत तासांचे पालन करते)",
+    "subtitlePrice": "किंमत बदलावर अलार्म (शांत तासांचे पालन करते)",
+    "subtitleVisual": "मोठ्या दृश्य बदलावर अलार्म (शांत तासांचे पालन करते)",
     "badge": "अलार्म",
     "permissionSnackBar": "विश्वासार्ह अलार्मसाठी TrackUp ला \"Alarms and reminders\" परवानगी द्या."
   },

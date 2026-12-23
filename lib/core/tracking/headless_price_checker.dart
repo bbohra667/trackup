@@ -933,6 +933,157 @@ class HeadlessPriceChecker {
     final completer = Completer<Uint8List?>();
     HeadlessInAppWebView? headless;
     Timer? guardTimer;
+    Timer? fallbackTimer;
+    var loadGeneration = 0;
+    var captureStartedForGen = -1;
+    final maxWaitMs = (timeoutMs - 4000).clamp(4000, 15000);
+
+    Future<void> captureForGeneration(
+      InAppWebViewController controller,
+      int gen,
+    ) async {
+      if (completer.isCompleted || loadGeneration != gen) return;
+      if (captureStartedForGen == gen) return;
+      captureStartedForGen = gen;
+      fallbackTimer?.cancel();
+      try {
+        final rawShot = await controller.takeScreenshot();
+        if (rawShot != null && rawShot.isNotEmpty && config.hasCrop) {
+          final cropped = await ScreenshotDiffService.cropPngNormalized(
+            rawShot,
+            left: config.cropLeft!,
+            top: config.cropTop!,
+            width: config.cropWidth!,
+            height: config.cropHeight!,
+          );
+          if (!completer.isCompleted) completer.complete(cropped);
+          return;
+        }
+        if (!completer.isCompleted) completer.complete(rawShot);
+      } catch (_) {
+        if (!completer.isCompleted) completer.complete(null);
+      }
+    }
+
+    const netTrackerShim = '''
+if (!window.__tuNetTracker) {
+  window.__tuNetTracker = { inFlight: 0, lastNetAt: Date.now() };
+  try {
+    var origFetch = window.fetch;
+    if (typeof origFetch === 'function') {
+      window.fetch = function() {
+        var t = window.__tuNetTracker;
+        t.inFlight++;
+        t.lastNetAt = Date.now();
+        var dec = function() { t.inFlight = Math.max(0, t.inFlight - 1); t.lastNetAt = Date.now(); };
+        try {
+          return origFetch.apply(this, arguments).then(function(r) { dec(); return r; }, function(e) { dec(); throw e; });
+        } catch (err) { dec(); throw err; }
+      };
+    }
+  } catch (_) {}
+  try {
+    var origSend = XMLHttpRequest.prototype.send;
+    if (typeof origSend === 'function') {
+      XMLHttpRequest.prototype.send = function() {
+        var t = window.__tuNetTracker;
+        t.inFlight++;
+        t.lastNetAt = Date.now();
+        var done = false;
+        var dec = function() { if (done) return; done = true; t.inFlight = Math.max(0, t.inFlight - 1); t.lastNetAt = Date.now(); };
+        this.addEventListener('loadend', dec, { once: true });
+        try { return origSend.apply(this, arguments); } catch (err) { dec(); throw err; }
+      };
+    }
+  } catch (_) {}
+}
+''';
+
+    String buildReadinessJs(int gen) =>
+        '''
+(function() {
+  $netTrackerShim
+  if (window.__tuShotGen && window.__tuShotGen === $gen) return;
+  window.__tuShotGen = $gen;
+  var GEN = $gen, SCROLL_X = ${config.scrollX}, SCROLL_Y = ${config.scrollY};
+  var MIN_SETTLE = 1200, MAX_WAIT = $maxWaitMs;
+  var start = Date.now(), lastMutAt = start, lastLayoutAt = start;
+  var lastHeight = (document.documentElement ? document.documentElement.scrollHeight : 0) || 0;
+  var lastResCount = 0, didScroll = (SCROLL_X <= 0 && SCROLL_Y <= 0), scrollSettledAt = 0, finalized = false;
+  var tracker = window.__tuNetTracker;
+  try { lastResCount = performance.getEntriesByType('resource').length; } catch (_) {}
+  var observer = null;
+  try {
+    observer = new MutationObserver(function() { lastMutAt = Date.now(); });
+    if (document.documentElement) observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+  } catch (_) {}
+  function cleanup() {
+    if (observer) { try { observer.disconnect(); } catch (_) {} observer = null; }
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function finishReady() {
+    if (finalized) return;
+    finalized = true;
+    cleanup();
+    if (!didScroll) { didScroll = true; try { window.scrollTo(SCROLL_X, SCROLL_Y); } catch (_) {} }
+    var emit = function() {
+      try {
+        if (window.flutter_inappwebview && window.flutter_inappwebview.callHandler) {
+          window.flutter_inappwebview.callHandler('onScreenshotPageReady', GEN);
+        }
+      } catch (_) {}
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function() { requestAnimationFrame(emit); });
+    } else { setTimeout(emit, 120); }
+  }
+  function hasNonBlankContent() {
+    try {
+      var body = document.body;
+      if (!body) return false;
+      if ((body.innerText || body.textContent || '').trim().length > 0) return true;
+      var media = body.querySelectorAll('img, canvas, svg, video');
+      for (var i = 0; i < media.length && i < 30; i++) {
+        var r = media[i].getBoundingClientRect();
+        if (r.width >= 20 && r.height >= 20 && (media[i].tagName !== 'IMG' || (media[i].complete && media[i].naturalWidth > 0))) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+  function visibleImagesReady() {
+    try {
+      var imgs = document.querySelectorAll('img'), vh = window.innerHeight || 1920;
+      for (var i = 0; i < imgs.length && i < 60; i++) {
+        var r = imgs[i].getBoundingClientRect();
+        if (r.width < 10 || r.height < 10 || r.bottom < -200 || r.top > vh + 200) continue;
+        if (!imgs[i].complete) return false;
+      }
+    } catch (_) {}
+    return true;
+  }
+  var timer = setInterval(function() {
+    if (window.__tuShotGen !== GEN || finalized) { cleanup(); return; }
+    var now = Date.now(), elapsed = now - start;
+    try { var rc = performance.getEntriesByType('resource').length; if (rc !== lastResCount) { lastResCount = rc; tracker.lastNetAt = now; } } catch (_) {}
+    try { var h = (document.documentElement ? document.documentElement.scrollHeight : 0) || 0; if (h !== lastHeight) { lastHeight = h; lastLayoutAt = now; } } catch (_) {}
+    if (elapsed >= MAX_WAIT) { finishReady(); return; }
+    var netQuiet = tracker.inFlight === 0 && (now - tracker.lastNetAt >= 1000);
+    var domQuiet = (now - lastMutAt >= 1000);
+    var layoutQuiet = (now - lastLayoutAt >= 800);
+    var fontsOk = elapsed >= 5000 || !(document.fonts && document.fonts.status && document.fonts.status !== 'loaded');
+    var imgsOk = elapsed >= 8000 || visibleImagesReady();
+    if (elapsed >= MIN_SETTLE && document.readyState === 'complete' && netQuiet && domQuiet && layoutQuiet && hasNonBlankContent() && imgsOk && fontsOk) {
+      if (!didScroll) {
+        didScroll = true; scrollSettledAt = now; lastMutAt = now; tracker.lastNetAt = now;
+        try { window.scrollTo(SCROLL_X, SCROLL_Y); } catch (_) {}
+        return;
+      }
+      if (scrollSettledAt > 0 && (now - scrollSettledAt < 700)) return;
+      finishReady();
+    }
+  }, 250);
+})();
+''';
 
     try {
       headless = HeadlessInAppWebView(
@@ -951,26 +1102,28 @@ class HeadlessPriceChecker {
           userAgent: WebViewConfig.userAgentFor(desktopMode: desktopMode),
           contentBlockers: WebViewConfig.buildContentBlockers(),
         ),
+        onWebViewCreated: (controller) {
+          controller.addJavaScriptHandler(
+            handlerName: 'onScreenshotPageReady',
+            callback: (args) async {
+              final rawGen = args.isNotEmpty ? args.first : null;
+              final gen = rawGen is num ? rawGen.toInt() : loadGeneration;
+              await captureForGeneration(controller, gen);
+            },
+          );
+        },
+        onLoadStart: (controller, _) async {
+          loadGeneration++;
+          fallbackTimer?.cancel();
+          await controller.evaluateJavascript(source: netTrackerShim);
+        },
         onLoadStop: (controller, _) async {
-          if (config.scrollX > 0 || config.scrollY > 0) {
-            await controller.evaluateJavascript(
-              source: 'window.scrollTo(${config.scrollX}, ${config.scrollY});',
-            );
-          }
-          await Future<void>.delayed(const Duration(milliseconds: 1800));
-          final rawShot = await controller.takeScreenshot();
-          if (rawShot != null && rawShot.isNotEmpty && config.hasCrop) {
-            final cropped = await ScreenshotDiffService.cropPngNormalized(
-              rawShot,
-              left: config.cropLeft!,
-              top: config.cropTop!,
-              width: config.cropWidth!,
-              height: config.cropHeight!,
-            );
-            if (!completer.isCompleted) completer.complete(cropped);
-            return;
-          }
-          if (!completer.isCompleted) completer.complete(rawShot);
+          final gen = loadGeneration;
+          fallbackTimer?.cancel();
+          await controller.evaluateJavascript(source: buildReadinessJs(gen));
+          fallbackTimer = Timer(Duration(milliseconds: maxWaitMs + 1500), () {
+            unawaited(captureForGeneration(controller, gen));
+          });
         },
       );
 
@@ -984,6 +1137,7 @@ class HeadlessPriceChecker {
       return null;
     } finally {
       guardTimer?.cancel();
+      fallbackTimer?.cancel();
       await headless?.dispose();
     }
   }

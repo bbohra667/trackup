@@ -116,7 +116,14 @@
     "permissions": "Oprávnění",
     "aboutTrackUp": "O aplikaci TrackUp",
     "autoCheckUpdates": "Automaticky kontrolovat aktualizace",
-    "autoCheckUpdatesSubtitle": "Při otevření aplikace kontrolovat GitHub Releases"
+    "autoCheckUpdatesSubtitle": "Při otevření aplikace kontrolovat GitHub Releases",
+    "quietHoursSubtitle": "Ztišit všechna upozornění od $start do $end",
+    "quietHoursSheetDesc": "Ztišit všechna oznámení a alarmy s vysokou prioritou během tohoto okna.",
+    "quietHoursStart": "Čas začátku",
+    "quietHoursEnd": "Čas konce",
+    "saveQuietHours": "Uložit tichý režim",
+    "quietHoursAllowAlarms": "Povolit alarmy s vysokou prioritou",
+    "quietHoursAllowAlarmsSubtitle": "Přesto spouštět celoobrazovkové alarmy během tichého režimu"
   },
   "permissions": {
     "title": "Oprávnění",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Poslední kontrola na pozadí",
     "openSystemSettings": "Otevřít systémová nastavení",
     "alarmsReminders": "Budíky a připomenutí",
-    "alarmsRemindersDesc": "Umožňuje položkám s vysokou prioritou spouštět okamžitá upozornění ve stylu budíku i během tichých hodin.",
+    "alarmsRemindersDesc": "Umožní položkám s vysokou prioritou okamžitě spustit alarm (respektuje tichý režim).",
     "allowed": "Povoleno",
     "openAlarmSettings": "Otevřít nastavení budíků",
     "fullScreenAlarms": "Celoobrazovkové alarmy",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Budík s vysokou prioritou",
-    "subtitleDefault": "Spustit upozornění ve stylu budíku a obejít tiché hodiny",
-    "subtitlePrice": "Budík při změně ceny (obchází tiché hodiny)",
-    "subtitleVisual": "Budík při výrazné vizuální změně (obchází tiché hodiny)",
+    "subtitleDefault": "Spustit upozornění jako alarm (respektuje tichý režim)",
+    "subtitlePrice": "Alarm při změně ceny (respektuje tichý režim)",
+    "subtitleVisual": "Alarm při výrazné vizuální změně (respektuje tichý režim)",
     "badge": "Budík",
     "permissionSnackBar": "Povolte pro TrackUp oprávnění „Budíky a připomenutí“, aby upozornění spolehlivě fungovala."
   },

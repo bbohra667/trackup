@@ -212,6 +212,13 @@ class _Translations$settings$vi extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Giới thiệu TrackUp';
 	@override String get autoCheckUpdates => 'Tự động kiểm tra cập nhật';
 	@override String get autoCheckUpdatesSubtitle => 'Kiểm tra GitHub Releases khi mở ứng dụng';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Tắt tiếng mọi cảnh báo từ ${start} đến ${end}';
+	@override String get quietHoursSheetDesc => 'Tắt tiếng mọi thông báo và báo thức ưu tiên cao trong khung giờ này.';
+	@override String get quietHoursStart => 'Giờ bắt đầu';
+	@override String get quietHoursEnd => 'Giờ kết thúc';
+	@override String get saveQuietHours => 'Lưu giờ yên lặng';
+	@override String get quietHoursAllowAlarms => 'Cho phép báo thức ưu tiên cao';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Vẫn đổ chuông báo thức toàn màn hình trong Giờ yên lặng';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$vi extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Lần quét nền gần nhất';
 	@override String get openSystemSettings => 'Mở cài đặt hệ thống';
 	@override String get alarmsReminders => 'Báo thức & Lời nhắc';
-	@override String get alarmsRemindersDesc => 'Cho phép các mục ưu tiên cao phát cảnh báo kiểu báo thức ngay lập tức, kể cả trong Giờ yên tĩnh.';
+	@override String get alarmsRemindersDesc => 'Cho phép mục ưu tiên cao phát báo thức ngay lập tức (tuân thủ Giờ yên lặng).';
 	@override String get allowed => 'Đã cho phép';
 	@override String get openAlarmSettings => 'Mở cài đặt báo thức';
 	@override String get fullScreenAlarms => 'Báo thức toàn màn hình';
@@ -323,9 +330,9 @@ class _Translations$alarm$vi extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Báo thức ưu tiên cao';
-	@override String get subtitleDefault => 'Phát cảnh báo kiểu báo thức & bỏ qua Giờ yên tĩnh';
-	@override String get subtitlePrice => 'Báo thức khi đổi giá (bỏ qua Giờ yên tĩnh)';
-	@override String get subtitleVisual => 'Báo thức khi thay đổi hình ảnh (bỏ qua Giờ yên tĩnh)';
+	@override String get subtitleDefault => 'Phát cảnh báo dạng báo thức (tuân thủ Giờ yên lặng)';
+	@override String get subtitlePrice => 'Báo thức khi giá thay đổi (tuân thủ Giờ yên lặng)';
+	@override String get subtitleVisual => 'Báo thức khi thay đổi hình ảnh đáng kể (tuân thủ Giờ yên lặng)';
 	@override String get badge => 'Báo thức';
 	@override String get permissionSnackBar => 'Hãy cho phép "Báo thức và lời nhắc" cho TrackUp để báo thức hoạt động ổn định.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsVi {
 			'settings.aboutTrackUp' => 'Giới thiệu TrackUp',
 			'settings.autoCheckUpdates' => 'Tự động kiểm tra cập nhật',
 			'settings.autoCheckUpdatesSubtitle' => 'Kiểm tra GitHub Releases khi mở ứng dụng',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Tắt tiếng mọi cảnh báo từ ${start} đến ${end}',
+			'settings.quietHoursSheetDesc' => 'Tắt tiếng mọi thông báo và báo thức ưu tiên cao trong khung giờ này.',
+			'settings.quietHoursStart' => 'Giờ bắt đầu',
+			'settings.quietHoursEnd' => 'Giờ kết thúc',
+			'settings.saveQuietHours' => 'Lưu giờ yên lặng',
+			'settings.quietHoursAllowAlarms' => 'Cho phép báo thức ưu tiên cao',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Vẫn đổ chuông báo thức toàn màn hình trong Giờ yên lặng',
 			'permissions.title' => 'Quyền',
 			'permissions.refreshStatus' => 'Làm mới trạng thái',
 			'permissions.priceDropNotifications' => 'Thông báo giảm giá',
@@ -511,7 +525,7 @@ extension on TranslationsVi {
 			'permissions.lastBackgroundSweep' => 'Lần quét nền gần nhất',
 			'permissions.openSystemSettings' => 'Mở cài đặt hệ thống',
 			'permissions.alarmsReminders' => 'Báo thức & Lời nhắc',
-			'permissions.alarmsRemindersDesc' => 'Cho phép các mục ưu tiên cao phát cảnh báo kiểu báo thức ngay lập tức, kể cả trong Giờ yên tĩnh.',
+			'permissions.alarmsRemindersDesc' => 'Cho phép mục ưu tiên cao phát báo thức ngay lập tức (tuân thủ Giờ yên lặng).',
 			'permissions.allowed' => 'Đã cho phép',
 			'permissions.openAlarmSettings' => 'Mở cài đặt báo thức',
 			'permissions.fullScreenAlarms' => 'Báo thức toàn màn hình',
@@ -564,9 +578,9 @@ extension on TranslationsVi {
 			'update.cancelDownload' => 'Hủy',
 			'update.downloadFailed' => ({required Object error}) => 'Cập nhật thất bại: ${error}',
 			'alarm.title' => 'Báo thức ưu tiên cao',
-			'alarm.subtitleDefault' => 'Phát cảnh báo kiểu báo thức & bỏ qua Giờ yên tĩnh',
-			'alarm.subtitlePrice' => 'Báo thức khi đổi giá (bỏ qua Giờ yên tĩnh)',
-			'alarm.subtitleVisual' => 'Báo thức khi thay đổi hình ảnh (bỏ qua Giờ yên tĩnh)',
+			'alarm.subtitleDefault' => 'Phát cảnh báo dạng báo thức (tuân thủ Giờ yên lặng)',
+			'alarm.subtitlePrice' => 'Báo thức khi giá thay đổi (tuân thủ Giờ yên lặng)',
+			'alarm.subtitleVisual' => 'Báo thức khi thay đổi hình ảnh đáng kể (tuân thủ Giờ yên lặng)',
 			'alarm.badge' => 'Báo thức',
 			'alarm.permissionSnackBar' => 'Hãy cho phép "Báo thức và lời nhắc" cho TrackUp để báo thức hoạt động ổn định.',
 			'visual.pickPrice' => 'Chọn giá',

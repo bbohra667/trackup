@@ -305,6 +305,12 @@ final headsUpPriceRisesProvider = FutureProvider<bool>((ref) {
   return ref.watch(backgroundStatusStoreProvider).getHeadsUpForPriceRises();
 });
 
+final allowHighPriorityAlarmsInQuietHoursProvider = FutureProvider<bool>((ref) {
+  return ref
+      .watch(backgroundStatusStoreProvider)
+      .getAllowHighPriorityAlarmsInQuietHours();
+});
+
 final developerModeEnabledProvider = FutureProvider<bool>((ref) {
   return ref.watch(backgroundStatusStoreProvider).getDeveloperModeEnabled();
 });

@@ -116,7 +116,14 @@
     "permissions": "Machtigingen",
     "aboutTrackUp": "Over TrackUp",
     "autoCheckUpdates": "Automatisch controleren op updates",
-    "autoCheckUpdatesSubtitle": "Controleer GitHub Releases bij het openen van de app"
+    "autoCheckUpdatesSubtitle": "Controleer GitHub Releases bij het openen van de app",
+    "quietHoursSubtitle": "Zet alle meldingen stil van $start tot $end",
+    "quietHoursSheetDesc": "Demp alle meldingen en alarmen met hoge prioriteit tijdens dit venster.",
+    "quietHoursStart": "Begintijd",
+    "quietHoursEnd": "Eindtijd",
+    "saveQuietHours": "Stille uren opslaan",
+    "quietHoursAllowAlarms": "Alarmen met hoge prioriteit toestaan",
+    "quietHoursAllowAlarmsSubtitle": "Toch alarmen op volledig scherm laten afgaan tijdens stille uren"
   },
   "permissions": {
     "title": "Machtigingen",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Laatste achtergrondcontrole",
     "openSystemSettings": "Systeeminstellingen openen",
     "alarmsReminders": "Wekkers & herinneringen",
-    "alarmsRemindersDesc": "Laat items met hoge prioriteit direct een alarmmelding afspelen, zelfs tijdens stille uren.",
+    "alarmsRemindersDesc": "Laat items met hoge prioriteit direct een alarm afgeven (respecteert stille uren).",
     "allowed": "Toegestaan",
     "openAlarmSettings": "Alarminstellingen openen",
     "fullScreenAlarms": "Volledig-schermwekker",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarm met hoge prioriteit",
-    "subtitleDefault": "Alarmmelding geven & stille uren negeren",
-    "subtitlePrice": "Alarm bij prijswijziging (negeert stille uren)",
-    "subtitleVisual": "Alarm bij visuele wijziging (negeert stille uren)",
+    "subtitleDefault": "Alarmmelding activeren (respecteert stille uren)",
+    "subtitlePrice": "Alarm bij prijswijziging (respecteert stille uren)",
+    "subtitleVisual": "Alarm bij grote visuele wijziging (respecteert stille uren)",
     "badge": "Alarm",
     "permissionSnackBar": "Sta 'Wekkers en herinneringen' toe voor TrackUp zodat prioriteitsalarmen betrouwbaar afgaan."
   },

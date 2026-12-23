@@ -212,6 +212,13 @@ class _Translations$settings$el extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Σχετικά με το TrackUp';
 	@override String get autoCheckUpdates => 'Αυτόματος έλεγχος ενημερώσεων';
 	@override String get autoCheckUpdatesSubtitle => 'Έλεγχος του GitHub Releases κατά το άνοιγμα της εφαρμογής';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Σίγαση όλων των ειδοποιήσεων από ${start} έως ${end}';
+	@override String get quietHoursSheetDesc => 'Σίγαση όλων των ειδοποιήσεων και συναγερμών υψηλής προτεραιότητας σε αυτό το διάστημα.';
+	@override String get quietHoursStart => 'Ώρα έναρξης';
+	@override String get quietHoursEnd => 'Ώρα λήξης';
+	@override String get saveQuietHours => 'Αποθήκευση ωρών ησυχίας';
+	@override String get quietHoursAllowAlarms => 'Να επιτρέπονται συναγερμοί υψηλής προτεραιότητας';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Να ηχούν συναγερμοί πλήρους οθόνης κατά τις ώρες ησυχίας';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$el extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Τελευταίος έλεγχος παρασκηνίου';
 	@override String get openSystemSettings => 'Ρυθμίσεις συστήματος';
 	@override String get alarmsReminders => 'Ξυπνητήρια & Υπενθυμίσεις';
-	@override String get alarmsRemindersDesc => 'Επιτρέπει σε σημαντικά στοιχεία να ενεργοποιούν άμεσες ειδοποιήσεις τύπου συναγερμού ακόμη και σε ώρες ησυχίας.';
+	@override String get alarmsRemindersDesc => 'Επιτρέπει σε στοιχεία υψηλής προτεραιότητας να ενεργοποιούν άμεσα συναγερμούς (σέβεται τις ώρες ησυχίας).';
 	@override String get allowed => 'Επιτρέπεται';
 	@override String get openAlarmSettings => 'Άνοιγμα ρυθμίσεων ξυπνητηριών';
 	@override String get fullScreenAlarms => 'Ξυπνητήρια πλήρους οθόνης';
@@ -323,9 +330,9 @@ class _Translations$alarm$el extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Συναγερμός υψηλής προτεραιότητας';
-	@override String get subtitleDefault => 'Ειδοποίηση τύπου συναγερμού & παράκαμψη ωρών ησυχίας';
-	@override String get subtitlePrice => 'Συναγερμός σε αλλαγή τιμής (παρακάμπτει ώρες ησυχίας)';
-	@override String get subtitleVisual => 'Συναγερμός σε σημαντική οπτική αλλαγή (παρακάμπτει ώρες ησυχίας)';
+	@override String get subtitleDefault => 'Ενεργοποίηση συναγερμού (σέβεται τις ώρες ησυχίας)';
+	@override String get subtitlePrice => 'Συναγερμός σε αλλαγή τιμής (σέβεται τις ώρες ησυχίας)';
+	@override String get subtitleVisual => 'Συναγερμός σε σημαντική οπτική αλλαγή (σέβεται τις ώρες ησυχίας)';
 	@override String get badge => 'Συναγερμός';
 	@override String get permissionSnackBar => 'Επιτρέψτε «Ξυπνητήρια και υπενθυμίσεις» για το TrackUp ώστε οι συναγερμοί να λειτουργούν αξιόπιστα.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsEl {
 			'settings.aboutTrackUp' => 'Σχετικά με το TrackUp',
 			'settings.autoCheckUpdates' => 'Αυτόματος έλεγχος ενημερώσεων',
 			'settings.autoCheckUpdatesSubtitle' => 'Έλεγχος του GitHub Releases κατά το άνοιγμα της εφαρμογής',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Σίγαση όλων των ειδοποιήσεων από ${start} έως ${end}',
+			'settings.quietHoursSheetDesc' => 'Σίγαση όλων των ειδοποιήσεων και συναγερμών υψηλής προτεραιότητας σε αυτό το διάστημα.',
+			'settings.quietHoursStart' => 'Ώρα έναρξης',
+			'settings.quietHoursEnd' => 'Ώρα λήξης',
+			'settings.saveQuietHours' => 'Αποθήκευση ωρών ησυχίας',
+			'settings.quietHoursAllowAlarms' => 'Να επιτρέπονται συναγερμοί υψηλής προτεραιότητας',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Να ηχούν συναγερμοί πλήρους οθόνης κατά τις ώρες ησυχίας',
 			'permissions.title' => 'Δικαιώματα',
 			'permissions.refreshStatus' => 'Ανανέωση κατάστασης',
 			'permissions.priceDropNotifications' => 'Ειδοποιήσεις μείωσης τιμής',
@@ -511,7 +525,7 @@ extension on TranslationsEl {
 			'permissions.lastBackgroundSweep' => 'Τελευταίος έλεγχος παρασκηνίου',
 			'permissions.openSystemSettings' => 'Ρυθμίσεις συστήματος',
 			'permissions.alarmsReminders' => 'Ξυπνητήρια & Υπενθυμίσεις',
-			'permissions.alarmsRemindersDesc' => 'Επιτρέπει σε σημαντικά στοιχεία να ενεργοποιούν άμεσες ειδοποιήσεις τύπου συναγερμού ακόμη και σε ώρες ησυχίας.',
+			'permissions.alarmsRemindersDesc' => 'Επιτρέπει σε στοιχεία υψηλής προτεραιότητας να ενεργοποιούν άμεσα συναγερμούς (σέβεται τις ώρες ησυχίας).',
 			'permissions.allowed' => 'Επιτρέπεται',
 			'permissions.openAlarmSettings' => 'Άνοιγμα ρυθμίσεων ξυπνητηριών',
 			'permissions.fullScreenAlarms' => 'Ξυπνητήρια πλήρους οθόνης',
@@ -564,9 +578,9 @@ extension on TranslationsEl {
 			'update.cancelDownload' => 'Ακύρωση',
 			'update.downloadFailed' => ({required Object error}) => 'Η ενημέρωση απέτυχε: ${error}',
 			'alarm.title' => 'Συναγερμός υψηλής προτεραιότητας',
-			'alarm.subtitleDefault' => 'Ειδοποίηση τύπου συναγερμού & παράκαμψη ωρών ησυχίας',
-			'alarm.subtitlePrice' => 'Συναγερμός σε αλλαγή τιμής (παρακάμπτει ώρες ησυχίας)',
-			'alarm.subtitleVisual' => 'Συναγερμός σε σημαντική οπτική αλλαγή (παρακάμπτει ώρες ησυχίας)',
+			'alarm.subtitleDefault' => 'Ενεργοποίηση συναγερμού (σέβεται τις ώρες ησυχίας)',
+			'alarm.subtitlePrice' => 'Συναγερμός σε αλλαγή τιμής (σέβεται τις ώρες ησυχίας)',
+			'alarm.subtitleVisual' => 'Συναγερμός σε σημαντική οπτική αλλαγή (σέβεται τις ώρες ησυχίας)',
 			'alarm.badge' => 'Συναγερμός',
 			'alarm.permissionSnackBar' => 'Επιτρέψτε «Ξυπνητήρια και υπενθυμίσεις» για το TrackUp ώστε οι συναγερμοί να λειτουργούν αξιόπιστα.',
 			'visual.pickPrice' => 'Επιλογή τιμής',

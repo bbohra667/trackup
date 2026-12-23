@@ -116,7 +116,14 @@
     "permissions": "ಅನುಮತಿಗಳು",
     "aboutTrackUp": "TrackUp ಬಗ್ಗೆ",
     "autoCheckUpdates": "ಸ್ವಯಂ-ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ",
-    "autoCheckUpdatesSubtitle": "ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ"
+    "autoCheckUpdatesSubtitle": "ಆ್ಯಪ್ ತೆರೆದಾಗ GitHub Releases ಪರಿಶೀಲಿಸಿ",
+    "quietHoursSubtitle": "$start ರಿಂದ $end ವರೆಗೆ ಎಲ್ಲಾ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಮೌನಗೊಳಿಸಿ",
+    "quietHoursSheetDesc": "ಈ ಅವಧಿಯಲ್ಲಿ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಮೌನಗೊಳಿಸಿ.",
+    "quietHoursStart": "ಪ್ರಾರಂಭ ಸಮಯ",
+    "quietHoursEnd": "ಅಂತ್ಯ ಸಮಯ",
+    "saveQuietHours": "ಶಾಂತ ಸಮಯವನ್ನು ಉಳಿಸಿ",
+    "quietHoursAllowAlarms": "ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂಗಳನ್ನು ಅನುಮತಿಸಿ",
+    "quietHoursAllowAlarmsSubtitle": "ಶಾಂತ ಸಮಯದಲ್ಲೂ ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರಂಗಳನ್ನು ಮೊಳಗಿಸಿ"
   },
   "permissions": {
     "title": "ಅನುಮತಿಗಳು",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "ಕೊನೆಯ ಹಿನ್ನೆಲೆ ಪರಿಶೀಲನೆ",
     "openSystemSettings": "ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
     "alarmsReminders": "ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು",
-    "alarmsRemindersDesc": "ನಿಶ್ಯಬ್ದ ಸಮಯದಲ್ಲೂ ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ.",
+    "alarmsRemindersDesc": "ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಐಟಂಗಳಿಗೆ ತಕ್ಷಣ ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಲು ಅನುಮತಿಸುತ್ತದೆ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ).",
     "allowed": "ಅನುಮತಿಸಲಾಗಿದೆ",
     "openAlarmSettings": "ಅಲಾರಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
     "fullScreenAlarms": "ಫುಲ್-ಸ್ಕ್ರೀನ್ ಅಲಾರ್ಮ್‌ಗಳು",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಅಲಾರಂ",
-    "subtitleDefault": "ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ & ನಿಶ್ಯಬ್ದ ಸಮಯವನ್ನು ಮೀರಿ",
-    "subtitlePrice": "ಬೆಲೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)",
-    "subtitleVisual": "ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ನಿಶ್ಯಬ್ದ ಸಮಯ ಮೀರುತ್ತದೆ)",
+    "subtitleDefault": "ಅಲಾರಂ ಎಚ್ಚರಿಕೆ ನೀಡಿ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)",
+    "subtitlePrice": "ಬೆಲೆ ಬದಲಾದಾಗ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)",
+    "subtitleVisual": "ದೊಡ್ಡ ದೃಶ್ಯ ಬದಲಾವಣೆಯಲ್ಲಿ ಅಲಾರಂ (ಶಾಂತ ಸಮಯವನ್ನು ಪಾಲಿಸುತ್ತದೆ)",
     "badge": "ಅಲಾರಂ",
     "permissionSnackBar": "TrackUp ಅಲಾರಂಗಳು ಸರಿಯಾಗಿ ಬಾರಿಸಲು \"Alarms and reminders\" ಅನುಮತಿ ನೀಡಿ."
   },

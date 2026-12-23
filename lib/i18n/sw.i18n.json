@@ -116,7 +116,14 @@
     "permissions": "Ruhusa",
     "aboutTrackUp": "Kuhusu TrackUp",
     "autoCheckUpdates": "Kagua Masasisho Kiotomatiki",
-    "autoCheckUpdatesSubtitle": "Angalia GitHub Releases unapofungua programu"
+    "autoCheckUpdatesSubtitle": "Angalia GitHub Releases unapofungua programu",
+    "quietHoursSubtitle": "Zima arifa zote kuanzia $start hadi $end",
+    "quietHoursSheetDesc": "Zima arifa zote na kengele za kipaumbele cha juu wakati huu.",
+    "quietHoursStart": "Muda wa Kuanza",
+    "quietHoursEnd": "Muda wa Kumaliza",
+    "saveQuietHours": "Hifadhi Saa za Utulivu",
+    "quietHoursAllowAlarms": "Ruhusu Kengele za Kipaumbele cha Juu",
+    "quietHoursAllowAlarmsSubtitle": "Endelea kupiga kengele za skrini nzima wakati wa Saa za Utulivu"
   },
   "permissions": {
     "title": "Ruhusa",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Ukaguzi wa Mwisho wa Chinichini",
     "openSystemSettings": "Fungua Mipangilio ya Mfumo",
     "alarmsReminders": "Kengele na Vikumbusho",
-    "alarmsRemindersDesc": "Hurusu vitu vya kipaumbele cha juu kutoa arifa za kengele mara moja hata wakati wa saa tulivu.",
+    "alarmsRemindersDesc": "Huruhusu bidhaa za kipaumbele cha juu kupiga kengele mara moja (huheshimu Saa za Utulivu).",
     "allowed": "Imeruhusiwa",
     "openAlarmSettings": "Fungua Mipangilio ya Kengele",
     "fullScreenAlarms": "Kengele za Skrini Nzima",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Kengele ya Kipaumbele",
-    "subtitleDefault": "Toa arifa ya kengele na upite saa tulivu",
-    "subtitlePrice": "Kengele bei ikibadilika (inapita saa tulivu)",
-    "subtitleVisual": "Kengele mwonekano ukibadilika (inapita saa tulivu)",
+    "subtitleDefault": "Washa arifa ya kengele (huheshimu Saa za Utulivu)",
+    "subtitlePrice": "Kengele bei ikibadilika (huheshimu Saa za Utulivu)",
+    "subtitleVisual": "Kengele kwenye mabadiliko makubwa ya picha (huheshimu Saa za Utulivu)",
     "badge": "Kengele",
     "permissionSnackBar": "Ruhusu \"Alarms and reminders\" kwa TrackUp ili kengele za muhimu zilie kwa uhakika."
   },

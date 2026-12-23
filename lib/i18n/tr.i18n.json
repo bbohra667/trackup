@@ -116,7 +116,14 @@
     "permissions": "İzinler",
     "aboutTrackUp": "TrackUp Hakkında",
     "autoCheckUpdates": "Güncellemeleri Otomatik Denetle",
-    "autoCheckUpdatesSubtitle": "Uygulama açılırken GitHub Releases'ı denetle"
+    "autoCheckUpdatesSubtitle": "Uygulama açılırken GitHub Releases'ı denetle",
+    "quietHoursSubtitle": "$start - $end arası tüm uyarıları sessize al",
+    "quietHoursSheetDesc": "Bu zaman aralığında tüm bildirimleri ve yüksek öncelikli alarmları sessize al.",
+    "quietHoursStart": "Başlangıç Saati",
+    "quietHoursEnd": "Bitiş Saati",
+    "saveQuietHours": "Sessiz Saatleri Kaydet",
+    "quietHoursAllowAlarms": "Yüksek Öncelikli Alarmlara İzin Ver",
+    "quietHoursAllowAlarmsSubtitle": "Sessiz Saatlerde tam ekran alarmları çalmaya devam et"
   },
   "permissions": {
     "title": "İzinler",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Son Arka Plan Taraması",
     "openSystemSettings": "Sistem Ayarlarını Aç",
     "alarmsReminders": "Alarmlar ve Hatırlatıcılar",
-    "alarmsRemindersDesc": "Yüksek öncelikli öğelerin Sessiz Saatler sırasında bile anında alarm tarzı uyarı vermesini sağlar.",
+    "alarmsRemindersDesc": "Yüksek öncelikli öğelerin hemen alarm vermesini sağlar (Sessiz Saatlere uyar).",
     "allowed": "İzin verildi",
     "openAlarmSettings": "Alarm Ayarlarını Aç",
     "fullScreenAlarms": "Tam Ekran Alarmlar",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Yüksek Öncelikli Alarm",
-    "subtitleDefault": "Alarm tarzı uyarı ver ve Sessiz Saatleri atla",
-    "subtitlePrice": "Fiyat değişiminde alarm (Sessiz Saatleri atlar)",
-    "subtitleVisual": "Belirgin görsel değişimde alarm (Sessiz Saatleri atlar)",
+    "subtitleDefault": "Alarm tarzı uyarı ver (Sessiz Saatlere uyar)",
+    "subtitlePrice": "Fiyat değişiminde alarm (Sessiz Saatlere uyar)",
+    "subtitleVisual": "Önemli görsel değişimde alarm (Sessiz Saatlere uyar)",
     "badge": "Alarm",
     "permissionSnackBar": "Yüksek öncelikli alarmların güvenilir çalışması için TrackUp'a \"Alarmlar ve hatırlatıcılar\" izni verin."
   },

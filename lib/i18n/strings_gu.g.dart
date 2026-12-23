@@ -212,6 +212,13 @@ class _Translations$settings$gu extends Translations$settings$en {
 	@override String get aboutTrackUp => 'TrackUp વિશે';
 	@override String get autoCheckUpdates => 'આપમેળે અપડેટ્સ તપાસો';
 	@override String get autoCheckUpdatesSubtitle => 'એપ ખોલતી વખતે GitHub Releases તપાસો';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => '${start} થી ${end} સુધી બધી ચેતવણીઓ શાંત કરો';
+	@override String get quietHoursSheetDesc => 'આ સમયગાળા દરમિયાન બધી સૂચનાઓ અને ઉચ્ચ-પ્રાથમિકતા એલાર્મ બંધ કરો.';
+	@override String get quietHoursStart => 'શરૂઆતનો સમય';
+	@override String get quietHoursEnd => 'અંતનો સમય';
+	@override String get saveQuietHours => 'શાંત કલાકો સાચવો';
+	@override String get quietHoursAllowAlarms => 'ઉચ્ચ-પ્રાથમિકતા એલાર્મને મંજૂરી આપો';
+	@override String get quietHoursAllowAlarmsSubtitle => 'શાંત કલાકો દરમિયાન પણ ફુલ-સ્ક્રીન એલાર્મ વગાડો';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$gu extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'છેલ્લી બેકગ્રાઉન્ડ તપાસ';
 	@override String get openSystemSettings => 'સિસ્ટમ સેટિંગ્સ ખોલો';
 	@override String get alarmsReminders => 'અલાર્મ અને રિમાઇન્ડર્સ';
-	@override String get alarmsRemindersDesc => 'ઉચ્ચ-પ્રાથમિકતા આઇટમ્સને શાંત સમય દરમિયાન પણ તરત અલાર્મ જેવી ચેતવણી આપવા દે છે.';
+	@override String get alarmsRemindersDesc => 'ઉચ્ચ-પ્રાથમિકતા વસ્તુઓને તરત એલાર્મ ચેતવણી આપવાની મંજૂરી આપે છે (શાંત કલાકોનું પાલન કરે છે).';
 	@override String get allowed => 'મંજૂર';
 	@override String get openAlarmSettings => 'અલાર્મ સેટિંગ્સ ખોલો';
 	@override String get fullScreenAlarms => 'ફુલ-સ્ક્રીન એલાર્મ';
@@ -323,9 +330,9 @@ class _Translations$alarm$gu extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ';
-	@override String get subtitleDefault => 'અલાર્મ જેવી ચેતવણી આપો અને શાંત સમય બાયપાસ કરો';
-	@override String get subtitlePrice => 'ભાવ બદલાતા અલાર્મ ચેતવણી (શાંત સમય બાયપાસ કરે છે)';
-	@override String get subtitleVisual => 'મોટા વિઝ્યુઅલ ફેરફાર પર અલાર્મ (શાંત સમય બાયપાસ કરે છે)';
+	@override String get subtitleDefault => 'એલાર્મ ચેતવણી ચાલુ કરો (શાંત કલાકોનું પાલન કરે છે)';
+	@override String get subtitlePrice => 'કિંમતમાં ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)';
+	@override String get subtitleVisual => 'મોટા દૃશ્ય ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)';
 	@override String get badge => 'અલાર્મ';
 	@override String get permissionSnackBar => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ વિશ્વસનીય રીતે વાગે તે માટે TrackUp માટે "Alarms and reminders" મંજૂર કરો.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsGu {
 			'settings.aboutTrackUp' => 'TrackUp વિશે',
 			'settings.autoCheckUpdates' => 'આપમેળે અપડેટ્સ તપાસો',
 			'settings.autoCheckUpdatesSubtitle' => 'એપ ખોલતી વખતે GitHub Releases તપાસો',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => '${start} થી ${end} સુધી બધી ચેતવણીઓ શાંત કરો',
+			'settings.quietHoursSheetDesc' => 'આ સમયગાળા દરમિયાન બધી સૂચનાઓ અને ઉચ્ચ-પ્રાથમિકતા એલાર્મ બંધ કરો.',
+			'settings.quietHoursStart' => 'શરૂઆતનો સમય',
+			'settings.quietHoursEnd' => 'અંતનો સમય',
+			'settings.saveQuietHours' => 'શાંત કલાકો સાચવો',
+			'settings.quietHoursAllowAlarms' => 'ઉચ્ચ-પ્રાથમિકતા એલાર્મને મંજૂરી આપો',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'શાંત કલાકો દરમિયાન પણ ફુલ-સ્ક્રીન એલાર્મ વગાડો',
 			'permissions.title' => 'પરવાનગીઓ',
 			'permissions.refreshStatus' => 'સ્થિતિ તાજી કરો',
 			'permissions.priceDropNotifications' => 'ભાવ ઘટાડા સૂચનાઓ',
@@ -511,7 +525,7 @@ extension on TranslationsGu {
 			'permissions.lastBackgroundSweep' => 'છેલ્લી બેકગ્રાઉન્ડ તપાસ',
 			'permissions.openSystemSettings' => 'સિસ્ટમ સેટિંગ્સ ખોલો',
 			'permissions.alarmsReminders' => 'અલાર્મ અને રિમાઇન્ડર્સ',
-			'permissions.alarmsRemindersDesc' => 'ઉચ્ચ-પ્રાથમિકતા આઇટમ્સને શાંત સમય દરમિયાન પણ તરત અલાર્મ જેવી ચેતવણી આપવા દે છે.',
+			'permissions.alarmsRemindersDesc' => 'ઉચ્ચ-પ્રાથમિકતા વસ્તુઓને તરત એલાર્મ ચેતવણી આપવાની મંજૂરી આપે છે (શાંત કલાકોનું પાલન કરે છે).',
 			'permissions.allowed' => 'મંજૂર',
 			'permissions.openAlarmSettings' => 'અલાર્મ સેટિંગ્સ ખોલો',
 			'permissions.fullScreenAlarms' => 'ફુલ-સ્ક્રીન એલાર્મ',
@@ -564,9 +578,9 @@ extension on TranslationsGu {
 			'update.cancelDownload' => 'રદ કરો',
 			'update.downloadFailed' => ({required Object error}) => 'અપડેટ નિષ્ફળ ગયું: ${error}',
 			'alarm.title' => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ',
-			'alarm.subtitleDefault' => 'અલાર્મ જેવી ચેતવણી આપો અને શાંત સમય બાયપાસ કરો',
-			'alarm.subtitlePrice' => 'ભાવ બદલાતા અલાર્મ ચેતવણી (શાંત સમય બાયપાસ કરે છે)',
-			'alarm.subtitleVisual' => 'મોટા વિઝ્યુઅલ ફેરફાર પર અલાર્મ (શાંત સમય બાયપાસ કરે છે)',
+			'alarm.subtitleDefault' => 'એલાર્મ ચેતવણી ચાલુ કરો (શાંત કલાકોનું પાલન કરે છે)',
+			'alarm.subtitlePrice' => 'કિંમતમાં ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)',
+			'alarm.subtitleVisual' => 'મોટા દૃશ્ય ફેરફાર પર એલાર્મ (શાંત કલાકોનું પાલન કરે છે)',
 			'alarm.badge' => 'અલાર્મ',
 			'alarm.permissionSnackBar' => 'ઉચ્ચ-પ્રાથમિકતા અલાર્મ વિશ્વસનીય રીતે વાગે તે માટે TrackUp માટે "Alarms and reminders" મંજૂર કરો.',
 			'visual.pickPrice' => 'ભાવ પસંદ કરો',

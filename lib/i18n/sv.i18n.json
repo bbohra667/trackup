@@ -116,7 +116,14 @@
     "permissions": "Behörigheter",
     "aboutTrackUp": "Om TrackUp",
     "autoCheckUpdates": "Sök efter uppdateringar automatiskt",
-    "autoCheckUpdatesSubtitle": "Kontrollera GitHub Releases när appen öppnas"
+    "autoCheckUpdatesSubtitle": "Kontrollera GitHub Releases när appen öppnas",
+    "quietHoursSubtitle": "Tysta alla aviseringar från $start till $end",
+    "quietHoursSheetDesc": "Tysta alla aviseringar och högprioriterade larm under detta intervall.",
+    "quietHoursStart": "Starttid",
+    "quietHoursEnd": "Sluttid",
+    "saveQuietHours": "Spara tysta timmar",
+    "quietHoursAllowAlarms": "Tillåt högprioriterade larm",
+    "quietHoursAllowAlarmsSubtitle": "Låt helskärmslarm ljuda även under tysta timmar"
   },
   "permissions": {
     "title": "Behörigheter",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Senaste bakgrundskontroll",
     "openSystemSettings": "Öppna systeminställningar",
     "alarmsReminders": "Alarm & påminnelser",
-    "alarmsRemindersDesc": "Låter prioriterade poster utlösa larmliknande aviseringar direkt, även under tysta timmar.",
+    "alarmsRemindersDesc": "Låter högprioriterade objekt utlösa larm omedelbart (respekterar tysta timmar).",
     "allowed": "Tillåtet",
     "openAlarmSettings": "Öppna larminställningar",
     "fullScreenAlarms": "Helskärmslarm",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Högprioriterat alarm",
-    "subtitleDefault": "Larmliknande avisering som kringgår tysta timmar",
-    "subtitlePrice": "Alarm vid prisändring (kringgår tysta timmar)",
-    "subtitleVisual": "Alarm vid visuell ändring (kringgår tysta timmar)",
+    "subtitleDefault": "Utlös larmavisering (respekterar tysta timmar)",
+    "subtitlePrice": "Larm vid prisändring (respekterar tysta timmar)",
+    "subtitleVisual": "Larm vid stor visuell ändring (respekterar tysta timmar)",
     "badge": "Alarm",
     "permissionSnackBar": "Tillåt ”Alarm och påminnelser” för TrackUp så att prioriterade alarm ringer tillförlitligt."
   },

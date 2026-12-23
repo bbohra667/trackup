@@ -116,7 +116,14 @@
     "permissions": "Дозволи",
     "aboutTrackUp": "Про TrackUp",
     "autoCheckUpdates": "Автоперевірка оновлень",
-    "autoCheckUpdatesSubtitle": "Перевіряти GitHub Releases під час відкриття застосунку"
+    "autoCheckUpdatesSubtitle": "Перевіряти GitHub Releases під час відкриття застосунку",
+    "quietHoursSubtitle": "Вимикати всі сповіщення з $start до $end",
+    "quietHoursSheetDesc": "Вимикати всі сповіщення та високопріоритетні сигнали у цей час.",
+    "quietHoursStart": "Час початку",
+    "quietHoursEnd": "Час завершення",
+    "saveQuietHours": "Зберегти тихі години",
+    "quietHoursAllowAlarms": "Дозволити високопріоритетні сигнали",
+    "quietHoursAllowAlarmsSubtitle": "Відтворювати повноекранні сигнали навіть у тихі години"
   },
   "permissions": {
     "title": "Дозволи",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Остання фонова перевірка",
     "openSystemSettings": "Системні налаштування",
     "alarmsReminders": "Будильники та нагадування",
-    "alarmsRemindersDesc": "Дозволяє пріоритетним позиціям миттєво вмикати сигнал будильника навіть у тихі години.",
+    "alarmsRemindersDesc": "Дозволяє важливим товарам миттєво запускати сигнал (з урахуванням тихих годин).",
     "allowed": "Дозволено",
     "openAlarmSettings": "Відкрити налаштування будильників",
     "fullScreenAlarms": "Повноекранні сповіщення",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Будильник високого пріоритету",
-    "subtitleDefault": "Сигнал будильника в обхід тихих годин",
-    "subtitlePrice": "Будильник при зміні ціни (ігнорує тихі години)",
-    "subtitleVisual": "Будильник при візуальній зміні (ігнорує тихі години)",
+    "subtitleDefault": "Запускати сигнал тривоги (з урахуванням тихих годин)",
+    "subtitlePrice": "Сигнал при зміні ціни (з урахуванням тихих годин)",
+    "subtitleVisual": "Сигнал при помітній візуальній зміні (з урахуванням тихих годин)",
     "badge": "Будильник",
     "permissionSnackBar": "Дозвольте «Будильники та нагадування» для TrackUp, щоб сповіщення гарантовано спрацьовували."
   },

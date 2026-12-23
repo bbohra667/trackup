@@ -212,6 +212,13 @@ class _Translations$settings$th extends Translations$settings$en {
 	@override String get aboutTrackUp => 'เกี่ยวกับ TrackUp';
 	@override String get autoCheckUpdates => 'ตรวจสอบอัปเดตอัตโนมัติ';
 	@override String get autoCheckUpdatesSubtitle => 'ตรวจสอบ GitHub Releases เมื่อเปิดแอป';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'ปิดเสียงการแจ้งเตือนทั้งหมดตั้งแต่ ${start} ถึง ${end}';
+	@override String get quietHoursSheetDesc => 'ปิดเสียงการแจ้งเตือนและการปลุกความสำคัญสูงทั้งหมดในช่วงเวลานี้';
+	@override String get quietHoursStart => 'เวลาเริ่มต้น';
+	@override String get quietHoursEnd => 'เวลาสิ้นสุด';
+	@override String get saveQuietHours => 'บันทึกช่วงเวลาเงียบ';
+	@override String get quietHoursAllowAlarms => 'อนุญาตนาฬิกาปลุกความสำคัญสูง';
+	@override String get quietHoursAllowAlarmsSubtitle => 'ยังคงส่งเสียงปลุกเต็มหน้าจอในช่วงเวลาเงียบ';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$th extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'การตรวจเบื้องหลังล่าสุด';
 	@override String get openSystemSettings => 'เปิดการตั้งค่าระบบ';
 	@override String get alarmsReminders => 'นาฬิกาปลุกและการแจ้งเตือน';
-	@override String get alarmsRemindersDesc => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบปลุกได้ทันที แม้ในช่วงเวลาเงียบ';
+	@override String get alarmsRemindersDesc => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบนาฬิกาปลุกทันที (เคารพช่วงเวลาเงียบ)';
 	@override String get allowed => 'อนุญาตแล้ว';
 	@override String get openAlarmSettings => 'เปิดการตั้งค่าน้ำเสียงปลุก';
 	@override String get fullScreenAlarms => 'การแจ้งเตือนแบบเต็มหน้าจอ';
@@ -323,9 +330,9 @@ class _Translations$alarm$th extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'นาฬิกาปลุกความสำคัญสูง';
-	@override String get subtitleDefault => 'แจ้งเตือนแบบปลุกและข้ามเวลาเงียบ';
-	@override String get subtitlePrice => 'ปลุกเมื่อราคาเปลี่ยน (ข้ามเวลาเงียบ)';
-	@override String get subtitleVisual => 'ปลุกเมื่อภาพเปลี่ยนชัดเจน (ข้ามเวลาเงียบ)';
+	@override String get subtitleDefault => 'แจ้งเตือนแบบนาฬิกาปลุก (เคารพช่วงเวลาเงียบ)';
+	@override String get subtitlePrice => 'ปลุกเมื่อราคาเปลี่ยนแปลง (เคารพช่วงเวลาเงียบ)';
+	@override String get subtitleVisual => 'ปลุกเมื่อมีการเปลี่ยนแปลงภาพชัดเจน (เคารพช่วงเวลาเงียบ)';
 	@override String get badge => 'ปลุก';
 	@override String get permissionSnackBar => 'อนุญาต "นาฬิกาปลุกและการเตือนความจำ" สำหรับ TrackUp เพื่อให้ปลุกได้อย่างแม่นยำ';
 }
@@ -498,6 +505,13 @@ extension on TranslationsTh {
 			'settings.aboutTrackUp' => 'เกี่ยวกับ TrackUp',
 			'settings.autoCheckUpdates' => 'ตรวจสอบอัปเดตอัตโนมัติ',
 			'settings.autoCheckUpdatesSubtitle' => 'ตรวจสอบ GitHub Releases เมื่อเปิดแอป',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'ปิดเสียงการแจ้งเตือนทั้งหมดตั้งแต่ ${start} ถึง ${end}',
+			'settings.quietHoursSheetDesc' => 'ปิดเสียงการแจ้งเตือนและการปลุกความสำคัญสูงทั้งหมดในช่วงเวลานี้',
+			'settings.quietHoursStart' => 'เวลาเริ่มต้น',
+			'settings.quietHoursEnd' => 'เวลาสิ้นสุด',
+			'settings.saveQuietHours' => 'บันทึกช่วงเวลาเงียบ',
+			'settings.quietHoursAllowAlarms' => 'อนุญาตนาฬิกาปลุกความสำคัญสูง',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'ยังคงส่งเสียงปลุกเต็มหน้าจอในช่วงเวลาเงียบ',
 			'permissions.title' => 'สิทธิ์การใช้งาน',
 			'permissions.refreshStatus' => 'รีเฟรชสถานะ',
 			'permissions.priceDropNotifications' => 'การแจ้งเตือนราคาลดลง',
@@ -511,7 +525,7 @@ extension on TranslationsTh {
 			'permissions.lastBackgroundSweep' => 'การตรวจเบื้องหลังล่าสุด',
 			'permissions.openSystemSettings' => 'เปิดการตั้งค่าระบบ',
 			'permissions.alarmsReminders' => 'นาฬิกาปลุกและการแจ้งเตือน',
-			'permissions.alarmsRemindersDesc' => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบปลุกได้ทันที แม้ในช่วงเวลาเงียบ',
+			'permissions.alarmsRemindersDesc' => 'อนุญาตให้รายการสำคัญแจ้งเตือนแบบนาฬิกาปลุกทันที (เคารพช่วงเวลาเงียบ)',
 			'permissions.allowed' => 'อนุญาตแล้ว',
 			'permissions.openAlarmSettings' => 'เปิดการตั้งค่าน้ำเสียงปลุก',
 			'permissions.fullScreenAlarms' => 'การแจ้งเตือนแบบเต็มหน้าจอ',
@@ -564,9 +578,9 @@ extension on TranslationsTh {
 			'update.cancelDownload' => 'ยกเลิก',
 			'update.downloadFailed' => ({required Object error}) => 'อัปเดตไม่สำเร็จ: ${error}',
 			'alarm.title' => 'นาฬิกาปลุกความสำคัญสูง',
-			'alarm.subtitleDefault' => 'แจ้งเตือนแบบปลุกและข้ามเวลาเงียบ',
-			'alarm.subtitlePrice' => 'ปลุกเมื่อราคาเปลี่ยน (ข้ามเวลาเงียบ)',
-			'alarm.subtitleVisual' => 'ปลุกเมื่อภาพเปลี่ยนชัดเจน (ข้ามเวลาเงียบ)',
+			'alarm.subtitleDefault' => 'แจ้งเตือนแบบนาฬิกาปลุก (เคารพช่วงเวลาเงียบ)',
+			'alarm.subtitlePrice' => 'ปลุกเมื่อราคาเปลี่ยนแปลง (เคารพช่วงเวลาเงียบ)',
+			'alarm.subtitleVisual' => 'ปลุกเมื่อมีการเปลี่ยนแปลงภาพชัดเจน (เคารพช่วงเวลาเงียบ)',
 			'alarm.badge' => 'ปลุก',
 			'alarm.permissionSnackBar' => 'อนุญาต "นาฬิกาปลุกและการเตือนความจำ" สำหรับ TrackUp เพื่อให้ปลุกได้อย่างแม่นยำ',
 			'visual.pickPrice' => 'เลือกราคา',

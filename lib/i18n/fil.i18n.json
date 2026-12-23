@@ -116,7 +116,14 @@
     "permissions": "Mga Pahintulot",
     "aboutTrackUp": "Tungkol sa TrackUp",
     "autoCheckUpdates": "Awtomatikong suriin ang mga update",
-    "autoCheckUpdatesSubtitle": "Tingnan ang GitHub Releases kapag binuksan ang app"
+    "autoCheckUpdatesSubtitle": "Tingnan ang GitHub Releases kapag binuksan ang app",
+    "quietHoursSubtitle": "I-mute ang lahat ng alerto mula $start hanggang $end",
+    "quietHoursSheetDesc": "I-mute ang lahat ng notification at high-priority na alarm sa oras na ito.",
+    "quietHoursStart": "Oras ng Simula",
+    "quietHoursEnd": "Oras ng Tapos",
+    "saveQuietHours": "I-save ang Tahimik na Oras",
+    "quietHoursAllowAlarms": "Payagan ang High-Priority Alarms",
+    "quietHoursAllowAlarmsSubtitle": "Magpatunog pa rin ng full-screen alarm sa Tahimik na Oras"
   },
   "permissions": {
     "title": "Mga Pahintulot",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Huling Background Check",
     "openSystemSettings": "Buksan ang System Settings",
     "alarmsReminders": "Mga Alarm at Paalala",
-    "alarmsRemindersDesc": "Pinapayagan ang mga high-priority item na magpatunog agad ng alarm kahit nasa Quiet Hours.",
+    "alarmsRemindersDesc": "Pinapayagan ang mga high-priority item na magpatunog agad ng alarm (sumusunod sa Tahimik na Oras).",
     "allowed": "Pinapayagan",
     "openAlarmSettings": "Buksan ang Settings ng Alarm",
     "fullScreenAlarms": "Mga Full-Screen na Alarm",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "High-Priority na Alarm",
-    "subtitleDefault": "Maglabas ng alarm alert at lampasan ang Quiet Hours",
-    "subtitlePrice": "Alarm kapag nagbago ang presyo (lampas sa Quiet Hours)",
-    "subtitleVisual": "Alarm sa malaking pagbabago ng larawan (lampas sa Quiet Hours)",
+    "subtitleDefault": "Maglabas ng alarm alert (sumusunod sa Tahimik na Oras)",
+    "subtitlePrice": "Alarm kapag nagbago ang presyo (sumusunod sa Tahimik na Oras)",
+    "subtitleVisual": "Alarm sa malaking pagbabago ng larawan (sumusunod sa Tahimik na Oras)",
     "badge": "Alarm",
     "permissionSnackBar": "Payagan ang \"Alarms and reminders\" para sa TrackUp upang tumunog nang maayos ang mga alarm."
   },

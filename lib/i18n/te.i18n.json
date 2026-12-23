@@ -116,7 +116,14 @@
     "permissions": "అనుమతులు",
     "aboutTrackUp": "TrackUp గురించి",
     "autoCheckUpdates": "అప్‌డేట్‌లను ఆటోమేటిక్‌గా తనిఖీ చేయి",
-    "autoCheckUpdatesSubtitle": "యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది"
+    "autoCheckUpdatesSubtitle": "యాప్ తెరిచినప్పుడు GitHub Releases తనిఖీ చేస్తుంది",
+    "quietHoursSubtitle": "$start నుండి $end వరకు అన్ని హెచ్చరికలను నిశ్శబ్దం చేయి",
+    "quietHoursSheetDesc": "ఈ సమయంలో అన్ని నోటిఫికేషన్లు మరియు అధిక-ప్రాధాన్యత అలారాలను మ్యూట్ చేయి.",
+    "quietHoursStart": "ప్రారంభ సమయం",
+    "quietHoursEnd": "ముగింపు సమయం",
+    "saveQuietHours": "నిశ్శబ్ద సమయాన్ని సేవ్ చేయి",
+    "quietHoursAllowAlarms": "అధిక-ప్రాధాన్యత అలారాలను అనుమతించు",
+    "quietHoursAllowAlarmsSubtitle": "నిశ్శబ్ద సమయంలో కూడా ఫుల్-స్క్రీన్ అలారాలను మోగించు"
   },
   "permissions": {
     "title": "అనుమతులు",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "చివరి బ్యాక్‌గ్రౌండ్ తనిఖీ",
     "openSystemSettings": "సిస్టమ్ సెట్టింగ్‌లు తెరవండి",
     "alarmsReminders": "అలారాలు & రిమైండర్లు",
-    "alarmsRemindersDesc": "నిశ్శబ్ద సమయాల్లోనూ అధిక ప్రాధాన్యత గల ఐటమ్‌లకు వెంటనే అలారం అలర్ట్ ఇవ్వడానికి అనుమతిస్తుంది.",
+    "alarmsRemindersDesc": "అధిక-ప్రాధాన్యత వస్తువులకు వెంటనే అలారం మోగించడానికి అనుమతిస్తుంది (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది).",
     "allowed": "అనుమతించబడింది",
     "openAlarmSettings": "అలారం సెట్టింగ్‌లు తెరువు",
     "fullScreenAlarms": "ఫుల్-స్క్రీన్ అలారాలు",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "అధిక ప్రాధాన్యత అలారం",
-    "subtitleDefault": "అలారం అలర్ట్ & నిశ్శబ్ద సమయాన్ని దాటవేయి",
-    "subtitlePrice": "ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)",
-    "subtitleVisual": "దృశ్య మార్పుపై అలారం (నిశ్శబ్ద సమయాన్ని దాటవేస్తుంది)",
+    "subtitleDefault": "అలారం హెచ్చరికను మోగించు (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)",
+    "subtitlePrice": "ధర మారినప్పుడు అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)",
+    "subtitleVisual": "పెద్ద దృశ్య మార్పులో అలారం (నిశ్శబ్ద సమయాన్ని పాటిస్తుంది)",
     "badge": "అలారం",
     "permissionSnackBar": "అలారాలు సరిగ్గా మోగడానికి TrackUp కోసం \"Alarms and reminders\" అనుమతించండి."
   },

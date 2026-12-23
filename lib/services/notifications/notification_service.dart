@@ -148,7 +148,7 @@ class NotificationService {
           AndroidNotificationChannel(
             NotificationChannels.highPriorityAlarm,
             'High-Priority Alarms',
-            description: 'Alarm-style alerts for high-priority items (bypasses Quiet Hours)',
+            description: 'Alarm-style alerts for high-priority items',
             importance: Importance.max,
             playSound: true,
             enableVibration: true,
@@ -235,7 +235,10 @@ class NotificationService {
   }) async {
     final timestamp = now ?? DateTime.now();
     final isAlarm = product.isHighPriority;
-    if (!isAlarm &&
+    final allowAlarmInQuietHours = isAlarm
+        ? await _statusStore.getAllowHighPriorityAlarmsInQuietHours()
+        : false;
+    if (!allowAlarmInQuietHours &&
         PriceEvaluationService.isWithinQuietHours(
           timestamp,
           enabled: prefs.quietHoursEnabled,
@@ -248,7 +251,7 @@ class NotificationService {
         productId: product.id,
         message: 'Skipped notification due to quiet hours',
         detail:
-            'changeType=$changeType window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
+            'changeType=$changeType alarm=$isAlarm window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
       );
       return;
     }
@@ -452,7 +455,7 @@ class NotificationService {
   }
 
   /// Dispatches a visual screenshot change alert, routing through the
-  /// alarm-stream channel and bypassing Quiet Hours when [product.isHighPriority].
+  /// alarm-stream channel when [product.isHighPriority] while respecting Quiet Hours.
   Future<void> showVisualChangeAlert({
     required Product product,
     required double diffPercent,
@@ -462,7 +465,10 @@ class NotificationService {
   }) async {
     final timestamp = now ?? DateTime.now();
     final isAlarm = product.isHighPriority;
-    if (!isAlarm &&
+    final allowAlarmInQuietHours = isAlarm
+        ? await _statusStore.getAllowHighPriorityAlarmsInQuietHours()
+        : false;
+    if (!allowAlarmInQuietHours &&
         PriceEvaluationService.isWithinQuietHours(
           timestamp,
           enabled: prefs.quietHoursEnabled,
@@ -475,7 +481,7 @@ class NotificationService {
         productId: product.id,
         message: 'Skipped visual change notification due to quiet hours',
         detail:
-            'diff=${diffPercent.toStringAsFixed(1)}% window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
+            'diff=${diffPercent.toStringAsFixed(1)}% alarm=$isAlarm window=${prefs.quietHoursStart}-${prefs.quietHoursEnd}',
       );
       return;
     }

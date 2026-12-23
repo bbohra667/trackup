@@ -116,7 +116,14 @@
     "permissions": "ਇਜਾਜ਼ਤਾਂ",
     "aboutTrackUp": "TrackUp ਬਾਰੇ",
     "autoCheckUpdates": "ਆਪਣੇ-ਆਪ ਅੱਪਡੇਟ ਜਾਂਚੋ",
-    "autoCheckUpdatesSubtitle": "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ GitHub Releases ਦੀ ਜਾਂਚ ਕਰੋ"
+    "autoCheckUpdatesSubtitle": "ਐਪ ਖੋਲ੍ਹਣ 'ਤੇ GitHub Releases ਦੀ ਜਾਂਚ ਕਰੋ",
+    "quietHoursSubtitle": "$start ਤੋਂ $end ਤੱਕ ਸਾਰੇ ਅਲਰਟ ਚੁੱਪ ਕਰੋ",
+    "quietHoursSheetDesc": "ਇਸ ਸਮੇਂ ਦੌਰਾਨ ਸਾਰੀਆਂ ਸੂਚਨਾਵਾਂ ਅਤੇ ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਚੁੱਪ ਕਰੋ।",
+    "quietHoursStart": "ਸ਼ੁਰੂ ਸਮਾਂ",
+    "quietHoursEnd": "ਅੰਤ ਸਮਾਂ",
+    "saveQuietHours": "ਸ਼ਾਂਤ ਸਮਾਂ ਸੰਭਾਲੋ",
+    "quietHoursAllowAlarms": "ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਅਲਾਰਮ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
+    "quietHoursAllowAlarmsSubtitle": "ਸ਼ਾਂਤ ਸਮੇਂ ਦੌਰਾਨ ਵੀ ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ ਵਜਾਓ"
   },
   "permissions": {
     "title": "ਇਜਾਜ਼ਤਾਂ",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "ਆਖ਼ਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਜਾਂਚ",
     "openSystemSettings": "ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ",
     "alarmsReminders": "ਅਲਾਰਮ ਅਤੇ ਰਿਮਾਈਂਡਰ",
-    "alarmsRemindersDesc": "ਉੱਚ-ਪਹਿਲ ਵਾਲੀਆਂ ਆਈਟਮਾਂ ਨੂੰ ਸ਼ਾਂਤ ਸਮੇਂ ਵਿੱਚ ਵੀ ਤੁਰੰਤ ਅਲਾਰਮ ਵਰਗਾ ਅਲਰਟ ਦੇਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।",
+    "alarmsRemindersDesc": "ਉੱਚ-ਪ੍ਰਾਥਮਿਕਤਾ ਆਈਟਮਾਂ ਲਈ ਤੁਰੰਤ ਅਲਾਰਮ ਚਲਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)।",
     "allowed": "ਮਨਜ਼ੂਰ",
     "openAlarmSettings": "ਅਲਾਰਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ",
     "fullScreenAlarms": "ਫੁੱਲ-ਸਕ੍ਰੀਨ ਅਲਾਰਮ",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "ਉੱਚ-ਪਹਿਲ ਅਲਾਰਮ",
-    "subtitleDefault": "ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ ਅਤੇ ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ ਕਰੋ",
-    "subtitlePrice": "ਕੀਮਤ ਬਦਲਣ 'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)",
-    "subtitleVisual": "ਵੱਡੇ ਵਿਜ਼ੂਅਲ ਬਦਲਾਅ 'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮਾਂ ਬਾਈਪਾਸ)",
+    "subtitleDefault": "ਅਲਾਰਮ ਅਲਰਟ ਚਲਾਓ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)",
+    "subtitlePrice": "ਕੀਮਤ ਬਦਲਣ 'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)",
+    "subtitleVisual": "ਵੱਡੇ ਦਿੱਖ ਬਦਲਾਅ 'ਤੇ ਅਲਾਰਮ (ਸ਼ਾਂਤ ਸਮੇਂ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ)",
     "badge": "ਅਲਾਰਮ",
     "permissionSnackBar": "ਭਰੋਸੇਯੋਗ ਅਲਾਰਮ ਲਈ TrackUp ਵਾਸਤੇ \"Alarms and reminders\" ਦੀ ਆਗਿਆ ਦਿਓ।"
   },

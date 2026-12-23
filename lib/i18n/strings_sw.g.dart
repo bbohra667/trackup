@@ -212,6 +212,13 @@ class _Translations$settings$sw extends Translations$settings$en {
 	@override String get aboutTrackUp => 'Kuhusu TrackUp';
 	@override String get autoCheckUpdates => 'Kagua Masasisho Kiotomatiki';
 	@override String get autoCheckUpdatesSubtitle => 'Angalia GitHub Releases unapofungua programu';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Zima arifa zote kuanzia ${start} hadi ${end}';
+	@override String get quietHoursSheetDesc => 'Zima arifa zote na kengele za kipaumbele cha juu wakati huu.';
+	@override String get quietHoursStart => 'Muda wa Kuanza';
+	@override String get quietHoursEnd => 'Muda wa Kumaliza';
+	@override String get saveQuietHours => 'Hifadhi Saa za Utulivu';
+	@override String get quietHoursAllowAlarms => 'Ruhusu Kengele za Kipaumbele cha Juu';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Endelea kupiga kengele za skrini nzima wakati wa Saa za Utulivu';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$sw extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Ukaguzi wa Mwisho wa Chinichini';
 	@override String get openSystemSettings => 'Fungua Mipangilio ya Mfumo';
 	@override String get alarmsReminders => 'Kengele na Vikumbusho';
-	@override String get alarmsRemindersDesc => 'Hurusu vitu vya kipaumbele cha juu kutoa arifa za kengele mara moja hata wakati wa saa tulivu.';
+	@override String get alarmsRemindersDesc => 'Huruhusu bidhaa za kipaumbele cha juu kupiga kengele mara moja (huheshimu Saa za Utulivu).';
 	@override String get allowed => 'Imeruhusiwa';
 	@override String get openAlarmSettings => 'Fungua Mipangilio ya Kengele';
 	@override String get fullScreenAlarms => 'Kengele za Skrini Nzima';
@@ -323,9 +330,9 @@ class _Translations$alarm$sw extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Kengele ya Kipaumbele';
-	@override String get subtitleDefault => 'Toa arifa ya kengele na upite saa tulivu';
-	@override String get subtitlePrice => 'Kengele bei ikibadilika (inapita saa tulivu)';
-	@override String get subtitleVisual => 'Kengele mwonekano ukibadilika (inapita saa tulivu)';
+	@override String get subtitleDefault => 'Washa arifa ya kengele (huheshimu Saa za Utulivu)';
+	@override String get subtitlePrice => 'Kengele bei ikibadilika (huheshimu Saa za Utulivu)';
+	@override String get subtitleVisual => 'Kengele kwenye mabadiliko makubwa ya picha (huheshimu Saa za Utulivu)';
 	@override String get badge => 'Kengele';
 	@override String get permissionSnackBar => 'Ruhusu "Alarms and reminders" kwa TrackUp ili kengele za muhimu zilie kwa uhakika.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsSw {
 			'settings.aboutTrackUp' => 'Kuhusu TrackUp',
 			'settings.autoCheckUpdates' => 'Kagua Masasisho Kiotomatiki',
 			'settings.autoCheckUpdatesSubtitle' => 'Angalia GitHub Releases unapofungua programu',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Zima arifa zote kuanzia ${start} hadi ${end}',
+			'settings.quietHoursSheetDesc' => 'Zima arifa zote na kengele za kipaumbele cha juu wakati huu.',
+			'settings.quietHoursStart' => 'Muda wa Kuanza',
+			'settings.quietHoursEnd' => 'Muda wa Kumaliza',
+			'settings.saveQuietHours' => 'Hifadhi Saa za Utulivu',
+			'settings.quietHoursAllowAlarms' => 'Ruhusu Kengele za Kipaumbele cha Juu',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Endelea kupiga kengele za skrini nzima wakati wa Saa za Utulivu',
 			'permissions.title' => 'Ruhusa',
 			'permissions.refreshStatus' => 'Onyesha Upya Hali',
 			'permissions.priceDropNotifications' => 'Arifa za Kushuka kwa Bei',
@@ -511,7 +525,7 @@ extension on TranslationsSw {
 			'permissions.lastBackgroundSweep' => 'Ukaguzi wa Mwisho wa Chinichini',
 			'permissions.openSystemSettings' => 'Fungua Mipangilio ya Mfumo',
 			'permissions.alarmsReminders' => 'Kengele na Vikumbusho',
-			'permissions.alarmsRemindersDesc' => 'Hurusu vitu vya kipaumbele cha juu kutoa arifa za kengele mara moja hata wakati wa saa tulivu.',
+			'permissions.alarmsRemindersDesc' => 'Huruhusu bidhaa za kipaumbele cha juu kupiga kengele mara moja (huheshimu Saa za Utulivu).',
 			'permissions.allowed' => 'Imeruhusiwa',
 			'permissions.openAlarmSettings' => 'Fungua Mipangilio ya Kengele',
 			'permissions.fullScreenAlarms' => 'Kengele za Skrini Nzima',
@@ -564,9 +578,9 @@ extension on TranslationsSw {
 			'update.cancelDownload' => 'Ghairi',
 			'update.downloadFailed' => ({required Object error}) => 'Usasishaji umeshindwa: ${error}',
 			'alarm.title' => 'Kengele ya Kipaumbele',
-			'alarm.subtitleDefault' => 'Toa arifa ya kengele na upite saa tulivu',
-			'alarm.subtitlePrice' => 'Kengele bei ikibadilika (inapita saa tulivu)',
-			'alarm.subtitleVisual' => 'Kengele mwonekano ukibadilika (inapita saa tulivu)',
+			'alarm.subtitleDefault' => 'Washa arifa ya kengele (huheshimu Saa za Utulivu)',
+			'alarm.subtitlePrice' => 'Kengele bei ikibadilika (huheshimu Saa za Utulivu)',
+			'alarm.subtitleVisual' => 'Kengele kwenye mabadiliko makubwa ya picha (huheshimu Saa za Utulivu)',
 			'alarm.badge' => 'Kengele',
 			'alarm.permissionSnackBar' => 'Ruhusu "Alarms and reminders" kwa TrackUp ili kengele za muhimu zilie kwa uhakika.',
 			'visual.pickPrice' => 'Chagua Bei',

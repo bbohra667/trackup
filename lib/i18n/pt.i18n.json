@@ -116,7 +116,14 @@
     "permissions": "Permissões",
     "aboutTrackUp": "Sobre o TrackUp",
     "autoCheckUpdates": "Verificar atualizações automaticamente",
-    "autoCheckUpdatesSubtitle": "Verificar GitHub Releases ao abrir o app"
+    "autoCheckUpdatesSubtitle": "Verificar GitHub Releases ao abrir o app",
+    "quietHoursSubtitle": "Silenciar todos os alertas de $start às $end",
+    "quietHoursSheetDesc": "Silenciar todas as notificações e alarmes de alta prioridade durante este período.",
+    "quietHoursStart": "Hora de início",
+    "quietHoursEnd": "Hora de término",
+    "saveQuietHours": "Salvar horas silenciosas",
+    "quietHoursAllowAlarms": "Permitir alarmes de alta prioridade",
+    "quietHoursAllowAlarmsSubtitle": "Continuar tocando alarmes em tela cheia durante as horas silenciosas"
   },
   "permissions": {
     "title": "Permissões",
@@ -132,7 +139,7 @@
     "lastBackgroundSweep": "Última varredura em segundo plano",
     "openSystemSettings": "Abrir configurações do sistema",
     "alarmsReminders": "Alarmes e lembretes",
-    "alarmsRemindersDesc": "Permite que itens prioritários disparem alertas em modo alarme imediatamente, mesmo no Horário Silencioso.",
+    "alarmsRemindersDesc": "Permite que itens de alta prioridade disparem alarmes imediatamente (respeita as horas silenciosas).",
     "allowed": "Permitido",
     "openAlarmSettings": "Abrir ajustes de alarme",
     "fullScreenAlarms": "Alarmes em tela cheia",
@@ -193,9 +200,9 @@
   },
   "alarm": {
     "title": "Alarme de alta prioridade",
-    "subtitleDefault": "Alerta de alarme e ignora o Horário Silencioso",
-    "subtitlePrice": "Alarme ao mudar preço (ignora Horário Silencioso)",
-    "subtitleVisual": "Alarme em mudança visual (ignora Horário Silencioso)",
+    "subtitleDefault": "Disparar alerta de alarme (respeita as horas silenciosas)",
+    "subtitlePrice": "Alarme ao alterar o preço (respeita as horas silenciosas)",
+    "subtitleVisual": "Alarme em grande mudança visual (respeita as horas silenciosas)",
     "badge": "Alarme",
     "permissionSnackBar": "Permita \"Alarmes e lembretes\" para o TrackUp para que os alarmes toquem com segurança."
   },

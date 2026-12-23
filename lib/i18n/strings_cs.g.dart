@@ -212,6 +212,13 @@ class _Translations$settings$cs extends Translations$settings$en {
 	@override String get aboutTrackUp => 'O aplikaci TrackUp';
 	@override String get autoCheckUpdates => 'Automaticky kontrolovat aktualizace';
 	@override String get autoCheckUpdatesSubtitle => 'Při otevření aplikace kontrolovat GitHub Releases';
+	@override String quietHoursSubtitle({required Object start, required Object end}) => 'Ztišit všechna upozornění od ${start} do ${end}';
+	@override String get quietHoursSheetDesc => 'Ztišit všechna oznámení a alarmy s vysokou prioritou během tohoto okna.';
+	@override String get quietHoursStart => 'Čas začátku';
+	@override String get quietHoursEnd => 'Čas konce';
+	@override String get saveQuietHours => 'Uložit tichý režim';
+	@override String get quietHoursAllowAlarms => 'Povolit alarmy s vysokou prioritou';
+	@override String get quietHoursAllowAlarmsSubtitle => 'Přesto spouštět celoobrazovkové alarmy během tichého režimu';
 }
 
 // Path: permissions
@@ -234,7 +241,7 @@ class _Translations$permissions$cs extends Translations$permissions$en {
 	@override String get lastBackgroundSweep => 'Poslední kontrola na pozadí';
 	@override String get openSystemSettings => 'Otevřít systémová nastavení';
 	@override String get alarmsReminders => 'Budíky a připomenutí';
-	@override String get alarmsRemindersDesc => 'Umožňuje položkám s vysokou prioritou spouštět okamžitá upozornění ve stylu budíku i během tichých hodin.';
+	@override String get alarmsRemindersDesc => 'Umožní položkám s vysokou prioritou okamžitě spustit alarm (respektuje tichý režim).';
 	@override String get allowed => 'Povoleno';
 	@override String get openAlarmSettings => 'Otevřít nastavení budíků';
 	@override String get fullScreenAlarms => 'Celoobrazovkové alarmy';
@@ -323,9 +330,9 @@ class _Translations$alarm$cs extends Translations$alarm$en {
 
 	// Translations
 	@override String get title => 'Budík s vysokou prioritou';
-	@override String get subtitleDefault => 'Spustit upozornění ve stylu budíku a obejít tiché hodiny';
-	@override String get subtitlePrice => 'Budík při změně ceny (obchází tiché hodiny)';
-	@override String get subtitleVisual => 'Budík při výrazné vizuální změně (obchází tiché hodiny)';
+	@override String get subtitleDefault => 'Spustit upozornění jako alarm (respektuje tichý režim)';
+	@override String get subtitlePrice => 'Alarm při změně ceny (respektuje tichý režim)';
+	@override String get subtitleVisual => 'Alarm při výrazné vizuální změně (respektuje tichý režim)';
 	@override String get badge => 'Budík';
 	@override String get permissionSnackBar => 'Povolte pro TrackUp oprávnění „Budíky a připomenutí“, aby upozornění spolehlivě fungovala.';
 }
@@ -498,6 +505,13 @@ extension on TranslationsCs {
 			'settings.aboutTrackUp' => 'O aplikaci TrackUp',
 			'settings.autoCheckUpdates' => 'Automaticky kontrolovat aktualizace',
 			'settings.autoCheckUpdatesSubtitle' => 'Při otevření aplikace kontrolovat GitHub Releases',
+			'settings.quietHoursSubtitle' => ({required Object start, required Object end}) => 'Ztišit všechna upozornění od ${start} do ${end}',
+			'settings.quietHoursSheetDesc' => 'Ztišit všechna oznámení a alarmy s vysokou prioritou během tohoto okna.',
+			'settings.quietHoursStart' => 'Čas začátku',
+			'settings.quietHoursEnd' => 'Čas konce',
+			'settings.saveQuietHours' => 'Uložit tichý režim',
+			'settings.quietHoursAllowAlarms' => 'Povolit alarmy s vysokou prioritou',
+			'settings.quietHoursAllowAlarmsSubtitle' => 'Přesto spouštět celoobrazovkové alarmy během tichého režimu',
 			'permissions.title' => 'Oprávnění',
 			'permissions.refreshStatus' => 'Obnovit stav',
 			'permissions.priceDropNotifications' => 'Oznámení o poklesu ceny',
@@ -511,7 +525,7 @@ extension on TranslationsCs {
 			'permissions.lastBackgroundSweep' => 'Poslední kontrola na pozadí',
 			'permissions.openSystemSettings' => 'Otevřít systémová nastavení',
 			'permissions.alarmsReminders' => 'Budíky a připomenutí',
-			'permissions.alarmsRemindersDesc' => 'Umožňuje položkám s vysokou prioritou spouštět okamžitá upozornění ve stylu budíku i během tichých hodin.',
+			'permissions.alarmsRemindersDesc' => 'Umožní položkám s vysokou prioritou okamžitě spustit alarm (respektuje tichý režim).',
 			'permissions.allowed' => 'Povoleno',
 			'permissions.openAlarmSettings' => 'Otevřít nastavení budíků',
 			'permissions.fullScreenAlarms' => 'Celoobrazovkové alarmy',
@@ -564,9 +578,9 @@ extension on TranslationsCs {
 			'update.cancelDownload' => 'Zrušit',
 			'update.downloadFailed' => ({required Object error}) => 'Aktualizace selhala: ${error}',
 			'alarm.title' => 'Budík s vysokou prioritou',
-			'alarm.subtitleDefault' => 'Spustit upozornění ve stylu budíku a obejít tiché hodiny',
-			'alarm.subtitlePrice' => 'Budík při změně ceny (obchází tiché hodiny)',
-			'alarm.subtitleVisual' => 'Budík při výrazné vizuální změně (obchází tiché hodiny)',
+			'alarm.subtitleDefault' => 'Spustit upozornění jako alarm (respektuje tichý režim)',
+			'alarm.subtitlePrice' => 'Alarm při změně ceny (respektuje tichý režim)',
+			'alarm.subtitleVisual' => 'Alarm při výrazné vizuální změně (respektuje tichý režim)',
 			'alarm.badge' => 'Budík',
 			'alarm.permissionSnackBar' => 'Povolte pro TrackUp oprávnění „Budíky a připomenutí“, aby upozornění spolehlivě fungovala.',
 			'visual.pickPrice' => 'Vybrat cenu',
